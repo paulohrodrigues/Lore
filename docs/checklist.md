@@ -13,11 +13,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Retomada
 
-- **Estado** — P00 e P01 aprovados. P02 validada em Linux e P03 com corpus sintético inicial aprovado.
+- **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético inicial aprovado.
 - **Item atual** — [F01](#f01) — inicialização aprovada, contratos pendentes.
 - **Próxima ação** — definir o schema de memória v1 e concluir os contratos da CLI.
 - **Última validação da ferramenta** — 14 testes, Ruff, Pyright e reinstalação offline em Linux.
-- **Bloqueios conhecidos** — runners macOS e Windows indisponíveis localmente. A matriz remota ainda não foi executada.
+- **Bloqueios conhecidos** — nenhum na matriz nativa inicial.
 
 ## Índice
 
@@ -50,7 +50,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Fixar dependências em uv.lock e configurar Pytest, Ruff e Pyright.
 - [x] Testar a CLI instalada em ambiente limpo e reproduzir localmente as verificações configuradas na CI.
 
-**Evidência** — P01 aprovado após revisão independente e nova verificação da licença na wheel. Em cópia limpa, os [comandos da CI](../.github/workflows/ci.yml) passaram com instalação não editável, Ruff, Pyright e [4 testes](../tests/test_cli.py). Validado também com `uv build --wheel`. Execução remota do GitHub Actions pendente.
+**Evidência** — P01 aprovado após revisão independente e nova verificação da licença na wheel. Em cópia limpa, os [comandos da CI](../.github/workflows/ci.yml) passaram com instalação não editável, Ruff, Pyright e [4 testes](../tests/test_cli.py). Validado também com `uv build --wheel`. Execução remota aprovada na matriz de P02.
 
 ### P02
 
@@ -58,11 +58,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - [x] Validar Linux sem Python prévio, incluindo reinstalação offline.
 - [x] Configurar matriz de CI com Python gerenciado e cache temporário.
-- [ ] Executar em macOS ARM64 e Windows x64 e confirmar independência do Python do sistema.
-- [ ] Provisionar uv e Python isolado, testar FTS5, FAISS CPU e runtimes.
-- [ ] Reinstalar e registrar SO, arquitetura, downloads, tempo e incompatibilidades.
+- [x] Executar em macOS ARM64 e Windows x64 e confirmar independência do Python do sistema.
+- [x] Provisionar uv e Python isolado, testar FTS5, FAISS CPU e runtimes.
+- [x] Reinstalar e registrar SO, arquitetura, downloads, tempo e incompatibilidades.
 
-**Evidência** — [relatório e reprodução](instalacao-experimental.md). A implementação e o teste Linux foram aprovados em revisão independente. O revisor mediu 11 s na instalação fria e menos de 1 s na reinstalação. As verificações multiplataforma seguem abertas.
+**Evidência** — [relatório e reprodução](instalacao-experimental.md). A implementação e o teste Linux foram aprovados em revisão independente. O revisor mediu 11 s na instalação fria e menos de 1 s na reinstalação. A revisão independente confirmou a matriz multiplataforma em [48904128975](https://github.com/paulohrodrigues/Lore/actions/runs/48904128975).
 
 ### P03
 

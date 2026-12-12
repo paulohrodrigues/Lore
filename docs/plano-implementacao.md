@@ -4,7 +4,7 @@ Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositóri
 
 ## Acompanhamento
 
-**Próximo passo — [F01, schema e contratos](checklist.md#f01).** A inicialização local com worktree externo foi aprovada. P02 validada em Linux, com macOS e Windows pendentes. O corpus sintético inicial de P03 passou na revisão independente. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
+**Próximo passo — [F01, schema e contratos](checklist.md#f01).** A inicialização local com worktree externo foi aprovada. P02 validada em Linux, macOS ARM64 e Windows x64. O corpus sintético inicial de P03 passou na revisão independente. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
 
 ## O que vamos demonstrar
 
