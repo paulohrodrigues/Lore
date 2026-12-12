@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético inicial aprovado.
-- **Item atual** — [F03](#f03) — busca textual e reconstrução aprovadas.
-- **Próxima ação** — implementar invalidação, histórico e diagnósticos de F04. A padronização de flags globais em F01 permanece aberta.
-- **Última validação da ferramenta** — 49 testes, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [F04](#f04) — ciclo de vida e diagnósticos aprovados.
+- **Próxima ação** — automatizar o roteiro completo offline da F05. A padronização de flags globais em F01 permanece aberta.
+- **Última validação da ferramenta** — 58 testes, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum na matriz nativa inicial.
 
 ## Índice
@@ -139,11 +139,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Ciclo de vida**
 
-- [ ] Filtrar por projeto, permissão, estado e validade com relógio controlado.
-- [ ] Testar forget com índice atrasado e consulta histórica autorizada com motivo.
-- [ ] Testar doctor e stats com índice ausente ou corrompido e sem dados sensíveis.
+- [x] Filtrar por projeto, permissão, estado e validade com relógio controlado.
+- [x] Testar forget com índice atrasado e consulta histórica autorizada com motivo.
+- [x] Testar doctor e stats com índice ausente ou corrompido e sem dados sensíveis.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Ciclo de vida](../tests/test_lifecycle.py) e [diagnósticos](../tests/test_diagnostics.py) aprovados em revisões independentes. A suíte completa passou com 58 testes. Reproduzir com `uv sync --locked --no-editable --reinstall-package lore` e `uv run --locked --no-editable pytest -q`. Invalidação validada nos limites do cabeçalho e do arquivo. Os diagnósticos detectaram trechos desconectados e estados divergentes do Markdown. A busca recusou resultado invalidado mesmo com o estado alterado diretamente no SQLite.
 
 ### F05
 

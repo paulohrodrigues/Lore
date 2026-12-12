@@ -2,6 +2,7 @@
 
 import hashlib
 import re
+from datetime import datetime
 from typing import Annotated, Literal, Self
 from uuid import UUID
 
@@ -11,6 +12,9 @@ from yaml.nodes import MappingNode, ScalarNode, SequenceNode
 from yaml.tokens import AliasToken, AnchorToken, TagToken
 
 MAX_BYTES = 256 * 1024
+MAX_HEADER = 16 * 1024
+HISTORY_RESERVE = 16 * 1024
+MAX_STORED_BYTES = MAX_BYTES + HISTORY_RESERVE
 Text = Annotated[
     str, Field(min_length=1, max_length=1024, pattern=r"^[^\x00-\x1f\x7f]+$")
 ]
@@ -35,8 +39,30 @@ class Metadata(BaseModel):
     sources: tuple[Text, ...] = ()
     supersedes: tuple[UUID, ...] = ()
 
+    invalidation_reason: Text | None = None
+    previous_revision: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = None
+
+    @property
+    def reserve(self) -> int:
+        return HISTORY_RESERVE if self.previous_revision else 0
+
+    def current(self, now: datetime) -> bool:
+        return (
+            self.status == "active"
+            and self.valid_from <= now
+            and (self.valid_until is None or now < self.valid_until)
+        )
+
     @model_validator(mode="after")
     def validate_history(self) -> Self:
+        if (
+            self.previous_revision is not None or self.invalidation_reason is not None
+        ) and (
+            self.status != "invalidated"
+            or not self.previous_revision
+            or not self.invalidation_reason
+        ):
+            raise ValueError("Histórico de invalidação incompleto.")
         for date in (
             self.created_at,
             self.updated_at,
@@ -62,7 +88,7 @@ class Metadata(BaseModel):
 
 
 def parse_header(header: str) -> Metadata:
-    if len(header.encode()) > 16384:
+    if len(header.encode()) > MAX_HEADER + HISTORY_RESERVE:
         raise ValueError("Cabeçalho muito grande.")
     # Only plain data. Reject duplicates before construction and disallow YAML graphs.
     for token in yaml.scan(header, Loader=yaml.SafeLoader):
@@ -104,7 +130,7 @@ class Memory(BaseModel):
 
     @classmethod
     def parse(cls, raw: bytes) -> Self:
-        if len(raw) > MAX_BYTES or b"\0" in raw:
+        if len(raw) > MAX_STORED_BYTES or b"\0" in raw:
             raise ValueError("Tamanho ou codificação inválida.")
         text = raw.decode("utf-8").replace("\r\n", "\n")
         header, sep, body = text[4:].partition("\n---\n")
@@ -120,6 +146,11 @@ class Memory(BaseModel):
             AttributeError,
         ) as exc:
             raise ValueError("YAML inválido.") from exc
+        if (
+            len(raw) > MAX_BYTES + metadata.reserve
+            or len(header.encode()) > MAX_HEADER + metadata.reserve
+        ):
+            raise ValueError("Registro muito grande.")
         body = body.strip() + "\n"
         if (
             not re.match(r"^# [^\n]*\S[^\n]*\n", body)
@@ -132,9 +163,15 @@ class Memory(BaseModel):
 
     def render(self) -> bytes:
         data = self.metadata.model_dump(mode="json")
+        # Preserve the canonical hashes of v1 documents without an invalidation.
+        if self.metadata.previous_revision is None:
+            del data["previous_revision"], data["invalidation_reason"]
         header = yaml.safe_dump(data, allow_unicode=True, sort_keys=False)  # pyright: ignore[reportUnknownMemberType]
         output = f"---\n{header}---\n{self.body}".encode()
-        if len(output) > MAX_BYTES or len(header.encode()) > 16384:
+        if (
+            len(output) > MAX_BYTES + self.metadata.reserve
+            or len(header.encode()) > MAX_HEADER + self.metadata.reserve
+        ):
             raise ValueError("Registro normalizado muito grande.")
         return output
 

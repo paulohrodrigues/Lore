@@ -4,7 +4,7 @@ Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositóri
 
 ## Acompanhamento
 
-**Próximo passo — [F04, ciclo de vida](checklist.md#f04).** A inicialização, o schema v1, a captura, a leitura, a busca textual e a reconstrução foram aprovados. As flags globais restantes estão registradas em F01. P02 validada em Linux, macOS ARM64 e Windows x64. O corpus sintético inicial de P03 passou na revisão independente. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
+**Próximo passo — [F05, teste de ponta a ponta](checklist.md#f05).** A inicialização, o schema v1, a captura, a leitura, a busca textual, a reconstrução, o ciclo de vida e os diagnósticos foram aprovados. As flags globais restantes estão registradas em F01. P02 validada em Linux, macOS ARM64 e Windows x64. O corpus sintético inicial de P03 passou na revisão independente. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
 
 ## O que vamos demonstrar
 

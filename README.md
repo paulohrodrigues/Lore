@@ -66,3 +66,28 @@ Use `rebuild` após corrupção ou descarte do índice. Ele monta outra base e s
 Busca semântica e sincronização remota ainda estão no plano.
 
 Para validar uma instalação não editável como na CI, execute os passos de [ci.yml](.github/workflows/ci.yml).
+
+## Vigência e histórico
+
+`show` e `search` consultam por padrão os registros ativos a partir de `valid_from` e antes de `valid_until`, quando definido. No projeto atual, use `--history` para incluir também registros fora de vigência. Para invalidar uma memória, substitua `ID` pelo UUID retornado na captura.
+
+```sh
+"$LORE" forget ID --reason "Decisão corrigida pela equipe"
+"$LORE" show ID --history --json
+"$LORE" search RabbitMQ --history
+```
+
+A invalidação preserva o corpo e registra `status: invalidated`, o motivo, a data UTC e o hash da revisão anterior no Markdown. O histórico registra a transição de estado. Ele não mantém uma cópia de cada edição manual. Quando o motivo é omitido, a CLI registra que a invalidação foi solicitada pelo usuário. A revisão invalidada dispõe de até 16 KiB adicionais para os metadados de histórico, inclusive em memórias que já atingiram os limites da captura.
+
+Uma memória compartilhada requer `--approve-share` também na invalidação. O motivo ficará no mesmo arquivo compartilhável. Não inclua informações privadas. O comando não envia nada ao remoto, não apaga cópias físicas e não altera o histórico Git. A próxima busca atualiza o índice antes de consultar os resultados.
+
+## Estatísticas e diagnóstico
+
+```sh
+"$LORE" stats --json
+"$LORE" doctor --json
+```
+
+Em um projeto inicializado, `stats` conta os documentos por estado e visibilidade e informa quantos estão vigentes. O número de trechos se refere ao último índice disponível. Os comandos verificam os arquivos canônicos e o SQLite sem atualizar o índice. Essa conferência percorre o acervo e pode demorar em projetos grandes.
+
+`doctor` mostra as versões de Python e SQLite, disponibilidade de FTS5 e Git e a situação do índice. O modelo aparece como `not_configured` até a etapa de embeddings. Um índice pronto aparece como `ready`. Se estiver ausente, desatualizado, incompatível ou corrompido, o comando retorna código 4 com uma ação sugerida. A consulta `stats` permite ver as contagens mesmo quando o índice precisa de reconstrução.

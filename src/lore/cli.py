@@ -5,13 +5,13 @@ from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from importlib.metadata import version
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 from uuid import UUID
 
 import typer
 from filelock import Timeout
 
-from lore import index
+from lore import diagnostics, index
 from lore.memory import Memory
 from lore.records import Records
 from lore.storage import Conflict, Storage, initialize
@@ -116,11 +116,16 @@ def capture(
 @app.command()
 def show(
     identifier: UUID,
+    history: Annotated[bool, typer.Option("--history")] = False,
     project: Annotated[str | None, typer.Option()] = None,
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
     """Lê uma memória pelo UUID no projeto atual."""
-    handle_record(lambda: Records.open(project).show(identifier), as_json, full=True)
+    handle_record(
+        lambda: Records.open(project).show(identifier, history=history),
+        as_json,
+        full=True,
+    )
 
 
 @contextmanager
@@ -150,13 +155,14 @@ def indexed_project(project: str | None) -> Generator[Records]:
 @app.command()
 def search(
     query: str,
+    history: Annotated[bool, typer.Option("--history")] = False,
     project: Annotated[str | None, typer.Option()] = None,
     top_k: Annotated[int, typer.Option("--top-k", min=1, max=100)] = 10,
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
     """Busca termos nas memórias vigentes do projeto."""
     with indexed_project(project) as records:
-        results = index.search(records, query, top_k)
+        results = index.search(records, query, top_k, history=history)
         if as_json:
             typer.echo(
                 json.dumps(
@@ -169,7 +175,8 @@ def search(
             )
         else:
             for hit in results:
-                typer.echo(f"{hit['title']} [{hit['id']}]\n{hit['excerpt']}")
+                label = f"({hit['status']}) " if history else ""
+                typer.echo(f"{label}{hit['title']} [{hit['id']}]\n{hit['excerpt']}")
 
 
 @app.command()
@@ -186,3 +193,53 @@ def rebuild(
             )
         else:
             typer.echo(f"{stats['memories']} memórias, {stats['chunks']} trechos.")
+
+
+@app.command()
+def forget(
+    identifier: UUID,
+    reason: Annotated[
+        str, typer.Option("--reason")
+    ] = "Invalidação solicitada pelo usuário",
+    project: Annotated[str | None, typer.Option()] = None,
+    approve_share: Annotated[bool, typer.Option("--approve-share")] = False,
+    as_json: Annotated[bool, typer.Option("--json")] = False,
+) -> None:
+    """Invalida a memória sem apagar o Markdown ou o histórico Git."""
+    handle_record(
+        lambda: Records.open(project).forget(identifier, reason, approve_share),
+        as_json,
+        full=False,
+    )
+
+
+def report(values: dict[str, Any], as_json: bool) -> None:
+    if as_json:
+        typer.echo(json.dumps(values))
+    else:
+        for key, value in values.items():
+            if key != "schema_version" and value is not None:
+                typer.echo(f"{key} = {value}")
+
+
+@app.command()
+def stats(
+    project: Annotated[str | None, typer.Option()] = None,
+    as_json: Annotated[bool, typer.Option("--json")] = False,
+) -> None:
+    """Conta memórias e trechos sem atualizar o índice."""
+    with indexed_project(project) as records:
+        report(diagnostics.stats(records), as_json)
+
+
+@app.command()
+def doctor(
+    project: Annotated[str | None, typer.Option()] = None,
+    as_json: Annotated[bool, typer.Option("--json")] = False,
+) -> None:
+    """Verifica o ambiente e o índice local sem reconstruí-lo."""
+    with indexed_project(project) as records:
+        result = diagnostics.doctor(records)
+        report(result, as_json)
+        if not result["ok"]:
+            raise typer.Exit(4)

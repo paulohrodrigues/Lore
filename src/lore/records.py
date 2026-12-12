@@ -6,13 +6,14 @@ import re
 import stat
 from collections.abc import Iterator
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from uuid import UUID
 
 from filelock import FileLock
 
-from lore.memory import MAX_BYTES, Memory
+from lore.memory import MAX_STORED_BYTES, Memory, Metadata
 from lore.storage import Conflict, Storage, common_dir, orphan, project_location
 
 SECRET = re.compile(
@@ -34,10 +35,14 @@ def check_path(path: Path) -> None:
 def read_bytes(path: Path) -> bytes:
     check_path(path.absolute())
     info = path.stat()
-    if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_BYTES or info.st_nlink != 1:
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_size > MAX_STORED_BYTES
+        or info.st_nlink != 1
+    ):
         raise ValueError("Arquivo inválido.")
     with path.open("rb") as stream:
-        return stream.read(MAX_BYTES + 1)
+        return stream.read(MAX_STORED_BYTES + 1)
 
 
 def recover_publish(path: Path) -> None:
@@ -122,14 +127,14 @@ class Records:
             raise Conflict("Identidade divergente.")
         return record
 
-    def validated_files(self) -> Iterator[Memory]:
+    def validated_files(self) -> Iterator[tuple[Path, Memory]]:
         seen: set[UUID] = set()
         for path in self.files():
             record = self.from_file(path, read_bytes(path))
             if record.metadata.id in seen:
                 raise Conflict("Identidade ambígua.")
             seen.add(record.metadata.id)
-            yield record
+            yield path, record
 
     def validate(self, data: bytes) -> Memory:
         record = Memory.parse(data)
@@ -148,28 +153,82 @@ class Records:
         root = self.shared if shared else self.private
         with FileLock(str(self.private.parent / "records.lock"), timeout=5):
             private_ids: set[UUID] = set()
-            for existing in self.validated_files():
+            for _, existing in self.validated_files():
                 if existing.metadata.id == meta.id:
                     raise Conflict("ID já registrado.")
                 if existing.metadata.visibility == "private":
                     private_ids.add(existing.metadata.id)
             if shared:
-                for identifier in re.findall(
-                    r"[a-f0-9]{8}(?:-?[a-f0-9]{4}){3}-?[a-f0-9]{12}",
-                    record.render().decode(),
-                    re.IGNORECASE,
-                ):
-                    if UUID(identifier) in private_ids:
-                        raise Conflict("Referência privada.")
+                check_private_references(record, private_ids)
             publish(root / f"{meta.id}.md", record.render())
         return record
 
-    def show(self, key: UUID) -> Memory:
+    def show(
+        self, key: UUID, *, history: bool = False, now: datetime | None = None
+    ) -> Memory:
         with FileLock(str(self.private.parent / "records.lock"), timeout=5):
-            found = None
-            for record in self.validated_files():
-                if record.metadata.id == key:
-                    found = record
-            if found is None:
-                raise FileNotFoundError
-            return found
+            record = self.locate(key)[1]
+            if not history and not record.metadata.current(now or datetime.now(UTC)):
+                raise Conflict("Memória fora de vigência. Consulte com --history.")
+            return record
+
+    def locate(self, key: UUID) -> tuple[Path, Memory, set[UUID]]:
+        found = None
+        private_ids: set[UUID] = set()
+        for path, record in self.validated_files():
+            if record.metadata.visibility == "private":
+                private_ids.add(record.metadata.id)
+            if record.metadata.id == key:
+                found = (path, record)
+        if found is None:
+            raise FileNotFoundError
+        return *found, private_ids
+
+    def forget(
+        self, key: UUID, reason: str, approve: bool, *, now: datetime | None = None
+    ) -> Memory:
+        with FileLock(str(self.private.parent / "records.lock"), timeout=5):
+            path, original, private_ids = self.locate(key)
+            meta = original.metadata
+            if (meta.visibility == "shared") != approve:
+                raise Conflict("Invalidação compartilhada requer --approve-share.")
+            if meta.status not in ("active", "disputed"):
+                raise Conflict("Memória já encerrada.")
+            when = now or datetime.now(UTC)
+            if when < meta.updated_at:
+                raise Conflict("Data da revisão posterior ao relógio local.")
+            fields = meta.model_dump()
+            fields.update(
+                status="invalidated",
+                updated_at=when,
+                previous_revision=original.revision,
+                invalidation_reason=reason,
+            )
+            updated = Memory(
+                metadata=Metadata.model_validate(fields), body=original.body
+            )
+            data = updated.render()
+            self.validate(data)
+            if approve:
+                check_private_references(updated, private_ids)
+            with TemporaryDirectory(dir=path.parent) as folder:
+                temp = Path(folder) / "revision.tmp"
+                with temp.open("xb") as output:
+                    temp.chmod(0o600)
+                    output.write(data)
+                    output.flush()
+                    os.fsync(output.fileno())
+                if self.from_file(path, read_bytes(path)).revision != original.revision:
+                    raise Conflict("Revisão alterada durante a invalidação.")
+                temp.replace(path)
+            return updated
+
+
+def check_private_references(record: Memory, private_ids: set[UUID]) -> None:
+    for identifier in re.findall(
+        r"[a-f0-9]{8}(?:-?[a-f0-9]{4}){3}-?[a-f0-9]{12}",
+        record.render().decode(),
+        re.IGNORECASE,
+    ):
+        if UUID(identifier) in private_ids:
+            raise Conflict("Referência privada.")

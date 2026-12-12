@@ -7,6 +7,7 @@ import sqlite3
 from collections.abc import Iterator
 from contextlib import closing
 from datetime import UTC, datetime
+from itertools import islice
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
@@ -47,6 +48,10 @@ def sections(body: str) -> Iterator[str]:
         yield text
 
 
+def chunk_hash(title: str, section: str) -> str:
+    return hashlib.sha256(f"{title}\0{section}".encode()).hexdigest()
+
+
 def drop_chunk(db: sqlite3.Connection, rowid: int) -> None:
     db.execute("DELETE FROM search WHERE rowid=?", (rowid,))
     db.execute("DELETE FROM chunks WHERE rowid=?", (rowid,))
@@ -62,7 +67,7 @@ def update_chunks(db: sqlite3.Connection, record: Memory) -> None:
     }
     title = record.body.partition("\n")[0][2:]
     for pos, section in enumerate(sections(record.body)):
-        digest = hashlib.sha256(f"{title}\0{section}".encode()).hexdigest()
+        digest = chunk_hash(title, section)
         old = previous.pop(pos, None)
         if old:
             if old[1] == digest:
@@ -80,12 +85,29 @@ def update_chunks(db: sqlite3.Connection, record: Memory) -> None:
         drop_chunk(db, rowid)
 
 
-def refresh(db: sqlite3.Connection, records: Records) -> None:
+def manifest(
+    record: Memory, relative: str, digest: str
+) -> tuple[str, str, str, str, str, str, float, float | None, str]:
+    meta = record.metadata
+    return (
+        str(meta.id),
+        relative,
+        digest,
+        record.revision,
+        meta.visibility,
+        meta.status,
+        meta.valid_from.timestamp(),
+        meta.valid_until.timestamp() if meta.valid_until else None,
+        json.dumps(meta.sources),
+    )
+
+
+def refresh(db: sqlite3.Connection, records: Records) -> dict[str, Path]:
     previous = {
         path: (key, digest)
         for path, key, digest in db.execute("SELECT path,id,digest FROM files")
     }
-    seen: set[str] = set()
+    seen: dict[str, Path] = {}
     changed: list[tuple[str, str, Memory]] = []
     for path in records.files():
         relative = path.relative_to(records.private.parent).as_posix()
@@ -101,7 +123,7 @@ def refresh(db: sqlite3.Connection, records: Records) -> None:
             changed.append((relative, digest, memory))
         if key in seen:
             raise Conflict("Identidade ambígua.")
-        seen.add(key)
+        seen[key] = path
     for path, (key, _) in previous.items():
         db.execute("DELETE FROM files WHERE path=?", (path,))
         if key not in seen:
@@ -110,22 +132,12 @@ def refresh(db: sqlite3.Connection, records: Records) -> None:
             ).fetchall():
                 drop_chunk(db, rowid)
     for relative, digest, memory in changed:
-        meta = memory.metadata
         db.execute(
             "INSERT INTO files VALUES(?,?,?,?,?,?,?,?,?)",
-            (
-                str(meta.id),
-                relative,
-                digest,
-                memory.revision,
-                meta.visibility,
-                meta.status,
-                meta.valid_from.timestamp(),
-                meta.valid_until.timestamp() if meta.valid_until else None,
-                json.dumps(meta.sources),
-            ),
+            manifest(memory, relative, digest),
         )
         update_chunks(db, memory)
+    return seen
 
 
 def database(records: Records) -> Path:
@@ -159,7 +171,14 @@ def rebuild(records: Records) -> dict[str, int]:
         return build(database(records), records)
 
 
-def search(records: Records, query: str, limit: int) -> list[dict[str, Any]]:
+def search(
+    records: Records,
+    query: str,
+    limit: int,
+    *,
+    history: bool = False,
+    now: datetime | None = None,
+) -> list[dict[str, Any]]:
     terms = re.findall(r"[^\W_]+", query)
     if not terms:
         return []
@@ -174,23 +193,55 @@ def search(records: Records, query: str, limit: int) -> list[dict[str, Any]]:
             if db.execute("PRAGMA user_version").fetchone()[0] != 1:
                 raise sqlite3.DatabaseError("Versão inválida.")
             db.execute("BEGIN IMMEDIATE")
-            refresh(db, records)
-            now = datetime.now(UTC).timestamp()
+            paths = refresh(db, records)
+            current_time = now or datetime.now(UTC)
+            instant = current_time.timestamp()
             rows = db.execute(
                 """
                 SELECT f.id,f.revision,f.visibility,f.sources,s.title,
-                       snippet(search,1,'','',' … ',32),c.ordinal,c.digest
+                       snippet(search,1,'','',' … ',32),c.ordinal,c.digest,f.status,s.content
                 FROM search AS s JOIN chunks c ON c.rowid=s.rowid
                 JOIN files f ON f.id=c.memory
-                WHERE search MATCH ? AND f.status='active' AND f.start<=?
-                  AND (f.end IS NULL OR f.end>?)
+                WHERE search MATCH ? AND (? OR (f.status='active' AND f.start<=?
+                  AND (f.end IS NULL OR f.end>?)))
                 ORDER BY bm25(search,3.0,1.0),f.id,c.ordinal
             """,
-                (expression, now, now),
+                (expression, history, instant, instant),
             )
             hits: dict[str, dict[str, Any]] = {}
-            for key, revision, visibility, sources, title, excerpt, pos, digest in rows:
+            for (
+                key,
+                revision,
+                visibility,
+                sources,
+                title,
+                excerpt,
+                pos,
+                digest,
+                status,
+                content,
+            ) in rows:
                 if key not in hits:
+                    # Never let stale or damaged index metadata grant visibility.
+                    path = paths[key]
+                    canonical = records.from_file(path, read_bytes(path))
+                    meta = canonical.metadata
+                    if (
+                        str(meta.id) != key
+                        or meta.status != status
+                        or meta.visibility != visibility
+                        or canonical.revision != revision
+                        or json.dumps(meta.sources) != sources
+                        or (not history and not meta.current(current_time))
+                        or title != canonical.body.partition("\n")[0][2:]
+                        or not isinstance(pos, int)
+                        or pos < 0
+                        or pos > len(canonical.body)
+                        or next(islice(sections(canonical.body), pos, None), None)
+                        != content
+                        or digest != chunk_hash(title, content)
+                    ):
+                        raise sqlite3.DatabaseError("Índice divergente.")
                     hits[key] = {
                         "id": key,
                         "revision": revision,
@@ -198,7 +249,7 @@ def search(records: Records, query: str, limit: int) -> list[dict[str, Any]]:
                         "title": title,
                         "excerpt": excerpt,
                         "sources": json.loads(sources),
-                        "status": "active",
+                        "status": status,
                         "chunk_id": f"{key}:{revision}:{pos}",
                         "chunk_hash": digest,
                     }
