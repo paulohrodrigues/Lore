@@ -109,11 +109,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Projeto e contratos**
 
-- [ ] Definir schema v1 com exemplos dos cinco tipos, estados, autoria, datas, fontes e revisões.
+- [x] Definir schema v1 com exemplos dos cinco tipos, estados, autoria, datas, fontes e revisões.
 - [x] Criar lore init com associação idempotente e diretórios privados por projeto.
 - [ ] Testar ambiguidade, flags comuns, JSON, stderr e códigos de saída.
 
-**Evidência** — [Testes de inicialização](../tests/test_init.py) e execução em lore-cobaia. O revisor independente aprovou `lore init` após correções de referência simbólica, histórico misturado e repetição fora do Git. Em instalação limpa, `uv run --locked --no-editable pytest -q` passou nos 14 testes. Os hashes dos arquivos e do índice da main permaneceram iguais. Sem sincronização remota.
+**Evidência** — Schema v1 aprovado com 24 testes, incluindo quatro regressões da revisão independente. [Testes de inicialização](../tests/test_init.py) e execução em lore-cobaia. O revisor independente aprovou `lore init` após correções de referência simbólica, histórico misturado e repetição fora do Git. Em instalação limpa, `uv run --locked --no-editable pytest -q` passou nos 14 testes. Os hashes dos arquivos e do índice da main permaneceram iguais. Sem sincronização remota.
 
 ### F02
 
