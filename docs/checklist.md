@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético inicial aprovado.
-- **Item atual** — [F01](#f01) — inicialização aprovada, contratos pendentes.
-- **Próxima ação** — definir o schema de memória v1 e concluir os contratos da CLI.
-- **Última validação da ferramenta** — 14 testes, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [F02](#f02) — captura e leitura aprovadas.
+- **Próxima ação** — implementar a busca textual de F03. A padronização de flags globais em F01 permanece aberta.
+- **Última validação da ferramenta** — 43 testes, Ruff e Pyright em Linux.
 - **Bloqueios conhecidos** — nenhum na matriz nativa inicial.
 
 ## Índice
@@ -111,7 +111,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - [x] Definir schema v1 com exemplos dos cinco tipos, estados, autoria, datas, fontes e revisões.
 - [x] Criar lore init com associação idempotente e diretórios privados por projeto.
-- [ ] Testar ambiguidade, flags comuns, JSON, stderr e códigos de saída.
+- [ ] Completar e testar as flags comuns, incluindo --timeout e --verbose. Projetos divergentes, --json, stderr e códigos básicos já têm testes.
 
 **Evidência** — Schema v1 aprovado com 24 testes, incluindo quatro regressões da revisão independente. [Testes de inicialização](../tests/test_init.py) e execução em lore-cobaia. O revisor independente aprovou `lore init` após correções de referência simbólica, histórico misturado e repetição fora do Git. Em instalação limpa, `uv run --locked --no-editable pytest -q` passou nos 14 testes. Os hashes dos arquivos e do índice da main permaneceram iguais. Sem sincronização remota.
 
@@ -119,11 +119,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Captura e leitura**
 
-- [ ] Validar YAML, tamanho, identidade, visibilidade, duplicatas e caminhos incluindo links simbólicos.
-- [ ] Detectar segredos e testar que recusas não expõem conteúdo nos logs.
-- [ ] Implementar capture e show com gravação atômica e simular interrupção.
+- [x] Validar YAML, tamanho, identidade, visibilidade, duplicatas e caminhos incluindo links simbólicos.
+- [x] Detectar segredos e testar que recusas não expõem conteúdo nos logs.
+- [x] Implementar capture e show com gravação atômica e simular interrupção.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Testes de captura e leitura](../tests/test_records.py) aprovados por revisão independente em cópia limpa. Os 43 testes da suíte passaram com `uv run --locked --no-editable pytest -q`. A revisão confirmou as correções para UUIDs privados compactos e falha ao remover o temporário após publicação. No lore-cobaia, captura e leitura devolveram a mesma revisão da decisão sintética privada, preservando o índice e os arquivos de trabalho.
 
 ### F03
 

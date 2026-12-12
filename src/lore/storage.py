@@ -118,7 +118,7 @@ def orphan(repo: Path, target: Path, common: Path) -> None:
         raise Conflict("Worktree de memória incompatível.")
 
 
-def initialize(mode: Storage | None, name: str | None) -> dict[str, str | int]:
+def project_location() -> tuple[Path, Path, str, Path]:
     cwd = Path.cwd().resolve()
     if not any((p / ".git").exists() for p in (cwd, *cwd.parents)):
         repo = common = cwd
@@ -136,6 +136,11 @@ def initialize(mode: Storage | None, name: str | None) -> dict[str, str | int]:
         )
     if any(home.is_relative_to(tree) for tree in trees) or home.is_relative_to(common):
         raise Conflict("O diretório de dados precisa ficar fora do projeto.")
+    return repo, common, key, home
+
+
+def initialize(mode: Storage | None, name: str | None) -> dict[str, str | int]:
+    repo, common, key, home = project_location()
     if (
         common == repo
         and mode != Storage.LOCAL
