@@ -1,0 +1,10 @@
+{"id":"a1","project":"loja","status":"active","text":"ADR-017. A fila de pedidos usa RabbitMQ. Migrar para Kafka é uma proposta sem aprovação."}
+{"id":"a2","project":"loja","status":"expired","text":"No piloto, a fila de pedidos usava Redis Streams."}
+{"id":"a3","project":"loja","status":"active","text":"PAY-042 indica que o banco recusou o cartão. Solicite outro meio de pagamento."}
+{"id":"a4","project":"loja","status":"active","text":"O relatório de vendas é gerado toda segunda-feira às 09h UTC."}
+{"id":"a5","project":"loja","status":"disputed","text":"Uma nota sem fonte afirma que a fila de pedidos já usa Kafka."}
+{"id":"b1","project":"portal","status":"superseded","text":"ADR-004. O login usa SAML. A migração para OpenID Connect ainda está em análise."}
+{"id":"b2","project":"portal","status":"active","text":"ADR-028 replaces ADR-004. Production sign-in switched from SAML to OpenID Connect on 2026-06-01."}
+{"id":"b3","project":"portal","status":"active","text":"A fila de pedidos usa Kafka em produção."}
+{"id":"b4","project":"portal","status":"active","text":"PAY-042 means the billing export is missing a currency code."}
+{"id":"b5","project":"portal","status":"active","text":"The access token expires after fifteen minutes."}

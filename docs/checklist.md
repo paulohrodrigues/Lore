@@ -1,0 +1,362 @@
+# Lore — Checklist de execução
+
+[Voltar ao plano e aos critérios de aceite](plano-implementacao.md)
+
+## Como trabalhar por partes
+
+Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada entrega.
+
+1. Começar pelo primeiro item aberto cujas dependências estejam atendidas. Seguir a ordem abaixo por padrão. Começar pela avaliação de reuso em P00.
+2. Marcar cada passo com `[x]` após verificar o resultado. Ao terminar um item, registrar a evidência junto dele e conferir o aceite no plano. Um passo condicional dispensado exige justificativa.
+3. No fim de cada sessão, atualizar a retomada abaixo. Em caso de bloqueio, registrar a causa e quais itens independentes podem avançar.
+4. Fechar o check-in da fase só após revisar os resultados. Registrar desvios, decisões e o próximo item. Os check-ins são revisões de progresso e não geram commits automáticos.
+
+## Retomada
+
+- **Estado** — P00 e P01 aprovados. P02 validada em Linux e P03 com corpus sintético inicial aprovado.
+- **Item atual** — [F01](#f01) — inicialização aprovada, contratos pendentes.
+- **Próxima ação** — definir o schema de memória v1 e concluir os contratos da CLI.
+- **Última validação da ferramenta** — 14 testes, Ruff, Pyright e reinstalação offline em Linux.
+- **Bloqueios conhecidos** — runners macOS e Windows indisponíveis localmente. A matriz remota ainda não foi executada.
+
+## Índice
+
+- [Fase 0 — Viabilidade](#fase-0)
+- [Fase 1 — CLI local](#fase-1)
+- [Fase 2 — MVP com Claude Code](#fase-2)
+- [Fase 3 — Evolução da memória](#fase-3)
+- [Fase 4 — Colaboração](#fase-4)
+- [Fase 5 — Escala e extensões](#fase-5)
+
+## Fase 0
+
+**Viabilidade**
+
+### P00
+
+**Avaliação de reuso**
+
+- [x] Mapear referências e relacioná-las aos critérios de aceite do Lore.
+- [x] Fixar revisões, conferir licenças e inspecionar código e testes de captura, busca e consolidação.
+- [x] Registrar por componente o que usar diretamente, adaptar ou implementar e quais lacunas exigem experimentos em P03 e P04.
+
+**Evidência** — [levantamento documental](plano-implementacao.md#referências-para-p00). [Inspeção de código e testes](reuso.md) aprovada pelo revisor independente. Suítes externas não executadas.
+
+### P01
+
+**Estrutura inicial**
+
+- [x] Criar pyproject.toml, src/lore e o comando lore com ajuda e versão.
+- [x] Fixar dependências em uv.lock e configurar Pytest, Ruff e Pyright.
+- [x] Testar a CLI instalada em ambiente limpo e reproduzir localmente as verificações configuradas na CI.
+
+**Evidência** — P01 aprovado após revisão independente e nova verificação da licença na wheel. Em cópia limpa, os [comandos da CI](../.github/workflows/ci.yml) passaram com instalação não editável, Ruff, Pyright e [4 testes](../tests/test_cli.py). Validado também com `uv build --wheel`. Execução remota do GitHub Actions pendente.
+
+### P02
+
+**Instalação experimental**
+
+- [x] Validar Linux sem Python prévio, incluindo reinstalação offline.
+- [x] Configurar matriz de CI com Python gerenciado e cache temporário.
+- [ ] Executar em macOS ARM64 e Windows x64 e confirmar independência do Python do sistema.
+- [ ] Provisionar uv e Python isolado, testar FTS5, FAISS CPU e runtimes.
+- [ ] Reinstalar e registrar SO, arquitetura, downloads, tempo e incompatibilidades.
+
+**Evidência** — [relatório e reprodução](instalacao-experimental.md). A implementação e o teste Linux foram aprovados em revisão independente. O revisor mediu 11 s na instalação fria e menos de 1 s na reinstalação. As verificações multiplataforma seguem abertas.
+
+### P03
+
+**Corpus de avaliação**
+
+- [x] Criar dois projetos fictícios com decisões vigentes, vencidas e conflitantes.
+- [x] Escrever consultas PT/EN exatas, vagas, por paráfrase e sem resposta.
+- [x] Conferir IDs e separar ajuste e teste em arquivos de avaliação reproduzíveis.
+- [ ] Ampliar a amostra com distratores, obter revisão humana e registrar a versão do conjunto antes da escolha de modelo.
+
+**Evidência** — [corpus inicial](../benchmarks/README.md). Revisão independente aprovou os 13 rótulos de 10 memórias em dois projetos. Executar `uv run --locked pytest -q tests/test_corpus.py`. A suíte local completa passou com 5 testes.
+
+### P04
+
+**Modelos locais**
+
+- [ ] Medir FTS5 como referência no conjunto de ajuste.
+- [ ] Comparar E5 e BGE-M3 nos runtimes viáveis, incluindo execução offline.
+- [ ] Registrar qualidade, memória, latência, tamanho e licença e justificar a escolha.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### P05
+
+**Integração experimental**
+
+- [ ] Conferir o contrato da versão instalada do Claude Code e testar resposta fixa.
+- [ ] Testar IPC restrito ao usuário em cada plataforma candidata.
+- [ ] Simular atraso e indisponibilidade e confirmar que o prompt prossegue.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### Check-in C0
+
+- [ ] Registrar decisões sobre runtime, modelo, IPC e plataformas. Identificar opções descartadas e pendências antes de iniciar o MVP.
+
+**Resultado e próximo passo** — pendentes.
+
+## Fase 1
+
+**CLI local**
+
+### F01
+
+**Projeto e contratos**
+
+- [ ] Definir schema v1 com exemplos dos cinco tipos, estados, autoria, datas, fontes e revisões.
+- [x] Criar lore init com associação idempotente e diretórios privados por projeto.
+- [ ] Testar ambiguidade, flags comuns, JSON, stderr e códigos de saída.
+
+**Evidência** — [Testes de inicialização](../tests/test_init.py) e execução em lore-cobaia. O revisor independente aprovou `lore init` após correções de referência simbólica, histórico misturado e repetição fora do Git. Em instalação limpa, `uv run --locked --no-editable pytest -q` passou nos 14 testes. Os hashes dos arquivos e do índice da main permaneceram iguais. Sem sincronização remota.
+
+### F02
+
+**Captura e leitura**
+
+- [ ] Validar YAML, tamanho, identidade, visibilidade, duplicatas e caminhos incluindo links simbólicos.
+- [ ] Detectar segredos e testar que recusas não expõem conteúdo nos logs.
+- [ ] Implementar capture e show com gravação atômica e simular interrupção.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### F03
+
+**Busca textual**
+
+- [ ] Dividir Markdown por seção e registrar hashes e IDs dos trechos no SQLite.
+- [ ] Atualizar FTS5 para inclusões, edições, remoções e renomeações locais.
+- [ ] Comparar search antes e depois de rebuild e conferir hashes dos originais.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### F04
+
+**Ciclo de vida**
+
+- [ ] Filtrar por projeto, permissão, estado e validade com relógio controlado.
+- [ ] Testar forget com índice atrasado e consulta histórica autorizada com motivo.
+- [ ] Testar doctor e stats com índice ausente ou corrompido e sem dados sensíveis.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### F05
+
+**Teste de ponta a ponta**
+
+- [ ] Automatizar o roteiro do plano em diretório temporário sem rede.
+- [ ] Repetir após falha de escrita e descarte completo dos índices.
+- [ ] Verificar isolamento entre projetos e registrar o resultado reproduzível.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### Check-in C1
+
+- [ ] Demonstrar captura, busca, reconstrução e invalidação pelo terminal sem perder a fonte ou expor dados de outro projeto.
+
+**Resultado e próximo passo** — pendentes.
+
+## Fase 2
+
+**MVP com Claude Code**
+
+### M01
+
+**Índice vetorial**
+
+- [ ] Implementar provedor local, normalização e FAISS exato por projeto e modelo.
+- [ ] Persistir fila e cache por texto, versão do chunker, modelo e parâmetros.
+- [ ] Testar repetição sem recomputação, edição de um trecho e troca de modelo.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### M02
+
+**Consistência**
+
+- [ ] Gerar snapshots com manifesto, hashes e ponteiro atômico.
+- [ ] Interromper antes e depois da publicação e reconciliar na inicialização.
+- [ ] Testar exclusão durante recuperação e reconstrução após corrupção.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### M03
+
+**Recuperação híbrida**
+
+- [ ] Implementar recall com filtros de acesso, RRF, deduplicação, fontes e limite de tokens.
+- [ ] Calibrar top-k e resposta vazia no conjunto de ajuste e congelar parâmetros.
+- [ ] Executar lore benchmark no conjunto reservado e comparar com as metas do plano.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### M04
+
+**Daemon**
+
+- [ ] Implementar start, stop, status, inicialização sob demanda e encerramento por inatividade.
+- [ ] Validar identidade local, versão, tamanho das mensagens, fila e prazos.
+- [ ] Testar partida simultânea, leituras concorrentes, escrita serializada e reinício.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### M05
+
+**Sessões do agente**
+
+- [ ] Instalar /historiador e o hook de forma idempotente preservando configurações.
+- [ ] Testar autorização por projeto, contexto delimitado, instruções indevidas e timeout.
+- [ ] Capturar em A e recuperar em B com agente real, comparar resposta e tokens com e sem memória.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### M06
+
+**Distribuição**
+
+- [ ] Verificar nome disponível para distribuição, licenças, versões e checksums.
+- [ ] Testar instalação limpa, provisionamento do modelo e recuperação offline por plataforma.
+- [ ] Testar update com backup, falha de migração, restauração e uninstall preservando memórias.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### Check-in C2
+
+- [ ] Reproduzir a experiência entre sessões em instalação limpa. Registrar tempos, relevância, falhas e plataformas suportadas. Confirmar que o hook nunca bloqueia o uso nos cenários testados.
+
+**Resultado e próximo passo** — pendentes.
+
+## Fase 3
+
+**Evolução da memória**
+
+### E01
+
+**Seleção incremental**
+
+- [ ] Identificar revisões novas desde a última consolidação bem-sucedida.
+- [ ] Agrupar por projeto, escopo, tema e similaridade com limite de lote.
+- [ ] Testar que repetições da mesma fonte não contam como evidências independentes.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### E02
+
+**Propostas**
+
+- [ ] Definir contratos de criação, fusão, substituição, disputa e nenhuma mudança.
+- [ ] Preparar /consolidar com autorização para uso do agente e minimização de dados.
+- [ ] Exibir diferenças e fontes em lore consolidate e testar aprovação e rejeição.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### E03
+
+**Aplicação e histórico**
+
+- [ ] Recusar ciclos, fontes inexistentes, acesso indevido e revisão base desatualizada.
+- [ ] Persistir revisão, relações e auditoria com recuperação após interrupção.
+- [ ] Reindexar afetados e testar reaplicação idempotente por revisões e política.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### Check-in C3
+
+- [ ] Demonstrar migração planejada e depois comprovada de RabbitMQ para Kafka. Conferir busca vigente, histórico e isolamento do segundo projeto.
+
+**Resultado e próximo passo** — pendentes.
+
+## Fase 4
+
+**Colaboração**
+
+### G01
+
+**Compartilhamento**
+
+- [ ] Associar remoto autorizado da branch órfã ou do repositório separado e manter privados fora de ambos.
+- [ ] Apresentar arquivos e fontes para revisão e vincular aprovação ao hash.
+- [ ] Bloquear segredos, referências privadas e mudanças posteriores à aprovação.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### G02
+
+**Sincronização**
+
+- [ ] Implementar lore sync com trava, Git sem shell e commit apenas de revisões aprovadas.
+- [ ] Integrar mudanças sem sobrescrever trabalho e interromper em conflitos textuais ou semânticos.
+- [ ] Testar envio autorizado, fila offline, retomada e reindexação do diff e alterações locais.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### G03
+
+**Dois colaboradores**
+
+- [ ] Criar remoto temporário e dois clones com alterações independentes.
+- [ ] Simular divergência no mesmo arquivo, contradição entre IDs e interrupção de rede.
+- [ ] Resolver explicitamente, comparar resultados dos clones e auditar arquivos e histórico Git.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### Check-in C4
+
+- [ ] Confirmar convergência, preservação do trabalho local e ausência de dados privados no histórico de teste. Documentar os limites de forget em clones e backups.
+
+**Resultado e próximo passo** — pendentes.
+
+## Fase 5
+
+**Escala e extensões**
+
+### S01
+
+**Limites medidos**
+
+- [ ] Gerar conjuntos reproduzíveis de 1 mil e 10 mil trechos.
+- [ ] Executar 100 mil e 1 milhão quando viável e registrar limites de hardware.
+- [ ] Comparar qualidade, percentis, RAM, disco, indexação e recuperação após falha.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### S02
+
+**Otimizações condicionais**
+
+- [ ] Identificar gargalo e definir ganho mínimo e perda de qualidade tolerável.
+- [ ] Se justificado, comparar ANN, particionamento ou reranking com a referência exata.
+- [ ] Registrar decisão e testar retorno ao índice exato caso uma otimização seja adotada.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### S03
+
+**MCP**
+
+- [ ] Versionar contratos de busca, leitura e propostas de memória e consolidação.
+- [ ] Reutilizar casos de uso e exigir autorização para mutações.
+- [ ] Comparar resultados e recusas de acesso com a CLI em dois projetos.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### S04
+
+**Segundo agente e versão estável**
+
+- [ ] Escolher o próximo agente e documentar o contrato de integração.
+- [ ] Executar captura e recuperação entre sessões e testar indisponibilidade.
+- [ ] Revalidar instalação, migração, rollback e compatibilidade e preparar notas da versão.
+
+**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+
+### Check-in C5
+
+- [ ] Revisar resultados de escala, paridade das interfaces e limitações conhecidas. Registrar quais recursos e plataformas estão prontos para distribuição.
+
+**Resultado e próximo passo** — pendentes.

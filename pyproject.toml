@@ -1,0 +1,35 @@
+[project]
+name = "lore"
+version = "0.1.0.dev0"
+description = "Memória local e versionada para agentes de desenvolvimento"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "filelock>=4.5.1",
+    "platformdirs>=4.14.10",
+    "typer>=0.16,<1",
+]
+
+[project.scripts]
+lore = "lore.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11", "pyright>=1.1"]
+native = [
+    "faiss-cpu>=1.10",
+    "numpy>=2",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+
+[tool.ruff.lint]
+extend-select = ["I", "UP"]

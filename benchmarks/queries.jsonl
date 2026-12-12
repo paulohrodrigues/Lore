@@ -1,0 +1,13 @@
+{"split":"dev","project":"loja","query":"PAY-042","expected":["a3"]}
+{"split":"dev","project":"loja","query":"Which broker processes orders now?","expected":["a1"]}
+{"split":"dev","project":"loja","query":"Já migramos a mensageria para Kafka?","expected":["a1"]}
+{"split":"dev","project":"loja","query":"When is the weekly sales report produced?","expected":["a4"]}
+{"split":"dev","project":"loja","query":"Como altero minha senha?","expected":[]}
+{"split":"dev","project":"loja","query":"E aquilo?","expected":[]}
+{"split":"test","project":"portal","query":"ADR-028","expected":["b2"]}
+{"split":"test","project":"portal","query":"Qual protocolo autentica usuários hoje?","expected":["b2"]}
+{"split":"test","project":"portal","query":"Qual a causa de PAY-042 na exportação?","expected":["b4"]}
+{"split":"test","project":"portal","query":"How are order messages queued?","expected":["b3"]}
+{"split":"test","project":"portal","query":"Quanto tempo dura a credencial de acesso?","expected":["b5"]}
+{"split":"test","project":"portal","query":"What is the monthly hosting cost?","expected":[]}
+{"split":"test","project":"portal","query":"Como está isso?","expected":[]}
