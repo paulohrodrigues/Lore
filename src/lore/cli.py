@@ -1,6 +1,8 @@
 import json
+import sqlite3
 import subprocess
-from collections.abc import Callable
+from collections.abc import Callable, Generator
+from contextlib import contextmanager
 from importlib.metadata import version
 from pathlib import Path
 from typing import Annotated
@@ -9,6 +11,7 @@ from uuid import UUID
 import typer
 from filelock import Timeout
 
+from lore import index
 from lore.memory import Memory
 from lore.records import Records
 from lore.storage import Conflict, Storage, initialize
@@ -118,3 +121,68 @@ def show(
 ) -> None:
     """Lê uma memória pelo UUID no projeto atual."""
     handle_record(lambda: Records.open(project).show(identifier), as_json, full=True)
+
+
+@contextmanager
+def indexed_project(project: str | None) -> Generator[Records]:
+    try:
+        yield Records.open(project)
+    except Conflict as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(5) from exc
+    except sqlite3.Error as exc:
+        typer.echo("Índice indisponível. Tente lore rebuild.", err=True)
+        raise typer.Exit(4) from exc
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        ValueError,
+        subprocess.TimeoutExpired,
+        Timeout,
+    ) as exc:
+        typer.echo(
+            "Confira a configuração e os arquivos Markdown do projeto.", err=True
+        )
+        raise typer.Exit(3) from exc
+
+
+@app.command()
+def search(
+    query: str,
+    project: Annotated[str | None, typer.Option()] = None,
+    top_k: Annotated[int, typer.Option("--top-k", min=1, max=100)] = 10,
+    as_json: Annotated[bool, typer.Option("--json")] = False,
+) -> None:
+    """Busca termos nas memórias vigentes do projeto."""
+    with indexed_project(project) as records:
+        results = index.search(records, query, top_k)
+        if as_json:
+            typer.echo(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "project": records.project,
+                        "results": results,
+                    }
+                )
+            )
+        else:
+            for hit in results:
+                typer.echo(f"{hit['title']} [{hit['id']}]\n{hit['excerpt']}")
+
+
+@app.command()
+def rebuild(
+    project: Annotated[str | None, typer.Option()] = None,
+    as_json: Annotated[bool, typer.Option("--json")] = False,
+) -> None:
+    """Reconstrói o índice textual local a partir dos arquivos Markdown."""
+    with indexed_project(project) as records:
+        stats = index.rebuild(records)
+        if as_json:
+            typer.echo(
+                json.dumps({"schema_version": 1, "project": records.project, **stats})
+            )
+        else:
+            typer.echo(f"{stats['memories']} memórias, {stats['chunks']} trechos.")

@@ -4,6 +4,7 @@ import json
 import os
 import re
 import stat
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -101,12 +102,34 @@ class Records:
             raise Conflict("Repositório externo incompatível.")
         return cls(config["project"], private, shared)
 
-    def locations(self, key: UUID) -> list[Path]:
-        paths = [root / f"{key}.md" for root in (self.private, self.shared)]
-        for path in paths:
-            check_path(path)
-            recover_publish(path)
-        return [path for path in paths if path.exists()]
+    def files(self) -> Iterator[Path]:
+        for root in (self.private, self.shared):
+            for path in sorted(root.iterdir()):
+                if path.suffix.lower() == ".md":
+                    check_path(path)
+                    recover_publish(path)
+                    yield path
+
+    def from_file(self, path: Path, data: bytes) -> Memory:
+        record = self.validate(data)
+        if (record.metadata.visibility == "private") != (path.parent == self.private):
+            raise Conflict("Visibilidade divergente.")
+        try:
+            filename_id = UUID(path.stem)
+        except ValueError:
+            return record
+        if filename_id != record.metadata.id:
+            raise Conflict("Identidade divergente.")
+        return record
+
+    def validated_files(self) -> Iterator[Memory]:
+        seen: set[UUID] = set()
+        for path in self.files():
+            record = self.from_file(path, read_bytes(path))
+            if record.metadata.id in seen:
+                raise Conflict("Identidade ambígua.")
+            seen.add(record.metadata.id)
+            yield record
 
     def validate(self, data: bytes) -> Memory:
         record = Memory.parse(data)
@@ -124,29 +147,29 @@ class Records:
             raise Conflict("Para compartilhar, revise visibility e --approve-share.")
         root = self.shared if shared else self.private
         with FileLock(str(self.private.parent / "records.lock"), timeout=5):
-            if self.locations(meta.id):
-                raise Conflict("ID já registrado.")
+            private_ids: set[UUID] = set()
+            for existing in self.validated_files():
+                if existing.metadata.id == meta.id:
+                    raise Conflict("ID já registrado.")
+                if existing.metadata.visibility == "private":
+                    private_ids.add(existing.metadata.id)
             if shared:
                 for identifier in re.findall(
                     r"[a-f0-9]{8}(?:-?[a-f0-9]{4}){3}-?[a-f0-9]{12}",
                     record.render().decode(),
                     re.IGNORECASE,
                 ):
-                    if (self.private / f"{UUID(identifier)}.md").exists():
+                    if UUID(identifier) in private_ids:
                         raise Conflict("Referência privada.")
             publish(root / f"{meta.id}.md", record.render())
         return record
 
     def show(self, key: UUID) -> Memory:
         with FileLock(str(self.private.parent / "records.lock"), timeout=5):
-            paths = self.locations(key)
-            if not paths:
+            found = None
+            for record in self.validated_files():
+                if record.metadata.id == key:
+                    found = record
+            if found is None:
                 raise FileNotFoundError
-            if len(paths) != 1:
-                raise Conflict("Identidade ambígua.")
-            record = self.validate(read_bytes(paths[0]))
-            if record.metadata.id != key or (
-                record.metadata.visibility == "private"
-            ) != (paths[0].parent == self.private):
-                raise Conflict("Identidade ou visibilidade divergente.")
-            return record
+            return found

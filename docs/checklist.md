@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético inicial aprovado.
-- **Item atual** — [F02](#f02) — captura e leitura aprovadas.
-- **Próxima ação** — implementar a busca textual de F03. A padronização de flags globais em F01 permanece aberta.
-- **Última validação da ferramenta** — 43 testes, Ruff e Pyright em Linux.
+- **Item atual** — [F03](#f03) — busca textual e reconstrução aprovadas.
+- **Próxima ação** — implementar invalidação, histórico e diagnósticos de F04. A padronização de flags globais em F01 permanece aberta.
+- **Última validação da ferramenta** — 49 testes, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum na matriz nativa inicial.
 
 ## Índice
@@ -129,11 +129,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Busca textual**
 
-- [ ] Dividir Markdown por seção e registrar hashes e IDs dos trechos no SQLite.
-- [ ] Atualizar FTS5 para inclusões, edições, remoções e renomeações locais.
-- [ ] Comparar search antes e depois de rebuild e conferir hashes dos originais.
+- [x] Dividir Markdown por seção e registrar hashes e IDs dos trechos no SQLite.
+- [x] Atualizar FTS5 para inclusões, edições, remoções e renomeações locais.
+- [x] Comparar search antes e depois de rebuild e conferir hashes dos originais.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Testes do índice](../tests/test_index.py) e revisão independente aprovados após corrigir a validação de UUIDs privados em arquivos renomeados. A suíte completa passou em cópia limpa com 49 testes. Reproduzir com `uv sync --locked --no-editable --reinstall-package lore` e `uv run --locked --no-editable pytest -q`. Em lore-cobaia, `lore search "fila pedidos" --json` retornou o mesmo resultado antes e depois de `lore rebuild`. Nenhum hash do Markdown, do índice Git ou dos arquivos de trabalho mudou. O índice lê todos os arquivos para conferir hashes e reindexa apenas trechos alterados.
 
 ### F04
 

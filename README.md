@@ -47,6 +47,22 @@ LORE="$HOME/ia-projects/Lore/.venv/bin/lore"
 - A captura inicial retorna o UUID. Com `--json`, retorna também os metadados e o SHA-256 da representação normalizada. O comando `show` aceita `--json` e inclui o corpo. Um UUID repetido é recusado sem sobrescrever o arquivo existente.
 - Os dois comandos aceitam `--project` para conferir a associação atual. Um nome divergente gera conflito. A CLI envia diagnósticos a stderr e usa código 2 para uso inválido, 3 para arquivo ou configuração inválida ou indisponível e 5 para conflito.
 
-A busca, a indexação e a sincronização ainda estão no plano.
+## Buscar e reconstruir o índice
+
+No mesmo projeto, com a variável `LORE` do exemplo anterior, execute
+
+```sh
+"$LORE" search RabbitMQ
+"$LORE" search "fila pedidos" --top-k 5 --json
+"$LORE" rebuild --json
+```
+
+A busca textual exige todos os termos na mesma seção, incluindo o título do documento. Usa SQLite FTS5 e BM25, retorna até 10 memórias por padrão e seleciona o melhor trecho de cada uma. O resultado JSON inclui UUID, revisão, fontes, visibilidade, identificador e hash do trecho. Uma consulta sem correspondência retorna uma lista vazia. Apenas memórias ativas e dentro da validade entram na resposta. A consulta local inclui as privadas.
+
+O índice local fica em `indexes/metadata.sqlite` e contém texto privado. Mantenha-o fora do Git. A primeira busca cria o índice. As seguintes leem os arquivos Markdown diretamente nas pastas privada e compartilhável, sem percorrer subpastas. O Lore compara hashes e atualiza os trechos alterados mesmo antes de um commit. Um nome livre como `pedidos.md` preserva a identidade pelo cabeçalho. Se o nome for um UUID, deve coincidir com o do registro.
+
+Use `rebuild` após corrupção ou descarte do índice. Ele monta outra base e só substitui a anterior após processar os arquivos. Um Markdown inválido ou uma identidade duplicada interrompe a operação para evitar resultados desatualizados. Código 4 indica falha do SQLite.
+
+Busca semântica e sincronização remota ainda estão no plano.
 
 Para validar uma instalação não editável como na CI, execute os passos de [ci.yml](.github/workflows/ci.yml).

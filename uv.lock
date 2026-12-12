@@ -89,6 +89,7 @@ version = "0.1.0.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "filelock" },
+    { name = "markdown-it-py" },
     { name = "platformdirs" },
     { name = "pydantic" },
     { name = "pyyaml" },
@@ -112,6 +113,7 @@ native = [
 [package.metadata]
 requires-dist = [
     { name = "filelock", specifier = ">=4.5.1" },
+    { name = "markdown-it-py", specifier = ">=3,<5" },
     { name = "platformdirs", specifier = ">=4.14.10" },
     { name = "pydantic", specifier = ">=2.10,<3" },
     { name = "pyyaml", specifier = ">=6,<7" },
