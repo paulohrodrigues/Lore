@@ -4,7 +4,7 @@ Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositóri
 
 ## Acompanhamento
 
-**Próximo passo — [P03](checklist.md#p03) e [M01](checklist.md#m01).** A [política v1](../benchmarks/politica.md) foi fixada em desenvolvimento. O [registro de C0](decisoes/c0.md) delimita o MVP em Linux com Codex. Claude permanece adiado por preferência do usuário. O [checklist](checklist.md) registra as pendências de validação.
+**Próximo passo** — confirmar a revisão humana de [P03](checklist.md#p03) antes de executar o teste reservado de M03. A [política v1](../benchmarks/politica.md) permanece fixa. As [notas da versão experimental](notas-versao.md) delimitam o suporte com Codex e o [checklist](checklist.md) registra as pendências, incluindo Claude adiado por preferência do usuário.
 
 ## O que vamos demonstrar
 

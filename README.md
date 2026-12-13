@@ -4,6 +4,8 @@
 
 [Checklist de execução e check-ins](docs/checklist.md)
 
+[Notas da versão experimental](docs/notas-versao.md) · [Resultados de escala](benchmarks/escala.md)
+
 ## Desenvolvimento
 
 Com uv instalado, execute na raiz do projeto.
