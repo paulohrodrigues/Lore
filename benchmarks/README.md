@@ -55,3 +55,5 @@ Veja também a [comparação de modelos e estratégias de busca](comparacao.md) 
 [Veja como o tamanho do índice afeta a cobertura de perguntas com múltiplas fontes.](cobertura.md)
 
 [Respostas a perguntas naturais com zero, três e dez notas](respostas.md).
+
+[Decisão do Codex de buscar mais contexto](decisao.md).

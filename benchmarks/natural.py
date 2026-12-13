@@ -13,7 +13,7 @@ from benchmarks.distractors import distractors
 from benchmarks.fts5 import ROOT, Case, Document
 
 
-def corpus() -> tuple[list[Case], list[Document]]:
+def corpus(*, decision: bool = False) -> tuple[list[Case], list[Document]]:
     docs = [
         Document.model_validate_json(line)
         for line in (ROOT / "memories.jsonl").read_text(encoding="utf-8").splitlines()
@@ -21,7 +21,9 @@ def corpus() -> tuple[list[Case], list[Document]]:
     pool = [d for d in docs if d.project == "loja" and d.status == "active"]
     cases = [
         Case.model_validate_json(line)
-        for line in (ROOT / "natural.jsonl").read_text(encoding="utf-8").splitlines()
+        for line in (ROOT / ("decision.jsonl" if decision else "natural.jsonl"))
+        .read_text(encoding="utf-8")
+        .splitlines()
     ]
     allowed = {d.id for d in pool}
     if any(
@@ -38,8 +40,8 @@ def digest(cases: list[Case], pool: list[Document]) -> str:
     ).hexdigest()
 
 
-def retrieve(root: Path) -> dict[str, Any]:
-    cases, pool = corpus()
+def retrieve(root: Path, *, decision: bool = False) -> dict[str, Any]:
+    cases, pool = corpus(decision=decision)
     verify_variant(root, "bge-fp32")
     np = import_module("numpy")
     faiss = import_module("faiss")
@@ -68,7 +70,12 @@ def retrieve(root: Path) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    import sys
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--decision", action="store_true")
+    args = parser.parse_args()
 
     os.environ.update(TOKENIZERS_PARALLELISM="false", OPENBLAS_NUM_THREADS="1")
-    print(json.dumps(retrieve(Path(sys.argv[1])), indent=2))
+    print(json.dumps(retrieve(args.root, decision=args.decision), indent=2))
