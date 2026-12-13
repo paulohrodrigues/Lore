@@ -4,7 +4,7 @@ Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositóri
 
 ## Acompanhamento
 
-**Próximo passo — [P03, ampliar o corpus](checklist.md#p03).** A fase 1 foi validada em Linux com a CLI instalada e sem rede. O check-in C0 segue aberto. Antes do MVP, concluir a avaliação de recuperação em P03 e P04 e o experimento com o agente em P05. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
+**Próximo passo — [P03, revisão humana dos rótulos](checklist.md#p03).** A referência FTS5 está disponível no [relatório de ajuste](../benchmarks/README.md). A fase 1 foi validada em Linux com a CLI instalada e sem rede. O check-in C0 segue aberto. Antes do MVP, concluir a avaliação de recuperação em P03 e P04 e o experimento com o agente em P05. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
 
 ## O que vamos demonstrar
 
