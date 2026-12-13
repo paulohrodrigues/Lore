@@ -10,3 +10,5 @@ Para cada funcionalidade, inclusive correções, siga o fluxo solicitado pelo us
 4. Só marque a funcionalidade como concluída após validação e aprovação da versão entregue. Registre no checklist o resultado, as limitações e o próximo passo. Diferencie execução local de CI remota.
 
 Nas decisões de IA e recuperação, consulte implementações de referência e estudos relevantes. Registre a hipótese, as fontes e os limites de aplicação ao Lore. Priorize a qualidade da evidência e a capacidade de reconhecer perguntas sem resposta. Compare também latência, memória e espaço em disco.
+
+Antes de criar uma técnica própria, avalie se uma solução existente ou uma combinação de métodos conhecidos resolve o problema. Quando houver uma lacuna concreta, proponha e teste hipóteses próprias contra uma referência reproduzível. Distinga a ideia exploratória dos resultados validados.

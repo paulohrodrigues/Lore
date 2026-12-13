@@ -26,6 +26,7 @@ MANIFEST = {
 }
 # Each experiment loads either the ONNX graph or Sentence Transformers weights.
 VARIANTS = {
+    "bge-rank": ("rank", "model.safetensors"),
     "e5-fp32": ("e5", "onnx/model.onnx"),
     "e5-int8": ("e5", "onnx/model_qint8_avx512_vnni.onnx"),
     "mini-fp32": ("mini", "onnx/model.onnx"),
@@ -85,7 +86,7 @@ def verify_variant(root: Path, variant: str) -> int:
     name, _ = VARIANTS[variant]
     directory = root / name
     files = inputs(variant)
-    if variant.endswith("-st"):
+    if variant.endswith("-st") or variant == "bge-rank":
         allowed = (
             set(files)
             | {"1_Pooling", "onnx"}

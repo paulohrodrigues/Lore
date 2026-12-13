@@ -1,0 +1,130 @@
+{
+  "variant": "mini-uint8",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "corpus": "synthetic-v2",
+  "sha256": "134b66e087809644d63a576ad21d54c7f8c240eb2ca7c7479ecf2fbddf569354",
+  "split": "dev",
+  "eligible": 63,
+  "dimension": 384,
+  "threads": 4,
+  "batch": 8,
+  "python": "3.12.3",
+  "platform": "x86_64",
+  "sqlite": "3.45.1",
+  "packages": {
+    "numpy": "2.5.5",
+    "faiss-cpu": "1.16.1",
+    "tokenizers": "0.22.2",
+    "onnxruntime": "1.32.0"
+  },
+  "artifact_bytes": 127535388,
+  "peak_mib": 506.0703125,
+  "ms": {
+    "load": 1852.314221,
+    "index": 615.09835,
+    "first_query": 5.449138,
+    "queries": 144,
+    "p50": 7.787264,
+    "p95": 11.05285
+  },
+  "challenge": "pairs-v1",
+  "evaluation_counts": {
+    "rrf": {
+      "correct": 10,
+      "wrong": 2,
+      "false_positives": 12
+    },
+    "cosine": {
+      "correct": 10,
+      "wrong": 0,
+      "false_positives": 2
+    },
+    "rerank": {
+      "correct": 11,
+      "wrong": 1,
+      "false_positives": 12
+    },
+    "filtered": {
+      "correct": 11,
+      "wrong": 0,
+      "false_positives": 7
+    },
+    "both": {
+      "correct": 10,
+      "wrong": 0,
+      "false_positives": 2
+    },
+    "cascade": {
+      "correct": 11,
+      "wrong": 0,
+      "false_positives": 7
+    }
+  },
+  "cascade_calls": 12,
+  "calibration_size": 24,
+  "cosine_limit": 0.609028697013855,
+  "logit_limit": -2.256833076477051,
+  "rerank_ms": {
+    "p50": 953.6312539130449,
+    "p95": 1218.6905648559332
+  },
+  "reranker": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "reranker_bytes": 2288170920,
+  "reranker_load_ms": 7821.141703054309,
+  "total_peak_mib": 2357.53515625,
+  "reranker_packages": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.3",
+    "safetensors": "0.8.0"
+  },
+  "observations": [
+    {"query": "PAY-042", "expected": ["a3"], "ids": ["a3", "a34", "a33", "a61", "a32"], "logits": [-0.17506423592567444, 0.2506893277168274, -3.262195348739624, -10.109188079833984, -7.230698585510254], "dense": 0.5813958644866943, "strict": "a3", "predictions": {"rrf": "a3", "cosine": "a3", "rerank": "a34", "filtered": "a34", "cascade": "a3", "both": "a3"}},
+    {"query": "Which broker processes orders now?", "expected": ["a1"], "ids": ["a55", "a24", "a20", "a8", "a65"], "logits": [-8.20283031463623, -11.023054122924805, -9.854068756103516, -9.643318176269531, -10.349743843078613], "dense": 0.3914690315723419, "strict": null, "predictions": {"rrf": "a55", "cosine": null, "rerank": "a55", "filtered": null, "cascade": null, "both": null}},
+    {"query": "Já migramos a fila de pedidos para Kafka?", "expected": ["a1"], "ids": ["a1", "a16", "a18", "a38", "a12"], "logits": [2.612863540649414, -3.0310771465301514, -9.634164810180664, -11.013019561767578, -10.822522163391113], "dense": 0.7356635332107544, "strict": null, "predictions": {"rrf": "a1", "cosine": "a1", "rerank": "a1", "filtered": "a1", "cascade": "a1", "both": "a1"}},
+    {"query": "When is the weekly sales report produced?", "expected": ["a4"], "ids": ["a4", "a30", "a63", "a65", "a37"], "logits": [0.5535906553268433, -4.870989799499512, -7.235620498657227, -10.538471221923828, -7.003962516784668], "dense": 0.6947562098503113, "strict": null, "predictions": {"rrf": "a4", "cosine": "a4", "rerank": "a4", "filtered": "a4", "cascade": "a4", "both": "a4"}},
+    {"query": "Como altero minha senha?", "expected": [], "ids": ["a38", "a39", "a44", "a48", "a3"], "logits": [-11.028629302978516, -10.952855110168457, -11.023300170898438, -11.019262313842773, -11.02269458770752], "dense": 0.3754879832267761, "strict": null, "predictions": {"rrf": "a38", "cosine": null, "rerank": "a39", "filtered": null, "cascade": null, "both": null}},
+    {"query": "E aquilo?", "expected": [], "ids": ["a48", "a45", "a1", "a18", "a12"], "logits": [-11.027349472045898, -11.028785705566406, -10.843378067016602, -10.353218078613281, -11.023146629333496], "dense": 0.18688452243804932, "strict": null, "predictions": {"rrf": "a48", "cosine": null, "rerank": "a18", "filtered": null, "cascade": null, "both": null}},
+    {"query": "ADR-017", "expected": ["a1"], "ids": ["a1", "a52", "a53", "a10", "a43"], "logits": [0.5763529539108276, -3.2267005443573, -4.340792179107666, -9.475419998168945, -7.781949996948242], "dense": 0.4445952773094177, "strict": "a1", "predictions": {"rrf": "a1", "cosine": "a1", "rerank": "a1", "filtered": "a1", "cascade": "a1", "both": "a1"}},
+    {"query": "FRETE-503", "expected": ["a10"], "ids": ["a10", "a52", "a34", "a40", "a20"], "logits": [0.15696516633033752, -10.688732147216797, -10.076347351074219, -3.0879015922546387, -7.953464508056641], "dense": 0.6316936016082764, "strict": "a10", "predictions": {"rrf": "a10", "cosine": "a10", "rerank": "a10", "filtered": "a10", "cascade": "a10", "both": "a10"}},
+    {"query": "estoque_noturno", "expected": ["a9"], "ids": ["a9", "a18", "a10", "a31", "a65"], "logits": [3.7770657539367676, -10.926968574523926, -11.00760269165039, -8.063875198364258, -9.717636108398438], "dense": 0.41236960887908936, "strict": "a9", "predictions": {"rrf": "a9", "cosine": "a9", "rerank": "a9", "filtered": "a9", "cascade": "a9", "both": "a9"}},
+    {"query": "fila de pedidos", "expected": ["a1"], "ids": ["a1", "a18", "a55", "a43", "a31"], "logits": [2.375441551208496, -4.531176567077637, -4.006948471069336, -3.9006803035736084, -5.665421962738037], "dense": 0.4454907774925232, "strict": "a1", "predictions": {"rrf": "a1", "cosine": "a1", "rerank": "a1", "filtered": "a1", "cascade": "a1", "both": "a1"}},
+    {"query": "relatório de vendas", "expected": ["a4"], "ids": ["a4", "a48", "a24", "a45", "a20"], "logits": [5.023582458496094, -7.900155067443848, -2.734950065612793, -10.469314575195312, -10.982341766357422], "dense": 0.530049204826355, "strict": "a4", "predictions": {"rrf": "a4", "cosine": "a4", "rerank": "a4", "filtered": "a4", "cascade": "a4", "both": "a4"}},
+    {"query": "idempotencia checkout", "expected": ["a11"], "ids": ["a11", "a18", "a38", "a65", "a43"], "logits": [2.154841899871826, -10.969735145568848, -6.380029678344727, -10.487066268920898, -9.969602584838867], "dense": 0.6531469821929932, "strict": "a11", "predictions": {"rrf": "a11", "cosine": "a11", "rerank": "a11", "filtered": "a11", "cascade": "a11", "both": "a11"}},
+    {"query": "cache do catálogo", "expected": ["a15"], "ids": ["a15", "a14", "a52", "a27", "a58"], "logits": [3.5259346961975098, -1.0780473947525024, -5.349320411682129, -5.134289264678955, -5.249023914337158], "dense": 0.4836355447769165, "strict": "a15", "predictions": {"rrf": "a15", "cosine": "a15", "rerank": "a15", "filtered": "a15", "cascade": "a15", "both": "a15"}},
+    {"query": "manual fraud review", "expected": ["a8"], "ids": ["a8", "a12", "a48", "a24", "a17"], "logits": [3.777050256729126, -11.022479057312012, -11.029205322265625, -11.027656555175781, -10.488383293151855], "dense": 0.6236941814422607, "strict": "a8", "predictions": {"rrf": "a8", "cosine": "a8", "rerank": "a8", "filtered": "a8", "cascade": "a8", "both": "a8"}},
+    {"query": "Como evitar a duplicação de uma compra no checkout?", "expected": ["a11"], "ids": ["a11", "a33", "a3", "a48", "a38"], "logits": [-6.9143266677856445, -11.02651596069336, -11.022994995117188, -11.028190612792969, -8.797104835510254], "dense": 0.4950617849826813, "strict": null, "predictions": {"rrf": "a11", "cosine": null, "rerank": "a11", "filtered": null, "cascade": null, "both": null}},
+    {"query": "How long can unpaid items stay reserved?", "expected": ["a6"], "ids": ["a6", "a28", "a19", "a13", "a33"], "logits": [-1.0101213455200195, -5.247954368591309, -5.262875556945801, -8.809480667114258, -11.02871322631836], "dense": 0.5380569100379944, "strict": null, "predictions": {"rrf": "a6", "cosine": null, "rerank": "a6", "filtered": "a6", "cascade": "a6", "both": null}},
+    {"query": "Qual o desconto para quem nunca comprou antes?", "expected": ["a7"], "ids": ["a45", "a7", "a20", "a46", "a23"], "logits": [-5.9963483810424805, -4.185477256774902, -9.739490509033203, -8.344135284423828, -10.211974143981934], "dense": 0.5628529191017151, "strict": null, "predictions": {"rrf": "a45", "cosine": null, "rerank": "a7", "filtered": null, "cascade": null, "both": null}},
+    {"query": "Quanto tempo demora para receber de volta um Pix?", "expected": ["a13"], "ids": ["a13", "a51", "a42", "a10", "a19"], "logits": [1.6504111289978027, -7.894178867340088, -6.02382230758667, -10.534214973449707, -7.088018417358398], "dense": 0.6275631189346313, "strict": null, "predictions": {"rrf": "a13", "cosine": "a13", "rerank": "a13", "filtered": "a13", "cascade": "a13", "both": "a13"}},
+    {"query": "Onde vão parar os pedidos com falha definitiva?", "expected": ["a17"], "ids": ["a17", "a12", "a1", "a18", "a43"], "logits": [-1.4186646938323975, -6.722322463989258, -6.993945598602295, -7.496855735778809, -7.584958076477051], "dense": 0.6707283854484558, "strict": null, "predictions": {"rrf": "a17", "cosine": "a17", "rerank": "a17", "filtered": "a17", "cascade": "a17", "both": "a17"}},
+    {"query": "Which database stores products?", "expected": ["a14"], "ids": ["a14", "a58", "a55", "a52", "a11"], "logits": [0.9380576610565186, -10.0620756149292, -10.157194137573242, -9.744153022766113, -11.00917911529541], "dense": 0.555917501449585, "strict": null, "predictions": {"rrf": "a14", "cosine": null, "rerank": "a14", "filtered": "a14", "cascade": "a14", "both": null}},
+    {"query": "Qual é o telefone da transportadora?", "expected": [], "ids": ["a43", "a50", "a44", "a62", "a57"], "logits": [-6.221340656280518, -11.026458740234375, -6.672677516937256, -5.371846675872803, -11.026037216186523], "dense": 0.4625019133090973, "strict": null, "predictions": {"rrf": "a43", "cosine": null, "rerank": "a62", "filtered": null, "cascade": null, "both": null}},
+    {"query": "PAY-420 data de correção", "expected": [], "ids": ["a34", "a3", "a33", "a19", "a65"], "logits": [-2.256833076477051, -5.882374286651611, -6.418355941772461, -10.320228576660156, -7.328351020812988], "dense": 0.609028697013855, "strict": null, "predictions": {"rrf": "a34", "cosine": null, "rerank": "a34", "filtered": null, "cascade": null, "both": null}},
+    {"query": "Qual a duração do token de acesso?", "expected": [], "ids": ["a15", "a6", "a65", "a28", "a42"], "logits": [-6.656354904174805, -7.545105934143066, -10.883980751037598, -7.307844161987305, -9.664108276367188], "dense": 0.4558548331260681, "strict": null, "predictions": {"rrf": "a15", "cosine": null, "rerank": "a15", "filtered": null, "cascade": null, "both": null}},
+    {"query": "ADR-999", "expected": [], "ids": ["a52", "a53", "a40", "a10", "a38"], "logits": [-5.777215003967285, -6.332644462585449, -5.451611042022705, -9.376359939575195, -10.86307144165039], "dense": 0.42516690492630005, "strict": null, "predictions": {"rrf": "a52", "cosine": null, "rerank": "a40", "filtered": null, "cascade": null, "both": null}},
+    {"query": "Quanto tempo dura o cache do catálogo?", "expected": ["a15"], "ids": ["a15", "a14", "a52", "a27", "a54"], "logits": [3.402067184448242, -7.120789527893066, -10.11231803894043, -10.798233985900879, -11.01135540008545], "dense": 0.6661586761474609, "strict": null, "predictions": {"rrf": "a15", "cosine": "a15", "rerank": "a15", "filtered": "a15", "cascade": "a15", "both": "a15"}},
+    {"query": "Qual é o tamanho máximo do cache do catálogo?", "expected": [], "ids": ["a15", "a52", "a27", "a58", "a46"], "logits": [-0.7419916391372681, -7.6458563804626465, -10.738643646240234, -7.497820854187012, -7.480061054229736], "dense": 0.45679420232772827, "strict": null, "predictions": {"rrf": "a15", "cosine": null, "rerank": "a15", "filtered": "a15", "cascade": "a15", "both": null}},
+    {"query": "A que horas roda estoque_noturno?", "expected": ["a9"], "ids": ["a9", "a42", "a31", "a65", "a30"], "logits": [3.29560923576355, -10.923543930053711, -5.273598670959473, -10.322179794311523, -0.7690929174423218], "dense": 0.6711642146110535, "strict": null, "predictions": {"rrf": "a9", "cosine": "a9", "rerank": "a9", "filtered": "a9", "cascade": "a9", "both": "a9"}},
+    {"query": "Quem é responsável pelo job estoque_noturno?", "expected": [], "ids": ["a9", "a53", "a55", "a24", "a43"], "logits": [-0.9539793729782104, -11.015344619750977, -10.747998237609863, -11.0260648727417, -10.99706745147705], "dense": 0.5523993968963623, "strict": null, "predictions": {"rrf": "a9", "cosine": null, "rerank": "a9", "filtered": "a9", "cascade": "a9", "both": null}},
+    {"query": "O que significa PAY-042?", "expected": ["a3"], "ids": ["a3", "a34", "a33", "a12", "a24"], "logits": [5.081173896789551, 0.2543868124485016, -0.6498390436172485, -10.298845291137695, -8.616853713989258], "dense": 0.6091825366020203, "strict": null, "predictions": {"rrf": "a3", "cosine": "a3", "rerank": "a3", "filtered": "a3", "cascade": "a3", "both": "a3"}},
+    {"query": "Em qual versão surgiu PAY-042?", "expected": [], "ids": ["a3", "a33", "a34", "a38", "a61"], "logits": [-2.690646171569824, -5.582698822021484, -4.308530807495117, -11.017873764038086, -11.006519317626953], "dense": 0.4401320815086365, "strict": null, "predictions": {"rrf": "a3", "cosine": null, "rerank": "a3", "filtered": null, "cascade": null, "both": null}},
+    {"query": "Qual tecnologia foi escolhida na ADR-017 para a fila de pedidos?", "expected": ["a1"], "ids": ["a43", "a53", "a52", "a11", "a44"], "logits": [-7.186276435852051, -7.327620506286621, -4.505035400390625, -9.756505966186523, -9.98941707611084], "dense": 0.440510630607605, "strict": null, "predictions": {"rrf": "a43", "cosine": null, "rerank": "a52", "filtered": null, "cascade": null, "both": null}},
+    {"query": "Quem aprovou a ADR-017 sobre a fila de pedidos?", "expected": [], "ids": ["a1", "a65", "a3", "a16", "a43"], "logits": [-0.8546436429023743, -8.545650482177734, -11.020940780639648, -10.233661651611328, -7.602334022521973], "dense": 0.4694463014602661, "strict": null, "predictions": {"rrf": "a1", "cosine": null, "rerank": "a1", "filtered": "a1", "cascade": "a1", "both": null}},
+    {"query": "Por quantos dias o carrinho anônimo fica salvo?", "expected": ["a51"], "ids": ["a51", "a42", "a13", "a10", "a15"], "logits": [8.347612380981445, -7.148464679718018, -8.419429779052734, -9.304265022277832, -6.646909236907959], "dense": 0.710619330406189, "strict": null, "predictions": {"rrf": "a51", "cosine": "a51", "rerank": "a51", "filtered": "a51", "cascade": "a51", "both": "a51"}},
+    {"query": "Quantos itens cabem no carrinho anônimo?", "expected": [], "ids": ["a11", "a51", "a38", "a43", "a10"], "logits": [-8.446828842163086, -1.7360936403274536, -10.618734359741211, -10.779069900512695, -11.02874755859375], "dense": 0.4356188178062439, "strict": null, "predictions": {"rrf": "a11", "cosine": null, "rerank": "a51", "filtered": "a51", "cascade": "a51", "both": null}},
+    {"query": "Quantas imagens são permitidas por SKU?", "expected": ["a26"], "ids": ["a26", "a53", "a25", "a46", "a30"], "logits": [6.507594585418701, -9.37702751159668, -8.004545211791992, -5.702427387237549, -11.02455997467041], "dense": 0.7118173241615295, "strict": null, "predictions": {"rrf": "a26", "cosine": "a26", "rerank": "a26", "filtered": "a26", "cascade": "a26", "both": "a26"}},
+    {"query": "Quantos megabytes são permitidos por imagem de SKU?", "expected": [], "ids": ["a26", "a46", "a53", "a9", "a23"], "logits": [3.402496814727783, -6.994688034057617, -9.875288009643555, -11.025588989257812, -9.147680282592773], "dense": 0.5737998485565186, "strict": null, "predictions": {"rrf": "a26", "cosine": null, "rerank": "a26", "filtered": "a26", "cascade": "a26", "both": null}},
+    {"query": "How many retries are allowed for webhook reprocessing?", "expected": ["a54"], "ids": ["a54", "a25", "a47", "a16", "a51"], "logits": [5.4940595626831055, -10.957645416259766, -10.539383888244629, -8.119721412658691, -10.870650291442871], "dense": 0.7542935609817505, "strict": null, "predictions": {"rrf": "a54", "cosine": "a54", "rerank": "a54", "filtered": "a54", "cascade": "a54", "both": "a54"}},
+    {"query": "How many seconds between webhook retries?", "expected": [], "ids": ["a54", "a15", "a42", "a9", "a13"], "logits": [-2.577939748764038, -6.363119125366211, -11.027708053588867, -10.99015998840332, -10.842220306396484], "dense": 0.5240535736083984, "strict": null, "predictions": {"rrf": "a54", "cosine": null, "rerank": "a54", "filtered": null, "cascade": null, "both": null}},
+    {"query": "Which service generates shipment labels?", "expected": ["a21"], "ids": ["a21", "a49", "a57", "a43", "a58"], "logits": [5.81569766998291, -10.927139282226562, -10.950151443481445, -8.544746398925781, -10.969961166381836], "dense": 0.6608465909957886, "strict": null, "predictions": {"rrf": "a21", "cosine": "a21", "rerank": "a21", "filtered": "a21", "cascade": "a21", "both": "a21"}},
+    {"query": "Which printer model prints shipment labels?", "expected": [], "ids": ["a21", "a49", "a57", "a27", "a53"], "logits": [-2.832343339920044, -11.022066116333008, -10.987730026245117, -11.035011291503906, -11.03113079071045], "dense": 0.5626388788223267, "strict": null, "predictions": {"rrf": "a21", "cosine": null, "rerank": "a21", "filtered": null, "cascade": null, "both": null}},
+    {"query": "How long are payment receipts stored?", "expected": ["a19"], "ids": ["a19", "a6", "a27", "a49", "a57"], "logits": [2.6120636463165283, -3.2462668418884277, -11.021589279174805, -11.035574913024902, -10.987040519714355], "dense": 0.626801609992981, "strict": null, "predictions": {"rrf": "a19", "cosine": "a19", "rerank": "a19", "filtered": "a19", "cascade": "a19", "both": "a19"}},
+    {"query": "Who can delete stored payment receipts?", "expected": [], "ids": ["a12", "a6", "a3", "a57", "a27"], "logits": [-10.983251571655273, -8.940633773803711, -11.028413772583008, -11.010108947753906, -11.023557662963867], "dense": 0.5485441088676453, "strict": null, "predictions": {"rrf": "a12", "cosine": null, "rerank": "a6", "filtered": null, "cascade": null, "both": null}},
+    {"query": "When are boletos processed on weekdays?", "expected": ["a31"], "ids": ["a42", "a31", "a30", "a9", "a4"], "logits": [-8.757061004638672, 1.9562883377075195, -7.9074249267578125, -9.088233947753906, -6.925971984863281], "dense": 0.5896143913269043, "strict": null, "predictions": {"rrf": "a42", "cosine": null, "rerank": "a31", "filtered": "a31", "cascade": "a31", "both": null}},
+    {"query": "Which bank processes boletos on weekdays?", "expected": [], "ids": ["a31", "a9", "a42", "a30", "a50"], "logits": [-2.5567526817321777, -10.253881454467773, -11.018888473510742, -10.826725006103516, -10.860001564025879], "dense": 0.49767759442329407, "strict": null, "predictions": {"rrf": "a31", "cosine": null, "rerank": "a31", "filtered": null, "cascade": null, "both": null}},
+    {"query": "Which encoding is required for price CSV imports?", "expected": ["a22"], "ids": ["a22", "a32", "a49", "a20", "a45"], "logits": [4.204019546508789, -10.605219841003418, -11.009050369262695, -10.854205131530762, -11.03561782836914], "dense": 0.7953352928161621, "strict": null, "predictions": {"rrf": "a22", "cosine": "a22", "rerank": "a22", "filtered": "a22", "cascade": "a22", "both": "a22"}},
+    {"query": "Which columns are required for price CSV imports?", "expected": [], "ids": ["a22", "a20", "a49", "a57", "a45"], "logits": [0.19365715980529785, -10.392664909362793, -11.022642135620117, -10.772989273071289, -11.038315773010254], "dense": 0.7077161073684692, "strict": null, "predictions": {"rrf": "a22", "cosine": "a22", "rerank": "a22", "filtered": "a22", "cascade": "a22", "both": "a22"}},
+    {"query": "Which orders require manual fraud review before dispatch?", "expected": ["a8"], "ids": ["a8", "a48", "a43", "a65", "a57"], "logits": [6.191182613372803, -11.001447677612305, -10.234807014465332, -10.844827651977539, -10.895447731018066], "dense": 0.8451269268989563, "strict": null, "predictions": {"rrf": "a8", "cosine": "a8", "rerank": "a8", "filtered": "a8", "cascade": "a8", "both": "a8"}},
+    {"query": "Who performs manual fraud review before dispatch?", "expected": [], "ids": ["a8", "a48", "a24", "a43", "a65"], "logits": [0.2391795516014099, -11.019909858703613, -11.020097732543945, -10.440231323242188, -10.969794273376465], "dense": 0.7410756945610046, "strict": null, "predictions": {"rrf": "a8", "cosine": "a8", "rerank": "a8", "filtered": "a8", "cascade": "a8", "both": "a8"}}
+  ]
+}

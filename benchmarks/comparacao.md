@@ -79,3 +79,37 @@ Sem filtro, MiniLM errou a fonte de duas positivas em ambas as versões. Com qua
 Ambos os MiniLM com limite de cosseno sugeriram evidência para as colunas obrigatórias do CSV e para o responsável pela análise de fraude. As fontes informam o formato do arquivo e o critério para análise. O próximo experimento deve medir se um verificador de suporte rejeita essas associações sem perder as respostas corretas. Não adotar um limiar na CLI antes de validar em outros casos.
 
 Para reproduzir, use o comando acima com as variantes mini-fp32, mini-uint8 e bge-fp32 e acrescente `--pairs` após `"$v"` na chamada de benchmarks.compare. Grave em arquivos separados. As [medições](pairs-cpu.jsonl) incluem em results, na ordem de pairs.jsonl, rótulos, previsões e sinais. Os tempos abrangem as 48 perguntas de desenvolvimento em três passagens. O teste reservado segue sem execução.
+
+## Reordenação dos cinco primeiros candidatos
+
+A arquitetura do [QMD](https://github.com/tobi/qmd#readme) e o trabalho [Passage Re-ranking with BERT](https://arxiv.org/abs/1901.04085) motivaram a segunda etapa. O [BGE reranker v2 M3](https://huggingface.co/BAAI/bge-reranker-v2-m3) da BAAI, Apache-2.0, recebe cada pergunta junto com o texto da memória e estima relevância. Uma nota alta pode indicar afinidade temática sem comprovar a resposta.
+
+Para cada consulta, MiniLM UINT8 e FTS5 geram a lista RRF. O reordenador pontua os cinco primeiros em um lote FP32 e seleciona a maior nota bruta (logit), preservando a ordem original em empates. Uma fonte fora desses cinco não pode ser promovida. Os limites de cosseno e de logit são os respectivos máximos entre as seis negativas originais. Cada filtro exige superar o limite e recorre à busca estrita em caso de rejeição. No filtro duplo, o cosseno é o máximo da consulta, que pode vir de outro candidato. As métricas de decisão usam apenas os 12 pares novos. Todos são dados de desenvolvimento já examinados em experimentos anteriores.
+
+Para reproduzir, prepare o ambiente env da seção de reprodução, com ONNX e PyTorch no mesmo processo. Execute o provisionamento com rede e depois a medição com sockets restritos.
+
+```bash
+uv run --locked python -m benchmarks.artifacts "$D" mini-uint8 bge-rank
+systemd-run --user --pipe --wait --quiet --working-directory="$PWD" \
+  -p RestrictAddressFamilies=AF_UNIX --setenv=PYTHONPATH="$PWD/src" \
+  "$D/env/bin/python" -m benchmarks.compare "$D" mini-uint8 --rerank > "$D/rerank.json"
+```
+
+Também simulamos uma cascata inspirada no princípio de [Wang, Lin e Metzler](https://lintool.github.io/NSF-projects/IIS-1144034/publications/Wang_etal_SIGIR2011.pdf) de reservar processamento caro para uma etapa posterior. Nossa regra atua por pergunta. Mantém o primeiro resultado do filtro de cosseno, inclusive o retorno estrito, e só tenta recuperar abstenções com o reordenador e seu limite de logit. A simulação reaproveita os escores da execução completa. Contamos chamadas que poderiam ser evitadas, sem atribuir uma latência medida à cascata.
+
+### Resultado da reordenação
+
+| Método | Primeira fonte correta em 12 positivas | Fonte errada nas positivas | Sugestão em 12 negativas |
+|---|---:|---:|---:|
+| RRF | 10 | 2 | 12 |
+| MiniLM com filtro de cosseno | 10 | 0 | 2 |
+| BGE sem filtro | 11 | 1 | 12 |
+| BGE com filtro de logit | 11 | 0 | 7 |
+| BGE exigindo os dois limites | 10 | 0 | 2 |
+| Cascata simulada | 11 | 0 | 7 |
+
+Nas positivas, a diferença entre 12 e a soma das duas primeiras colunas numéricas corresponde às abstenções. A [execução offline](rerank-cpu.json) usou os limites de 0,6090 para o cosseno e −2,2568 para o logit (arredondados). A cascata chamaria o BGE em 12 de 24 consultas. Recuperou a fonte a31 sobre o horário dos boletos, mas aceitou mais cinco negativas, incluindo a pergunta sobre o tamanho do cache quando a fonte só informa sua duração.
+
+A mediana incremental foi 954 ms e o p95 foi 1.219 ms para pontuar cinco candidatos em CPU. Uma passagem sobre as 48 consultas, incluindo a primeira chamada, separada das três passagens de busca vetorial. A carga do reordenador levou 7,8 s após verificação dos arquivos. O pico RSS do processo combinado foi 2.358 MiB. Os arquivos adicionais ocupam cerca de 2,29 GB. Medições locais sob carga variável, sem comparação controlada entre máquinas.
+
+**Decisão provisória** — manter o MiniLM UINT8 com filtro de cosseno como referência para os próximos experimentos. O filtro duplo empatou com essa referência e a cascata trocou um acerto adicional por cinco falsos positivos adicionais. Esta rodada não justifica incluir o BGE na CLI. O próximo passo é comparar um verificador de suporte textual com essa referência, incluindo atributos ausentes e casos em que uma premissa da pergunta é falsa. O teste reservado aguarda revisão humana e congelamento dos parâmetros.
