@@ -1,0 +1,8 @@
+{"split":"dev","project":"loja","query":"Vou corrigir o catálogo porque uma edição demora a aparecer. Onde os produtos ficam persistidos e qual é o TTL do cache?","expected":["a14","a15"]}
+{"split":"dev","project":"loja","query":"Já que os pedidos migraram para Kafka, me confirma o broker atual e para onde vai uma mensagem que esgotou as tentativas do consumidor de pedidos.","expected":["a1","a17"]}
+{"split":"dev","project":"loja","query":"Preciso agendar os relatórios de vendas e de estoque. Me passa os dias e horários em UTC de cada um.","expected":["a4","a30"]}
+{"split":"dev","project":"loja","query":"Quero ajustar o monitoramento do cache do catálogo. Qual o limite de memória em MB configurado para ele?","expected":[]}
+{"split":"dev","project":"loja","query":"I'm implementing the product image uploader. What file format do we publish and how many images may I attach per SKU?","expected":["a25","a26"]}
+{"split":"dev","project":"loja","query":"Help me fix the price importer. I need the CSV encoding and delimiter, plus the maximum number of products per update batch.","expected":["a22","a23"]}
+{"split":"dev","project":"loja","query":"For the payment review checklist, tell me which orders require manual fraud review and what checkout logs do with card digits.","expected":["a8","a38"]}
+{"split":"dev","project":"loja","query":"I'm debugging webhook reprocessing. How many seconds does our service wait between retries?","expected":[]}

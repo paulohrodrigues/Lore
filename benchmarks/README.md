@@ -53,3 +53,5 @@ Em uma execução em Linux x86_64, Ryzen 5 1600, 31 GiB de RAM, Python 3.12.3 e 
 Veja também a [comparação de modelos e estratégias de busca](comparacao.md) e as [referências técnicas e acadêmicas](referencias.md).
 
 [Veja como o tamanho do índice afeta a cobertura de perguntas com múltiplas fontes.](cobertura.md)
+
+[Respostas a perguntas naturais com zero, três e dez notas](respostas.md).
