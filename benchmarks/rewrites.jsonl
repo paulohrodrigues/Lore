@@ -1,0 +1,6 @@
+{"question": 1, "model": ["gpt-6.3-astra"], "answer": "catálogo produtos persistência armazenamento banco dados cache TTL expiração validade duração"}
+{"question": 2, "model": ["gpt-6.3-astra"], "answer": "fila pedidos broker atual mensageria intermediário migração portal parceiros order queue partner portal"}
+{"question": 4, "model": ["gpt-6.3-astra"], "answer": "cache catálogo monitoramento limite memória máxima capacidade configuração MB megabytes"}
+{"question": 5, "model": ["gpt-6.3-astra"], "answer": "imagens produto formato arquivo publicação saída extensão tipo"}
+{"question": 6, "model": ["gpt-6.3-astra"], "answer": "importação preços atualização lote limite quantidade máxima produtos itens"}
+{"question": 8, "model": ["gpt-6.3-astra"], "answer": "reprocessamento webhooks intervalo espera atraso entre tentativas segundos retries delay"}
