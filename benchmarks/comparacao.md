@@ -59,3 +59,23 @@ done
 ```
 
 Cada processo verifica os hashes antes da carga. A restrição de sockets permite apenas AF_UNIX. Em Ryzen 5 1600, Linux, quatro threads e lotes de oito documentos, medimos o pico RSS até o fim da busca vetorial e 72 buscas individuais após indexação e aquecimento (três passagens). A latência inclui codificação e FAISS. Exclui carga, FTS5, fusão e geração. Uma execução por variante, com cache do sistema e carga variáveis. Os testes da CI cobrem a lógica sem baixar modelos.
+
+## Abstenção em perguntas pareadas
+
+A [pesquisa sobre resposta seletiva sob mudança de domínio](https://aclanthology.org/2020.acl-main.503/) motiva medir o que se perde ao recusar respostas. Aqui avaliamos apenas recuperação no mesmo projeto, sem treinar um calibrador. A [estratégia de fusão inspirada no QMD](referencias.md) permanece fixa.
+
+Criamos [12 pares de desenvolvimento](pairs.jsonl) sobre assuntos próximos, seis em cada idioma. Cada par tem uma pergunta respondível e outra sobre um detalhe ausente. A calibração usa exclusivamente as seis negativas originais. Por modelo, calculamos dois limites independentes, o maior cosseno observado e a maior diferença entre os dois primeiros cossenos. Cada regra usa RRF quando seu sinal supera estritamente o limite correspondente e recorre ao FTS5 estrito nos demais casos. Nenhuma das 24 novas perguntas teve retorno do FTS5 estrito. Assim, neste recorte, RRF equivale ao ranking denso e o retorno ao FTS5 significa abstenção.
+
+Cada célula mostra **fontes corretas em primeiro lugar entre 12 positivas / sugestões indevidas entre 12 negativas**.
+
+| Modelo | RRF | Cosseno | Diferença |
+|---|---:|---:|---:|
+| MiniLM FP32 | 10 / 12 | 9 / 2 | 8 / 4 |
+| MiniLM UINT8 | 10 / 12 | 10 / 2 | 7 / 4 |
+| BGE-M3 FP32 | 12 / 12 | 11 / 6 | 7 / 4 |
+
+Sem filtro, MiniLM errou a fonte de duas positivas em ambas as versões. Com qualquer filtro, todos os acertos perdidos nas positivas correspondem a abstenções. MiniLM UINT8 com limite de cosseno preservou dez acertos e rejeitou dez negativas. BGE com o mesmo método ganhou um acerto e sugeriu quatro fontes indevidas adicionais. A amostra é pequena, sintética e tem pares correlacionados. A diferença de um acerto não estabelece superioridade da quantização.
+
+Ambos os MiniLM com limite de cosseno sugeriram evidência para as colunas obrigatórias do CSV e para o responsável pela análise de fraude. As fontes informam o formato do arquivo e o critério para análise. O próximo experimento deve medir se um verificador de suporte rejeita essas associações sem perder as respostas corretas. Não adotar um limiar na CLI antes de validar em outros casos.
+
+Para reproduzir, use o comando acima com as variantes mini-fp32, mini-uint8 e bge-fp32 e acrescente `--pairs` após `"$v"` na chamada de benchmarks.compare. Grave em arquivos separados. As [medições](pairs-cpu.jsonl) incluem em results, na ordem de pairs.jsonl, rótulos, previsões e sinais. Os tempos abrangem as 48 perguntas de desenvolvimento em três passagens. O teste reservado segue sem execução.

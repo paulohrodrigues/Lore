@@ -18,6 +18,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 from typing import Any
 
+from benchmarks.abstention import evaluate
 from benchmarks.artifacts import MANIFEST, VARIANTS, verify_variant
 from benchmarks.fts5 import AS_OF, ROOT, VERSION, Case, Document, materialize
 from benchmarks.ranking import Ranking, answerability_auc, partial, rankings, summary
@@ -87,7 +88,7 @@ def encoder(root: Path, variant: str, np: Any) -> Encoder:
     return embed
 
 
-def measure(root: Path, variant: str) -> dict[str, Any]:
+def measure(root: Path, variant: str, pairs: bool = False) -> dict[str, Any]:
     name, _ = VARIANTS[variant]
     size = verify_variant(root, variant)
     start = perf_counter_ns()
@@ -107,6 +108,17 @@ def measure(root: Path, variant: str) -> dict[str, Any]:
         for line in labels.splitlines()
         if (q := Case.model_validate_json(line)).split == "dev"
     ]
+
+    boundary = len(cases)
+    if pairs:
+        extra = (ROOT / "pairs.jsonl").read_text(encoding="utf-8")
+        challenge = [Case.model_validate_json(line) for line in extra.splitlines()]
+        if any(q.split != "dev" or q.project != "loja" for q in challenge) or len(
+            {q.query for q in cases + challenge}
+        ) != boundary + len(challenge):
+            raise ValueError("Invalid or duplicate challenge")
+        cases.extend(challenge)
+        labels += "\0" + extra
 
     def vectors(texts: list[str], kind: str) -> Any:
         if name == "e5":
@@ -174,7 +186,7 @@ def measure(root: Path, variant: str) -> dict[str, Any]:
         if variant.endswith("-st")
         else ["onnxruntime"]
     )
-    return {
+    metadata = {
         "variant": variant,
         "revision": MANIFEST[name].revision,
         "corpus": VERSION,
@@ -198,6 +210,15 @@ def measure(root: Path, variant: str) -> dict[str, Any]:
             "p50": statistics.median(timings),
             "p95": sorted(timings)[math.ceil(0.95 * len(timings)) - 1],
         },
+    }
+    if pairs:
+        return {
+            **metadata,
+            "challenge": "pairs-v1",
+            **evaluate(rows[:boundary], rows[boundary:]),
+        }
+    return {
+        **metadata,
         "answerability_auc": answerability_auc(rows),
         "metrics": summary(rows),
         "queries": [
@@ -219,6 +240,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
     parser.add_argument("variant", choices=VARIANTS)
+    parser.add_argument("--pairs", action="store_true")
     args = parser.parse_args()
     os.environ.update(
         HF_HUB_OFFLINE="1",
@@ -229,6 +251,8 @@ if __name__ == "__main__":
     )
     print(
         json.dumps(
-            measure(args.cache.resolve(), args.variant), ensure_ascii=False, indent=2
+            measure(args.cache.resolve(), args.variant, args.pairs),
+            ensure_ascii=False,
+            indent=2,
         )
     )
