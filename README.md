@@ -91,3 +91,16 @@ Uma memória compartilhada requer `--approve-share` também na invalidação. O 
 Em um projeto inicializado, `stats` conta os documentos por estado e visibilidade e informa quantos estão vigentes. O número de trechos se refere ao último índice disponível. Os comandos verificam os arquivos canônicos e o SQLite sem atualizar o índice. Essa conferência percorre o acervo e pode demorar em projetos grandes.
 
 `doctor` mostra as versões de Python e SQLite, disponibilidade de FTS5 e Git e a situação do índice. O modelo aparece como `not_configured` até a etapa de embeddings. Um índice pronto aparece como `ready`. Se estiver ausente, desatualizado, incompatível ou corrompido, o comando retorna código 4 com uma ação sugerida. A consulta `stats` permite ver as contagens mesmo quando o índice precisa de reconstrução.
+
+## Teste de ponta a ponta sem rede
+
+Em Linux com systemd de usuário, provisione as dependências e execute a CLI instalada com sockets IP bloqueados.
+
+```sh
+uv sync --locked --no-editable --reinstall-package lore
+systemd-run --user --pipe --wait --quiet --working-directory="$PWD" \
+  -p RestrictAddressFamilies=AF_UNIX --setenv=LORE_TEST_OFFLINE=1 \
+  "$PWD/.venv/bin/python" -m pytest -q tests/test_offline.py
+```
+
+O teste usa dois repositórios temporários com o mesmo nome e UUID. Ele interrompe uma gravação, repete a captura e compara buscas, fontes e hashes após descartar os índices. A CI usa um namespace de rede isolado no Linux. Executar apenas `pytest` exercita o roteiro sem impor isolamento de rede ao sistema operacional.

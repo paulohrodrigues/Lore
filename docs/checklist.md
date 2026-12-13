@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético inicial aprovado.
-- **Item atual** — [F04](#f04) — ciclo de vida e diagnósticos aprovados.
-- **Próxima ação** — automatizar o roteiro completo offline da F05. A padronização de flags globais em F01 permanece aberta.
-- **Última validação da ferramenta** — 58 testes, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [F05](#f05) — roteiro offline aprovado em Linux.
+- **Próxima ação** — validar a CI remota e concluir as flags globais de F01.
+- **Última validação da ferramenta** — 58 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum na matriz nativa inicial.
 
 ## Índice
@@ -149,11 +149,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Teste de ponta a ponta**
 
-- [ ] Automatizar o roteiro do plano em diretório temporário sem rede.
-- [ ] Repetir após falha de escrita e descarte completo dos índices.
-- [ ] Verificar isolamento entre projetos e registrar o resultado reproduzível.
+- [x] Automatizar o roteiro do plano em diretório temporário sem rede.
+- [x] Repetir após falha de escrita e descarte completo dos índices.
+- [x] Verificar isolamento entre projetos e registrar o resultado reproduzível.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Teste F05](../tests/test_offline.py) aprovado em duas execuções Linux com sockets IP bloqueados e instalação não editável. A revisão independente em cópia limpa levou 12,66 s. [Comando de reprodução](../README.md#teste-de-ponta-a-ponta-sem-rede). A CI em namespace isolado ainda será verificada.
 
 ### Check-in C1
 
