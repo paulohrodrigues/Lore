@@ -29,6 +29,7 @@ dev = [
     "types-pyyaml>=6.0.12.20261206",
 ]
 native = [
+    "tokenizers==0.22.2",
     "faiss-cpu>=1.10",
     "numpy>=2",
     "onnx>=1.17",

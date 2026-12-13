@@ -23,6 +23,7 @@ from benchmarks.artifacts import MANIFEST, VARIANTS, verify_variant
 from benchmarks.fts5 import AS_OF, ROOT, VERSION, Case, Document, materialize
 from benchmarks.ranking import Ranking, answerability_auc, partial, rankings, summary
 from lore.index import database, rebuild, search
+from lore.onnx import onnx_encoder
 
 THREADS = 4
 BATCH = 8
@@ -31,7 +32,7 @@ Encoder = Callable[[list[str]], Any]
 
 
 def encoder(root: Path, variant: str, np: Any) -> Encoder:
-    name, weights = VARIANTS[variant]
+    name, _ = VARIANTS[variant]
     directory = root / name
     if variant.endswith("-st"):
         torch = import_module("torch")
@@ -48,44 +49,7 @@ def encoder(root: Path, variant: str, np: Any) -> Encoder:
             texts, convert_to_numpy=True, show_progress_bar=False, batch_size=BATCH
         )
 
-    ort = import_module("onnxruntime")
-    options = ort.SessionOptions()
-    options.intra_op_num_threads = THREADS
-    options.inter_op_num_threads = 1
-    session = ort.InferenceSession(
-        str(directory / weights),
-        sess_options=options,
-        providers=["CPUExecutionProvider"],
-    )
-    tokenizer_file = "onnx/tokenizer.json" if name == "bge-full" else "tokenizer.json"
-    tokenizer = import_module("tokenizers").Tokenizer.from_file(
-        str(directory / tokenizer_file)
-    )
-    tokenizer.enable_padding(pad_id=tokenizer.token_to_id("<pad>"), pad_token="<pad>")
-    tokenizer.enable_truncation(max_length=128 if name == "mini" else 512)
-    names = {item.name for item in session.get_inputs()}
-    output_names = [item.name for item in session.get_outputs()]
-    output = (
-        "sentence_embedding"
-        if "sentence_embedding" in output_names
-        else "last_hidden_state"
-    )
-
-    def embed(texts: list[str]) -> Any:
-        encoded = tokenizer.encode_batch(texts)
-        ids = np.asarray([item.ids for item in encoded], dtype=np.int64)
-        mask = np.asarray([item.attention_mask for item in encoded], dtype=np.int64)
-        feed = {"input_ids": ids, "attention_mask": mask}
-        if "token_type_ids" in names:
-            feed["token_type_ids"] = np.zeros_like(ids)
-        hidden = session.run([output], feed)[0]
-        if output == "sentence_embedding":
-            return hidden
-        if name.startswith("bge"):
-            return hidden[:, 0, :]
-        return (hidden * mask[:, :, None]).sum(axis=1) / mask.sum(axis=1, keepdims=True)
-
-    return embed
+    return onnx_encoder(root, variant, np)
 
 
 def measure(

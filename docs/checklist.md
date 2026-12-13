@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [M01](#m01) — provedor local com cache e fila persistente.
-- **Próxima ação** — validar repetição, edição e troca de modelo. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 112 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [M02](#m02) — snapshots consistentes.
+- **Próxima ação** — validar interrupção, corrupção e remoção de fontes. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 115 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -111,7 +111,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Testar IPC restrito ao usuário no Linux, plataforma do primeiro daemon.
 - [x] Simular atraso e indisponibilidade e confirmar que o prompt prossegue.
 
-**Evidência** — [Três sessões sintéticas](decisoes/c0.md) e cinco testes locais do hook aprovados em revisão independente. CI remota pendente no momento do registro. IPC no macOS e no Windows aguarda adaptação específica.
+**Evidência** — [Três sessões sintéticas](decisoes/c0.md) e cinco testes locais do hook aprovados em revisão independente. CI remota aprovada no [PR #16](https://github.com/paulohrodrigues/Lore/pull/16). IPC no macOS e no Windows aguarda adaptação específica.
 
 ### Check-in C0
 
@@ -187,11 +187,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Índice vetorial**
 
-- [ ] Implementar provedor local, normalização e FAISS exato por projeto e modelo.
-- [ ] Persistir fila e cache por texto, versão do chunker, modelo e parâmetros.
-- [ ] Testar repetição sem recomputação, edição de um trecho e troca de modelo.
+- [x] Implementar provedor local, normalização e FAISS exato por projeto e modelo.
+- [x] Persistir fila e cache por texto, versão do chunker, modelo e parâmetros.
+- [x] Testar repetição sem recomputação, edição de um trecho e troca de modelo.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — BGE FP32 e MiniLM UINT8 offline em CPU calcularam dois vetores, zero ao repetir e um ao editar um texto. MiniLM usa inferência unitária porque a quantização dinâmica variou com o lote. A primeira revisão encontrou reaproveitamento após troca de arquivos entre modelos. A revisão independente aprovou a correção que inclui projeto, modelo e configuração no digest de cada tarefa. A fila retomou só os itens pendentes. Executar `uv run --locked --group native pytest -q tests/test_vectors.py`. Validação local em Linux com 115 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. Integração com Markdown em M02.
 
 ### M02
 

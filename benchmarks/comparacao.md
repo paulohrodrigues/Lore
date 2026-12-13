@@ -33,7 +33,7 @@ A variante seletiva só usa RRF com FTS5 estrito quando o maior cosseno supera o
 
 ## Reprodução em Linux
 
-Os [identificadores, revisões e hashes](models.json) fixam os artefatos. Licenças declaradas nos cartões de [E5](https://huggingface.co/intfloat/multilingual-e5-small), [BGE original](https://huggingface.co/BAAI/bge-m3) e [conversão Xenova](https://huggingface.co/Xenova/bge-m3) são MIT. [MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) declara Apache-2.0. BGE INT8 e FP32 têm exportadores diferentes, o que impede atribuir toda diferença à quantização. Para Sentence Transformers (ST), restringimos os pesos a safetensors. O snapshot BAAI só oferecia pesos PyTorch em bin para essa rota. E5 INT8 usa o arquivo nomeado AVX512 VNNI em máquina AVX2.
+Os [identificadores, revisões e hashes](../src/lore/models.json) fixam os artefatos. Licenças declaradas nos cartões de [E5](https://huggingface.co/intfloat/multilingual-e5-small), [BGE original](https://huggingface.co/BAAI/bge-m3) e [conversão Xenova](https://huggingface.co/Xenova/bge-m3) são MIT. [MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) declara Apache-2.0. BGE INT8 e FP32 têm exportadores diferentes, o que impede atribuir toda diferença à quantização. Para Sentence Transformers (ST), restringimos os pesos a safetensors. O snapshot BAAI só oferecia pesos PyTorch em bin para essa rota. E5 INT8 usa o arquivo nomeado AVX512 VNNI em máquina AVX2.
 
 O provisionamento requer rede e vários GB. Use uma pasta dedicada. Os ambientes são temporários e separados da CLI.
 
