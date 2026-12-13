@@ -159,3 +159,5 @@ Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte.
 Consulte a [instalação gerenciada em Linux](docs/instalacao.md) para atualização, rollback e remoção.
 
 Veja como [consolidar decisões com revisão humana](docs/consolidacao.md).
+
+Veja a [sincronização de memórias compartilhadas com Git](docs/sincronizacao.md).

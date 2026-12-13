@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [G01](#g01) — compartilhamento autorizado.
-- **Próxima ação** — validar a sincronização com dois clones sintéticos. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 141 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [S01](#s01) — escala da recuperação.
+- **Próxima ação** — medir cobertura e custo por volume. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 147 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -287,7 +287,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - [x] Demonstrar migração planejada e depois comprovada de RabbitMQ para Kafka. Conferir busca vigente, histórico e isolamento do segundo projeto.
 
-**Resultado e próximo passo** — C3 aprovado em revisão independente com migração simulada, histórico e isolamento. Reaplicar não duplicou registros. Localmente passaram 141 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. Seguir com G01.
+**Resultado e próximo passo** — C3 aprovado em revisão independente com migração simulada, histórico e isolamento. Reaplicar não duplicou registros. Localmente passaram 141 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #23](https://github.com/paulohrodrigues/Lore/pull/23). Seguir com G01.
 
 ## Fase 4
 
@@ -297,37 +297,37 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Compartilhamento**
 
-- [ ] Associar remoto autorizado da branch órfã ou do repositório separado e manter privados fora de ambos.
-- [ ] Apresentar arquivos e fontes para revisão e vincular aprovação ao hash.
-- [ ] Bloquear segredos, referências privadas e mudanças posteriores à aprovação.
+- [x] Associar remoto autorizado da branch órfã ou do repositório separado e manter privados fora de ambos.
+- [x] Apresentar arquivos e fontes para revisão e vincular aprovação ao hash.
+- [x] Bloquear segredos, referências privadas e mudanças posteriores à aprovação.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Revisão e autorização](sincronizacao.md) aprovadas após corrigir verificação de comentários, nomes e redirecionamentos do destino.
 
 ### G02
 
 **Sincronização**
 
-- [ ] Implementar lore sync com trava, Git sem shell e commit apenas de revisões aprovadas.
-- [ ] Integrar mudanças sem sobrescrever trabalho e interromper em conflitos textuais ou semânticos.
-- [ ] Testar envio autorizado, fila offline, retomada e reindexação do diff e alterações locais.
+- [x] Implementar lore sync com trava, Git sem shell e commit apenas de revisões aprovadas.
+- [x] Integrar mudanças sem sobrescrever trabalho e interromper em conflitos textuais ou semânticos.
+- [x] Testar envio autorizado, fila offline, retomada e reindexação do diff e alterações locais.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — Aprovado após bloquear referências simbólicas, recuperar o índice Git interrompido e reindexar SQLite na retomada.
 
 ### G03
 
 **Dois colaboradores**
 
-- [ ] Criar remoto temporário e dois clones com alterações independentes.
-- [ ] Simular divergência no mesmo arquivo, contradição entre IDs e interrupção de rede.
-- [ ] Resolver explicitamente, comparar resultados dos clones e auditar arquivos e histórico Git.
+- [x] Criar remoto temporário e dois clones com alterações independentes.
+- [x] Simular divergência no mesmo arquivo, contradição entre IDs e interrupção de rede.
+- [x] Resolver explicitamente, comparar resultados dos clones e auditar arquivos e histórico Git.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — Seis testes com remotos bare locais, incluindo convergência de dois colaboradores nos modos órfão e externo, conflito textual, contradição por assunto, divergência e fila offline.
 
 ### Check-in C4
 
-- [ ] Confirmar convergência, preservação do trabalho local e ausência de dados privados no histórico de teste. Documentar os limites de forget em clones e backups.
+- [x] Confirmar convergência, preservação do trabalho local e ausência de dados privados no histórico de teste. Documentar os limites de forget em clones e backups.
 
-**Resultado e próximo passo** — pendentes.
+**Resultado e próximo passo** — C4 aprovado em revisão independente com histórico sintético privado ausente no remoto e índice da aplicação preservado. HTTPS e contradições gerais não foram validados. Invalidar não apaga clones e backups. Localmente passaram 147 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. Seguir com S01.
 
 ## Fase 5
 
