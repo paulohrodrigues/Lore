@@ -1,0 +1,24 @@
+{"split": "dev", "project": "loja", "query": "Quanto tempo dura o cache do catálogo?", "expected": ["a15"]}
+{"split": "dev", "project": "loja", "query": "Qual é o tamanho máximo do cache do catálogo?", "expected": []}
+{"split": "dev", "project": "loja", "query": "A que horas roda estoque_noturno?", "expected": ["a9"]}
+{"split": "dev", "project": "loja", "query": "Quem é responsável pelo job estoque_noturno?", "expected": []}
+{"split": "dev", "project": "loja", "query": "O que significa PAY-042?", "expected": ["a3"]}
+{"split": "dev", "project": "loja", "query": "Em qual versão surgiu PAY-042?", "expected": []}
+{"split": "dev", "project": "loja", "query": "Qual tecnologia foi escolhida na ADR-017 para a fila de pedidos?", "expected": ["a1"]}
+{"split": "dev", "project": "loja", "query": "Quem aprovou a ADR-017 sobre a fila de pedidos?", "expected": []}
+{"split": "dev", "project": "loja", "query": "Por quantos dias o carrinho anônimo fica salvo?", "expected": ["a51"]}
+{"split": "dev", "project": "loja", "query": "Quantos itens cabem no carrinho anônimo?", "expected": []}
+{"split": "dev", "project": "loja", "query": "Quantas imagens são permitidas por SKU?", "expected": ["a26"]}
+{"split": "dev", "project": "loja", "query": "Quantos megabytes são permitidos por imagem de SKU?", "expected": []}
+{"split": "dev", "project": "loja", "query": "How many retries are allowed for webhook reprocessing?", "expected": ["a54"]}
+{"split": "dev", "project": "loja", "query": "How many seconds between webhook retries?", "expected": []}
+{"split": "dev", "project": "loja", "query": "Which service generates shipment labels?", "expected": ["a21"]}
+{"split": "dev", "project": "loja", "query": "Which printer model prints shipment labels?", "expected": []}
+{"split": "dev", "project": "loja", "query": "How long are payment receipts stored?", "expected": ["a19"]}
+{"split": "dev", "project": "loja", "query": "Who can delete stored payment receipts?", "expected": []}
+{"split": "dev", "project": "loja", "query": "When are boletos processed on weekdays?", "expected": ["a31"]}
+{"split": "dev", "project": "loja", "query": "Which bank processes boletos on weekdays?", "expected": []}
+{"split": "dev", "project": "loja", "query": "Which encoding is required for price CSV imports?", "expected": ["a22"]}
+{"split": "dev", "project": "loja", "query": "Which columns are required for price CSV imports?", "expected": []}
+{"split": "dev", "project": "loja", "query": "Which orders require manual fraud review before dispatch?", "expected": ["a8"]}
+{"split": "dev", "project": "loja", "query": "Who performs manual fraud review before dispatch?", "expected": []}

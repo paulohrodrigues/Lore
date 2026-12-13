@@ -4,7 +4,7 @@ Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositóri
 
 ## Acompanhamento
 
-**Próximo passo — [P03, revisão humana dos rótulos](checklist.md#p03).** A referência FTS5 está disponível no [relatório de ajuste](../benchmarks/README.md). A fase 1 foi validada em Linux com a CLI instalada e sem rede. O check-in C0 segue aberto. Antes do MVP, concluir a avaliação de recuperação em P03 e P04 e o experimento com o agente em P05. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
+**Próximo passo — [P03, revisão humana dos rótulos](checklist.md#p03).** A [comparação de modelos](../benchmarks/comparacao.md) usa apenas o conjunto de ajuste. A fase 1 foi validada em Linux com a CLI instalada e sem rede. O check-in C0 segue aberto. Antes do MVP, concluir a avaliação de recuperação em P03 e P04 e o experimento com o agente em P05. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
 
 ## O que vamos demonstrar
 
@@ -35,7 +35,7 @@ A ordem indica dependências. A primeira rodada de medições dará base para es
 
 ### Referências para P00
 
-Levantamento inicial da documentação. Ainda falta inspecionar implementações e testes em revisões fixas. A escolha pode ser usar uma ferramenta existente, integrar um componente, adaptar uma ideia ou implementar uma lacuna.
+Levantamento inicial da documentação. A [análise de recuperação](../benchmarks/referencias.md) detalha as revisões inspecionadas de ai-memory e QMD e os artigos consultados. A escolha pode ser usar uma ferramenta existente, integrar um componente, adaptar uma ideia ou implementar uma lacuna.
 
 | Referência | O que aproveitar | Onde verificar no Lore |
 |---|---|---|
