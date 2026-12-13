@@ -410,3 +410,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C9 — Frozen for confirmation
 
 [Structured question trial](../benchmarks/attribute.md) improved initial delivery to 188/200 with 92/100 valid abstentions. Warm p95 was 1.01 s. The independent reviewer verified evidence, source checks, trial hashes and the confirmation protocol. This authorizes R05 evaluation, not promotion. The runtime remains v1. Local checks passed with 160 tests, the isolated offline scenario, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/32/checks).
+
+### English operator guide
+
+[English instructions](guide.md) cover the supported Linux workflows. Independent review confirmed link targets, examples and the corrected Git subject precedence rule in both languages. Local checks passed with 160 tests, the isolated offline test, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/33/checks). R05 remains the active experiment.

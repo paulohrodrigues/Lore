@@ -10,6 +10,6 @@ A sincronização opera sobre o acervo compartilhado de um projeto inicializado 
 
 A sincronização combina alterações em arquivos distintos e recusa edições divergentes no mesmo arquivo. Preserve uma cópia de trabalho e compare com a versão remota. Para resolver, adote o texto remoto após revisão, receba o estado comum e reaplique a mudança local desejada. Não há envio forçado. Invalide com `forget` em vez de excluir arquivos.
 
-Duas afirmações vigentes com o mesmo título ou tag `subject:` e corpos diferentes exigem reconciliação. A regra é conservadora. Não detecta contradições gerais entre textos sobre o mesmo assunto com títulos diferentes. Para criar decisões independentes, use assuntos específicos. Para corrigir uma decisão, invalide a antiga com justificativa e revise o resultado.
+O Lore compara notas vigentes pelas tags `subject:` e só usa o título de uma nota quando ela não tem essas tags. Textos diferentes sob um assunto comum exigem reconciliação. Assuntos distintos podem ocultar contradições. Para criar decisões independentes, use assuntos específicos. Para corrigir uma decisão, invalide a antiga com justificativa e revise o resultado.
 
 O envio constrói a árvore a partir de Markdown revisado. Aprovar compartilhamento torna o conteúdo acessível a quem tem acesso ao remoto. Invalidar ou substituir uma nota não remove o conteúdo dos commits anteriores, dos clones nem dos backups.

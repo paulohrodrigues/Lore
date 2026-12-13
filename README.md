@@ -4,7 +4,7 @@
 
 Lore gives coding agents a local memory of project decisions. Keep decisions in Markdown, retrieve the current evidence and choose what to share with Codex. Notes are private by default and live outside your code worktree.
 
-**Experimental Linux release.** Start with [managed installation](docs/instalacao.md) or use the development checkout below. See [release notes](docs/notas-versao.md), [scale results](benchmarks/escala.md), the [implementation plan](docs/plano-implementacao.md), the [retrieval goal](docs/retrieval-90.md) and the [checklist](docs/checklist.md).
+**Experimental Linux release.** Start with [managed installation](docs/guide.md#managed-installation) or use the development checkout below. See [compatibility](docs/guide.md#compatibility), [scale results](benchmarks/escala.md), the [implementation plan](docs/plano-implementacao.md), the [retrieval goal](docs/retrieval-90.md) and the [checklist](docs/checklist.md).
 
 ## Development
 
@@ -156,7 +156,7 @@ Explicitly invoke `$historiador` in Codex with the decision and its source. The 
 
 ## Further reading
 
-- [Managed Linux installation, updates, rollback and removal](docs/instalacao.md)
-- [Consolidation with human review](docs/consolidacao.md)
-- [Git synchronization for shared notes](docs/sincronizacao.md)
-- [Local MCP adapter and permissions](docs/mcp.md)
+- [Managed Linux installation, updates, rollback and removal](docs/guide.md#managed-installation)
+- [Consolidation with human review](docs/guide.md#review-and-consolidate)
+- [Git synchronization for shared notes](docs/guide.md#share-with-git)
+- [Local MCP adapter and permissions](docs/guide.md#connect-an-mcp-client)

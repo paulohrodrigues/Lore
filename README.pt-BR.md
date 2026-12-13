@@ -1,6 +1,6 @@
 # Lore
 
-[English](README.md) · **Português (Brasil)**
+[English](README.md) · **Português (Brasil)** · [Guia operacional em inglês](docs/guide.md)
 
 Lore é uma ferramenta experimental de memória local para agentes de programação. Salve decisões em Markdown, recupere as fontes vigentes e escolha o que compartilhar com o Codex.
 
