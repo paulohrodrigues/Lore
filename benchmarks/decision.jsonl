@@ -1,0 +1,10 @@
+{"split":"dev","project":"loja","query":"O suporte diz que FRETE-503 é cartão recusado. Confere? Preciso explicar o erro e quando tentar novamente.","expected":["a10"]}
+{"split":"dev","project":"loja","query":"Estou implementando a retirada em loja. Por quanto tempo vale a reserva manual e preciso emitir etiqueta de transporte?","expected":["a28","a41"]}
+{"split":"dev","project":"loja","query":"Achei no histórico que a fila de pedidos usava Redis Streams. Em produção hoje, pedidos e devoluções ainda usam a mesma tecnologia? Identifique as duas.","expected":["a1","a29"]}
+{"split":"dev","project":"loja","query":"Qual é o endereço de email do suporte que analisa devoluções de perecíveis?","expected":[]}
+{"split":"dev","project":"loja","query":"Em que data a ADR-071 foi aprovada para a pesquisa do catálogo?","expected":[]}
+{"split":"dev","project":"loja","query":"I suspect PAY-024 means an installment amount mismatch. Can you check what PAY-024 and PAY-420 actually mean?","expected":["a33","a34"]}
+{"split":"dev","project":"loja","query":"I'm adding international billing. Which currency do we charge and can the billing address differ from the shipping address?","expected":["a61","a57"]}
+{"split":"dev","project":"loja","query":"For a release checklist, confirm whether SMS notifications are enabled in our test environment.","expected":["a64"]}
+{"split":"dev","project":"loja","query":"What is the exact UTC time of day when the cancellation report is sent?","expected":[]}
+{"split":"dev","project":"loja","query":"How many local workers does ADR-107 allocate to image processing?","expected":[]}
