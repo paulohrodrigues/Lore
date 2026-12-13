@@ -418,3 +418,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C10 — Evaluation complete, candidate rejected
 
 [Independent confirmation](../benchmarks/confirmation.md) missed the positive coverage, false positive and abstention targets. Keep v1. Independent review verified 1,200 hook observations and 90 Codex sessions. The candidate's 94% development coverage did not transfer to infrastructure. Future policy confirmation requires new data. Local checks passed with 161 tests, the isolated offline test, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/34/checks).
+
+### C11 — External retrieval comparison
+
+[The commerce replay](../benchmarks/peers.md) compared ai-memory, QMD and Lore on 9,910 eligible notes. QMD vector search delivered all evidence for 195/200 positives with 100/100 negative returns. Combining its clause search with Lore's subject check at depth 30 yielded 187/200 and 6/100. Independent review verified the rankings, source mapping, scoring and separate 45-question comparison. These are development results without hook deadlines. Keep v1 and test the combination on a new project under the existing hook criteria. Local checks passed with 165 tests, the isolated offline test, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/35/checks).
