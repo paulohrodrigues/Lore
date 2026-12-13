@@ -84,11 +84,14 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Comparar E5 e BGE-M3 nos runtimes viáveis, incluindo execução offline.
 - [x] Registrar qualidade, memória, latência, tamanho e licença e justificar a seleção provisória.
 - [x] Comparar filtros de abstenção em 12 pares novos de desenvolvimento.
+- [x] Medir reordenação dos cinco primeiros candidatos e simular a cascata de recuperação.
 - [ ] Validar a abstenção e congelar os parâmetros antes de avaliar o teste reservado.
 
 **Evidência** — [Referência textual](../benchmarks/README.md) reproduzida e aprovada em revisão independente. Executar `uv run --locked --offline python -m benchmarks.fts5`. A fonte correta apareceu em primeiro lugar em 9 das 18 consultas com resposta. Nenhum falso positivo nas seis negativas. Apenas dev foi avaliado. A [comparação offline](../benchmarks/comparacao.md) foi aprovada em revisão independente com reprodução de MiniLM FP32. RRF atingiu 16/18 com 6/6 falsos positivos. Validação local Linux com Ruff, Pyright, 69 testes, um teste offline com AF_UNIX, CLI e instalação dupla. A CI remota é verificada no PR e não executa os modelos.
 
 **Abstenção em dev** — [Experimento pareado](../benchmarks/comparacao.md#abstenção-em-perguntas-pareadas) aprovado em revisão independente com reprodução de MiniLM UINT8 offline. O filtro de cosseno acertou 10 de 12 positivas e sugeriu fontes em 2 de 12 negativas. Antes de fixar um limiar, avaliar suporte ao detalhe solicitado e revisar os rótulos. Validação local Linux com Ruff, Pyright, 71 testes regulares, um offline com AF_UNIX, CLI e instalação dupla. A CI remota é acompanhada no PR.
+
+**Reordenação em dev** — [Resultados](../benchmarks/comparacao.md#resultado-da-reordenação) aprovados após revisão independente dos hashes e recálculo das previsões. A cascata simulada recuperou um acerto e acrescentou cinco falsos positivos. Manter MiniLM UINT8 como referência e testar suporte textual ao detalhe solicitado. Validação local Linux com Ruff, Pyright, 74 testes regulares, um offline, CLI e instalação dupla. Modelos offline somente em execução local. CI remota acompanhada no PR.
 
 ### P05
 

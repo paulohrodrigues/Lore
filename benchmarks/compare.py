@@ -88,7 +88,13 @@ def encoder(root: Path, variant: str, np: Any) -> Encoder:
     return embed
 
 
-def measure(root: Path, variant: str, pairs: bool = False) -> dict[str, Any]:
+def measure(
+    root: Path, variant: str, pairs: bool = False, rerank: bool = False
+) -> dict[str, Any]:
+    if rerank:
+        if variant != "mini-uint8":
+            raise ValueError("Expected mini-uint8")
+        pairs = True
     name, _ = VARIANTS[variant]
     size = verify_variant(root, variant)
     start = perf_counter_ns()
@@ -211,6 +217,14 @@ def measure(root: Path, variant: str, pairs: bool = False) -> dict[str, Any]:
             "p95": sorted(timings)[math.ceil(0.95 * len(timings)) - 1],
         },
     }
+    if rerank:
+        from benchmarks.rerank import run
+
+        return {
+            **metadata,
+            "challenge": "pairs-v1",
+            **run(root, THREADS, cases, rows, boundary, pool),
+        }
     if pairs:
         return {
             **metadata,
@@ -239,8 +253,9 @@ def measure(root: Path, variant: str, pairs: bool = False) -> dict[str, Any]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
-    parser.add_argument("variant", choices=VARIANTS)
+    parser.add_argument("variant", choices=sorted(set(VARIANTS) - {"bge-rank"}))
     parser.add_argument("--pairs", action="store_true")
+    parser.add_argument("--rerank", action="store_true")
     args = parser.parse_args()
     os.environ.update(
         HF_HUB_OFFLINE="1",
@@ -251,7 +266,7 @@ if __name__ == "__main__":
     )
     print(
         json.dumps(
-            measure(args.cache.resolve(), args.variant, args.pairs),
+            measure(args.cache.resolve(), args.variant, args.pairs, args.rerank),
             ensure_ascii=False,
             indent=2,
         )
