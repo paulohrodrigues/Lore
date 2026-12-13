@@ -6,6 +6,8 @@ Lore gives coding agents a local memory of project decisions. Keep decisions in 
 
 **Experimental Linux release.** Start with [managed installation](docs/guide.md#managed-installation) or use the development checkout below. See [compatibility](docs/guide.md#compatibility), [scale results](benchmarks/escala.md), the [implementation plan](docs/plano-implementacao.md), the [retrieval goal](docs/retrieval-90.md) and the [checklist](docs/checklist.md).
 
+The [independent retrieval test](benchmarks/confirmation.md) found that an experimental policy delivered complete evidence on 77% of answerable questions, below the goal of more than 90%. Lore still uses v1. Check cited passages before relying on an answer.
+
 ## Development
 
 With uv installed, run these commands from the Lore checkout.

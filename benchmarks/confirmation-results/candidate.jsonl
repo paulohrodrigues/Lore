@@ -1,0 +1,600 @@
+{"cycle": "initial", "case": 0, "status": "error", "category": "multi", "complete": false, "ms": 1491.145, "evidence": []}
+{"cycle": "initial", "case": 1, "status": "error", "category": "multi", "complete": false, "ms": 1476.741, "evidence": []}
+{"cycle": "initial", "case": 2, "status": "error", "category": "direct", "complete": false, "ms": 1478.578, "evidence": []}
+{"cycle": "initial", "case": 3, "status": "returned", "category": "indirect", "complete": true, "ms": 1317.476, "evidence": ["INF-7528"]}
+{"cycle": "initial", "case": 4, "status": "empty", "category": "absent", "complete": true, "ms": 930.031, "evidence": []}
+{"cycle": "initial", "case": 5, "status": "returned", "category": "current", "complete": true, "ms": 869.513, "evidence": ["INF-3761"]}
+{"cycle": "initial", "case": 6, "status": "empty", "category": "indirect", "complete": false, "ms": 871.554, "evidence": []}
+{"cycle": "initial", "case": 7, "status": "returned", "category": "current", "complete": true, "ms": 892.1, "evidence": ["INF-7225"]}
+{"cycle": "initial", "case": 8, "status": "returned", "category": "indirect", "complete": true, "ms": 885.523, "evidence": ["INF-4372"]}
+{"cycle": "initial", "case": 9, "status": "empty", "category": "expired", "complete": true, "ms": 948.304, "evidence": []}
+{"cycle": "initial", "case": 10, "status": "returned", "category": "direct", "complete": true, "ms": 887.158, "evidence": ["INF-6966"]}
+{"cycle": "initial", "case": 11, "status": "returned", "category": "indirect", "complete": true, "ms": 888.211, "evidence": ["INF-2804"]}
+{"cycle": "initial", "case": 12, "status": "empty", "category": "private", "complete": true, "ms": 908.559, "evidence": []}
+{"cycle": "initial", "case": 13, "status": "returned", "category": "direct", "complete": true, "ms": 871.16, "evidence": ["INF-5716"]}
+{"cycle": "initial", "case": 14, "status": "returned", "category": "direct", "complete": true, "ms": 885.786, "evidence": ["INF-7296"]}
+{"cycle": "initial", "case": 15, "status": "returned", "category": "indirect", "complete": true, "ms": 983.125, "evidence": ["INF-1467"]}
+{"cycle": "initial", "case": 16, "status": "empty", "category": "expired", "complete": true, "ms": 876.309, "evidence": []}
+{"cycle": "initial", "case": 17, "status": "empty", "category": "private", "complete": true, "ms": 937.021, "evidence": []}
+{"cycle": "initial", "case": 18, "status": "returned", "category": "code", "complete": true, "ms": 910.885, "evidence": ["INF-5361"]}
+{"cycle": "initial", "case": 19, "status": "returned", "category": "current", "complete": false, "ms": 917.117, "evidence": ["log-8308"]}
+{"cycle": "initial", "case": 20, "status": "returned", "category": "indirect", "complete": true, "ms": 897.652, "evidence": ["INF-2384"]}
+{"cycle": "initial", "case": 21, "status": "empty", "category": "expired", "complete": true, "ms": 900.328, "evidence": []}
+{"cycle": "initial", "case": 22, "status": "empty", "category": "code", "complete": false, "ms": 872.964, "evidence": []}
+{"cycle": "initial", "case": 23, "status": "returned", "category": "current", "complete": true, "ms": 908.961, "evidence": ["INF-2672"]}
+{"cycle": "initial", "case": 24, "status": "empty", "category": "expired", "complete": true, "ms": 924.328, "evidence": []}
+{"cycle": "initial", "case": 25, "status": "empty", "category": "direct", "complete": false, "ms": 867.791, "evidence": []}
+{"cycle": "initial", "case": 26, "status": "returned", "category": "absent", "complete": false, "ms": 881.271, "evidence": ["log-5511"]}
+{"cycle": "initial", "case": 27, "status": "returned", "category": "code", "complete": true, "ms": 883.891, "evidence": ["INF-4613"]}
+{"cycle": "initial", "case": 28, "status": "empty", "category": "direct", "complete": false, "ms": 879.786, "evidence": []}
+{"cycle": "initial", "case": 29, "status": "returned", "category": "direct", "complete": true, "ms": 954.988, "evidence": ["INF-5104"]}
+{"cycle": "initial", "case": 30, "status": "returned", "category": "current", "complete": false, "ms": 956.396, "evidence": ["log-4983"]}
+{"cycle": "initial", "case": 31, "status": "empty", "category": "expired", "complete": true, "ms": 898.002, "evidence": []}
+{"cycle": "initial", "case": 32, "status": "returned", "category": "direct", "complete": true, "ms": 1012.84, "evidence": ["INF-4651"]}
+{"cycle": "initial", "case": 33, "status": "returned", "category": "current", "complete": true, "ms": 905.721, "evidence": ["INF-1237"]}
+{"cycle": "initial", "case": 34, "status": "returned", "category": "current", "complete": true, "ms": 892.578, "evidence": ["INF-6852"]}
+{"cycle": "initial", "case": 35, "status": "empty", "category": "code", "complete": false, "ms": 985.434, "evidence": []}
+{"cycle": "initial", "case": 36, "status": "empty", "category": "private", "complete": true, "ms": 926.339, "evidence": []}
+{"cycle": "initial", "case": 37, "status": "returned", "category": "direct", "complete": true, "ms": 910.806, "evidence": ["INF-7595"]}
+{"cycle": "initial", "case": 38, "status": "returned", "category": "direct", "complete": true, "ms": 879.134, "evidence": ["INF-2594"]}
+{"cycle": "initial", "case": 39, "status": "returned", "category": "multi", "complete": true, "ms": 916.613, "evidence": ["INF-8771", "INF-8771b"]}
+{"cycle": "initial", "case": 40, "status": "empty", "category": "private", "complete": true, "ms": 905.961, "evidence": []}
+{"cycle": "initial", "case": 41, "status": "empty", "category": "absent", "complete": true, "ms": 1155.075, "evidence": []}
+{"cycle": "initial", "case": 42, "status": "returned", "category": "code", "complete": true, "ms": 1033.029, "evidence": ["INF-3045"]}
+{"cycle": "initial", "case": 43, "status": "empty", "category": "private", "complete": true, "ms": 938.149, "evidence": []}
+{"cycle": "initial", "case": 44, "status": "returned", "category": "direct", "complete": true, "ms": 919.179, "evidence": ["INF-4523"]}
+{"cycle": "initial", "case": 45, "status": "empty", "category": "absent", "complete": true, "ms": 924.746, "evidence": []}
+{"cycle": "initial", "case": 46, "status": "returned", "category": "indirect", "complete": true, "ms": 887.452, "evidence": ["INF-5181"]}
+{"cycle": "initial", "case": 47, "status": "empty", "category": "indirect", "complete": false, "ms": 967.404, "evidence": []}
+{"cycle": "initial", "case": 48, "status": "returned", "category": "code", "complete": true, "ms": 931.735, "evidence": ["INF-8155"]}
+{"cycle": "initial", "case": 49, "status": "returned", "category": "code", "complete": true, "ms": 873.985, "evidence": ["INF-9114"]}
+{"cycle": "initial", "case": 50, "status": "returned", "category": "current", "complete": true, "ms": 877.418, "evidence": ["INF-9166"]}
+{"cycle": "initial", "case": 51, "status": "returned", "category": "absent", "complete": false, "ms": 956.583, "evidence": ["log-1614", "log-8019"]}
+{"cycle": "initial", "case": 52, "status": "empty", "category": "current", "complete": false, "ms": 882.543, "evidence": []}
+{"cycle": "initial", "case": 53, "status": "returned", "category": "absent", "complete": false, "ms": 946.354, "evidence": ["log-8400"]}
+{"cycle": "initial", "case": 54, "status": "returned", "category": "code", "complete": true, "ms": 923.282, "evidence": ["INF-4051"]}
+{"cycle": "initial", "case": 55, "status": "returned", "category": "code", "complete": true, "ms": 860.73, "evidence": ["INF-9129"]}
+{"cycle": "initial", "case": 56, "status": "returned", "category": "direct", "complete": true, "ms": 900.442, "evidence": ["INF-6409"]}
+{"cycle": "initial", "case": 57, "status": "returned", "category": "code", "complete": true, "ms": 910.864, "evidence": ["INF-6679"]}
+{"cycle": "initial", "case": 58, "status": "empty", "category": "indirect", "complete": false, "ms": 872.743, "evidence": []}
+{"cycle": "initial", "case": 59, "status": "empty", "category": "expired", "complete": true, "ms": 927.03, "evidence": []}
+{"cycle": "initial", "case": 60, "status": "returned", "category": "indirect", "complete": true, "ms": 893.604, "evidence": ["INF-7538"]}
+{"cycle": "initial", "case": 61, "status": "empty", "category": "absent", "complete": true, "ms": 894.209, "evidence": []}
+{"cycle": "initial", "case": 62, "status": "returned", "category": "direct", "complete": true, "ms": 901.195, "evidence": ["INF-2142"]}
+{"cycle": "initial", "case": 63, "status": "empty", "category": "indirect", "complete": false, "ms": 865.44, "evidence": []}
+{"cycle": "initial", "case": 64, "status": "returned", "category": "direct", "complete": true, "ms": 966.038, "evidence": ["INF-7563"]}
+{"cycle": "initial", "case": 65, "status": "empty", "category": "absent", "complete": true, "ms": 903.083, "evidence": []}
+{"cycle": "initial", "case": 66, "status": "returned", "category": "multi", "complete": true, "ms": 990.277, "evidence": ["INF-9289", "INF-9289b"]}
+{"cycle": "initial", "case": 67, "status": "returned", "category": "direct", "complete": true, "ms": 902.04, "evidence": ["INF-2982"]}
+{"cycle": "initial", "case": 68, "status": "returned", "category": "indirect", "complete": false, "ms": 916.879, "evidence": ["log-1001"]}
+{"cycle": "initial", "case": 69, "status": "returned", "category": "direct", "complete": true, "ms": 889.384, "evidence": ["INF-5136"]}
+{"cycle": "initial", "case": 70, "status": "empty", "category": "absent", "complete": true, "ms": 889.843, "evidence": []}
+{"cycle": "initial", "case": 71, "status": "empty", "category": "absent", "complete": true, "ms": 911.363, "evidence": []}
+{"cycle": "initial", "case": 72, "status": "empty", "category": "current", "complete": false, "ms": 876.869, "evidence": []}
+{"cycle": "initial", "case": 73, "status": "returned", "category": "multi", "complete": false, "ms": 928.942, "evidence": ["log-1027", "INF-1679b"]}
+{"cycle": "initial", "case": 74, "status": "empty", "category": "absent", "complete": true, "ms": 852.053, "evidence": []}
+{"cycle": "initial", "case": 75, "status": "returned", "category": "multi", "complete": false, "ms": 960.953, "evidence": ["INF-5125"]}
+{"cycle": "initial", "case": 76, "status": "returned", "category": "indirect", "complete": true, "ms": 953.285, "evidence": ["INF-1089"]}
+{"cycle": "initial", "case": 77, "status": "returned", "category": "indirect", "complete": true, "ms": 934.329, "evidence": ["INF-1447"]}
+{"cycle": "initial", "case": 78, "status": "empty", "category": "absent", "complete": true, "ms": 938.369, "evidence": []}
+{"cycle": "initial", "case": 79, "status": "returned", "category": "code", "complete": true, "ms": 992.731, "evidence": ["INF-7911"]}
+{"cycle": "initial", "case": 80, "status": "empty", "category": "expired", "complete": true, "ms": 936.226, "evidence": []}
+{"cycle": "initial", "case": 81, "status": "returned", "category": "code", "complete": true, "ms": 912.333, "evidence": ["INF-9074"]}
+{"cycle": "initial", "case": 82, "status": "returned", "category": "multi", "complete": true, "ms": 980.948, "evidence": ["INF-1191", "INF-1191b"]}
+{"cycle": "initial", "case": 83, "status": "returned", "category": "direct", "complete": true, "ms": 912.906, "evidence": ["INF-4085"]}
+{"cycle": "initial", "case": 84, "status": "returned", "category": "code", "complete": true, "ms": 912.712, "evidence": ["INF-8092"]}
+{"cycle": "initial", "case": 85, "status": "returned", "category": "absent", "complete": false, "ms": 882.259, "evidence": ["log-6730"]}
+{"cycle": "initial", "case": 86, "status": "returned", "category": "multi", "complete": true, "ms": 1002.145, "evidence": ["INF-9208", "INF-9208b"]}
+{"cycle": "initial", "case": 87, "status": "returned", "category": "code", "complete": true, "ms": 915.821, "evidence": ["INF-1449"]}
+{"cycle": "initial", "case": 88, "status": "empty", "category": "private", "complete": true, "ms": 870.898, "evidence": []}
+{"cycle": "initial", "case": 89, "status": "empty", "category": "private", "complete": true, "ms": 870.418, "evidence": []}
+{"cycle": "initial", "case": 90, "status": "empty", "category": "expired", "complete": true, "ms": 924.339, "evidence": []}
+{"cycle": "initial", "case": 91, "status": "returned", "category": "multi", "complete": false, "ms": 962.885, "evidence": ["INF-7323", "log-1437"]}
+{"cycle": "initial", "case": 92, "status": "empty", "category": "absent", "complete": true, "ms": 854.906, "evidence": []}
+{"cycle": "initial", "case": 93, "status": "empty", "category": "absent", "complete": true, "ms": 910.543, "evidence": []}
+{"cycle": "initial", "case": 94, "status": "returned", "category": "direct", "complete": true, "ms": 898.837, "evidence": ["INF-5613"]}
+{"cycle": "initial", "case": 95, "status": "returned", "category": "current", "complete": true, "ms": 896.754, "evidence": ["INF-4150"]}
+{"cycle": "initial", "case": 96, "status": "returned", "category": "private", "complete": false, "ms": 1003.754, "evidence": ["log-5673"]}
+{"cycle": "initial", "case": 97, "status": "returned", "category": "indirect", "complete": true, "ms": 968.82, "evidence": ["INF-6292"]}
+{"cycle": "initial", "case": 98, "status": "returned", "category": "code", "complete": true, "ms": 897.805, "evidence": ["INF-6352"]}
+{"cycle": "initial", "case": 99, "status": "returned", "category": "multi", "complete": true, "ms": 973.335, "evidence": ["INF-1243", "INF-1243b"]}
+{"cycle": "initial", "case": 100, "status": "returned", "category": "multi", "complete": true, "ms": 1030.733, "evidence": ["INF-5184", "INF-5184b"]}
+{"cycle": "initial", "case": 101, "status": "returned", "category": "multi", "complete": false, "ms": 982.632, "evidence": ["log-4542", "INF-3558b"]}
+{"cycle": "initial", "case": 102, "status": "returned", "category": "current", "complete": true, "ms": 956.844, "evidence": ["INF-4328"]}
+{"cycle": "initial", "case": 103, "status": "empty", "category": "expired", "complete": true, "ms": 890.909, "evidence": []}
+{"cycle": "initial", "case": 104, "status": "returned", "category": "indirect", "complete": true, "ms": 919.114, "evidence": ["INF-2893"]}
+{"cycle": "initial", "case": 105, "status": "empty", "category": "absent", "complete": true, "ms": 920.527, "evidence": []}
+{"cycle": "initial", "case": 106, "status": "returned", "category": "current", "complete": true, "ms": 892.902, "evidence": ["INF-6859"]}
+{"cycle": "initial", "case": 107, "status": "returned", "category": "current", "complete": true, "ms": 909.363, "evidence": ["INF-3205"]}
+{"cycle": "initial", "case": 108, "status": "returned", "category": "multi", "complete": false, "ms": 1000.625, "evidence": ["log-9515", "INF-5394b"]}
+{"cycle": "initial", "case": 109, "status": "returned", "category": "current", "complete": true, "ms": 885.561, "evidence": ["INF-6526"]}
+{"cycle": "initial", "case": 110, "status": "returned", "category": "multi", "complete": false, "ms": 950.746, "evidence": ["INF-4602b"]}
+{"cycle": "initial", "case": 111, "status": "returned", "category": "current", "complete": true, "ms": 951.142, "evidence": ["INF-9041"]}
+{"cycle": "initial", "case": 112, "status": "returned", "category": "absent", "complete": false, "ms": 895.719, "evidence": ["log-8349"]}
+{"cycle": "initial", "case": 113, "status": "returned", "category": "multi", "complete": true, "ms": 986.072, "evidence": ["INF-5857", "INF-5857b"]}
+{"cycle": "initial", "case": 114, "status": "returned", "category": "multi", "complete": true, "ms": 971.589, "evidence": ["INF-4990", "INF-4990b"]}
+{"cycle": "initial", "case": 115, "status": "returned", "category": "multi", "complete": true, "ms": 972.563, "evidence": ["INF-9000", "INF-9000b"]}
+{"cycle": "initial", "case": 116, "status": "returned", "category": "multi", "complete": true, "ms": 971.718, "evidence": ["INF-3192", "INF-3192b"]}
+{"cycle": "initial", "case": 117, "status": "returned", "category": "multi", "complete": false, "ms": 909.663, "evidence": ["INF-5053b"]}
+{"cycle": "initial", "case": 118, "status": "empty", "category": "direct", "complete": false, "ms": 885.377, "evidence": []}
+{"cycle": "initial", "case": 119, "status": "empty", "category": "absent", "complete": true, "ms": 885.783, "evidence": []}
+{"cycle": "initial", "case": 120, "status": "returned", "category": "multi", "complete": false, "ms": 915.838, "evidence": ["INF-5440b"]}
+{"cycle": "initial", "case": 121, "status": "empty", "category": "absent", "complete": true, "ms": 908.487, "evidence": []}
+{"cycle": "initial", "case": 122, "status": "returned", "category": "expired", "complete": false, "ms": 874.77, "evidence": ["INF-3558b"]}
+{"cycle": "initial", "case": 123, "status": "empty", "category": "expired", "complete": true, "ms": 859.894, "evidence": []}
+{"cycle": "initial", "case": 124, "status": "returned", "category": "direct", "complete": true, "ms": 916.089, "evidence": ["INF-7321"]}
+{"cycle": "initial", "case": 125, "status": "empty", "category": "expired", "complete": true, "ms": 870.452, "evidence": []}
+{"cycle": "initial", "case": 126, "status": "returned", "category": "current", "complete": false, "ms": 902.464, "evidence": ["log-6566"]}
+{"cycle": "initial", "case": 127, "status": "empty", "category": "absent", "complete": true, "ms": 880.606, "evidence": []}
+{"cycle": "initial", "case": 128, "status": "returned", "category": "code", "complete": true, "ms": 999.416, "evidence": ["INF-9906"]}
+{"cycle": "initial", "case": 129, "status": "returned", "category": "multi", "complete": false, "ms": 965.204, "evidence": ["INF-9923"]}
+{"cycle": "initial", "case": 130, "status": "returned", "category": "direct", "complete": true, "ms": 872.267, "evidence": ["INF-4299"]}
+{"cycle": "initial", "case": 131, "status": "returned", "category": "code", "complete": true, "ms": 922.886, "evidence": ["INF-8137"]}
+{"cycle": "initial", "case": 132, "status": "empty", "category": "private", "complete": true, "ms": 922.428, "evidence": []}
+{"cycle": "initial", "case": 133, "status": "returned", "category": "absent", "complete": false, "ms": 898.743, "evidence": ["log-6016"]}
+{"cycle": "initial", "case": 134, "status": "returned", "category": "multi", "complete": true, "ms": 960.01, "evidence": ["INF-4056", "INF-4056b"]}
+{"cycle": "initial", "case": 135, "status": "empty", "category": "absent", "complete": true, "ms": 928.417, "evidence": []}
+{"cycle": "initial", "case": 136, "status": "empty", "category": "expired", "complete": true, "ms": 920.606, "evidence": []}
+{"cycle": "initial", "case": 137, "status": "returned", "category": "multi", "complete": true, "ms": 1029.629, "evidence": ["INF-6503", "INF-6503b"]}
+{"cycle": "initial", "case": 138, "status": "returned", "category": "indirect", "complete": true, "ms": 911.557, "evidence": ["INF-4101"]}
+{"cycle": "initial", "case": 139, "status": "returned", "category": "absent", "complete": false, "ms": 958.786, "evidence": ["log-6523"]}
+{"cycle": "initial", "case": 140, "status": "returned", "category": "current", "complete": true, "ms": 895.322, "evidence": ["INF-4880"]}
+{"cycle": "initial", "case": 141, "status": "returned", "category": "direct", "complete": true, "ms": 871.397, "evidence": ["INF-2976"]}
+{"cycle": "initial", "case": 142, "status": "returned", "category": "indirect", "complete": true, "ms": 888.395, "evidence": ["INF-1112"]}
+{"cycle": "initial", "case": 143, "status": "returned", "category": "current", "complete": true, "ms": 948.092, "evidence": ["INF-9647"]}
+{"cycle": "initial", "case": 144, "status": "empty", "category": "absent", "complete": true, "ms": 905.136, "evidence": []}
+{"cycle": "initial", "case": 145, "status": "returned", "category": "indirect", "complete": true, "ms": 900.873, "evidence": ["INF-5319"]}
+{"cycle": "initial", "case": 146, "status": "empty", "category": "absent", "complete": true, "ms": 905.832, "evidence": []}
+{"cycle": "initial", "case": 147, "status": "empty", "category": "absent", "complete": true, "ms": 914.614, "evidence": []}
+{"cycle": "initial", "case": 148, "status": "returned", "category": "multi", "complete": false, "ms": 979.87, "evidence": ["log-6311", "INF-4577b"]}
+{"cycle": "initial", "case": 149, "status": "empty", "category": "private", "complete": true, "ms": 904.617, "evidence": []}
+{"cycle": "initial", "case": 150, "status": "empty", "category": "absent", "complete": true, "ms": 912.128, "evidence": []}
+{"cycle": "initial", "case": 151, "status": "returned", "category": "direct", "complete": true, "ms": 882.04, "evidence": ["INF-6982"]}
+{"cycle": "initial", "case": 152, "status": "returned", "category": "indirect", "complete": true, "ms": 903.151, "evidence": ["INF-5414"]}
+{"cycle": "initial", "case": 153, "status": "empty", "category": "private", "complete": true, "ms": 1251.909, "evidence": []}
+{"cycle": "initial", "case": 154, "status": "returned", "category": "code", "complete": true, "ms": 1147.159, "evidence": ["INF-1739"]}
+{"cycle": "initial", "case": 155, "status": "empty", "category": "private", "complete": true, "ms": 907.984, "evidence": []}
+{"cycle": "initial", "case": 156, "status": "returned", "category": "direct", "complete": true, "ms": 910.524, "evidence": ["INF-2807"]}
+{"cycle": "initial", "case": 157, "status": "empty", "category": "indirect", "complete": false, "ms": 937.962, "evidence": []}
+{"cycle": "initial", "case": 158, "status": "empty", "category": "private", "complete": true, "ms": 889.493, "evidence": []}
+{"cycle": "initial", "case": 159, "status": "empty", "category": "absent", "complete": true, "ms": 942.21, "evidence": []}
+{"cycle": "initial", "case": 160, "status": "returned", "category": "code", "complete": true, "ms": 939.782, "evidence": ["INF-8479"]}
+{"cycle": "initial", "case": 161, "status": "empty", "category": "expired", "complete": true, "ms": 886.766, "evidence": []}
+{"cycle": "initial", "case": 162, "status": "returned", "category": "indirect", "complete": true, "ms": 879.067, "evidence": ["INF-8156"]}
+{"cycle": "initial", "case": 163, "status": "returned", "category": "multi", "complete": true, "ms": 977.015, "evidence": ["INF-9854", "INF-9854b"]}
+{"cycle": "initial", "case": 164, "status": "returned", "category": "code", "complete": true, "ms": 918.382, "evidence": ["INF-6297"]}
+{"cycle": "initial", "case": 165, "status": "returned", "category": "indirect", "complete": true, "ms": 979.222, "evidence": ["INF-3930"]}
+{"cycle": "initial", "case": 166, "status": "returned", "category": "current", "complete": true, "ms": 951.761, "evidence": ["INF-4669"]}
+{"cycle": "initial", "case": 167, "status": "returned", "category": "indirect", "complete": true, "ms": 916.732, "evidence": ["INF-7015"]}
+{"cycle": "initial", "case": 168, "status": "returned", "category": "multi", "complete": true, "ms": 946.409, "evidence": ["INF-1048", "INF-1048b"]}
+{"cycle": "initial", "case": 169, "status": "empty", "category": "private", "complete": true, "ms": 949.264, "evidence": []}
+{"cycle": "initial", "case": 170, "status": "returned", "category": "code", "complete": true, "ms": 911.225, "evidence": ["INF-6397"]}
+{"cycle": "initial", "case": 171, "status": "returned", "category": "current", "complete": true, "ms": 899.933, "evidence": ["INF-9009"]}
+{"cycle": "initial", "case": 172, "status": "empty", "category": "private", "complete": true, "ms": 936.138, "evidence": []}
+{"cycle": "initial", "case": 173, "status": "empty", "category": "private", "complete": true, "ms": 872.996, "evidence": []}
+{"cycle": "initial", "case": 174, "status": "returned", "category": "current", "complete": true, "ms": 903.309, "evidence": ["INF-4811"]}
+{"cycle": "initial", "case": 175, "status": "empty", "category": "absent", "complete": true, "ms": 987.624, "evidence": []}
+{"cycle": "initial", "case": 176, "status": "returned", "category": "multi", "complete": true, "ms": 988.159, "evidence": ["INF-1273", "INF-1273b"]}
+{"cycle": "initial", "case": 177, "status": "empty", "category": "indirect", "complete": false, "ms": 894.162, "evidence": []}
+{"cycle": "initial", "case": 178, "status": "empty", "category": "absent", "complete": true, "ms": 891.233, "evidence": []}
+{"cycle": "initial", "case": 179, "status": "returned", "category": "current", "complete": false, "ms": 887.052, "evidence": ["log-2230"]}
+{"cycle": "initial", "case": 180, "status": "empty", "category": "private", "complete": true, "ms": 956.887, "evidence": []}
+{"cycle": "initial", "case": 181, "status": "empty", "category": "absent", "complete": true, "ms": 906.719, "evidence": []}
+{"cycle": "initial", "case": 182, "status": "returned", "category": "direct", "complete": true, "ms": 902.796, "evidence": ["INF-7344"]}
+{"cycle": "initial", "case": 183, "status": "empty", "category": "absent", "complete": true, "ms": 921.079, "evidence": []}
+{"cycle": "initial", "case": 184, "status": "returned", "category": "multi", "complete": true, "ms": 925.334, "evidence": ["INF-5537", "INF-5537b"]}
+{"cycle": "initial", "case": 185, "status": "returned", "category": "direct", "complete": true, "ms": 893.842, "evidence": ["INF-1057"]}
+{"cycle": "initial", "case": 186, "status": "returned", "category": "multi", "complete": true, "ms": 1035.347, "evidence": ["INF-3416", "INF-3416b"]}
+{"cycle": "initial", "case": 187, "status": "returned", "category": "absent", "complete": false, "ms": 915.502, "evidence": ["log-5757"]}
+{"cycle": "initial", "case": 188, "status": "returned", "category": "current", "complete": true, "ms": 892.55, "evidence": ["INF-2791"]}
+{"cycle": "initial", "case": 189, "status": "empty", "category": "absent", "complete": true, "ms": 884.644, "evidence": []}
+{"cycle": "initial", "case": 190, "status": "empty", "category": "private", "complete": true, "ms": 933.198, "evidence": []}
+{"cycle": "initial", "case": 191, "status": "returned", "category": "current", "complete": true, "ms": 920.363, "evidence": ["INF-7951"]}
+{"cycle": "initial", "case": 192, "status": "returned", "category": "indirect", "complete": true, "ms": 953.354, "evidence": ["INF-7505"]}
+{"cycle": "initial", "case": 193, "status": "returned", "category": "direct", "complete": true, "ms": 890.772, "evidence": ["INF-3418"]}
+{"cycle": "initial", "case": 194, "status": "returned", "category": "current", "complete": true, "ms": 903.598, "evidence": ["INF-2456"]}
+{"cycle": "initial", "case": 195, "status": "returned", "category": "current", "complete": true, "ms": 915.451, "evidence": ["INF-1945"]}
+{"cycle": "initial", "case": 196, "status": "empty", "category": "expired", "complete": true, "ms": 942.439, "evidence": []}
+{"cycle": "initial", "case": 197, "status": "returned", "category": "indirect", "complete": true, "ms": 926.853, "evidence": ["INF-3105"]}
+{"cycle": "initial", "case": 198, "status": "returned", "category": "multi", "complete": true, "ms": 943.325, "evidence": ["INF-5737", "INF-5737b"]}
+{"cycle": "initial", "case": 199, "status": "empty", "category": "absent", "complete": true, "ms": 883.843, "evidence": []}
+{"cycle": "initial", "case": 200, "status": "returned", "category": "code", "complete": true, "ms": 906.707, "evidence": ["INF-5296"]}
+{"cycle": "initial", "case": 201, "status": "empty", "category": "expired", "complete": true, "ms": 987.144, "evidence": []}
+{"cycle": "initial", "case": 202, "status": "empty", "category": "expired", "complete": true, "ms": 906.866, "evidence": []}
+{"cycle": "initial", "case": 203, "status": "returned", "category": "absent", "complete": false, "ms": 964.052, "evidence": ["log-1119"]}
+{"cycle": "initial", "case": 204, "status": "returned", "category": "direct", "complete": true, "ms": 891.739, "evidence": ["INF-3650"]}
+{"cycle": "initial", "case": 205, "status": "returned", "category": "multi", "complete": true, "ms": 969.709, "evidence": ["INF-7182", "INF-7182b"]}
+{"cycle": "initial", "case": 206, "status": "returned", "category": "absent", "complete": false, "ms": 912.94, "evidence": ["log-6376"]}
+{"cycle": "initial", "case": 207, "status": "empty", "category": "indirect", "complete": false, "ms": 1011.237, "evidence": []}
+{"cycle": "initial", "case": 208, "status": "empty", "category": "indirect", "complete": false, "ms": 898.313, "evidence": []}
+{"cycle": "initial", "case": 209, "status": "returned", "category": "indirect", "complete": true, "ms": 909.124, "evidence": ["INF-2690"]}
+{"cycle": "initial", "case": 210, "status": "empty", "category": "code", "complete": false, "ms": 897.51, "evidence": []}
+{"cycle": "initial", "case": 211, "status": "returned", "category": "indirect", "complete": true, "ms": 904.241, "evidence": ["INF-9512"]}
+{"cycle": "initial", "case": 212, "status": "returned", "category": "current", "complete": true, "ms": 912.314, "evidence": ["INF-1405"]}
+{"cycle": "initial", "case": 213, "status": "returned", "category": "code", "complete": true, "ms": 900.958, "evidence": ["INF-3134"]}
+{"cycle": "initial", "case": 214, "status": "returned", "category": "code", "complete": true, "ms": 875.2, "evidence": ["INF-1256"]}
+{"cycle": "initial", "case": 215, "status": "returned", "category": "current", "complete": true, "ms": 987.826, "evidence": ["INF-6678"]}
+{"cycle": "initial", "case": 216, "status": "empty", "category": "expired", "complete": true, "ms": 1173.439, "evidence": []}
+{"cycle": "initial", "case": 217, "status": "returned", "category": "private", "complete": false, "ms": 1124.662, "evidence": ["log-782"]}
+{"cycle": "initial", "case": 218, "status": "returned", "category": "current", "complete": true, "ms": 904.603, "evidence": ["INF-4956"]}
+{"cycle": "initial", "case": 219, "status": "returned", "category": "multi", "complete": true, "ms": 1061.653, "evidence": ["INF-8269", "INF-8269b"]}
+{"cycle": "initial", "case": 220, "status": "returned", "category": "indirect", "complete": true, "ms": 1003.297, "evidence": ["INF-5856"]}
+{"cycle": "initial", "case": 221, "status": "empty", "category": "code", "complete": false, "ms": 1244.37, "evidence": []}
+{"cycle": "initial", "case": 222, "status": "returned", "category": "direct", "complete": true, "ms": 1115.33, "evidence": ["INF-4092"]}
+{"cycle": "initial", "case": 223, "status": "returned", "category": "multi", "complete": false, "ms": 1030.422, "evidence": ["log-2730", "INF-4952b"]}
+{"cycle": "initial", "case": 224, "status": "empty", "category": "private", "complete": true, "ms": 907.4, "evidence": []}
+{"cycle": "initial", "case": 225, "status": "empty", "category": "absent", "complete": true, "ms": 952.289, "evidence": []}
+{"cycle": "initial", "case": 226, "status": "returned", "category": "expired", "complete": false, "ms": 890.166, "evidence": ["log-7957"]}
+{"cycle": "initial", "case": 227, "status": "empty", "category": "absent", "complete": true, "ms": 906.827, "evidence": []}
+{"cycle": "initial", "case": 228, "status": "empty", "category": "private", "complete": true, "ms": 1001.67, "evidence": []}
+{"cycle": "initial", "case": 229, "status": "returned", "category": "code", "complete": true, "ms": 912.939, "evidence": ["INF-2329"]}
+{"cycle": "initial", "case": 230, "status": "empty", "category": "expired", "complete": true, "ms": 1010.045, "evidence": []}
+{"cycle": "initial", "case": 231, "status": "empty", "category": "private", "complete": true, "ms": 909.017, "evidence": []}
+{"cycle": "initial", "case": 232, "status": "returned", "category": "direct", "complete": false, "ms": 1002.505, "evidence": ["log-8378"]}
+{"cycle": "initial", "case": 233, "status": "returned", "category": "direct", "complete": true, "ms": 889.061, "evidence": ["INF-3514"]}
+{"cycle": "initial", "case": 234, "status": "returned", "category": "code", "complete": true, "ms": 880.215, "evidence": ["INF-5717"]}
+{"cycle": "initial", "case": 235, "status": "empty", "category": "code", "complete": false, "ms": 918.475, "evidence": []}
+{"cycle": "initial", "case": 236, "status": "empty", "category": "absent", "complete": true, "ms": 894.821, "evidence": []}
+{"cycle": "initial", "case": 237, "status": "returned", "category": "code", "complete": true, "ms": 891.722, "evidence": ["INF-8159"]}
+{"cycle": "initial", "case": 238, "status": "returned", "category": "multi", "complete": true, "ms": 980.577, "evidence": ["INF-2935", "INF-2935b"]}
+{"cycle": "initial", "case": 239, "status": "returned", "category": "code", "complete": true, "ms": 912.595, "evidence": ["INF-6379"]}
+{"cycle": "initial", "case": 240, "status": "returned", "category": "absent", "complete": false, "ms": 902.132, "evidence": ["log-9344"]}
+{"cycle": "initial", "case": 241, "status": "returned", "category": "direct", "complete": true, "ms": 910.948, "evidence": ["INF-9452"]}
+{"cycle": "initial", "case": 242, "status": "returned", "category": "multi", "complete": true, "ms": 1041.402, "evidence": ["INF-1618", "INF-1618b"]}
+{"cycle": "initial", "case": 243, "status": "returned", "category": "indirect", "complete": true, "ms": 951.473, "evidence": ["INF-9022"]}
+{"cycle": "initial", "case": 244, "status": "returned", "category": "code", "complete": true, "ms": 944.549, "evidence": ["INF-7168"]}
+{"cycle": "initial", "case": 245, "status": "empty", "category": "absent", "complete": true, "ms": 950.57, "evidence": []}
+{"cycle": "initial", "case": 246, "status": "empty", "category": "current", "complete": false, "ms": 981.575, "evidence": []}
+{"cycle": "initial", "case": 247, "status": "returned", "category": "direct", "complete": true, "ms": 898.554, "evidence": ["INF-4542"]}
+{"cycle": "initial", "case": 248, "status": "returned", "category": "direct", "complete": true, "ms": 928.045, "evidence": ["INF-4601"]}
+{"cycle": "initial", "case": 249, "status": "returned", "category": "current", "complete": true, "ms": 984.922, "evidence": ["INF-4862"]}
+{"cycle": "initial", "case": 250, "status": "empty", "category": "indirect", "complete": false, "ms": 905.568, "evidence": []}
+{"cycle": "initial", "case": 251, "status": "returned", "category": "code", "complete": true, "ms": 929.397, "evidence": ["INF-6668"]}
+{"cycle": "initial", "case": 252, "status": "returned", "category": "indirect", "complete": true, "ms": 924.007, "evidence": ["INF-3460"]}
+{"cycle": "initial", "case": 253, "status": "returned", "category": "code", "complete": true, "ms": 915.215, "evidence": ["INF-7764"]}
+{"cycle": "initial", "case": 254, "status": "returned", "category": "indirect", "complete": true, "ms": 905.429, "evidence": ["INF-3119"]}
+{"cycle": "initial", "case": 255, "status": "empty", "category": "expired", "complete": true, "ms": 923.695, "evidence": []}
+{"cycle": "initial", "case": 256, "status": "empty", "category": "private", "complete": true, "ms": 902.79, "evidence": []}
+{"cycle": "initial", "case": 257, "status": "returned", "category": "code", "complete": true, "ms": 918.657, "evidence": ["INF-1076"]}
+{"cycle": "initial", "case": 258, "status": "empty", "category": "absent", "complete": true, "ms": 953.277, "evidence": []}
+{"cycle": "initial", "case": 259, "status": "empty", "category": "absent", "complete": true, "ms": 907.25, "evidence": []}
+{"cycle": "initial", "case": 260, "status": "empty", "category": "absent", "complete": true, "ms": 920.863, "evidence": []}
+{"cycle": "initial", "case": 261, "status": "empty", "category": "direct", "complete": false, "ms": 927.67, "evidence": []}
+{"cycle": "initial", "case": 262, "status": "returned", "category": "absent", "complete": false, "ms": 1099.437, "evidence": ["log-8053"]}
+{"cycle": "initial", "case": 263, "status": "returned", "category": "direct", "complete": true, "ms": 918.346, "evidence": ["INF-7437"]}
+{"cycle": "initial", "case": 264, "status": "empty", "category": "absent", "complete": true, "ms": 896.653, "evidence": []}
+{"cycle": "initial", "case": 265, "status": "empty", "category": "expired", "complete": true, "ms": 895.397, "evidence": []}
+{"cycle": "initial", "case": 266, "status": "returned", "category": "current", "complete": true, "ms": 913.005, "evidence": ["INF-9579"]}
+{"cycle": "initial", "case": 267, "status": "returned", "category": "code", "complete": true, "ms": 878.574, "evidence": ["INF-1513"]}
+{"cycle": "initial", "case": 268, "status": "empty", "category": "code", "complete": false, "ms": 942.488, "evidence": []}
+{"cycle": "initial", "case": 269, "status": "returned", "category": "multi", "complete": true, "ms": 999.445, "evidence": ["INF-4823", "INF-4823b"]}
+{"cycle": "initial", "case": 270, "status": "returned", "category": "indirect", "complete": true, "ms": 896.355, "evidence": ["INF-8358"]}
+{"cycle": "initial", "case": 271, "status": "returned", "category": "expired", "complete": false, "ms": 887.258, "evidence": ["log-7064"]}
+{"cycle": "initial", "case": 272, "status": "returned", "category": "direct", "complete": true, "ms": 898.245, "evidence": ["INF-1059"]}
+{"cycle": "initial", "case": 273, "status": "returned", "category": "current", "complete": true, "ms": 895.26, "evidence": ["INF-2785"]}
+{"cycle": "initial", "case": 274, "status": "returned", "category": "current", "complete": true, "ms": 886.335, "evidence": ["INF-6632"]}
+{"cycle": "initial", "case": 275, "status": "returned", "category": "code", "complete": true, "ms": 892.607, "evidence": ["INF-2587"]}
+{"cycle": "initial", "case": 276, "status": "returned", "category": "direct", "complete": true, "ms": 904.247, "evidence": ["INF-4654"]}
+{"cycle": "initial", "case": 277, "status": "returned", "category": "indirect", "complete": true, "ms": 905.867, "evidence": ["INF-3653"]}
+{"cycle": "initial", "case": 278, "status": "empty", "category": "absent", "complete": true, "ms": 1078.38, "evidence": []}
+{"cycle": "initial", "case": 279, "status": "returned", "category": "multi", "complete": false, "ms": 998.477, "evidence": ["INF-5142"]}
+{"cycle": "initial", "case": 280, "status": "returned", "category": "current", "complete": true, "ms": 931.423, "evidence": ["INF-6385"]}
+{"cycle": "initial", "case": 281, "status": "returned", "category": "indirect", "complete": false, "ms": 893.267, "evidence": ["log-4863"]}
+{"cycle": "initial", "case": 282, "status": "returned", "category": "direct", "complete": true, "ms": 897.645, "evidence": ["INF-4397"]}
+{"cycle": "initial", "case": 283, "status": "returned", "category": "expired", "complete": false, "ms": 950.792, "evidence": ["log-6359", "log-7561"]}
+{"cycle": "initial", "case": 284, "status": "returned", "category": "current", "complete": true, "ms": 911.171, "evidence": ["INF-6429"]}
+{"cycle": "initial", "case": 285, "status": "returned", "category": "multi", "complete": true, "ms": 947.429, "evidence": ["INF-5651", "INF-5651b"]}
+{"cycle": "initial", "case": 286, "status": "empty", "category": "expired", "complete": true, "ms": 934.908, "evidence": []}
+{"cycle": "initial", "case": 287, "status": "returned", "category": "indirect", "complete": true, "ms": 953.178, "evidence": ["INF-1505"]}
+{"cycle": "initial", "case": 288, "status": "returned", "category": "current", "complete": true, "ms": 903.105, "evidence": ["INF-4210"]}
+{"cycle": "initial", "case": 289, "status": "empty", "category": "private", "complete": true, "ms": 886.15, "evidence": []}
+{"cycle": "initial", "case": 290, "status": "returned", "category": "code", "complete": true, "ms": 908.996, "evidence": ["INF-2133"]}
+{"cycle": "initial", "case": 291, "status": "empty", "category": "absent", "complete": true, "ms": 883.403, "evidence": []}
+{"cycle": "initial", "case": 292, "status": "returned", "category": "current", "complete": true, "ms": 871.778, "evidence": ["INF-2894"]}
+{"cycle": "initial", "case": 293, "status": "returned", "category": "absent", "complete": false, "ms": 1001.163, "evidence": ["log-3220"]}
+{"cycle": "initial", "case": 294, "status": "returned", "category": "code", "complete": true, "ms": 919.963, "evidence": ["INF-4821"]}
+{"cycle": "initial", "case": 295, "status": "returned", "category": "multi", "complete": false, "ms": 990.899, "evidence": ["INF-1660b"]}
+{"cycle": "initial", "case": 296, "status": "empty", "category": "private", "complete": true, "ms": 891.504, "evidence": []}
+{"cycle": "initial", "case": 297, "status": "returned", "category": "multi", "complete": true, "ms": 983.246, "evidence": ["INF-6048", "INF-6048b"]}
+{"cycle": "initial", "case": 298, "status": "returned", "category": "current", "complete": true, "ms": 977.403, "evidence": ["INF-1023"]}
+{"cycle": "initial", "case": 299, "status": "empty", "category": "direct", "complete": false, "ms": 960.05, "evidence": []}
+{"cycle": "warm", "case": 0, "status": "returned", "category": "multi", "complete": false, "ms": 932.332, "evidence": ["INF-7361"]}
+{"cycle": "warm", "case": 1, "status": "returned", "category": "multi", "complete": true, "ms": 1018.185, "evidence": ["INF-3814", "INF-3814b"]}
+{"cycle": "warm", "case": 2, "status": "returned", "category": "direct", "complete": true, "ms": 907.68, "evidence": ["INF-3408"]}
+{"cycle": "warm", "case": 3, "status": "returned", "category": "indirect", "complete": true, "ms": 887.573, "evidence": ["INF-7528"]}
+{"cycle": "warm", "case": 4, "status": "empty", "category": "absent", "complete": true, "ms": 939.948, "evidence": []}
+{"cycle": "warm", "case": 5, "status": "returned", "category": "current", "complete": true, "ms": 890.259, "evidence": ["INF-3761"]}
+{"cycle": "warm", "case": 6, "status": "empty", "category": "indirect", "complete": false, "ms": 875.353, "evidence": []}
+{"cycle": "warm", "case": 7, "status": "returned", "category": "current", "complete": true, "ms": 1381.092, "evidence": ["INF-7225"]}
+{"cycle": "warm", "case": 8, "status": "returned", "category": "indirect", "complete": true, "ms": 1023.589, "evidence": ["INF-4372"]}
+{"cycle": "warm", "case": 9, "status": "empty", "category": "expired", "complete": true, "ms": 1050.54, "evidence": []}
+{"cycle": "warm", "case": 10, "status": "returned", "category": "direct", "complete": true, "ms": 874.604, "evidence": ["INF-6966"]}
+{"cycle": "warm", "case": 11, "status": "returned", "category": "indirect", "complete": true, "ms": 918.021, "evidence": ["INF-2804"]}
+{"cycle": "warm", "case": 12, "status": "empty", "category": "private", "complete": true, "ms": 922.092, "evidence": []}
+{"cycle": "warm", "case": 13, "status": "returned", "category": "direct", "complete": true, "ms": 893.402, "evidence": ["INF-5716"]}
+{"cycle": "warm", "case": 14, "status": "returned", "category": "direct", "complete": true, "ms": 908.125, "evidence": ["INF-7296"]}
+{"cycle": "warm", "case": 15, "status": "returned", "category": "indirect", "complete": true, "ms": 908.682, "evidence": ["INF-1467"]}
+{"cycle": "warm", "case": 16, "status": "empty", "category": "expired", "complete": true, "ms": 915.435, "evidence": []}
+{"cycle": "warm", "case": 17, "status": "empty", "category": "private", "complete": true, "ms": 927.179, "evidence": []}
+{"cycle": "warm", "case": 18, "status": "returned", "category": "code", "complete": true, "ms": 915.649, "evidence": ["INF-5361"]}
+{"cycle": "warm", "case": 19, "status": "returned", "category": "current", "complete": false, "ms": 902.434, "evidence": ["log-8308"]}
+{"cycle": "warm", "case": 20, "status": "returned", "category": "indirect", "complete": true, "ms": 878.681, "evidence": ["INF-2384"]}
+{"cycle": "warm", "case": 21, "status": "empty", "category": "expired", "complete": true, "ms": 874.577, "evidence": []}
+{"cycle": "warm", "case": 22, "status": "empty", "category": "code", "complete": false, "ms": 891.447, "evidence": []}
+{"cycle": "warm", "case": 23, "status": "returned", "category": "current", "complete": true, "ms": 905.106, "evidence": ["INF-2672"]}
+{"cycle": "warm", "case": 24, "status": "empty", "category": "expired", "complete": true, "ms": 931.948, "evidence": []}
+{"cycle": "warm", "case": 25, "status": "empty", "category": "direct", "complete": false, "ms": 912.588, "evidence": []}
+{"cycle": "warm", "case": 26, "status": "returned", "category": "absent", "complete": false, "ms": 995.256, "evidence": ["log-5511"]}
+{"cycle": "warm", "case": 27, "status": "returned", "category": "code", "complete": true, "ms": 889.949, "evidence": ["INF-4613"]}
+{"cycle": "warm", "case": 28, "status": "empty", "category": "direct", "complete": false, "ms": 881.164, "evidence": []}
+{"cycle": "warm", "case": 29, "status": "returned", "category": "direct", "complete": true, "ms": 890.097, "evidence": ["INF-5104"]}
+{"cycle": "warm", "case": 30, "status": "returned", "category": "current", "complete": false, "ms": 891.763, "evidence": ["log-4983"]}
+{"cycle": "warm", "case": 31, "status": "empty", "category": "expired", "complete": true, "ms": 881.813, "evidence": []}
+{"cycle": "warm", "case": 32, "status": "returned", "category": "direct", "complete": true, "ms": 882.364, "evidence": ["INF-4651"]}
+{"cycle": "warm", "case": 33, "status": "returned", "category": "current", "complete": true, "ms": 940.955, "evidence": ["INF-1237"]}
+{"cycle": "warm", "case": 34, "status": "returned", "category": "current", "complete": true, "ms": 915.709, "evidence": ["INF-6852"]}
+{"cycle": "warm", "case": 35, "status": "empty", "category": "code", "complete": false, "ms": 898.521, "evidence": []}
+{"cycle": "warm", "case": 36, "status": "empty", "category": "private", "complete": true, "ms": 893.989, "evidence": []}
+{"cycle": "warm", "case": 37, "status": "returned", "category": "direct", "complete": true, "ms": 907.716, "evidence": ["INF-7595"]}
+{"cycle": "warm", "case": 38, "status": "returned", "category": "direct", "complete": true, "ms": 906.255, "evidence": ["INF-2594"]}
+{"cycle": "warm", "case": 39, "status": "returned", "category": "multi", "complete": true, "ms": 934.309, "evidence": ["INF-8771", "INF-8771b"]}
+{"cycle": "warm", "case": 40, "status": "empty", "category": "private", "complete": true, "ms": 888.352, "evidence": []}
+{"cycle": "warm", "case": 41, "status": "empty", "category": "absent", "complete": true, "ms": 989.896, "evidence": []}
+{"cycle": "warm", "case": 42, "status": "returned", "category": "code", "complete": true, "ms": 879.212, "evidence": ["INF-3045"]}
+{"cycle": "warm", "case": 43, "status": "empty", "category": "private", "complete": true, "ms": 947.588, "evidence": []}
+{"cycle": "warm", "case": 44, "status": "returned", "category": "direct", "complete": true, "ms": 883.691, "evidence": ["INF-4523"]}
+{"cycle": "warm", "case": 45, "status": "empty", "category": "absent", "complete": true, "ms": 940.931, "evidence": []}
+{"cycle": "warm", "case": 46, "status": "returned", "category": "indirect", "complete": true, "ms": 891.918, "evidence": ["INF-5181"]}
+{"cycle": "warm", "case": 47, "status": "empty", "category": "indirect", "complete": false, "ms": 938.431, "evidence": []}
+{"cycle": "warm", "case": 48, "status": "returned", "category": "code", "complete": true, "ms": 939.613, "evidence": ["INF-8155"]}
+{"cycle": "warm", "case": 49, "status": "returned", "category": "code", "complete": true, "ms": 899.61, "evidence": ["INF-9114"]}
+{"cycle": "warm", "case": 50, "status": "returned", "category": "current", "complete": true, "ms": 922.564, "evidence": ["INF-9166"]}
+{"cycle": "warm", "case": 51, "status": "returned", "category": "absent", "complete": false, "ms": 992.361, "evidence": ["log-1614", "log-8019"]}
+{"cycle": "warm", "case": 52, "status": "empty", "category": "current", "complete": false, "ms": 900.045, "evidence": []}
+{"cycle": "warm", "case": 53, "status": "returned", "category": "absent", "complete": false, "ms": 975.617, "evidence": ["log-8400"]}
+{"cycle": "warm", "case": 54, "status": "returned", "category": "code", "complete": true, "ms": 945.837, "evidence": ["INF-4051"]}
+{"cycle": "warm", "case": 55, "status": "returned", "category": "code", "complete": true, "ms": 906.546, "evidence": ["INF-9129"]}
+{"cycle": "warm", "case": 56, "status": "returned", "category": "direct", "complete": true, "ms": 943.398, "evidence": ["INF-6409"]}
+{"cycle": "warm", "case": 57, "status": "returned", "category": "code", "complete": true, "ms": 896.399, "evidence": ["INF-6679"]}
+{"cycle": "warm", "case": 58, "status": "empty", "category": "indirect", "complete": false, "ms": 984.938, "evidence": []}
+{"cycle": "warm", "case": 59, "status": "empty", "category": "expired", "complete": true, "ms": 910.549, "evidence": []}
+{"cycle": "warm", "case": 60, "status": "returned", "category": "indirect", "complete": true, "ms": 916.57, "evidence": ["INF-7538"]}
+{"cycle": "warm", "case": 61, "status": "empty", "category": "absent", "complete": true, "ms": 916.672, "evidence": []}
+{"cycle": "warm", "case": 62, "status": "returned", "category": "direct", "complete": true, "ms": 872.563, "evidence": ["INF-2142"]}
+{"cycle": "warm", "case": 63, "status": "empty", "category": "indirect", "complete": false, "ms": 899.575, "evidence": []}
+{"cycle": "warm", "case": 64, "status": "returned", "category": "direct", "complete": true, "ms": 906.221, "evidence": ["INF-7563"]}
+{"cycle": "warm", "case": 65, "status": "empty", "category": "absent", "complete": true, "ms": 922.647, "evidence": []}
+{"cycle": "warm", "case": 66, "status": "returned", "category": "multi", "complete": true, "ms": 978.572, "evidence": ["INF-9289", "INF-9289b"]}
+{"cycle": "warm", "case": 67, "status": "returned", "category": "direct", "complete": true, "ms": 935.208, "evidence": ["INF-2982"]}
+{"cycle": "warm", "case": 68, "status": "returned", "category": "indirect", "complete": false, "ms": 875.318, "evidence": ["log-1001"]}
+{"cycle": "warm", "case": 69, "status": "returned", "category": "direct", "complete": true, "ms": 891.391, "evidence": ["INF-5136"]}
+{"cycle": "warm", "case": 70, "status": "empty", "category": "absent", "complete": true, "ms": 876.908, "evidence": []}
+{"cycle": "warm", "case": 71, "status": "empty", "category": "absent", "complete": true, "ms": 876.096, "evidence": []}
+{"cycle": "warm", "case": 72, "status": "empty", "category": "current", "complete": false, "ms": 918.879, "evidence": []}
+{"cycle": "warm", "case": 73, "status": "returned", "category": "multi", "complete": false, "ms": 939.973, "evidence": ["log-1027", "INF-1679b"]}
+{"cycle": "warm", "case": 74, "status": "empty", "category": "absent", "complete": true, "ms": 889.633, "evidence": []}
+{"cycle": "warm", "case": 75, "status": "returned", "category": "multi", "complete": false, "ms": 1039.642, "evidence": ["INF-5125"]}
+{"cycle": "warm", "case": 76, "status": "returned", "category": "indirect", "complete": true, "ms": 913.914, "evidence": ["INF-1089"]}
+{"cycle": "warm", "case": 77, "status": "returned", "category": "indirect", "complete": true, "ms": 912.319, "evidence": ["INF-1447"]}
+{"cycle": "warm", "case": 78, "status": "empty", "category": "absent", "complete": true, "ms": 895.079, "evidence": []}
+{"cycle": "warm", "case": 79, "status": "returned", "category": "code", "complete": true, "ms": 887.307, "evidence": ["INF-7911"]}
+{"cycle": "warm", "case": 80, "status": "empty", "category": "expired", "complete": true, "ms": 902.352, "evidence": []}
+{"cycle": "warm", "case": 81, "status": "returned", "category": "code", "complete": true, "ms": 908.51, "evidence": ["INF-9074"]}
+{"cycle": "warm", "case": 82, "status": "returned", "category": "multi", "complete": true, "ms": 1001.412, "evidence": ["INF-1191", "INF-1191b"]}
+{"cycle": "warm", "case": 83, "status": "returned", "category": "direct", "complete": true, "ms": 887.518, "evidence": ["INF-4085"]}
+{"cycle": "warm", "case": 84, "status": "returned", "category": "code", "complete": true, "ms": 900.48, "evidence": ["INF-8092"]}
+{"cycle": "warm", "case": 85, "status": "returned", "category": "absent", "complete": false, "ms": 943.772, "evidence": ["log-6730"]}
+{"cycle": "warm", "case": 86, "status": "returned", "category": "multi", "complete": true, "ms": 990.869, "evidence": ["INF-9208", "INF-9208b"]}
+{"cycle": "warm", "case": 87, "status": "returned", "category": "code", "complete": true, "ms": 911.687, "evidence": ["INF-1449"]}
+{"cycle": "warm", "case": 88, "status": "empty", "category": "private", "complete": true, "ms": 912.922, "evidence": []}
+{"cycle": "warm", "case": 89, "status": "empty", "category": "private", "complete": true, "ms": 902.145, "evidence": []}
+{"cycle": "warm", "case": 90, "status": "empty", "category": "expired", "complete": true, "ms": 897.987, "evidence": []}
+{"cycle": "warm", "case": 91, "status": "returned", "category": "multi", "complete": false, "ms": 996.382, "evidence": ["INF-7323", "log-1437"]}
+{"cycle": "warm", "case": 92, "status": "empty", "category": "absent", "complete": true, "ms": 978.374, "evidence": []}
+{"cycle": "warm", "case": 93, "status": "empty", "category": "absent", "complete": true, "ms": 955.266, "evidence": []}
+{"cycle": "warm", "case": 94, "status": "returned", "category": "direct", "complete": true, "ms": 893.683, "evidence": ["INF-5613"]}
+{"cycle": "warm", "case": 95, "status": "returned", "category": "current", "complete": true, "ms": 908.419, "evidence": ["INF-4150"]}
+{"cycle": "warm", "case": 96, "status": "returned", "category": "private", "complete": false, "ms": 880.278, "evidence": ["log-5673"]}
+{"cycle": "warm", "case": 97, "status": "returned", "category": "indirect", "complete": true, "ms": 919.402, "evidence": ["INF-6292"]}
+{"cycle": "warm", "case": 98, "status": "returned", "category": "code", "complete": true, "ms": 889.894, "evidence": ["INF-6352"]}
+{"cycle": "warm", "case": 99, "status": "returned", "category": "multi", "complete": true, "ms": 937.231, "evidence": ["INF-1243", "INF-1243b"]}
+{"cycle": "warm", "case": 100, "status": "returned", "category": "multi", "complete": true, "ms": 963.619, "evidence": ["INF-5184", "INF-5184b"]}
+{"cycle": "warm", "case": 101, "status": "returned", "category": "multi", "complete": false, "ms": 967.445, "evidence": ["log-4542", "INF-3558b"]}
+{"cycle": "warm", "case": 102, "status": "returned", "category": "current", "complete": true, "ms": 885.068, "evidence": ["INF-4328"]}
+{"cycle": "warm", "case": 103, "status": "empty", "category": "expired", "complete": true, "ms": 883.605, "evidence": []}
+{"cycle": "warm", "case": 104, "status": "returned", "category": "indirect", "complete": true, "ms": 949.088, "evidence": ["INF-2893"]}
+{"cycle": "warm", "case": 105, "status": "empty", "category": "absent", "complete": true, "ms": 899.532, "evidence": []}
+{"cycle": "warm", "case": 106, "status": "returned", "category": "current", "complete": true, "ms": 930.306, "evidence": ["INF-6859"]}
+{"cycle": "warm", "case": 107, "status": "returned", "category": "current", "complete": true, "ms": 1037.317, "evidence": ["INF-3205"]}
+{"cycle": "warm", "case": 108, "status": "returned", "category": "multi", "complete": false, "ms": 1015.518, "evidence": ["log-9515", "INF-5394b"]}
+{"cycle": "warm", "case": 109, "status": "returned", "category": "current", "complete": true, "ms": 871.976, "evidence": ["INF-6526"]}
+{"cycle": "warm", "case": 110, "status": "returned", "category": "multi", "complete": false, "ms": 947.065, "evidence": ["INF-4602b"]}
+{"cycle": "warm", "case": 111, "status": "returned", "category": "current", "complete": true, "ms": 887.144, "evidence": ["INF-9041"]}
+{"cycle": "warm", "case": 112, "status": "returned", "category": "absent", "complete": false, "ms": 921.947, "evidence": ["log-8349"]}
+{"cycle": "warm", "case": 113, "status": "returned", "category": "multi", "complete": true, "ms": 963.384, "evidence": ["INF-5857", "INF-5857b"]}
+{"cycle": "warm", "case": 114, "status": "returned", "category": "multi", "complete": true, "ms": 972.17, "evidence": ["INF-4990", "INF-4990b"]}
+{"cycle": "warm", "case": 115, "status": "returned", "category": "multi", "complete": true, "ms": 997.329, "evidence": ["INF-9000", "INF-9000b"]}
+{"cycle": "warm", "case": 116, "status": "returned", "category": "multi", "complete": true, "ms": 973.032, "evidence": ["INF-3192", "INF-3192b"]}
+{"cycle": "warm", "case": 117, "status": "returned", "category": "multi", "complete": false, "ms": 911.044, "evidence": ["INF-5053b"]}
+{"cycle": "warm", "case": 118, "status": "empty", "category": "direct", "complete": false, "ms": 1026.084, "evidence": []}
+{"cycle": "warm", "case": 119, "status": "empty", "category": "absent", "complete": true, "ms": 1460.026, "evidence": []}
+{"cycle": "warm", "case": 120, "status": "returned", "category": "multi", "complete": false, "ms": 1105.648, "evidence": ["INF-5440b"]}
+{"cycle": "warm", "case": 121, "status": "empty", "category": "absent", "complete": true, "ms": 872.012, "evidence": []}
+{"cycle": "warm", "case": 122, "status": "returned", "category": "expired", "complete": false, "ms": 887.392, "evidence": ["INF-3558b"]}
+{"cycle": "warm", "case": 123, "status": "empty", "category": "expired", "complete": true, "ms": 980.216, "evidence": []}
+{"cycle": "warm", "case": 124, "status": "returned", "category": "direct", "complete": true, "ms": 930.247, "evidence": ["INF-7321"]}
+{"cycle": "warm", "case": 125, "status": "empty", "category": "expired", "complete": true, "ms": 928.676, "evidence": []}
+{"cycle": "warm", "case": 126, "status": "returned", "category": "current", "complete": false, "ms": 899.935, "evidence": ["log-6566"]}
+{"cycle": "warm", "case": 127, "status": "empty", "category": "absent", "complete": true, "ms": 958.978, "evidence": []}
+{"cycle": "warm", "case": 128, "status": "returned", "category": "code", "complete": true, "ms": 955.195, "evidence": ["INF-9906"]}
+{"cycle": "warm", "case": 129, "status": "returned", "category": "multi", "complete": false, "ms": 993.07, "evidence": ["INF-9923"]}
+{"cycle": "warm", "case": 130, "status": "returned", "category": "direct", "complete": true, "ms": 910.22, "evidence": ["INF-4299"]}
+{"cycle": "warm", "case": 131, "status": "returned", "category": "code", "complete": true, "ms": 899.939, "evidence": ["INF-8137"]}
+{"cycle": "warm", "case": 132, "status": "empty", "category": "private", "complete": true, "ms": 891.974, "evidence": []}
+{"cycle": "warm", "case": 133, "status": "returned", "category": "absent", "complete": false, "ms": 893.777, "evidence": ["log-6016"]}
+{"cycle": "warm", "case": 134, "status": "returned", "category": "multi", "complete": true, "ms": 953.769, "evidence": ["INF-4056", "INF-4056b"]}
+{"cycle": "warm", "case": 135, "status": "empty", "category": "absent", "complete": true, "ms": 869.252, "evidence": []}
+{"cycle": "warm", "case": 136, "status": "empty", "category": "expired", "complete": true, "ms": 890.745, "evidence": []}
+{"cycle": "warm", "case": 137, "status": "returned", "category": "multi", "complete": true, "ms": 1007.418, "evidence": ["INF-6503", "INF-6503b"]}
+{"cycle": "warm", "case": 138, "status": "returned", "category": "indirect", "complete": true, "ms": 895.392, "evidence": ["INF-4101"]}
+{"cycle": "warm", "case": 139, "status": "returned", "category": "absent", "complete": false, "ms": 1031.047, "evidence": ["log-6523"]}
+{"cycle": "warm", "case": 140, "status": "returned", "category": "current", "complete": true, "ms": 963.032, "evidence": ["INF-4880"]}
+{"cycle": "warm", "case": 141, "status": "returned", "category": "direct", "complete": true, "ms": 884.38, "evidence": ["INF-2976"]}
+{"cycle": "warm", "case": 142, "status": "returned", "category": "indirect", "complete": true, "ms": 904.224, "evidence": ["INF-1112"]}
+{"cycle": "warm", "case": 143, "status": "returned", "category": "current", "complete": true, "ms": 889.585, "evidence": ["INF-9647"]}
+{"cycle": "warm", "case": 144, "status": "empty", "category": "absent", "complete": true, "ms": 883.613, "evidence": []}
+{"cycle": "warm", "case": 145, "status": "returned", "category": "indirect", "complete": true, "ms": 886.069, "evidence": ["INF-5319"]}
+{"cycle": "warm", "case": 146, "status": "empty", "category": "absent", "complete": true, "ms": 895.764, "evidence": []}
+{"cycle": "warm", "case": 147, "status": "empty", "category": "absent", "complete": true, "ms": 946.329, "evidence": []}
+{"cycle": "warm", "case": 148, "status": "returned", "category": "multi", "complete": false, "ms": 960.453, "evidence": ["log-6311", "INF-4577b"]}
+{"cycle": "warm", "case": 149, "status": "empty", "category": "private", "complete": true, "ms": 943.513, "evidence": []}
+{"cycle": "warm", "case": 150, "status": "empty", "category": "absent", "complete": true, "ms": 909.937, "evidence": []}
+{"cycle": "warm", "case": 151, "status": "returned", "category": "direct", "complete": true, "ms": 913.467, "evidence": ["INF-6982"]}
+{"cycle": "warm", "case": 152, "status": "returned", "category": "indirect", "complete": true, "ms": 909.757, "evidence": ["INF-5414"]}
+{"cycle": "warm", "case": 153, "status": "empty", "category": "private", "complete": true, "ms": 893.85, "evidence": []}
+{"cycle": "warm", "case": 154, "status": "returned", "category": "code", "complete": true, "ms": 874.982, "evidence": ["INF-1739"]}
+{"cycle": "warm", "case": 155, "status": "empty", "category": "private", "complete": true, "ms": 900.504, "evidence": []}
+{"cycle": "warm", "case": 156, "status": "returned", "category": "direct", "complete": true, "ms": 918.389, "evidence": ["INF-2807"]}
+{"cycle": "warm", "case": 157, "status": "empty", "category": "indirect", "complete": false, "ms": 945.535, "evidence": []}
+{"cycle": "warm", "case": 158, "status": "empty", "category": "private", "complete": true, "ms": 906.48, "evidence": []}
+{"cycle": "warm", "case": 159, "status": "empty", "category": "absent", "complete": true, "ms": 911.593, "evidence": []}
+{"cycle": "warm", "case": 160, "status": "returned", "category": "code", "complete": true, "ms": 932.779, "evidence": ["INF-8479"]}
+{"cycle": "warm", "case": 161, "status": "empty", "category": "expired", "complete": true, "ms": 917.44, "evidence": []}
+{"cycle": "warm", "case": 162, "status": "returned", "category": "indirect", "complete": true, "ms": 885.574, "evidence": ["INF-8156"]}
+{"cycle": "warm", "case": 163, "status": "returned", "category": "multi", "complete": true, "ms": 983.261, "evidence": ["INF-9854", "INF-9854b"]}
+{"cycle": "warm", "case": 164, "status": "returned", "category": "code", "complete": true, "ms": 902.264, "evidence": ["INF-6297"]}
+{"cycle": "warm", "case": 165, "status": "returned", "category": "indirect", "complete": true, "ms": 957.711, "evidence": ["INF-3930"]}
+{"cycle": "warm", "case": 166, "status": "returned", "category": "current", "complete": true, "ms": 957.747, "evidence": ["INF-4669"]}
+{"cycle": "warm", "case": 167, "status": "returned", "category": "indirect", "complete": true, "ms": 928.411, "evidence": ["INF-7015"]}
+{"cycle": "warm", "case": 168, "status": "returned", "category": "multi", "complete": true, "ms": 965.876, "evidence": ["INF-1048", "INF-1048b"]}
+{"cycle": "warm", "case": 169, "status": "empty", "category": "private", "complete": true, "ms": 937.125, "evidence": []}
+{"cycle": "warm", "case": 170, "status": "returned", "category": "code", "complete": true, "ms": 904.255, "evidence": ["INF-6397"]}
+{"cycle": "warm", "case": 171, "status": "returned", "category": "current", "complete": true, "ms": 919.142, "evidence": ["INF-9009"]}
+{"cycle": "warm", "case": 172, "status": "empty", "category": "private", "complete": true, "ms": 1010.383, "evidence": []}
+{"cycle": "warm", "case": 173, "status": "empty", "category": "private", "complete": true, "ms": 871.128, "evidence": []}
+{"cycle": "warm", "case": 174, "status": "returned", "category": "current", "complete": true, "ms": 933.125, "evidence": ["INF-4811"]}
+{"cycle": "warm", "case": 175, "status": "empty", "category": "absent", "complete": true, "ms": 943.854, "evidence": []}
+{"cycle": "warm", "case": 176, "status": "returned", "category": "multi", "complete": true, "ms": 948.986, "evidence": ["INF-1273", "INF-1273b"]}
+{"cycle": "warm", "case": 177, "status": "empty", "category": "indirect", "complete": false, "ms": 887.923, "evidence": []}
+{"cycle": "warm", "case": 178, "status": "empty", "category": "absent", "complete": true, "ms": 922.696, "evidence": []}
+{"cycle": "warm", "case": 179, "status": "returned", "category": "current", "complete": false, "ms": 900.021, "evidence": ["log-2230"]}
+{"cycle": "warm", "case": 180, "status": "empty", "category": "private", "complete": true, "ms": 919.075, "evidence": []}
+{"cycle": "warm", "case": 181, "status": "empty", "category": "absent", "complete": true, "ms": 885.635, "evidence": []}
+{"cycle": "warm", "case": 182, "status": "returned", "category": "direct", "complete": true, "ms": 899.67, "evidence": ["INF-7344"]}
+{"cycle": "warm", "case": 183, "status": "empty", "category": "absent", "complete": true, "ms": 870.85, "evidence": []}
+{"cycle": "warm", "case": 184, "status": "returned", "category": "multi", "complete": true, "ms": 988.915, "evidence": ["INF-5537", "INF-5537b"]}
+{"cycle": "warm", "case": 185, "status": "returned", "category": "direct", "complete": true, "ms": 947.743, "evidence": ["INF-1057"]}
+{"cycle": "warm", "case": 186, "status": "returned", "category": "multi", "complete": true, "ms": 1058.228, "evidence": ["INF-3416", "INF-3416b"]}
+{"cycle": "warm", "case": 187, "status": "returned", "category": "absent", "complete": false, "ms": 972.718, "evidence": ["log-5757"]}
+{"cycle": "warm", "case": 188, "status": "returned", "category": "current", "complete": true, "ms": 947.882, "evidence": ["INF-2791"]}
+{"cycle": "warm", "case": 189, "status": "empty", "category": "absent", "complete": true, "ms": 930.611, "evidence": []}
+{"cycle": "warm", "case": 190, "status": "empty", "category": "private", "complete": true, "ms": 923.507, "evidence": []}
+{"cycle": "warm", "case": 191, "status": "returned", "category": "current", "complete": true, "ms": 873.067, "evidence": ["INF-7951"]}
+{"cycle": "warm", "case": 192, "status": "returned", "category": "indirect", "complete": true, "ms": 896.504, "evidence": ["INF-7505"]}
+{"cycle": "warm", "case": 193, "status": "returned", "category": "direct", "complete": true, "ms": 882.855, "evidence": ["INF-3418"]}
+{"cycle": "warm", "case": 194, "status": "returned", "category": "current", "complete": true, "ms": 883.353, "evidence": ["INF-2456"]}
+{"cycle": "warm", "case": 195, "status": "returned", "category": "current", "complete": true, "ms": 865.828, "evidence": ["INF-1945"]}
+{"cycle": "warm", "case": 196, "status": "empty", "category": "expired", "complete": true, "ms": 929.872, "evidence": []}
+{"cycle": "warm", "case": 197, "status": "returned", "category": "indirect", "complete": true, "ms": 877.084, "evidence": ["INF-3105"]}
+{"cycle": "warm", "case": 198, "status": "returned", "category": "multi", "complete": true, "ms": 962.561, "evidence": ["INF-5737", "INF-5737b"]}
+{"cycle": "warm", "case": 199, "status": "empty", "category": "absent", "complete": true, "ms": 879.364, "evidence": []}
+{"cycle": "warm", "case": 200, "status": "returned", "category": "code", "complete": true, "ms": 884.328, "evidence": ["INF-5296"]}
+{"cycle": "warm", "case": 201, "status": "empty", "category": "expired", "complete": true, "ms": 1037.262, "evidence": []}
+{"cycle": "warm", "case": 202, "status": "empty", "category": "expired", "complete": true, "ms": 891.202, "evidence": []}
+{"cycle": "warm", "case": 203, "status": "returned", "category": "absent", "complete": false, "ms": 986.392, "evidence": ["log-1119"]}
+{"cycle": "warm", "case": 204, "status": "returned", "category": "direct", "complete": true, "ms": 882.67, "evidence": ["INF-3650"]}
+{"cycle": "warm", "case": 205, "status": "returned", "category": "multi", "complete": true, "ms": 1062.334, "evidence": ["INF-7182", "INF-7182b"]}
+{"cycle": "warm", "case": 206, "status": "returned", "category": "absent", "complete": false, "ms": 878.472, "evidence": ["log-6376"]}
+{"cycle": "warm", "case": 207, "status": "empty", "category": "indirect", "complete": false, "ms": 884.871, "evidence": []}
+{"cycle": "warm", "case": 208, "status": "empty", "category": "indirect", "complete": false, "ms": 880.826, "evidence": []}
+{"cycle": "warm", "case": 209, "status": "returned", "category": "indirect", "complete": true, "ms": 894.512, "evidence": ["INF-2690"]}
+{"cycle": "warm", "case": 210, "status": "empty", "category": "code", "complete": false, "ms": 888.891, "evidence": []}
+{"cycle": "warm", "case": 211, "status": "returned", "category": "indirect", "complete": true, "ms": 916.268, "evidence": ["INF-9512"]}
+{"cycle": "warm", "case": 212, "status": "returned", "category": "current", "complete": true, "ms": 885.088, "evidence": ["INF-1405"]}
+{"cycle": "warm", "case": 213, "status": "returned", "category": "code", "complete": true, "ms": 923.617, "evidence": ["INF-3134"]}
+{"cycle": "warm", "case": 214, "status": "returned", "category": "code", "complete": true, "ms": 878.936, "evidence": ["INF-1256"]}
+{"cycle": "warm", "case": 215, "status": "returned", "category": "current", "complete": true, "ms": 894.5, "evidence": ["INF-6678"]}
+{"cycle": "warm", "case": 216, "status": "empty", "category": "expired", "complete": true, "ms": 1008.115, "evidence": []}
+{"cycle": "warm", "case": 217, "status": "returned", "category": "private", "complete": false, "ms": 927.62, "evidence": ["log-782"]}
+{"cycle": "warm", "case": 218, "status": "returned", "category": "current", "complete": true, "ms": 875.032, "evidence": ["INF-4956"]}
+{"cycle": "warm", "case": 219, "status": "returned", "category": "multi", "complete": true, "ms": 987.486, "evidence": ["INF-8269", "INF-8269b"]}
+{"cycle": "warm", "case": 220, "status": "returned", "category": "indirect", "complete": true, "ms": 917.777, "evidence": ["INF-5856"]}
+{"cycle": "warm", "case": 221, "status": "empty", "category": "code", "complete": false, "ms": 893.412, "evidence": []}
+{"cycle": "warm", "case": 222, "status": "returned", "category": "direct", "complete": true, "ms": 1030.617, "evidence": ["INF-4092"]}
+{"cycle": "warm", "case": 223, "status": "returned", "category": "multi", "complete": false, "ms": 980.614, "evidence": ["log-2730", "INF-4952b"]}
+{"cycle": "warm", "case": 224, "status": "empty", "category": "private", "complete": true, "ms": 880.412, "evidence": []}
+{"cycle": "warm", "case": 225, "status": "empty", "category": "absent", "complete": true, "ms": 928.98, "evidence": []}
+{"cycle": "warm", "case": 226, "status": "returned", "category": "expired", "complete": false, "ms": 901.851, "evidence": ["log-7957"]}
+{"cycle": "warm", "case": 227, "status": "empty", "category": "absent", "complete": true, "ms": 894.639, "evidence": []}
+{"cycle": "warm", "case": 228, "status": "empty", "category": "private", "complete": true, "ms": 890.123, "evidence": []}
+{"cycle": "warm", "case": 229, "status": "returned", "category": "code", "complete": true, "ms": 885.671, "evidence": ["INF-2329"]}
+{"cycle": "warm", "case": 230, "status": "empty", "category": "expired", "complete": true, "ms": 950.977, "evidence": []}
+{"cycle": "warm", "case": 231, "status": "empty", "category": "private", "complete": true, "ms": 947.605, "evidence": []}
+{"cycle": "warm", "case": 232, "status": "returned", "category": "direct", "complete": false, "ms": 1218.299, "evidence": ["log-8378"]}
+{"cycle": "warm", "case": 233, "status": "returned", "category": "direct", "complete": true, "ms": 973.135, "evidence": ["INF-3514"]}
+{"cycle": "warm", "case": 234, "status": "returned", "category": "code", "complete": true, "ms": 880.566, "evidence": ["INF-5717"]}
+{"cycle": "warm", "case": 235, "status": "empty", "category": "code", "complete": false, "ms": 902.421, "evidence": []}
+{"cycle": "warm", "case": 236, "status": "empty", "category": "absent", "complete": true, "ms": 884.101, "evidence": []}
+{"cycle": "warm", "case": 237, "status": "returned", "category": "code", "complete": true, "ms": 993.714, "evidence": ["INF-8159"]}
+{"cycle": "warm", "case": 238, "status": "returned", "category": "multi", "complete": true, "ms": 969.734, "evidence": ["INF-2935", "INF-2935b"]}
+{"cycle": "warm", "case": 239, "status": "returned", "category": "code", "complete": true, "ms": 902.058, "evidence": ["INF-6379"]}
+{"cycle": "warm", "case": 240, "status": "returned", "category": "absent", "complete": false, "ms": 899.884, "evidence": ["log-9344"]}
+{"cycle": "warm", "case": 241, "status": "returned", "category": "direct", "complete": true, "ms": 895.608, "evidence": ["INF-9452"]}
+{"cycle": "warm", "case": 242, "status": "returned", "category": "multi", "complete": true, "ms": 955.072, "evidence": ["INF-1618", "INF-1618b"]}
+{"cycle": "warm", "case": 243, "status": "returned", "category": "indirect", "complete": true, "ms": 877.863, "evidence": ["INF-9022"]}
+{"cycle": "warm", "case": 244, "status": "returned", "category": "code", "complete": true, "ms": 899.241, "evidence": ["INF-7168"]}
+{"cycle": "warm", "case": 245, "status": "empty", "category": "absent", "complete": true, "ms": 877.622, "evidence": []}
+{"cycle": "warm", "case": 246, "status": "empty", "category": "current", "complete": false, "ms": 911.551, "evidence": []}
+{"cycle": "warm", "case": 247, "status": "returned", "category": "direct", "complete": true, "ms": 913.18, "evidence": ["INF-4542"]}
+{"cycle": "warm", "case": 248, "status": "returned", "category": "direct", "complete": true, "ms": 946.106, "evidence": ["INF-4601"]}
+{"cycle": "warm", "case": 249, "status": "returned", "category": "current", "complete": true, "ms": 900.119, "evidence": ["INF-4862"]}
+{"cycle": "warm", "case": 250, "status": "empty", "category": "indirect", "complete": false, "ms": 922.914, "evidence": []}
+{"cycle": "warm", "case": 251, "status": "returned", "category": "code", "complete": true, "ms": 930.153, "evidence": ["INF-6668"]}
+{"cycle": "warm", "case": 252, "status": "returned", "category": "indirect", "complete": true, "ms": 949.817, "evidence": ["INF-3460"]}
+{"cycle": "warm", "case": 253, "status": "returned", "category": "code", "complete": true, "ms": 951.863, "evidence": ["INF-7764"]}
+{"cycle": "warm", "case": 254, "status": "returned", "category": "indirect", "complete": true, "ms": 899.027, "evidence": ["INF-3119"]}
+{"cycle": "warm", "case": 255, "status": "empty", "category": "expired", "complete": true, "ms": 990.401, "evidence": []}
+{"cycle": "warm", "case": 256, "status": "empty", "category": "private", "complete": true, "ms": 860.187, "evidence": []}
+{"cycle": "warm", "case": 257, "status": "returned", "category": "code", "complete": true, "ms": 922.124, "evidence": ["INF-1076"]}
+{"cycle": "warm", "case": 258, "status": "empty", "category": "absent", "complete": true, "ms": 890.099, "evidence": []}
+{"cycle": "warm", "case": 259, "status": "empty", "category": "absent", "complete": true, "ms": 903.633, "evidence": []}
+{"cycle": "warm", "case": 260, "status": "empty", "category": "absent", "complete": true, "ms": 915.061, "evidence": []}
+{"cycle": "warm", "case": 261, "status": "empty", "category": "direct", "complete": false, "ms": 906.534, "evidence": []}
+{"cycle": "warm", "case": 262, "status": "returned", "category": "absent", "complete": false, "ms": 1006.46, "evidence": ["log-8053"]}
+{"cycle": "warm", "case": 263, "status": "returned", "category": "direct", "complete": true, "ms": 897.433, "evidence": ["INF-7437"]}
+{"cycle": "warm", "case": 264, "status": "empty", "category": "absent", "complete": true, "ms": 866.776, "evidence": []}
+{"cycle": "warm", "case": 265, "status": "empty", "category": "expired", "complete": true, "ms": 912.929, "evidence": []}
+{"cycle": "warm", "case": 266, "status": "returned", "category": "current", "complete": true, "ms": 889.879, "evidence": ["INF-9579"]}
+{"cycle": "warm", "case": 267, "status": "returned", "category": "code", "complete": true, "ms": 875.989, "evidence": ["INF-1513"]}
+{"cycle": "warm", "case": 268, "status": "empty", "category": "code", "complete": false, "ms": 884.29, "evidence": []}
+{"cycle": "warm", "case": 269, "status": "returned", "category": "multi", "complete": true, "ms": 993.315, "evidence": ["INF-4823", "INF-4823b"]}
+{"cycle": "warm", "case": 270, "status": "returned", "category": "indirect", "complete": true, "ms": 895.698, "evidence": ["INF-8358"]}
+{"cycle": "warm", "case": 271, "status": "returned", "category": "expired", "complete": false, "ms": 891.315, "evidence": ["log-7064"]}
+{"cycle": "warm", "case": 272, "status": "returned", "category": "direct", "complete": true, "ms": 971.684, "evidence": ["INF-1059"]}
+{"cycle": "warm", "case": 273, "status": "returned", "category": "current", "complete": true, "ms": 900.312, "evidence": ["INF-2785"]}
+{"cycle": "warm", "case": 274, "status": "returned", "category": "current", "complete": true, "ms": 880.229, "evidence": ["INF-6632"]}
+{"cycle": "warm", "case": 275, "status": "returned", "category": "code", "complete": true, "ms": 873.12, "evidence": ["INF-2587"]}
+{"cycle": "warm", "case": 276, "status": "returned", "category": "direct", "complete": true, "ms": 908.975, "evidence": ["INF-4654"]}
+{"cycle": "warm", "case": 277, "status": "returned", "category": "indirect", "complete": true, "ms": 975.152, "evidence": ["INF-3653"]}
+{"cycle": "warm", "case": 278, "status": "empty", "category": "absent", "complete": true, "ms": 973.809, "evidence": []}
+{"cycle": "warm", "case": 279, "status": "returned", "category": "multi", "complete": false, "ms": 1019.662, "evidence": ["INF-5142"]}
+{"cycle": "warm", "case": 280, "status": "returned", "category": "current", "complete": true, "ms": 916.718, "evidence": ["INF-6385"]}
+{"cycle": "warm", "case": 281, "status": "returned", "category": "indirect", "complete": false, "ms": 916.466, "evidence": ["log-4863"]}
+{"cycle": "warm", "case": 282, "status": "returned", "category": "direct", "complete": true, "ms": 918.652, "evidence": ["INF-4397"]}
+{"cycle": "warm", "case": 283, "status": "returned", "category": "expired", "complete": false, "ms": 991.423, "evidence": ["log-6359", "log-7561"]}
+{"cycle": "warm", "case": 284, "status": "returned", "category": "current", "complete": true, "ms": 887.666, "evidence": ["INF-6429"]}
+{"cycle": "warm", "case": 285, "status": "returned", "category": "multi", "complete": true, "ms": 962.634, "evidence": ["INF-5651", "INF-5651b"]}
+{"cycle": "warm", "case": 286, "status": "empty", "category": "expired", "complete": true, "ms": 982.466, "evidence": []}
+{"cycle": "warm", "case": 287, "status": "returned", "category": "indirect", "complete": true, "ms": 939.79, "evidence": ["INF-1505"]}
+{"cycle": "warm", "case": 288, "status": "returned", "category": "current", "complete": true, "ms": 892.656, "evidence": ["INF-4210"]}
+{"cycle": "warm", "case": 289, "status": "empty", "category": "private", "complete": true, "ms": 892.929, "evidence": []}
+{"cycle": "warm", "case": 290, "status": "returned", "category": "code", "complete": true, "ms": 899.433, "evidence": ["INF-2133"]}
+{"cycle": "warm", "case": 291, "status": "empty", "category": "absent", "complete": true, "ms": 891.711, "evidence": []}
+{"cycle": "warm", "case": 292, "status": "returned", "category": "current", "complete": true, "ms": 930.313, "evidence": ["INF-2894"]}
+{"cycle": "warm", "case": 293, "status": "returned", "category": "absent", "complete": false, "ms": 878.102, "evidence": ["log-3220"]}
+{"cycle": "warm", "case": 294, "status": "returned", "category": "code", "complete": true, "ms": 901.465, "evidence": ["INF-4821"]}
+{"cycle": "warm", "case": 295, "status": "returned", "category": "multi", "complete": false, "ms": 1009.506, "evidence": ["INF-1660b"]}
+{"cycle": "warm", "case": 296, "status": "empty", "category": "private", "complete": true, "ms": 913.586, "evidence": []}
+{"cycle": "warm", "case": 297, "status": "returned", "category": "multi", "complete": true, "ms": 969.691, "evidence": ["INF-6048", "INF-6048b"]}
+{"cycle": "warm", "case": 298, "status": "returned", "category": "current", "complete": true, "ms": 908.168, "evidence": ["INF-1023"]}
+{"cycle": "warm", "case": 299, "status": "empty", "category": "direct", "complete": false, "ms": 914.809, "evidence": []}

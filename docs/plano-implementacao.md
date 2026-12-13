@@ -4,7 +4,7 @@ Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositóri
 
 ## Acompanhamento
 
-**Next step** — [diagnose retrieval losses and target over 90% complete evidence](retrieval-90.md). The [v1 policy](../benchmarks/politica.md) remains frozen. Human review of [P03](checklist.md#p03) is pending before running the M03 holdout. See the [experimental release notes](notas-versao.md) for Codex support and the [checklist](checklist.md) for outstanding work. Claude remains deferred.
+**Next step** — [Independent confirmation](../benchmarks/confirmation.md) rejected the [phase 6 candidate](retrieval-90.md). Separate startup improvements from relevance filters and use fresh confirmation data for any future policy. The [v1 policy](../benchmarks/politica.md) remains frozen. Human review of [P03](checklist.md#p03) is pending before running the M03 holdout. See the [experimental release notes](notas-versao.md) for Codex support and the [checklist](checklist.md) for outstanding work. Claude remains deferred.
 
 ## O que vamos demonstrar
 

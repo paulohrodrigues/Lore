@@ -11,13 +11,13 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 3. No fim de cada sessão, atualizar a retomada abaixo. Em caso de bloqueio, registrar a causa e quais itens independentes podem avançar.
 4. Fechar o check-in da fase só após revisar os resultados. Registrar desvios, decisões e o próximo item. Os check-ins são revisões de progresso e não geram commits automáticos.
 
-## Retomada
+## Current status
 
-- **Estado** — piloto Linux com Codex. [Notas da versão experimental](notas-versao.md).
-- **Current item** — [R05](#phase-6). [S04](#s04) remains partial. Claude Code testing is deferred.
-- **Next step** — run independent confirmation without changing the frozen candidate. Confirm human label review before running the original M03 holdout.
-- **Última validação da ferramenta** — 151 testes, roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
-- **Limites conhecidos** — cobertura abaixo de 90% e p95 quente acima de 500 ms em dez mil notas.
+- **Release** — Experimental Linux pilot with Codex. [Operator guide](guide.md).
+- **Current item** — [R05](#phase-6) evaluation complete. Retain v1. Claude Code testing is deferred.
+- **Next step** — compare other retrieval engines on development data. Confirm human label review before running the original M03 holdout.
+- **Local validation** — 161 tests, isolated offline scenario, Ruff, Pyright and Linux installation checks.
+- **Known limits** — The structured candidate delivered 77% complete evidence in independent confirmation. Warm p95 exceeds 500 ms.
 
 ## Índice
 
@@ -389,7 +389,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] R02 / C7 — validate two projects with 10,000 distinct texts each and seal the new test.
 - [x] R03 / C8 — compare variants and measure complete coverage among 50 candidates.
 - [x] R04 / C9 — measure hook delivery, abstention and cost. Freeze the approved candidate.
-- [ ] R05 / C10 — compare against v1 on the new holdout, validate with Codex and decide whether to promote or retain v1.
+- [x] R05 / C10 — compare against v1 on the new holdout, validate with Codex and decide whether to promote or retain v1.
 
 ### Contribution language
 
@@ -414,3 +414,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### English operator guide
 
 [English instructions](guide.md) cover the supported Linux workflows. Independent review confirmed link targets, examples and the corrected Git subject precedence rule in both languages. Local checks passed with 160 tests, the isolated offline test, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/33/checks). R05 remains the active experiment.
+
+### C10 — Evaluation complete, candidate rejected
+
+[Independent confirmation](../benchmarks/confirmation.md) missed the positive coverage, false positive and abstention targets. Keep v1. Independent review verified 1,200 hook observations and 90 Codex sessions. The candidate's 94% development coverage did not transfer to infrastructure. Future policy confirmation requires new data. Local checks passed with 161 tests, the isolated offline test, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/34/checks).

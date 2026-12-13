@@ -1,0 +1,452 @@
+{
+  "0-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1855
+  },
+  "0-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1857
+  },
+  "1-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1863
+  },
+  "1-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1865
+  },
+  "10-with": {
+    "answer": "[{\"value\":20,\"source\":\"e9da8bc5-fb3f-5af2-89af-60b436a58f7e\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1933
+  },
+  "10-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1855
+  },
+  "11-with": {
+    "answer": "[{\"value\":50,\"source\":\"7d99b6a2-b882-575f-9e80-3fc87c447b91\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1937
+  },
+  "11-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1849
+  },
+  "12-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1858
+  },
+  "12-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1858
+  },
+  "13-with": {
+    "answer": "[{\"value\":55,\"source\":\"93150617-6940-568b-8b03-1ba632629622\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1923
+  },
+  "13-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1854
+  },
+  "14-with": {
+    "answer": "[{\"value\":19,\"source\":\"7e5714c0-685c-5779-840e-efb922900c84\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1930
+  },
+  "14-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1851
+  },
+  "15-with": {
+    "answer": "[{\"value\":81,\"source\":\"1342489a-97e4-5ef5-9d3e-dbf987bd7220\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1935
+  },
+  "15-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1857
+  },
+  "16-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1850
+  },
+  "16-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1852
+  },
+  "17-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1859
+  },
+  "17-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1859
+  },
+  "18-with": {
+    "answer": "[{\"value\":46,\"source\":\"8f63dfac-d903-578a-8602-71e448ecad54\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1933
+  },
+  "18-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1858
+  },
+  "19-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1890
+  },
+  "19-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1854
+  },
+  "2-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1854
+  },
+  "2-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1856
+  },
+  "20-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1917
+  },
+  "20-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1851
+  },
+  "21-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1850
+  },
+  "21-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1850
+  },
+  "22-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1852
+  },
+  "22-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1850
+  },
+  "23-with": {
+    "answer": "[{\"value\":27,\"source\":\"241d764b-79b1-59bc-b9c8-db0b7fc76bb7\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1940
+  },
+  "23-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1856
+  },
+  "24-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1847
+  },
+  "24-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1853
+  },
+  "25-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1848
+  },
+  "25-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1850
+  },
+  "26-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1891
+  },
+  "26-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1854
+  },
+  "27-with": {
+    "answer": "[{\"value\":32,\"source\":\"f8ab4114-f89d-58b4-a9ac-278a0ca74766\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1929
+  },
+  "27-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1853
+  },
+  "28-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1852
+  },
+  "28-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1850
+  },
+  "3-with": {
+    "answer": "[{\"value\":89,\"source\":\"53da81f6-5bf6-544e-aa65-94989634b9a9\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 9355
+  },
+  "3-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1849
+  },
+  "30-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1883
+  },
+  "30-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1849
+  },
+  "31-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1851
+  },
+  "31-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1851
+  },
+  "33-with": {
+    "answer": "[{\"value\":87,\"source\":\"81bbde04-5f08-5ed9-897f-b8aae4d31f61\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1938
+  },
+  "33-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1855
+  },
+  "35-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1859
+  },
+  "35-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1863
+  },
+  "36-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1858
+  },
+  "36-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1856
+  },
+  "39-with": {
+    "answer": "[{\"value\":31,\"source\":\"4763ce5b-0e1e-54ff-8a70-8a853f749c2e\"},{\"value\":69,\"source\":\"9b11e99c-fc30-54f9-918c-30ab71585276\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 2012
+  },
+  "39-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1855
+  },
+  "4-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1862
+  },
+  "4-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1860
+  },
+  "40-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1854
+  },
+  "40-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1854
+  },
+  "41-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1860
+  },
+  "41-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1858
+  },
+  "42-with": {
+    "answer": "[{\"value\":89,\"source\":\"0307ae8f-5848-55c3-8f76-3891e4168566\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1932
+  },
+  "42-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1852
+  },
+  "43-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1858
+  },
+  "43-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1860
+  },
+  "45-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1857
+  },
+  "45-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1855
+  },
+  "48-with": {
+    "answer": "[{\"value\":74,\"source\":\"739342bf-97f6-5226-96fa-9a506bb739b2\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1935
+  },
+  "48-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1857
+  },
+  "5-with": {
+    "answer": "[{\"value\":37,\"source\":\"dbf02a03-ceda-5bca-8139-b1a8df602f1c\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1940
+  },
+  "5-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1852
+  },
+  "51-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1947
+  },
+  "51-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1867
+  },
+  "6-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1855
+  },
+  "6-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1851
+  },
+  "66-with": {
+    "answer": "[{\"value\":49,\"source\":\"c72ae4dd-e648-5ace-9b47-91f0fe55fac1\"},{\"value\":28,\"source\":\"bc377ad8-1e6d-54ff-8dea-8a054f209a05\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 2023
+  },
+  "66-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1869
+  },
+  "7-with": {
+    "answer": "[{\"value\":58,\"source\":\"a385b66c-e193-57e7-a426-117876f9b5d9\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1936
+  },
+  "7-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1851
+  },
+  "73-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1939
+  },
+  "73-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1858
+  },
+  "75-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1904
+  },
+  "75-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1855
+  },
+  "8-with": {
+    "answer": "[{\"value\":43,\"source\":\"e0a291f8-3c14-5a6d-9e52-70e5bc1f5e54\"}]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1944
+  },
+  "8-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1854
+  },
+  "9-with": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1870
+  },
+  "9-without": {
+    "answer": "[]",
+    "model": "gpt-6.3-astra",
+    "tokens": 1870
+  }
+}
