@@ -1,0 +1,5 @@
+interface:
+  display_name: "Consolidar"
+  short_description: "Propor uma síntese de memórias do Lore"
+policy:
+  allow_implicit_invocation: false

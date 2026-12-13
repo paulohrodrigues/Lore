@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [E01](#e01) — seleção incremental.
-- **Próxima ação** — validar seleção por revisão, escopo e fonte. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 134 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [G01](#g01) — compartilhamento autorizado.
+- **Próxima ação** — validar a sincronização com dois clones sintéticos. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 141 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -241,7 +241,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Testar instalação limpa, provisionamento do modelo e recuperação offline por plataforma.
 - [x] Testar update com backup, falha de migração, restauração e uninstall preservando memórias.
 
-**Evidência** — [Instalador local Linux](instalacao.md) aprovado após corrigir reutilização de pacote desatualizado e remoção de skill usada por dois Pythons. Foram verificadas a atualização offline, a falha antes da publicação, a restauração da instalação anterior e a preservação do SHA-256 do Markdown após remoção. Esquema v1 mantido. A falha de migração foi simulada, sem mudança real de esquema. Localmente passaram 134 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro.
+**Evidência** — [Instalador local Linux](instalacao.md) aprovado após corrigir reutilização de pacote desatualizado e remoção de skill usada por dois Pythons. Foram verificadas a atualização offline, a falha antes da publicação, a restauração da instalação anterior e a preservação do SHA-256 do Markdown após remoção. Esquema v1 mantido. A falha de migração foi simulada, sem mudança real de esquema. Localmente passaram 134 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #22](https://github.com/paulohrodrigues/Lore/pull/22).
 
 ### Check-in C2
 
@@ -257,37 +257,37 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Seleção incremental**
 
-- [ ] Identificar revisões novas desde a última consolidação bem-sucedida.
-- [ ] Agrupar por projeto, escopo, tema e similaridade com limite de lote.
-- [ ] Testar que repetições da mesma fonte não contam como evidências independentes.
+- [x] Identificar revisões novas desde a última consolidação bem-sucedida.
+- [x] Agrupar por projeto, escopo, tema e similaridade com limite de lote.
+- [x] Testar que repetições da mesma fonte não contam como evidências independentes.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Seleção incremental](consolidacao.md) aprovada após corrigir proveniência histórica. Foram encontradas três fontes independentes após fusão e nova revisão.
 
 ### E02
 
 **Propostas**
 
-- [ ] Definir contratos de criação, fusão, substituição, disputa e nenhuma mudança.
-- [ ] Preparar /consolidar com autorização para uso do agente e minimização de dados.
-- [ ] Exibir diferenças e fontes em lore consolidate e testar aprovação e rejeição.
+- [x] Definir contratos de criação, fusão, substituição, disputa e nenhuma mudança.
+- [x] Preparar `$consolidar` no Codex com autorização para uso do agente e minimização de dados.
+- [x] Exibir diferenças e fontes em lore consolidate e testar aprovação e rejeição.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — Propostas locais aprovadas após verificação dos cinco contratos, prévia, aprovação vinculada ao conteúdo e rejeição. A pessoa escolhe o lote fornecido à skill.
 
 ### E03
 
 **Aplicação e histórico**
 
-- [ ] Recusar ciclos, fontes inexistentes, acesso indevido e revisão base desatualizada.
-- [ ] Persistir revisão, relações e auditoria com recuperação após interrupção.
-- [ ] Reindexar afetados e testar reaplicação idempotente por revisões e política.
+- [x] Recusar ciclos, fontes inexistentes, acesso indevido e revisão base desatualizada.
+- [x] Persistir revisão, relações e auditoria com recuperação após interrupção.
+- [x] Reindexar afetados e testar reaplicação idempotente por revisões e política.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — Revisão independente aprovada após corrigir a revalidação de evidências, a auditoria UTF-8 e a recuperação de links temporários. A retomada com fonte alterada exige restaurar a revisão aprovada.
 
 ### Check-in C3
 
-- [ ] Demonstrar migração planejada e depois comprovada de RabbitMQ para Kafka. Conferir busca vigente, histórico e isolamento do segundo projeto.
+- [x] Demonstrar migração planejada e depois comprovada de RabbitMQ para Kafka. Conferir busca vigente, histórico e isolamento do segundo projeto.
 
-**Resultado e próximo passo** — pendentes.
+**Resultado e próximo passo** — C3 aprovado em revisão independente com migração simulada, histórico e isolamento. Reaplicar não duplicou registros. Localmente passaram 141 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. Seguir com G01.
 
 ## Fase 4
 

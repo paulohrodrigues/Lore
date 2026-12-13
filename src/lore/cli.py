@@ -15,11 +15,11 @@ from uuid import UUID
 import typer
 from filelock import Timeout
 
-from lore import codex, daemon, diagnostics, index
+from lore import codex, daemon, diagnostics, evolution, index
 from lore.evaluation import benchmark
 from lore.memory import Memory
 from lore.recall import recall
-from lore.records import Records
+from lore.records import Records, read_bytes
 from lore.runtime import wait_seconds
 from lore.storage import Conflict, Storage, initialize
 from lore.vectors import Provider, local
@@ -454,3 +454,35 @@ def uninstall(
             home or Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")),
             remove=True,
         )
+
+
+@app.command()
+def consolidate(
+    proposal: Annotated[Path | None, typer.Option("--proposal")] = None,
+    approve: Annotated[str | None, typer.Option("--approve")] = None,
+    reject: Annotated[bool, typer.Option("--reject")] = False,
+    shared: Annotated[bool, typer.Option("--shared")] = False,
+    resume: Annotated[bool, typer.Option("--resume")] = False,
+    limit: Annotated[int, typer.Option("--limit", min=1, max=12)] = 12,
+) -> None:
+    """Lista lotes ou revisa uma proposta JSON antes de aplicá-la."""
+    with indexed_project(None) as records:
+        if proposal or resume:
+            plan = (
+                evolution.Proposal.model_validate_json(read_bytes(proposal))
+                if proposal
+                else None
+            )
+            result: object = evolution.consolidate(
+                records,
+                plan,
+                approve=approve,
+                reject=reject,
+                share=shared,
+                resume=resume,
+            )
+        else:
+            if approve or reject:
+                raise ValueError
+            result = evolution.groups(records, limit, shared=shared)
+        typer.echo(json.dumps(result, indent=2, ensure_ascii=False))

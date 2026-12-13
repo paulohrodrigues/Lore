@@ -91,31 +91,32 @@ def install(home: Path, *, remove: bool = False) -> None:
                 atomic(config, json.dumps(hooks, ensure_ascii=False, indent=2).encode())
                 if "lore.codex" in json.dumps(hooks):
                     return
-                target = home / "skills" / "historiador"
-                for name in ("SKILL.md", "agents/openai.yaml"):
-                    path = target / name
-                    if (
-                        path.exists()
-                        and read_bytes(path)
-                        == (Path(__file__).parent / "historiador" / name).read_bytes()
-                    ):
-                        path.unlink()
+                for skill in ("historiador", "consolidar"):
+                    target = home / "skills" / skill
+                    for name in ("SKILL.md", "agents/openai.yaml"):
+                        path = target / name
+                        if (
+                            path.exists()
+                            and read_bytes(path)
+                            == (Path(__file__).parent / skill / name).read_bytes()
+                        ):
+                            path.unlink()
             return
         if entry not in entries:
             cast(list[Any], entries).append(entry)
-        target = directory(directory(home / "skills") / "historiador")
-        directory(target / "agents")
-        for name in ("SKILL.md", "agents/openai.yaml"):
-            desired = (Path(__file__).parent / "historiador" / name).read_bytes()
-            path = target / name
-            if path.exists() and read_bytes(path) != desired:
-                raise Conflict("Skill historiador já existe com outro conteúdo.")
-        for name in ("agents/openai.yaml", "SKILL.md"):
-            path = target / name
+        planned: dict[Path, bytes] = {}
+        for skill in ("historiador", "consolidar"):
+            target = directory(directory(home / "skills") / skill)
+            directory(target / "agents")
+            for name in ("SKILL.md", "agents/openai.yaml"):
+                desired = (Path(__file__).parent / skill / name).read_bytes()
+                path = target / name
+                if path.exists() and read_bytes(path) != desired:
+                    raise Conflict(f"Skill {skill} já existe com outro conteúdo.")
+                planned[path] = desired
+        for path, desired in planned.items():
             if not path.exists():
-                atomic(
-                    path, (Path(__file__).parent / "historiador" / name).read_bytes()
-                )
+                atomic(path, desired)
         atomic(config, json.dumps(hooks, ensure_ascii=False, indent=2).encode())
 
 
