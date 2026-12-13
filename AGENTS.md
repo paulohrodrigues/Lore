@@ -1,14 +1,16 @@
-# Desenvolvimento do Lore
+# Developing Lore
 
-Trabalhe por partes seguindo docs/plano-implementacao.md e docs/checklist.md.
+Use English for code comments, documentation, commit messages, PR titles and descriptions, and review comments. Keep README.md in English and update README.pt-BR.md alongside it. Preserve multilingual fixtures, quotes, user content and benchmark evidence in their original languages.
 
-Para cada funcionalidade, inclusive correções, siga o fluxo solicitado pelo usuário.
+Work incrementally following docs/plano-implementacao.md and docs/checklist.md.
 
-1. Confira o escopo e os critérios de aceite. Implemente e teste os casos relevantes. Execute as verificações de .github/workflows/ci.yml.
-2. Encaminhe a entrega para outro agente independente especializado em revisão de IA e arquitetura avançada. Peça inspeção sem alterações, validação independente, evidências e veredito explícito. Inclua o escopo, os critérios, os arquivos e os limites dos testes. Quando aplicável, revisar qualidade da recuperação, privacidade, isolamento, proveniência e custo.
-3. Em caso de reprovação, corrija, repita os testes e reenvie para revisão até obter aprovação. Se a validação ou a revisão estiver indisponível, mantenha a entrega pendente e registre o impedimento.
-4. Só marque a funcionalidade como concluída após validação e aprovação da versão entregue. Registre no checklist o resultado, as limitações e o próximo passo. Diferencie execução local de CI remota.
+For every feature and fix, follow the user's review workflow.
 
-Nas decisões de IA e recuperação, consulte implementações de referência e estudos relevantes. Registre a hipótese, as fontes e os limites de aplicação ao Lore. Priorize a qualidade da evidência e a capacidade de reconhecer perguntas sem resposta. Compare também latência, memória e espaço em disco.
+1. Check scope and acceptance criteria. Implement and test relevant cases. Run the checks in .github/workflows/ci.yml.
+2. Request an independent review from another agent specializing in AI and advanced architecture. Require read-only inspection, independent validation, evidence and an explicit verdict. Include scope, criteria, files and test limitations. Where applicable review retrieval quality, privacy, isolation, provenance and cost.
+3. If rejected, fix the issues, rerun tests and request review again until approved. If validation or review is unavailable, keep the change pending and record the blocker.
+4. Mark work complete only after the delivered version passes validation and review. Record results, limitations and next steps in the checklist. Distinguish local checks from remote CI.
 
-Antes de criar uma técnica própria, avalie se uma solução existente ou uma combinação de métodos conhecidos resolve o problema. Quando houver uma lacuna concreta, proponha e teste hipóteses próprias contra uma referência reproduzível. Distinga a ideia exploratória dos resultados validados.
+For AI and retrieval decisions, consult reference implementations and relevant research. Record the hypothesis, sources and limitations for Lore. Prioritize evidence quality and recognizing unanswerable questions. Compare latency, memory and disk usage as well.
+
+Before inventing a technique, evaluate existing solutions and combinations of known methods. If a concrete gap remains, propose and test original hypotheses against a reproducible baseline. Distinguish exploratory ideas from validated results.

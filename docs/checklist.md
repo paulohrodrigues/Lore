@@ -172,7 +172,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Repetir após falha de escrita e descarte completo dos índices.
 - [x] Verificar isolamento entre projetos e registrar o resultado reproduzível.
 
-**Evidência** — [Teste F05](../tests/test_offline.py) aprovado em duas execuções Linux com sockets IP bloqueados e instalação não editável. A revisão independente em cópia limpa levou 12,66 s. [Comando de reprodução](../README.md#teste-de-ponta-a-ponta-sem-rede). A [CI 49047934669](https://github.com/paulohrodrigues/Lore/actions/runs/49047934669) confirmou o teste em namespace de rede isolado no Linux.
+**Evidência** — [Teste F05](../tests/test_offline.py) aprovado em duas execuções Linux com sockets IP bloqueados e instalação não editável. A revisão independente em cópia limpa levou 12,66 s. [Comando de reprodução](../README.md#offline-end-to-end-test). A [CI 49047934669](https://github.com/paulohrodrigues/Lore/actions/runs/49047934669) confirmou o teste em namespace de rede isolado no Linux.
 
 ### Check-in C1
 
@@ -390,3 +390,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [ ] R03 / C8 — compare variants and measure complete coverage among 50 candidates.
 - [ ] R04 / C9 — measure hook delivery, abstention and cost. Freeze the approved candidate.
 - [ ] R05 / C10 — compare against v1 on the new holdout, validate with Codex and decide whether to promote or retain v1.
+
+### Contribution language
+
+English is the default for new commits, PRs and reviews. Independent review verified both README workflows and local links. Local checks passed with 151 tests, the isolated offline scenario, Ruff, Pyright and installation checks. See the [remote CI checks](https://github.com/paulohrodrigues/Lore/pull/28/checks). Historical commits retain their IDs. Existing Portuguese CLI messages and earlier reports remain. Continue with R01.
