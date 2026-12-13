@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [M04](#m04) — daemon local.
-- **Próxima ação** — validar concorrência e indisponibilidade do daemon. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 126 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [M05](#m05) — integração Codex.
+- **Próxima ação** — validar a captura explícita e recuperação entre sessões. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 128 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -211,17 +211,17 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Calibrar top-k e resposta vazia no conjunto de ajuste e congelar parâmetros.
 - [ ] Executar lore benchmark no conjunto reservado e comparar com as metas do plano.
 
-**Evidência** — [Implementação e avaliação em desenvolvimento](../benchmarks/politica.md) aprovadas em revisão independente. A fusão encontrou 18/18 fontes. O contexto com limite conservador entregou 17/18 e houve 2/6 falsos positivos. O revisor confirmou a vigência e o filtro de compartilhamento diante de 59 registros privados mais bem pontuados. Localmente passaram 126 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. O teste reservado aguarda a revisão humana de P03. O daemon pode usar o contrato já validado.
+**Evidência** — [Implementação e avaliação em desenvolvimento](../benchmarks/politica.md) aprovadas em revisão independente. A fusão encontrou 18/18 fontes. O contexto com limite conservador entregou 17/18 e houve 2/6 falsos positivos. O revisor confirmou a vigência e o filtro de compartilhamento diante de 59 registros privados mais bem pontuados. Localmente passaram 126 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #19](https://github.com/paulohrodrigues/Lore/pull/19). O teste reservado aguarda a revisão humana de P03. O daemon pode usar o contrato já validado.
 
 ### M04
 
 **Daemon**
 
-- [ ] Implementar start, stop, status, inicialização sob demanda e encerramento por inatividade.
-- [ ] Validar identidade local, versão, tamanho das mensagens, fila e prazos.
-- [ ] Testar partida simultânea, leituras concorrentes, escrita serializada e reinício.
+- [x] Implementar start, stop, status, inicialização sob demanda e encerramento por inatividade.
+- [x] Validar identidade local, versão, tamanho das mensagens, fila e prazos.
+- [x] Testar partida simultânea, leituras concorrentes, escrita serializada e reinício.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — A revisão independente aprovou o daemon Linux após corrigir a versão booleana e fixar o caminho do modelo na partida. Duas consultas simultâneas com BGE offline produziram respostas idênticas no mesmo processo. A fila do socket é limitada e o atendimento é serial. O prazo limita a espera do cliente e uma inferência iniciada pode continuar. As mutações seguem pela CLI sob a trava de registros. Localmente passaram 128 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro.
 
 ### M05
 

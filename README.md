@@ -133,3 +133,9 @@ A avaliação padrão usa o ajuste sintético. Em um projeto inicializado com Lo
 ```
 
 A saída JSON identifica o projeto, os IDs entregues, o contexto e o indicador de truncamento. Cada trecho inclui revisão, seção e fontes. A opção `--shared-only` exclui memórias privadas do retorno. O limite padrão é conservador e conta até 2.000 bytes UTF-8, incluindo delimitadores, para respeitar o teto de 2.000 tokens em BPE por bytes. O contexto pode ficar vazio. Verifique nas fontes se o fato pedido está comprovado.
+
+## Daemon experimental em Linux
+
+Use `"$LORE" start --models "$MODELS" --idle 300` no projeto. A primeira consulta carrega o modelo. `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon` também inicia o serviço sob demanda. Consulte `"$LORE" status` e encerre com `"$LORE" stop`.
+
+Um processo por projeto atende pedidos em série por socket Unix abstrato com verificação do UID. Há até oito posições solicitadas na fila de escuta. A CLI aguarda até 30 segundos na consulta por padrão. Uma inferência já iniciada pode continuar após o prazo. A fila preserva consistência com a trava de registros usada pelas gravações locais. O daemon não aceita comandos de escrita de memórias. Encerre o processo antes de trocar o diretório de modelos.

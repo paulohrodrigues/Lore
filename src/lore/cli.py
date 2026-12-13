@@ -12,7 +12,7 @@ from uuid import UUID
 import typer
 from filelock import Timeout
 
-from lore import diagnostics, index
+from lore import daemon, diagnostics, index
 from lore.evaluation import benchmark
 from lore.memory import Memory
 from lore.recall import recall
@@ -269,6 +269,9 @@ def recall_command(
     models: Annotated[
         Path, typer.Option("--models", help="Diretório local com bge-full.")
     ],
+    service: Annotated[
+        bool, typer.Option("--daemon", help="Inicia ou reutiliza o daemon local.")
+    ] = False,
     project: Annotated[str | None, typer.Option()] = None,
     shared_only: Annotated[bool, typer.Option("--shared-only")] = False,
     budget: Annotated[int, typer.Option("--budget", min=1, max=2000)] = 2000,
@@ -276,29 +279,49 @@ def recall_command(
 ) -> None:
     """Recupera contexto local com FTS5 e vetores, sem chamar um agente."""
     with indexed_project(project) as records:
-        result = recall(
-            records,
-            load_provider(models),
-            query,
-            budget=budget,
-            shared_only=shared_only,
-        )
+        if service:
+            deadline = monotonic() + wait_seconds.get(30)
+            daemon.ensure(records, models, 300, deadline)
+            response = daemon.call(
+                records,
+                daemon.Request(
+                    action="recall",
+                    query=query,
+                    shared_only=shared_only,
+                    deadline=deadline,
+                    budget=budget,
+                ),
+            )
+            context = response["context"]
+            ids = response["ids"]
+            truncated = response["truncated"]
+        else:
+            result = recall(
+                records,
+                load_provider(models),
+                query,
+                budget=budget,
+                shared_only=shared_only,
+            )
+            context = result.context
+            ids = result.delivered
+            truncated = result.truncated
         if as_json:
             typer.echo(
                 json.dumps(
                     {
                         "schema_version": 1,
                         "project": records.project,
-                        "context": result.context,
-                        "ids": result.delivered,
-                        "truncated": result.truncated,
+                        "context": context,
+                        "ids": ids,
+                        "truncated": truncated,
                     },
                     ensure_ascii=False,
                 )
             )
         else:
-            typer.echo(result.context, nl=False)
-            if result.truncated:
+            typer.echo(context, nl=False)
+            if truncated:
                 typer.echo("Contexto limitado.", err=True)
 
 
@@ -321,3 +344,49 @@ def benchmark_command(
                 indent=2,
             )
         )
+
+
+@app.command()
+def start(
+    models: Annotated[Path, typer.Option("--models")],
+    idle: Annotated[int, typer.Option("--idle", min=1, max=86400)] = 300,
+) -> None:
+    """Inicia o daemon do projeto. O modelo carrega na primeira consulta."""
+    with indexed_project(None) as records:
+        typer.echo(
+            json.dumps(
+                daemon.ensure(records, models, idle, monotonic() + wait_seconds.get(5))
+            )
+        )
+
+
+@app.command()
+def status() -> None:
+    """Mostra o estado do daemon local."""
+    with indexed_project(None) as records:
+        try:
+            result = daemon.call(
+                records,
+                daemon.Request(
+                    action="status", deadline=monotonic() + wait_seconds.get(5)
+                ),
+            )
+        except ConnectionRefusedError:
+            result = {"running": False}
+        typer.echo(json.dumps(result))
+
+
+@app.command()
+def stop() -> None:
+    """Encerra o daemon do projeto."""
+    with indexed_project(None) as records:
+        try:
+            daemon.call(
+                records,
+                daemon.Request(
+                    action="stop", deadline=monotonic() + wait_seconds.get(5)
+                ),
+            )
+        except ConnectionRefusedError:
+            pass
+        typer.echo(json.dumps({"running": False}))
