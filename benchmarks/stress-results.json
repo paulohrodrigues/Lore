@@ -1,0 +1,320 @@
+{
+  "sqlite": "3.45.1",
+  "runs": {
+    "0-shared": {
+      "size": 2135,
+      "digest": "426682ecbfcf4292c393f8a54b206013d759b2f981cc132a2b8ef6f91c34dd31",
+      "metrics": {
+        "baseline": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "wide": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "mmr": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "topics": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "specific": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        }
+      },
+      "hits": [
+        {"baseline": ["fact-1-2", "fact-1-1", "a59", "a26", "a32", "noise-1684", "a65"], "wide": ["fact-1-2", "fact-1-1", "a59", "a26", "a32", "noise-1684", "a65"], "mmr": ["fact-1-2", "fact-1-1", "a26", "a65", "a59", "a32", "a46"], "topics": ["fact-1-1", "fact-1-2", "a59", "a26", "a32", "noise-1684", "a65"], "specific": ["fact-1-1", "fact-1-2", "a59", "a26", "a32", "noise-1684", "a65"]},
+        {"baseline": ["fact-2-1", "fact-2-2", "a39", "a24", "a40", "a14", "a11"], "wide": ["fact-2-1", "fact-2-2", "a39", "a24", "a40", "a14", "a11"], "mmr": ["fact-2-1", "fact-2-2", "a39", "a24", "a40", "a14", "a11"], "topics": ["fact-2-1", "fact-2-2", "a39", "a24", "a40", "a14", "a11"], "specific": ["fact-2-1", "fact-2-2", "a39", "a24", "a40", "a14", "a11"]},
+        {"baseline": ["fact-3-2", "fact-3-1", "a48", "noise-1684", "a61", "a26", "noise-1536"], "wide": ["fact-3-2", "fact-3-1", "a48", "noise-1684", "a61", "a26", "noise-1536"], "mmr": ["fact-3-2", "fact-3-1", "a26", "a15", "a48", "noise-1684", "a46"], "topics": ["fact-3-1", "fact-3-2", "a48", "noise-1684", "a61", "a26", "noise-1536"], "specific": ["fact-3-1", "fact-3-2", "a48", "noise-1684", "a61", "a26", "noise-1536"]},
+        {"baseline": ["fact-4-2", "fact-4-1", "a23", "a26", "noise-236", "a46", "noise-604"], "wide": ["fact-4-2", "fact-4-1", "a23", "a26", "noise-236", "a46", "noise-604"], "mmr": ["fact-4-2", "fact-4-1", "a23", "a26", "fact-1-2", "noise-236", "fact-5-2"], "topics": ["fact-4-1", "fact-4-2", "a23", "a26", "noise-236", "a46", "noise-604"], "specific": ["fact-4-1", "fact-4-2", "a23", "a26", "noise-236", "a46", "noise-604"]},
+        {"baseline": ["fact-5-1", "fact-5-2", "fact-4-2", "a44", "a24", "a11", "noise-1634"], "wide": ["fact-5-1", "fact-5-2", "fact-4-2", "a44", "a24", "a11", "noise-1634"], "mmr": ["fact-5-1", "fact-5-2", "fact-4-2", "a44", "noise-1634", "a11", "noise-122"], "topics": ["fact-5-1", "fact-5-2", "fact-4-2", "a44", "a24", "a11", "noise-1634"], "specific": ["fact-5-1", "fact-5-2", "fact-4-2", "a44", "a24", "a11", "noise-1634"]},
+        {"baseline": ["fact-6-2", "fact-6-1", "a28", "a42", "a27", "a41", "a15"], "wide": ["fact-6-2", "fact-6-1", "a28", "a42", "a27", "a41", "a15"], "mmr": ["fact-6-2", "fact-6-1", "a28", "a27", "a48", "a15", "a60"], "topics": ["fact-6-1", "fact-6-2", "a28", "a42", "a27", "a41", "a15"], "specific": ["fact-6-1", "fact-6-2", "a28", "a42", "a27", "a41", "a15"]},
+        {"baseline": ["fact-7-1", "fact-7-2", "fact-11-1", "noise-940", "fact-9-1", "noise-377", "noise-1383"], "wide": ["fact-7-1", "fact-7-2", "fact-11-1", "noise-940", "fact-9-1", "noise-377", "noise-1383"], "mmr": ["fact-7-1", "fact-7-2", "fact-9-1", "fact-11-1", "noise-940", "noise-44", "noise-557"], "topics": ["fact-7-1", "fact-7-2", "fact-11-1", "noise-940", "fact-9-1", "noise-377", "noise-1383"], "specific": ["fact-7-1", "fact-7-2", "fact-11-1", "noise-940", "fact-9-1", "noise-377", "noise-1383"]},
+        {"baseline": ["fact-8-1", "fact-8-2", "fact-7-2", "noise-894", "noise-72", "noise-1529", "noise-840"], "wide": ["fact-8-1", "fact-8-2", "fact-7-2", "noise-894", "noise-72", "noise-1529", "noise-840"], "mmr": ["fact-8-1", "fact-8-2", "fact-7-2", "noise-894", "noise-557", "noise-1732", "noise-260"], "topics": ["fact-8-1", "fact-8-2", "fact-7-2", "noise-894", "noise-72", "noise-1529", "noise-840"], "specific": ["fact-8-1", "fact-8-2", "fact-7-2", "noise-894", "noise-72", "noise-1529", "noise-840"]},
+        {"baseline": ["fact-9-1", "fact-9-2", "fact-7-2", "noise-1866", "fact-11-2", "noise-1955", "noise-1696"], "wide": ["fact-9-1", "fact-9-2", "fact-7-2", "noise-1866", "fact-11-2", "noise-1955", "noise-1696"], "mmr": ["fact-9-1", "fact-9-2", "noise-1866", "fact-7-2", "fact-11-2", "noise-1803", "noise-552"], "topics": ["fact-9-1", "fact-9-2", "fact-7-2", "noise-1866", "fact-11-2", "noise-1955", "noise-1696"], "specific": ["fact-9-1", "fact-9-2", "fact-7-2", "noise-1866", "fact-11-2", "noise-1955", "noise-1696"]},
+        {"baseline": ["fact-10-2", "fact-10-1", "fact-12-1", "noise-2022", "fact-7-2", "noise-687", "a37"], "wide": ["fact-10-2", "fact-10-1", "fact-12-1", "noise-2022", "fact-7-2", "noise-687", "a37"], "mmr": ["fact-10-2", "fact-10-1", "fact-7-2", "fact-12-1", "noise-2022", "noise-1804", "noise-381"], "topics": ["fact-10-1", "fact-10-2", "fact-12-1", "noise-2022", "fact-7-2", "noise-687", "a37"], "specific": ["fact-10-1", "fact-10-2", "fact-12-1", "noise-2022", "fact-7-2", "noise-687", "a37"]},
+        {"baseline": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "noise-2035"], "wide": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "noise-2035"], "mmr": ["fact-11-2", "fact-11-1", "noise-1800", "fact-7-2", "fact-10-1", "fact-7-1", "noise-1757"], "topics": ["fact-11-1", "fact-11-2", "noise-1800", "noise-747", "noise-751", "noise-1360", "noise-2035"], "specific": ["fact-11-1", "fact-11-2", "noise-1800", "noise-747", "noise-751", "noise-1360", "noise-2035"]},
+        {"baseline": ["fact-12-2", "fact-12-1", "fact-9-1", "fact-11-2", "fact-7-2", "noise-146", "noise-1070"], "wide": ["fact-12-2", "fact-12-1", "fact-9-1", "fact-11-2", "fact-7-2", "noise-146", "noise-1070"], "mmr": ["fact-12-2", "fact-12-1", "fact-7-2", "fact-11-2", "fact-9-1", "noise-1176", "noise-45"], "topics": ["fact-12-1", "fact-12-2", "fact-9-1", "fact-11-2", "fact-7-2", "noise-146", "noise-1070"], "specific": ["fact-12-1", "fact-12-2", "fact-9-1", "fact-11-2", "fact-7-2", "noise-146", "noise-1070"]}
+      ]
+    },
+    "2-shared": {
+      "size": 2183,
+      "digest": "f65290263c35000a4bb85aaeaec5d9288601b8ef94376b4e44e3434cb79ea121",
+      "metrics": {
+        "baseline": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "wide": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "mmr": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "topics": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "specific": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        }
+      },
+      "hits": [
+        {"baseline": ["fact-1-2", "extra-1-2-1", "extra-1-1-1", "extra-1-2-0", "extra-1-1-0", "fact-1-1", "a59"], "wide": ["fact-1-2", "extra-1-2-1", "extra-1-1-1", "extra-1-2-0", "extra-1-1-0", "fact-1-1", "a59"], "mmr": ["fact-1-2", "extra-1-1-1", "extra-1-2-0", "fact-1-1", "a26", "a65", "a59"], "topics": ["extra-1-1-1", "fact-1-2", "extra-1-2-1", "extra-1-1-0", "extra-1-2-0", "fact-1-1", "a59"], "specific": ["fact-1-1", "fact-1-2", "extra-1-2-1", "extra-1-1-0", "extra-1-1-1", "extra-1-2-0", "a59"]},
+        {"baseline": ["fact-2-1", "fact-2-2", "a39", "extra-2-2-1", "extra-2-1-1", "extra-2-2-0", "extra-2-1-0"], "wide": ["fact-2-1", "fact-2-2", "a39", "extra-2-2-1", "extra-2-1-1", "extra-2-2-0", "extra-2-1-0"], "mmr": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-1", "extra-2-2-0", "a40", "a24"], "topics": ["fact-2-1", "fact-2-2", "extra-2-1-1", "a39", "extra-2-2-1", "extra-2-1-0", "extra-2-2-0"], "specific": ["fact-2-1", "fact-2-2", "extra-2-1-0", "a39", "extra-2-2-0", "extra-2-2-1", "extra-2-1-1"]},
+        {"baseline": ["extra-3-2-1", "extra-3-2-0", "fact-3-2", "fact-3-1", "extra-3-1-1", "extra-3-1-0", "a48"], "wide": ["extra-3-2-1", "extra-3-2-0", "fact-3-2", "fact-3-1", "extra-3-1-1", "extra-3-1-0", "a48"], "mmr": ["extra-3-2-1", "fact-3-1", "fact-3-2", "extra-3-2-0", "a26", "a15", "a48"], "topics": ["fact-3-1", "extra-3-2-1", "extra-3-2-0", "extra-3-1-1", "fact-3-2", "extra-3-1-0", "a48"], "specific": ["fact-3-1", "extra-3-2-1", "fact-3-2", "extra-3-2-0", "extra-3-1-0", "extra-3-1-1", "a48"]},
+        {"baseline": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-1", "extra-4-1-0", "extra-4-2-1", "extra-4-2-0"], "wide": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-1", "extra-4-1-0", "extra-4-2-1", "extra-4-2-0"], "mmr": ["fact-4-2", "a23", "fact-4-1", "extra-4-1-1", "a26", "fact-1-2", "noise-236"], "topics": ["fact-4-1", "fact-4-2", "extra-4-1-1", "a23", "extra-4-2-1", "extra-4-1-0", "extra-4-2-0"], "specific": ["fact-4-1", "fact-4-2", "extra-4-1-0", "a23", "extra-4-2-0", "extra-4-1-1", "extra-4-2-1"]},
+        {"baseline": ["extra-5-1-1", "fact-5-2", "fact-5-1", "extra-5-1-0", "extra-5-2-1", "extra-5-2-0", "fact-4-2"], "wide": ["extra-5-1-1", "fact-5-2", "fact-5-1", "extra-5-1-0", "extra-5-2-1", "extra-5-2-0", "fact-4-2"], "mmr": ["extra-5-1-1", "fact-5-2", "fact-5-1", "extra-5-2-0", "fact-4-2", "a44", "noise-1634"], "topics": ["extra-5-1-1", "fact-5-2", "fact-5-1", "extra-5-2-1", "extra-5-1-0", "extra-5-2-0", "fact-4-2"], "specific": ["fact-5-1", "extra-5-1-1", "fact-5-2", "extra-5-1-0", "extra-5-2-0", "extra-5-2-1", "fact-4-2"]},
+        {"baseline": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-1", "extra-6-2-0", "extra-6-1-1"], "wide": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-1", "extra-6-2-0", "extra-6-1-1"], "mmr": ["fact-6-2", "fact-6-1", "a28", "extra-6-2-1", "extra-6-1-0", "a41", "a27"], "topics": ["fact-6-1", "fact-6-2", "extra-6-1-1", "a28", "extra-6-2-1", "a42", "extra-6-1-0"], "specific": ["fact-6-1", "fact-6-2", "extra-6-1-0", "a28", "extra-6-2-0", "a42", "extra-6-1-1"]},
+        {"baseline": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-1-0", "extra-7-2-1", "extra-7-2-0", "fact-11-1"], "wide": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-1-0", "extra-7-2-1", "extra-7-2-0", "fact-11-1"], "mmr": ["fact-7-1", "fact-7-2", "extra-7-1-1", "fact-9-1", "extra-7-1-0", "fact-11-1", "noise-940"], "topics": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-2-1", "extra-7-1-0", "extra-7-2-0", "fact-11-1"], "specific": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-2-1", "extra-7-1-0", "extra-7-2-0", "fact-11-1"]},
+        {"baseline": ["fact-8-1", "extra-8-2-1", "extra-8-1-1", "extra-8-2-0", "extra-8-1-0", "fact-8-2", "fact-7-2"], "wide": ["fact-8-1", "extra-8-2-1", "extra-8-1-1", "extra-8-2-0", "extra-8-1-0", "fact-8-2", "fact-7-2"], "mmr": ["fact-8-1", "extra-8-2-1", "fact-8-2", "extra-8-1-0", "fact-7-2", "noise-894", "noise-557"], "topics": ["fact-8-1", "extra-8-2-1", "extra-8-1-1", "extra-8-2-0", "extra-8-1-0", "fact-8-2", "fact-7-2"], "specific": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-1", "extra-8-2-0", "extra-8-1-0", "fact-7-2"]},
+        {"baseline": ["extra-9-1-1", "extra-9-2-1", "extra-9-1-0", "fact-9-1", "extra-9-2-0", "fact-9-2", "fact-7-2"], "wide": ["extra-9-1-1", "extra-9-2-1", "extra-9-1-0", "fact-9-1", "extra-9-2-0", "fact-9-2", "fact-7-2"], "mmr": ["extra-9-1-1", "fact-9-2", "fact-9-1", "extra-9-2-0", "noise-1866", "fact-7-2", "fact-11-2"], "topics": ["extra-9-1-1", "extra-9-2-1", "extra-9-1-0", "extra-9-2-0", "fact-9-1", "fact-9-2", "fact-7-2"], "specific": ["fact-9-1", "extra-9-1-1", "fact-9-2", "extra-9-2-1", "extra-9-1-0", "extra-9-2-0", "fact-7-2"]},
+        {"baseline": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-0", "extra-10-2-1", "extra-10-2-0", "fact-12-1"], "wide": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-0", "extra-10-2-1", "extra-10-2-0", "fact-12-1"], "mmr": ["fact-10-2", "fact-10-1", "extra-10-1-1", "fact-7-2", "fact-12-1", "extra-10-2-0", "noise-2022"], "topics": ["fact-10-1", "fact-10-2", "extra-10-1-1", "extra-10-2-1", "extra-10-1-0", "extra-10-2-0", "fact-12-1"], "specific": ["fact-10-1", "fact-10-2", "extra-10-1-1", "extra-10-2-1", "extra-10-1-0", "extra-10-2-0", "fact-12-1"]},
+        {"baseline": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "extra-11-1-1"], "wide": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "extra-11-1-1"], "mmr": ["fact-11-2", "fact-11-1", "extra-11-1-1", "noise-1800", "fact-7-2", "fact-10-1", "fact-7-1"], "topics": ["fact-11-1", "fact-11-2", "extra-11-1-1", "noise-1800", "extra-11-2-1", "noise-747", "extra-11-1-0"], "specific": ["fact-11-1", "fact-11-2", "extra-11-1-1", "noise-1800", "extra-11-2-1", "noise-747", "extra-11-1-0"]},
+        {"baseline": ["fact-12-2", "fact-12-1", "extra-12-1-1", "extra-12-2-1", "extra-12-1-0", "extra-12-2-0", "fact-9-1"], "wide": ["fact-12-2", "fact-12-1", "extra-12-1-1", "extra-12-2-1", "extra-12-1-0", "extra-12-2-0", "fact-9-1"], "mmr": ["fact-12-2", "fact-12-1", "extra-12-1-1", "extra-12-2-0", "fact-7-2", "fact-9-1", "fact-11-2"], "topics": ["fact-12-1", "fact-12-2", "extra-12-1-1", "extra-12-2-1", "extra-12-1-0", "extra-12-2-0", "fact-9-1"], "specific": ["fact-12-1", "fact-12-2", "extra-12-1-1", "extra-12-2-1", "extra-12-1-0", "extra-12-2-0", "fact-9-1"]}
+      ]
+    },
+    "2-unique": {
+      "size": 2183,
+      "digest": "b7860832f959c0bb07a92fe95fa10faa0fdc199dd9df48af1c47bda29c79f933",
+      "metrics": {
+        "baseline": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "wide": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "mmr": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "topics": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "specific": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        }
+      },
+      "hits": [
+        {"baseline": ["fact-1-2", "extra-1-2-1", "extra-1-1-1", "extra-1-2-0", "extra-1-1-0", "fact-1-1", "a59"], "wide": ["fact-1-2", "extra-1-2-1", "extra-1-1-1", "extra-1-2-0", "extra-1-1-0", "fact-1-1", "a59"], "mmr": ["fact-1-2", "extra-1-1-1", "extra-1-2-0", "fact-1-1", "a26", "a65", "a59"], "topics": ["extra-1-1-1", "fact-1-2", "extra-1-2-1", "extra-1-1-0", "extra-1-2-0", "fact-1-1", "a59"], "specific": ["fact-1-1", "fact-1-2", "extra-1-2-1", "extra-1-1-1", "extra-1-2-0", "extra-1-1-0", "a59"]},
+        {"baseline": ["fact-2-1", "fact-2-2", "a39", "extra-2-2-1", "extra-2-1-1", "extra-2-2-0", "extra-2-1-0"], "wide": ["fact-2-1", "fact-2-2", "a39", "extra-2-2-1", "extra-2-1-1", "extra-2-2-0", "extra-2-1-0"], "mmr": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-1", "extra-2-1-0", "extra-2-2-1", "a40"], "topics": ["fact-2-1", "fact-2-2", "extra-2-1-1", "a39", "extra-2-2-1", "extra-2-1-0", "extra-2-2-0"], "specific": ["fact-2-1", "fact-2-2", "extra-2-1-1", "a39", "extra-2-2-1", "extra-2-1-0", "extra-2-2-0"]},
+        {"baseline": ["extra-3-2-1", "extra-3-2-0", "fact-3-2", "fact-3-1", "extra-3-1-1", "extra-3-1-0", "a48"], "wide": ["extra-3-2-1", "extra-3-2-0", "fact-3-2", "fact-3-1", "extra-3-1-1", "extra-3-1-0", "a48"], "mmr": ["extra-3-2-1", "fact-3-1", "extra-3-2-0", "fact-3-2", "a26", "a15", "a48"], "topics": ["fact-3-1", "extra-3-2-1", "extra-3-2-0", "extra-3-1-1", "fact-3-2", "extra-3-1-0", "a48"], "specific": ["fact-3-1", "extra-3-2-1", "fact-3-2", "extra-3-2-0", "extra-3-1-0", "extra-3-1-1", "a48"]},
+        {"baseline": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-1", "extra-4-1-0", "extra-4-2-1", "extra-4-2-0"], "wide": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-1", "extra-4-1-0", "extra-4-2-1", "extra-4-2-0"], "mmr": ["fact-4-2", "a23", "fact-4-1", "extra-4-1-1", "extra-4-1-0", "a26", "fact-1-2"], "topics": ["fact-4-1", "fact-4-2", "extra-4-1-1", "a23", "extra-4-2-1", "extra-4-1-0", "extra-4-2-0"], "specific": ["fact-4-1", "fact-4-2", "extra-4-1-1", "a23", "extra-4-2-0", "extra-4-1-0", "extra-4-2-1"]},
+        {"baseline": ["extra-5-1-1", "fact-5-2", "fact-5-1", "extra-5-1-0", "extra-5-2-1", "extra-5-2-0", "fact-4-2"], "wide": ["extra-5-1-1", "fact-5-2", "fact-5-1", "extra-5-1-0", "extra-5-2-1", "extra-5-2-0", "fact-4-2"], "mmr": ["extra-5-1-1", "fact-5-2", "fact-5-1", "extra-5-1-0", "extra-5-2-1", "fact-4-2", "extra-5-2-0"], "topics": ["extra-5-1-1", "fact-5-2", "fact-5-1", "extra-5-2-1", "extra-5-1-0", "extra-5-2-0", "fact-4-2"], "specific": ["fact-5-1", "extra-5-1-1", "fact-5-2", "extra-5-2-0", "extra-5-1-0", "extra-5-2-1", "fact-4-2"]},
+        {"baseline": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-1", "extra-6-2-0", "extra-6-1-1"], "wide": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-1", "extra-6-2-0", "extra-6-1-1"], "mmr": ["fact-6-2", "fact-6-1", "a28", "extra-6-2-1", "extra-6-2-0", "a41", "a27"], "topics": ["fact-6-1", "fact-6-2", "extra-6-1-1", "a28", "extra-6-2-1", "a42", "extra-6-1-0"], "specific": ["fact-6-1", "fact-6-2", "extra-6-1-1", "a28", "extra-6-2-1", "a42", "extra-6-1-0"]},
+        {"baseline": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-1-0", "extra-7-2-1", "extra-7-2-0", "fact-11-1"], "wide": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-1-0", "extra-7-2-1", "extra-7-2-0", "fact-11-1"], "mmr": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-1-0", "fact-9-1", "fact-11-1", "extra-7-2-1"], "topics": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-2-1", "extra-7-1-0", "extra-7-2-0", "fact-11-1"], "specific": ["fact-7-1", "fact-7-2", "extra-7-1-1", "extra-7-2-1", "extra-7-1-0", "extra-7-2-0", "fact-11-1"]},
+        {"baseline": ["fact-8-1", "extra-8-2-1", "extra-8-1-1", "extra-8-2-0", "extra-8-1-0", "fact-8-2", "fact-7-2"], "wide": ["fact-8-1", "extra-8-2-1", "extra-8-1-1", "extra-8-2-0", "extra-8-1-0", "fact-8-2", "fact-7-2"], "mmr": ["fact-8-1", "extra-8-2-1", "extra-8-2-0", "fact-8-2", "fact-7-2", "noise-894", "extra-8-1-1"], "topics": ["fact-8-1", "extra-8-2-1", "extra-8-1-1", "extra-8-2-0", "extra-8-1-0", "fact-8-2", "fact-7-2"], "specific": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-1", "extra-8-2-0", "extra-8-1-0", "fact-7-2"]},
+        {"baseline": ["extra-9-1-1", "extra-9-2-1", "extra-9-1-0", "fact-9-1", "extra-9-2-0", "fact-9-2", "fact-7-2"], "wide": ["extra-9-1-1", "extra-9-2-1", "extra-9-1-0", "fact-9-1", "extra-9-2-0", "fact-9-2", "fact-7-2"], "mmr": ["extra-9-1-1", "extra-9-2-0", "fact-9-1", "fact-9-2", "extra-9-2-1", "extra-9-1-0", "noise-1866"], "topics": ["extra-9-1-1", "extra-9-2-1", "extra-9-1-0", "extra-9-2-0", "fact-9-1", "fact-9-2", "fact-7-2"], "specific": ["fact-9-1", "extra-9-1-1", "fact-9-2", "extra-9-2-1", "extra-9-1-0", "extra-9-2-0", "fact-7-2"]},
+        {"baseline": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-0", "extra-10-2-1", "extra-10-2-0", "fact-12-1"], "wide": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-0", "extra-10-2-1", "extra-10-2-0", "fact-12-1"], "mmr": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-0", "fact-7-2", "fact-12-1", "noise-2022"], "topics": ["fact-10-1", "fact-10-2", "extra-10-1-1", "extra-10-2-1", "extra-10-1-0", "extra-10-2-0", "fact-12-1"], "specific": ["fact-10-1", "fact-10-2", "extra-10-1-1", "extra-10-2-1", "extra-10-1-0", "extra-10-2-0", "fact-12-1"]},
+        {"baseline": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "extra-11-1-1"], "wide": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "extra-11-1-1"], "mmr": ["fact-11-2", "fact-11-1", "extra-11-1-1", "extra-11-1-0", "noise-1800", "fact-7-2", "fact-10-1"], "topics": ["fact-11-1", "fact-11-2", "extra-11-1-1", "noise-1800", "extra-11-2-1", "noise-747", "extra-11-1-0"], "specific": ["fact-11-1", "fact-11-2", "extra-11-1-1", "noise-1800", "extra-11-2-1", "noise-747", "extra-11-1-0"]},
+        {"baseline": ["fact-12-2", "fact-12-1", "extra-12-1-1", "extra-12-2-1", "extra-12-1-0", "extra-12-2-0", "fact-9-1"], "wide": ["fact-12-2", "fact-12-1", "extra-12-1-1", "extra-12-2-1", "extra-12-1-0", "extra-12-2-0", "fact-9-1"], "mmr": ["fact-12-2", "fact-12-1", "extra-12-1-1", "extra-12-1-0", "fact-7-2", "extra-12-2-1", "extra-12-2-0"], "topics": ["fact-12-1", "fact-12-2", "extra-12-1-1", "extra-12-2-1", "extra-12-1-0", "extra-12-2-0", "fact-9-1"], "specific": ["fact-12-1", "fact-12-2", "extra-12-1-1", "extra-12-2-1", "extra-12-1-0", "extra-12-2-0", "fact-9-1"]}
+      ]
+    },
+    "8-shared": {
+      "size": 2327,
+      "digest": "a918874f0eb1843c1e2c615be49f867d3bc8e68c6a2ce18e456a3b56fd6be3c2",
+      "metrics": {
+        "baseline": {
+          "complete": 8,
+          "found": 18,
+          "slots": 84
+        },
+        "wide": {
+          "complete": 8,
+          "found": 18,
+          "slots": 84
+        },
+        "mmr": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "topics": {
+          "complete": 7,
+          "found": 18,
+          "slots": 84
+        },
+        "specific": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        }
+      },
+      "hits": [
+        {"baseline": ["fact-1-2", "extra-1-2-3", "extra-1-2-6", "extra-1-2-5", "extra-1-2-7", "extra-1-1-7", "extra-1-1-6"], "wide": ["fact-1-2", "extra-1-2-3", "extra-1-2-6", "extra-1-2-5", "extra-1-2-7", "extra-1-1-7", "extra-1-1-6"], "mmr": ["fact-1-2", "extra-1-1-7", "extra-1-2-6", "a26", "a65", "fact-1-1", "a59"], "topics": ["extra-1-1-7", "fact-1-2", "extra-1-2-3", "extra-1-1-6", "extra-1-2-6", "extra-1-2-5", "extra-1-1-3"], "specific": ["fact-1-1", "fact-1-2", "extra-1-2-3", "extra-1-1-6", "extra-1-2-6", "extra-1-2-5", "extra-1-1-3"]},
+        {"baseline": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "wide": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "mmr": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-2-5", "a40", "extra-2-1-6"], "topics": ["fact-2-1", "fact-2-2", "extra-2-1-7", "a39", "extra-2-2-7", "extra-2-1-5", "extra-2-2-5"], "specific": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"]},
+        {"baseline": ["extra-3-2-7", "extra-3-2-3", "extra-3-2-6", "extra-3-2-5", "extra-3-2-1", "extra-3-2-4", "extra-3-2-2"], "wide": ["extra-3-2-7", "extra-3-2-3", "extra-3-2-6", "extra-3-2-5", "extra-3-2-1", "extra-3-2-4", "extra-3-2-2"], "mmr": ["extra-3-2-7", "fact-3-1", "fact-3-2", "a26", "a15", "extra-3-2-6", "extra-3-1-5"], "topics": ["fact-3-1", "extra-3-2-7", "extra-3-2-3", "extra-3-1-6", "extra-3-2-6", "extra-3-2-5", "extra-3-1-5"], "specific": ["fact-3-1", "extra-3-2-7", "fact-3-2", "extra-3-2-3", "extra-3-1-6", "extra-3-2-6", "extra-3-2-5"]},
+        {"baseline": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-5", "extra-4-1-7", "extra-4-1-6", "extra-4-1-3"], "wide": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-5", "extra-4-1-7", "extra-4-1-6", "extra-4-1-3"], "mmr": ["fact-4-2", "a23", "fact-4-1", "extra-4-1-7", "a26", "fact-1-2", "noise-236"], "topics": ["fact-4-1", "fact-4-2", "extra-4-1-5", "a23", "extra-4-2-7", "extra-4-1-7", "extra-4-2-6"], "specific": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"]},
+        {"baseline": ["extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-1-3", "extra-5-1-5", "extra-5-1-1", "fact-5-1"], "wide": ["extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-1-3", "extra-5-1-5", "extra-5-1-1", "fact-5-1"], "mmr": ["extra-5-1-6", "fact-5-2", "fact-5-1", "extra-5-2-7", "extra-5-1-5", "extra-5-1-3", "extra-5-1-0"], "topics": ["extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-2-5", "extra-5-1-3", "extra-5-1-5", "extra-5-2-7"], "specific": ["fact-5-1", "extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-2-6", "extra-5-1-3", "extra-5-1-5"]},
+        {"baseline": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5"], "wide": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5"], "mmr": ["fact-6-2", "fact-6-1", "a28", "extra-6-2-7", "extra-6-1-5", "a41", "extra-6-2-6"], "topics": ["fact-6-1", "fact-6-2", "extra-6-1-7", "a28", "extra-6-2-7", "a42", "extra-6-1-5"], "specific": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"]},
+        {"baseline": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-7", "extra-7-1-2", "extra-7-1-1", "extra-7-1-5"], "wide": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-7", "extra-7-1-2", "extra-7-1-1", "extra-7-1-5"], "mmr": ["fact-7-1", "fact-7-2", "extra-7-1-3", "fact-9-1", "fact-11-1", "extra-7-1-2", "extra-7-1-1"], "topics": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-2-3", "extra-7-1-7", "extra-7-1-2", "extra-7-2-7"], "specific": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"]},
+        {"baseline": ["fact-8-1", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1", "extra-8-2-3", "extra-8-1-3"], "wide": ["fact-8-1", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1", "extra-8-2-3", "extra-8-1-3"], "mmr": ["fact-8-1", "extra-8-2-3", "fact-8-2", "fact-7-2", "extra-8-1-1", "extra-8-2-2", "extra-8-1-4"], "topics": ["fact-8-1", "extra-8-2-1", "extra-8-1-7", "extra-8-2-2", "extra-8-1-1", "extra-8-2-3", "extra-8-1-3"], "specific": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-2", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1"]},
+        {"baseline": ["extra-9-1-3", "extra-9-1-7", "extra-9-1-2", "extra-9-1-1", "extra-9-2-2", "extra-9-2-1", "extra-9-2-3"], "wide": ["extra-9-1-3", "extra-9-1-7", "extra-9-1-2", "extra-9-1-1", "extra-9-2-2", "extra-9-2-1", "extra-9-2-3"], "mmr": ["extra-9-1-3", "fact-9-2", "fact-9-1", "extra-9-2-1", "extra-9-1-2", "extra-9-1-7", "extra-9-2-4"], "topics": ["extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-1", "extra-9-1-1", "extra-9-2-3"], "specific": ["fact-9-1", "extra-9-1-3", "fact-9-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-2", "extra-9-1-1"]},
+        {"baseline": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-2", "extra-10-1-3", "extra-10-1-7", "extra-10-1-0"], "wide": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-2", "extra-10-1-3", "extra-10-1-7", "extra-10-1-0"], "mmr": ["fact-10-2", "fact-10-1", "extra-10-1-3", "fact-7-2", "fact-12-1", "extra-10-2-1", "extra-10-1-4"], "topics": ["fact-10-1", "fact-10-2", "extra-10-1-1", "extra-10-2-1", "extra-10-1-2", "extra-10-1-3", "extra-10-2-3"], "specific": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"]},
+        {"baseline": ["fact-11-2", "fact-11-1", "extra-11-1-5", "noise-1800", "noise-747", "noise-751", "noise-1360"], "wide": ["fact-11-2", "fact-11-1", "extra-11-1-5", "noise-1800", "noise-747", "noise-751", "noise-1360"], "mmr": ["fact-11-2", "fact-11-1", "extra-11-1-5", "noise-1800", "fact-7-2", "fact-10-1", "fact-7-1"], "topics": ["fact-11-1", "fact-11-2", "extra-11-1-5", "extra-11-2-5", "noise-1800", "extra-11-1-2", "noise-747"], "specific": ["fact-11-1", "fact-11-2", "extra-11-1-5", "extra-11-1-2", "noise-1800", "extra-11-2-2", "noise-747"]},
+        {"baseline": ["fact-12-2", "fact-12-1", "extra-12-1-2", "extra-12-1-1", "extra-12-1-3", "extra-12-1-7", "extra-12-2-3"], "wide": ["fact-12-2", "fact-12-1", "extra-12-1-2", "extra-12-1-1", "extra-12-1-3", "extra-12-1-7", "extra-12-2-3"], "mmr": ["fact-12-2", "fact-12-1", "extra-12-2-3", "extra-12-1-2", "fact-7-2", "fact-9-1", "extra-12-2-1"], "topics": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-3", "extra-12-1-1", "extra-12-1-3", "extra-12-2-7"], "specific": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"]}
+      ]
+    },
+    "8-unique": {
+      "size": 2327,
+      "digest": "99a2b68ad1c7885bc643711221ab99aadf0691911fc92426f0b88a628e05c3bb",
+      "metrics": {
+        "baseline": {
+          "complete": 8,
+          "found": 18,
+          "slots": 84
+        },
+        "wide": {
+          "complete": 8,
+          "found": 18,
+          "slots": 84
+        },
+        "mmr": {
+          "complete": 8,
+          "found": 20,
+          "slots": 84
+        },
+        "topics": {
+          "complete": 7,
+          "found": 18,
+          "slots": 84
+        },
+        "specific": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        }
+      },
+      "hits": [
+        {"baseline": ["fact-1-2", "extra-1-2-3", "extra-1-2-6", "extra-1-2-5", "extra-1-2-7", "extra-1-1-7", "extra-1-1-6"], "wide": ["fact-1-2", "extra-1-2-3", "extra-1-2-6", "extra-1-2-5", "extra-1-2-7", "extra-1-1-7", "extra-1-1-6"], "mmr": ["fact-1-2", "extra-1-1-7", "extra-1-2-6", "extra-1-2-5", "extra-1-2-3", "extra-1-2-4", "extra-1-2-1"], "topics": ["extra-1-1-7", "fact-1-2", "extra-1-2-3", "extra-1-1-6", "extra-1-2-6", "extra-1-2-5", "extra-1-1-3"], "specific": ["fact-1-1", "fact-1-2", "extra-1-2-3", "extra-1-1-3", "extra-1-2-6", "extra-1-2-5", "extra-1-1-6"]},
+        {"baseline": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "wide": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "mmr": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "topics": ["fact-2-1", "fact-2-2", "extra-2-1-7", "a39", "extra-2-2-7", "extra-2-1-5", "extra-2-2-5"], "specific": ["fact-2-1", "fact-2-2", "extra-2-1-3", "a39", "extra-2-2-3", "extra-2-1-7", "extra-2-1-6"]},
+        {"baseline": ["extra-3-2-7", "extra-3-2-3", "extra-3-2-6", "extra-3-2-5", "extra-3-2-1", "extra-3-2-4", "extra-3-2-2"], "wide": ["extra-3-2-7", "extra-3-2-3", "extra-3-2-6", "extra-3-2-5", "extra-3-2-1", "extra-3-2-4", "extra-3-2-2"], "mmr": ["extra-3-2-7", "fact-3-1", "extra-3-2-6", "extra-3-2-5", "extra-3-2-3", "extra-3-2-1", "extra-3-2-4"], "topics": ["fact-3-1", "extra-3-2-7", "extra-3-2-3", "extra-3-1-6", "extra-3-2-6", "extra-3-2-5", "extra-3-1-5"], "specific": ["fact-3-1", "extra-3-2-7", "fact-3-2", "extra-3-2-3", "extra-3-1-3", "extra-3-2-6", "extra-3-2-5"]},
+        {"baseline": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-5", "extra-4-1-7", "extra-4-1-6", "extra-4-1-3"], "wide": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-5", "extra-4-1-7", "extra-4-1-6", "extra-4-1-3"], "mmr": ["fact-4-2", "a23", "fact-4-1", "extra-4-1-7", "extra-4-1-5", "extra-4-1-6", "a26"], "topics": ["fact-4-1", "fact-4-2", "extra-4-1-5", "a23", "extra-4-2-7", "extra-4-1-7", "extra-4-2-6"], "specific": ["fact-4-1", "fact-4-2", "extra-4-1-3", "a23", "extra-4-2-3", "extra-4-1-5", "extra-4-1-6"]},
+        {"baseline": ["extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-1-3", "extra-5-1-5", "extra-5-1-1", "fact-5-1"], "wide": ["extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-1-3", "extra-5-1-5", "extra-5-1-1", "fact-5-1"], "mmr": ["extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-1-5", "extra-5-1-3", "extra-5-1-1", "fact-5-1"], "topics": ["extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-2-5", "extra-5-1-3", "extra-5-1-5", "extra-5-2-7"], "specific": ["fact-5-1", "extra-5-1-6", "fact-5-2", "extra-5-1-3", "extra-5-1-7", "extra-5-2-3", "extra-5-1-5"]},
+        {"baseline": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5"], "wide": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5"], "mmr": ["fact-6-2", "fact-6-1", "a28", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5", "extra-6-2-3"], "topics": ["fact-6-1", "fact-6-2", "extra-6-1-7", "a28", "extra-6-2-7", "a42", "extra-6-1-5"], "specific": ["fact-6-1", "fact-6-2", "extra-6-1-3", "a28", "extra-6-2-3", "a42", "extra-6-1-6"]},
+        {"baseline": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-7", "extra-7-1-2", "extra-7-1-1", "extra-7-1-5"], "wide": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-7", "extra-7-1-2", "extra-7-1-1", "extra-7-1-5"], "mmr": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-1", "extra-7-1-7", "extra-7-1-5", "extra-7-1-0"], "topics": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-2-3", "extra-7-1-7", "extra-7-1-2", "extra-7-2-7"], "specific": ["fact-7-1", "fact-7-2", "extra-7-1-7", "extra-7-1-3", "extra-7-2-7", "extra-7-1-2", "extra-7-2-2"]},
+        {"baseline": ["fact-8-1", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1", "extra-8-2-3", "extra-8-1-3"], "wide": ["fact-8-1", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1", "extra-8-2-3", "extra-8-1-3"], "mmr": ["fact-8-1", "extra-8-2-3", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-2-5", "extra-8-2-0"], "topics": ["fact-8-1", "extra-8-2-1", "extra-8-1-7", "extra-8-2-2", "extra-8-1-1", "extra-8-2-3", "extra-8-1-3"], "specific": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-7", "extra-8-2-2", "extra-8-2-7", "extra-8-1-2"]},
+        {"baseline": ["extra-9-1-3", "extra-9-1-7", "extra-9-1-2", "extra-9-1-1", "extra-9-2-2", "extra-9-2-1", "extra-9-2-3"], "wide": ["extra-9-1-3", "extra-9-1-7", "extra-9-1-2", "extra-9-1-1", "extra-9-2-2", "extra-9-2-1", "extra-9-2-3"], "mmr": ["extra-9-1-3", "extra-9-2-2", "extra-9-1-1", "extra-9-1-7", "fact-9-1", "extra-9-1-5", "extra-9-1-0"], "topics": ["extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-1", "extra-9-1-1", "extra-9-2-3"], "specific": ["fact-9-1", "extra-9-1-3", "fact-9-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-7", "extra-9-1-1"]},
+        {"baseline": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-2", "extra-10-1-3", "extra-10-1-7", "extra-10-1-0"], "wide": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-2", "extra-10-1-3", "extra-10-1-7", "extra-10-1-0"], "mmr": ["fact-10-2", "fact-10-1", "extra-10-1-3", "extra-10-1-1", "extra-10-1-2", "extra-10-1-7", "extra-10-1-0"], "topics": ["fact-10-1", "fact-10-2", "extra-10-1-1", "extra-10-2-1", "extra-10-1-2", "extra-10-1-3", "extra-10-2-3"], "specific": ["fact-10-1", "fact-10-2", "extra-10-1-7", "extra-10-1-1", "extra-10-2-7", "extra-10-1-2", "extra-10-1-3"]},
+        {"baseline": ["fact-11-2", "fact-11-1", "extra-11-1-5", "noise-1800", "noise-747", "noise-751", "noise-1360"], "wide": ["fact-11-2", "fact-11-1", "extra-11-1-5", "noise-1800", "noise-747", "noise-751", "noise-1360"], "mmr": ["fact-11-2", "fact-11-1", "extra-11-1-5", "noise-1800", "fact-7-2", "extra-11-1-3", "extra-11-1-2"], "topics": ["fact-11-1", "fact-11-2", "extra-11-1-5", "extra-11-2-5", "noise-1800", "extra-11-1-2", "noise-747"], "specific": ["fact-11-1", "fact-11-2", "extra-11-2-7", "extra-11-1-5", "noise-1800", "extra-11-1-7", "noise-747"]},
+        {"baseline": ["fact-12-2", "fact-12-1", "extra-12-1-2", "extra-12-1-1", "extra-12-1-3", "extra-12-1-7", "extra-12-2-3"], "wide": ["fact-12-2", "fact-12-1", "extra-12-1-2", "extra-12-1-1", "extra-12-1-3", "extra-12-1-7", "extra-12-2-3"], "mmr": ["fact-12-2", "fact-12-1", "extra-12-2-3", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-2-0"], "topics": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-3", "extra-12-1-1", "extra-12-1-3", "extra-12-2-7"], "specific": ["fact-12-1", "fact-12-2", "extra-12-1-7", "extra-12-1-2", "extra-12-2-7", "extra-12-1-1", "extra-12-1-3"]}
+      ]
+    },
+    "8-long-shared": {
+      "size": 2327,
+      "digest": "d9e28c134222b83879e8e7b56685ff7fe022c1e9b068cd7220021804b2c678a0",
+      "metrics": {
+        "baseline": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "wide": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "mmr": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "topics": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "specific": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        }
+      },
+      "hits": [
+        {"baseline": ["fact-1-2", "fact-1-1", "extra-1-2-3", "extra-1-2-6", "extra-1-2-5", "extra-1-2-7", "extra-1-1-7"], "wide": ["fact-1-2", "fact-1-1", "extra-1-2-3", "extra-1-2-6", "extra-1-2-5", "extra-1-2-7", "extra-1-1-7"], "mmr": ["fact-1-2", "fact-1-1", "a26", "a65", "extra-1-2-7", "a59", "a46"], "topics": ["fact-1-1", "fact-1-2", "extra-1-1-7", "extra-1-2-3", "extra-1-2-6", "extra-1-1-6", "extra-1-2-5"], "specific": ["fact-1-1", "fact-1-2", "extra-1-1-6", "extra-1-2-3", "extra-1-2-6", "extra-1-1-0", "extra-1-2-5"]},
+        {"baseline": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "wide": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "mmr": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "a40", "a14", "a11"], "topics": ["fact-2-1", "fact-2-2", "extra-2-1-7", "a39", "extra-2-2-7", "extra-2-1-5", "extra-2-2-5"], "specific": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-0"]},
+        {"baseline": ["fact-3-2", "fact-3-1", "extra-3-2-7", "extra-3-2-3", "extra-3-2-6", "extra-3-2-5", "extra-3-2-1"], "wide": ["fact-3-2", "fact-3-1", "extra-3-2-7", "extra-3-2-3", "extra-3-2-6", "extra-3-2-5", "extra-3-2-1"], "mmr": ["fact-3-2", "fact-3-1", "a26", "a15", "extra-3-2-7", "noise-1684", "a46"], "topics": ["fact-3-1", "fact-3-2", "extra-3-1-6", "extra-3-2-7", "extra-3-2-3", "extra-3-1-5", "extra-3-2-6"], "specific": ["fact-3-1", "fact-3-2", "extra-3-1-6", "extra-3-2-7", "extra-3-2-6", "extra-3-2-3", "extra-3-1-0"]},
+        {"baseline": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-5", "extra-4-1-7", "extra-4-1-6", "extra-4-1-3"], "wide": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-5", "extra-4-1-7", "extra-4-1-6", "extra-4-1-3"], "mmr": ["fact-4-2", "a23", "fact-4-1", "a26", "fact-1-2", "extra-4-1-7", "noise-236"], "topics": ["fact-4-1", "fact-4-2", "extra-4-1-5", "a23", "extra-4-2-7", "extra-4-1-7", "extra-4-2-6"], "specific": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-0"]},
+        {"baseline": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-1-7", "extra-5-1-3", "extra-5-1-5", "extra-5-1-1"], "wide": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-1-7", "extra-5-1-3", "extra-5-1-5", "extra-5-1-1"], "mmr": ["fact-5-1", "fact-5-2", "extra-5-1-7", "fact-4-2", "a44", "noise-1634", "noise-1637"], "topics": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-2-5", "extra-5-1-7", "extra-5-1-3", "extra-5-2-7"], "specific": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-2-6", "extra-5-1-7", "extra-5-1-0", "extra-5-1-3"]},
+        {"baseline": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5"], "wide": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5"], "mmr": ["fact-6-2", "fact-6-1", "a28", "extra-6-2-7", "a41", "a42", "a15"], "topics": ["fact-6-1", "fact-6-2", "extra-6-1-7", "a28", "extra-6-2-7", "a42", "extra-6-1-5"], "specific": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-0"]},
+        {"baseline": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-7", "extra-7-1-2", "extra-7-1-1", "extra-7-1-5"], "wide": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-7", "extra-7-1-2", "extra-7-1-1", "extra-7-1-5"], "mmr": ["fact-7-1", "fact-7-2", "extra-7-1-3", "fact-9-1", "fact-11-1", "noise-940", "noise-557"], "topics": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-2-3", "extra-7-1-7", "extra-7-1-2", "extra-7-2-7"], "specific": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-1-4"]},
+        {"baseline": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1", "extra-8-2-3"], "wide": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1", "extra-8-2-3"], "mmr": ["fact-8-1", "fact-8-2", "fact-7-2", "extra-8-2-3", "noise-894", "noise-557", "noise-1732"], "topics": ["fact-8-1", "fact-8-2", "extra-8-1-7", "extra-8-2-1", "extra-8-2-2", "extra-8-1-1", "extra-8-1-3"], "specific": ["fact-8-1", "fact-8-2", "extra-8-1-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-4", "extra-8-1-7"]},
+        {"baseline": ["fact-9-1", "fact-9-2", "extra-9-1-3", "extra-9-1-7", "extra-9-1-2", "extra-9-1-1", "extra-9-2-2"], "wide": ["fact-9-1", "fact-9-2", "extra-9-1-3", "extra-9-1-7", "extra-9-1-2", "extra-9-1-1", "extra-9-2-2"], "mmr": ["fact-9-1", "fact-9-2", "extra-9-1-3", "noise-1866", "fact-7-2", "fact-11-2", "extra-9-2-2"], "topics": ["fact-9-1", "fact-9-2", "extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-1"], "specific": ["fact-9-1", "fact-9-2", "extra-9-1-2", "extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-1-4"]},
+        {"baseline": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-2", "extra-10-1-3", "extra-10-1-7", "extra-10-1-0"], "wide": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-2", "extra-10-1-3", "extra-10-1-7", "extra-10-1-0"], "mmr": ["fact-10-2", "fact-10-1", "extra-10-1-3", "fact-7-2", "fact-12-1", "noise-2022", "noise-1804"], "topics": ["fact-10-1", "fact-10-2", "extra-10-1-1", "extra-10-2-1", "extra-10-1-2", "extra-10-1-3", "extra-10-2-3"], "specific": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-4", "extra-10-1-3"]},
+        {"baseline": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "extra-11-1-5"], "wide": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "extra-11-1-5"], "mmr": ["fact-11-2", "fact-11-1", "extra-11-1-5", "noise-1800", "fact-7-2", "fact-10-1", "fact-7-1"], "topics": ["fact-11-1", "fact-11-2", "extra-11-1-5", "noise-1800", "extra-11-2-5", "noise-747", "extra-11-1-2"], "specific": ["fact-11-1", "fact-11-2", "extra-11-1-5", "noise-1800", "extra-11-1-2", "noise-747", "extra-11-2-2"]},
+        {"baseline": ["fact-12-2", "fact-12-1", "extra-12-1-2", "extra-12-1-1", "extra-12-1-3", "extra-12-1-7", "extra-12-2-3"], "wide": ["fact-12-2", "fact-12-1", "extra-12-1-2", "extra-12-1-1", "extra-12-1-3", "extra-12-1-7", "extra-12-2-3"], "mmr": ["fact-12-2", "fact-12-1", "extra-12-1-3", "fact-7-2", "fact-9-1", "fact-11-2", "noise-1176"], "topics": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-3", "extra-12-1-1", "extra-12-1-3", "extra-12-2-7"], "specific": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-4", "extra-12-1-3"]}
+      ]
+    },
+    "8-long-unique": {
+      "size": 2327,
+      "digest": "29ca5599917c848b93f43f5a1e86444f5c4a615670e456aaafa342766e372466",
+      "metrics": {
+        "baseline": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "wide": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "mmr": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "topics": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        },
+        "specific": {
+          "complete": 12,
+          "found": 24,
+          "slots": 84
+        }
+      },
+      "hits": [
+        {"baseline": ["fact-1-2", "fact-1-1", "extra-1-2-3", "extra-1-2-6", "extra-1-2-5", "extra-1-2-7", "extra-1-1-7"], "wide": ["fact-1-2", "fact-1-1", "extra-1-2-3", "extra-1-2-6", "extra-1-2-5", "extra-1-2-7", "extra-1-1-7"], "mmr": ["fact-1-2", "fact-1-1", "a26", "a65", "extra-1-2-7", "extra-1-2-6", "extra-1-2-5"], "topics": ["fact-1-1", "fact-1-2", "extra-1-1-7", "extra-1-2-3", "extra-1-2-6", "extra-1-1-6", "extra-1-2-5"], "specific": ["fact-1-1", "fact-1-2", "extra-1-1-3", "extra-1-2-3", "extra-1-2-6", "extra-1-1-6", "extra-1-2-5"]},
+        {"baseline": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "wide": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "mmr": ["fact-2-1", "fact-2-2", "a39", "extra-2-1-7", "extra-2-1-5", "extra-2-1-6", "extra-2-1-3"], "topics": ["fact-2-1", "fact-2-2", "extra-2-1-7", "a39", "extra-2-2-7", "extra-2-1-5", "extra-2-2-5"], "specific": ["extra-2-1-3", "fact-2-1", "fact-2-2", "a39", "extra-2-2-3", "extra-2-1-7", "extra-2-1-6"]},
+        {"baseline": ["fact-3-2", "fact-3-1", "extra-3-2-7", "extra-3-2-3", "extra-3-2-6", "extra-3-2-5", "extra-3-2-1"], "wide": ["fact-3-2", "fact-3-1", "extra-3-2-7", "extra-3-2-3", "extra-3-2-6", "extra-3-2-5", "extra-3-2-1"], "mmr": ["fact-3-2", "fact-3-1", "a26", "a15", "extra-3-2-7", "extra-3-2-6", "extra-3-2-5"], "topics": ["fact-3-1", "fact-3-2", "extra-3-1-6", "extra-3-2-7", "extra-3-2-3", "extra-3-1-5", "extra-3-2-6"], "specific": ["extra-3-1-3", "fact-3-2", "fact-3-1", "extra-3-1-6", "extra-3-2-7", "extra-3-2-3", "extra-3-1-5"]},
+        {"baseline": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-5", "extra-4-1-7", "extra-4-1-6", "extra-4-1-3"], "wide": ["fact-4-2", "fact-4-1", "a23", "extra-4-1-5", "extra-4-1-7", "extra-4-1-6", "extra-4-1-3"], "mmr": ["fact-4-2", "a23", "fact-4-1", "a26", "fact-1-2", "extra-4-1-7", "extra-4-1-5"], "topics": ["fact-4-1", "fact-4-2", "extra-4-1-5", "a23", "extra-4-2-7", "extra-4-1-7", "extra-4-2-6"], "specific": ["extra-4-1-3", "fact-4-2", "extra-4-2-3", "fact-4-1", "extra-4-1-6", "a23", "extra-4-2-6"]},
+        {"baseline": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-1-7", "extra-5-1-3", "extra-5-1-5", "extra-5-1-1"], "wide": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-1-7", "extra-5-1-3", "extra-5-1-5", "extra-5-1-1"], "mmr": ["fact-5-1", "fact-5-2", "extra-5-1-7", "extra-5-1-6", "extra-5-1-5", "extra-5-1-3", "extra-5-1-1"], "topics": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-2-5", "extra-5-1-7", "extra-5-1-3", "extra-5-2-7"], "specific": ["fact-5-1", "fact-5-2", "extra-5-1-3", "extra-5-1-6", "extra-5-2-3", "extra-5-1-7", "extra-5-2-6"]},
+        {"baseline": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5"], "wide": ["fact-6-2", "fact-6-1", "a28", "a42", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5"], "mmr": ["fact-6-2", "fact-6-1", "a28", "extra-6-2-7", "extra-6-2-6", "extra-6-2-5", "extra-6-2-3"], "topics": ["fact-6-1", "fact-6-2", "extra-6-1-7", "a28", "extra-6-2-7", "a42", "extra-6-1-5"], "specific": ["fact-6-1", "fact-6-2", "extra-6-2-3", "extra-6-1-3", "a28", "extra-6-2-6", "a42"]},
+        {"baseline": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-7", "extra-7-1-2", "extra-7-1-1", "extra-7-1-5"], "wide": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-7", "extra-7-1-2", "extra-7-1-1", "extra-7-1-5"], "mmr": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-1-1", "extra-7-1-7", "fact-9-1", "extra-7-1-5"], "topics": ["fact-7-1", "fact-7-2", "extra-7-1-3", "extra-7-2-3", "extra-7-1-7", "extra-7-1-2", "extra-7-2-7"], "specific": ["fact-7-1", "fact-7-2", "extra-7-1-7", "extra-7-1-3", "extra-7-2-7", "extra-7-1-2", "extra-7-2-2"]},
+        {"baseline": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1", "extra-8-2-3"], "wide": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1", "extra-8-2-3"], "mmr": ["fact-8-1", "fact-8-2", "fact-7-2", "extra-8-2-3", "extra-8-2-1", "extra-8-2-2", "extra-8-2-7"], "topics": ["fact-8-1", "fact-8-2", "extra-8-1-7", "extra-8-2-1", "extra-8-2-2", "extra-8-1-1", "extra-8-1-3"], "specific": ["fact-8-1", "fact-8-2", "extra-8-1-7", "extra-8-2-1", "extra-8-2-7", "extra-8-2-2", "extra-8-1-2"]},
+        {"baseline": ["fact-9-1", "fact-9-2", "extra-9-1-3", "extra-9-1-7", "extra-9-1-2", "extra-9-1-1", "extra-9-2-2"], "wide": ["fact-9-1", "fact-9-2", "extra-9-1-3", "extra-9-1-7", "extra-9-1-2", "extra-9-1-1", "extra-9-2-2"], "mmr": ["fact-9-1", "fact-9-2", "extra-9-1-3", "extra-9-1-2", "extra-9-1-1", "extra-9-1-7", "extra-9-1-5"], "topics": ["fact-9-1", "fact-9-2", "extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-1"], "specific": ["fact-9-1", "fact-9-2", "extra-9-1-7", "extra-9-1-3", "extra-9-2-7", "extra-9-1-2", "extra-9-2-2"]},
+        {"baseline": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-2", "extra-10-1-3", "extra-10-1-7", "extra-10-1-0"], "wide": ["fact-10-2", "fact-10-1", "extra-10-1-1", "extra-10-1-2", "extra-10-1-3", "extra-10-1-7", "extra-10-1-0"], "mmr": ["fact-10-2", "fact-10-1", "extra-10-1-3", "extra-10-1-1", "extra-10-1-2", "extra-10-1-7", "extra-10-1-0"], "topics": ["fact-10-1", "fact-10-2", "extra-10-1-1", "extra-10-2-1", "extra-10-1-2", "extra-10-1-3", "extra-10-2-3"], "specific": ["fact-10-1", "fact-10-2", "extra-10-1-7", "extra-10-1-1", "extra-10-2-7", "extra-10-1-2", "extra-10-1-3"]},
+        {"baseline": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "extra-11-1-5"], "wide": ["fact-11-2", "fact-11-1", "noise-1800", "noise-747", "noise-751", "noise-1360", "extra-11-1-5"], "mmr": ["fact-11-2", "fact-11-1", "extra-11-1-5", "noise-1800", "fact-7-2", "fact-10-1", "extra-11-1-3"], "topics": ["fact-11-1", "fact-11-2", "extra-11-1-5", "noise-1800", "extra-11-2-5", "noise-747", "extra-11-1-2"], "specific": ["fact-11-1", "fact-11-2", "extra-11-1-7", "noise-1800", "extra-11-2-7", "noise-747", "extra-11-1-5"]},
+        {"baseline": ["fact-12-2", "fact-12-1", "extra-12-1-2", "extra-12-1-1", "extra-12-1-3", "extra-12-1-7", "extra-12-2-3"], "wide": ["fact-12-2", "fact-12-1", "extra-12-1-2", "extra-12-1-1", "extra-12-1-3", "extra-12-1-7", "extra-12-2-3"], "mmr": ["fact-12-2", "fact-12-1", "extra-12-1-3", "extra-12-1-2", "extra-12-1-1", "fact-7-2", "extra-12-1-7"], "topics": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-3", "extra-12-1-1", "extra-12-1-3", "extra-12-2-7"], "specific": ["fact-12-1", "fact-12-2", "extra-12-2-7", "extra-12-1-2", "extra-12-1-7", "extra-12-1-1", "extra-12-1-3"]}
+      ]
+    }
+  }
+}
