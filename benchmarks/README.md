@@ -61,3 +61,5 @@ Veja também a [comparação de modelos e estratégias de busca](comparacao.md) 
 [Diversificação dos candidatos da busca complementar](diversidade.md).
 
 [Teste de robustez com identificadores raros](robustez.md).
+
+[Códigos explícitos e identificadores incidentais](codigos.md).

@@ -1,0 +1,16 @@
+{"query":"PAY-042","expected":["a3"]}
+{"query":"pay-024","expected":["a33"]}
+{"query":"Compare PAY-420 e PAY-042 para a equipe de pagamentos.","expected":["a34","a3"]}
+{"query":"Diferenças entre ADR-017 e ADR-071 no catálogo e na fila de pedidos","expected":["a1","a52"]}
+{"query":"A ADR-107 fala sobre fila de pedidos ou imagens?","expected":["a53"]}
+{"query":"Is FRETE-503 a declined card or a carrier issue?","expected":["a10"]}
+{"query":"What does ref0413 refer to?","expected":["extra-4-1-3"]}
+{"query":"Compare run0413 and run0423.","expected":["extra-4-1-3","extra-4-2-3"]}
+{"query":"O que o job JOB_042 indica sobre o fechamento de caixa?","expected":["job-under"]}
+{"query":"Which job is blocked by JOB-042?","expected":["job-dash"]}
+{"query":"PAY-0042","expected":[]}
+{"query":"ADR-999","expected":[]}
+{"query":"JOB042","expected":[]}
+{"query":"ref04130","expected":[]}
+{"query":"O que a ADR-999 decidiu sobre a fila de pedidos?","expected":[]}
+{"query":"What does PAY-0042 mean for my card payment?","expected":[]}

@@ -41,14 +41,23 @@ def pairs(text: list[str]) -> list[tuple[str, str]]:
 
 
 class Diversifier:
-    def __init__(self, texts: dict[str, str]):
+    def __init__(
+        self, texts: dict[str, str], *, rarity_texts: dict[str, str] | None = None
+    ):
         self.tokens = {key: words(text) for key, text in texts.items()}
         self.features = {key: set(tokens) for key, tokens in self.tokens.items()}
-        freq = Counter(token for group in self.features.values() for token in group)
+        if rarity_texts is not None and rarity_texts.keys() != texts.keys():
+            raise ValueError("Mismatched rarity corpus")
+        features = (
+            self.features
+            if rarity_texts is None
+            else {k: set(words(t)) for k, t in rarity_texts.items()}
+        )
+        freq = Counter(token for group in features.values() for token in group)
         self.rarity = {
             key: math.fsum(math.log((1 + len(texts)) / (1 + freq[t])) for t in group)
             / max(1, len(group))
-            for key, group in self.features.items()
+            for key, group in features.items()
         }
         self.bigrams = {key: set(pairs(tokens)) for key, tokens in self.tokens.items()}
 

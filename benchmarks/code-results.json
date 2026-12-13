@@ -1,0 +1,209 @@
+{
+  "sqlite": "3.45.1",
+  "runs": {
+    "8-shared": {
+      "size": 2327,
+      "metrics": {
+        "specific": {
+          "complete@1": 0,
+          "complete@2": 9,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        },
+        "masked": {
+          "complete@1": 0,
+          "complete@2": 9,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        },
+        "exact": {
+          "complete@1": 0,
+          "complete@2": 9,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        }
+      },
+      "hits": [
+        {"specific": ["fact-1-1", "fact-1-2", "extra-1-2-3", "extra-1-1-6", "extra-1-2-6", "extra-1-2-5", "extra-1-1-3"], "masked": ["fact-1-1", "fact-1-2", "extra-1-2-3", "extra-1-1-6", "extra-1-2-6", "extra-1-2-5", "extra-1-1-3"], "exact": ["fact-1-1", "fact-1-2", "extra-1-2-3", "extra-1-1-6", "extra-1-2-6", "extra-1-2-5", "extra-1-1-3"]},
+        {"specific": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"], "masked": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"], "exact": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"]},
+        {"specific": ["fact-3-1", "extra-3-2-7", "fact-3-2", "extra-3-2-3", "extra-3-1-6", "extra-3-2-6", "extra-3-2-5"], "masked": ["fact-3-1", "extra-3-2-7", "fact-3-2", "extra-3-2-3", "extra-3-1-6", "extra-3-2-6", "extra-3-2-5"], "exact": ["fact-3-1", "extra-3-2-7", "fact-3-2", "extra-3-2-3", "extra-3-1-6", "extra-3-2-6", "extra-3-2-5"]},
+        {"specific": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"], "masked": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"], "exact": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"]},
+        {"specific": ["fact-5-1", "extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-2-6", "extra-5-1-3", "extra-5-1-5"], "masked": ["fact-5-1", "extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-2-6", "extra-5-1-3", "extra-5-1-5"], "exact": ["fact-5-1", "extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-2-6", "extra-5-1-3", "extra-5-1-5"]},
+        {"specific": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"], "masked": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"], "exact": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"]},
+        {"specific": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"], "masked": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"], "exact": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"]},
+        {"specific": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-2", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1"], "masked": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-2", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1"], "exact": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-2", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1"]},
+        {"specific": ["fact-9-1", "extra-9-1-3", "fact-9-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-2", "extra-9-1-1"], "masked": ["fact-9-1", "extra-9-1-3", "fact-9-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-2", "extra-9-1-1"], "exact": ["fact-9-1", "extra-9-1-3", "fact-9-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-2", "extra-9-1-1"]},
+        {"specific": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"], "masked": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"], "exact": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"]},
+        {"specific": ["fact-11-1", "fact-11-2", "extra-11-1-5", "extra-11-1-2", "noise-1800", "extra-11-2-2", "noise-747"], "masked": ["fact-11-1", "fact-11-2", "extra-11-1-5", "extra-11-1-2", "noise-1800", "extra-11-2-2", "noise-747"], "exact": ["fact-11-1", "fact-11-2", "extra-11-1-5", "extra-11-1-2", "noise-1800", "extra-11-2-2", "noise-747"]},
+        {"specific": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"], "masked": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"], "exact": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"]}
+      ]
+    },
+    "8-unique": {
+      "size": 2327,
+      "metrics": {
+        "specific": {
+          "complete@1": 0,
+          "complete@2": 9,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        },
+        "masked": {
+          "complete@1": 0,
+          "complete@2": 9,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        },
+        "exact": {
+          "complete@1": 0,
+          "complete@2": 9,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        }
+      },
+      "hits": [
+        {"specific": ["fact-1-1", "fact-1-2", "extra-1-2-3", "extra-1-1-3", "extra-1-2-6", "extra-1-2-5", "extra-1-1-6"], "masked": ["fact-1-1", "fact-1-2", "extra-1-2-3", "extra-1-1-6", "extra-1-2-6", "extra-1-2-5", "extra-1-1-3"], "exact": ["fact-1-1", "fact-1-2", "extra-1-2-3", "extra-1-1-6", "extra-1-2-6", "extra-1-2-5", "extra-1-1-3"]},
+        {"specific": ["fact-2-1", "fact-2-2", "extra-2-1-3", "a39", "extra-2-2-3", "extra-2-1-7", "extra-2-1-6"], "masked": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"], "exact": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"]},
+        {"specific": ["fact-3-1", "extra-3-2-7", "fact-3-2", "extra-3-2-3", "extra-3-1-3", "extra-3-2-6", "extra-3-2-5"], "masked": ["fact-3-1", "extra-3-2-7", "fact-3-2", "extra-3-2-3", "extra-3-1-6", "extra-3-2-6", "extra-3-2-5"], "exact": ["fact-3-1", "extra-3-2-7", "fact-3-2", "extra-3-2-3", "extra-3-1-6", "extra-3-2-6", "extra-3-2-5"]},
+        {"specific": ["fact-4-1", "fact-4-2", "extra-4-1-3", "a23", "extra-4-2-3", "extra-4-1-5", "extra-4-1-6"], "masked": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"], "exact": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"]},
+        {"specific": ["fact-5-1", "extra-5-1-6", "fact-5-2", "extra-5-1-3", "extra-5-1-7", "extra-5-2-3", "extra-5-1-5"], "masked": ["fact-5-1", "extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-2-6", "extra-5-1-3", "extra-5-1-5"], "exact": ["fact-5-1", "extra-5-1-6", "fact-5-2", "extra-5-1-7", "extra-5-2-6", "extra-5-1-3", "extra-5-1-5"]},
+        {"specific": ["fact-6-1", "fact-6-2", "extra-6-1-3", "a28", "extra-6-2-3", "a42", "extra-6-1-6"], "masked": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"], "exact": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"]},
+        {"specific": ["fact-7-1", "fact-7-2", "extra-7-1-7", "extra-7-1-3", "extra-7-2-7", "extra-7-1-2", "extra-7-2-2"], "masked": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"], "exact": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"]},
+        {"specific": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-7", "extra-8-2-2", "extra-8-2-7", "extra-8-1-2"], "masked": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-2", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1"], "exact": ["fact-8-1", "fact-8-2", "extra-8-2-1", "extra-8-1-2", "extra-8-2-2", "extra-8-1-7", "extra-8-1-1"]},
+        {"specific": ["fact-9-1", "extra-9-1-3", "fact-9-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-7", "extra-9-1-1"], "masked": ["fact-9-1", "extra-9-1-3", "fact-9-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-2", "extra-9-1-1"], "exact": ["fact-9-1", "extra-9-1-3", "fact-9-2", "extra-9-1-7", "extra-9-1-2", "extra-9-2-2", "extra-9-1-1"]},
+        {"specific": ["fact-10-1", "fact-10-2", "extra-10-1-7", "extra-10-1-1", "extra-10-2-7", "extra-10-1-2", "extra-10-1-3"], "masked": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"], "exact": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"]},
+        {"specific": ["fact-11-1", "fact-11-2", "extra-11-2-7", "extra-11-1-5", "noise-1800", "extra-11-1-7", "noise-747"], "masked": ["fact-11-1", "fact-11-2", "extra-11-1-5", "extra-11-1-2", "noise-1800", "extra-11-2-2", "noise-747"], "exact": ["fact-11-1", "fact-11-2", "extra-11-1-5", "extra-11-1-2", "noise-1800", "extra-11-2-2", "noise-747"]},
+        {"specific": ["fact-12-1", "fact-12-2", "extra-12-1-7", "extra-12-1-2", "extra-12-2-7", "extra-12-1-1", "extra-12-1-3"], "masked": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"], "exact": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"]}
+      ]
+    },
+    "8-long-shared": {
+      "size": 2327,
+      "metrics": {
+        "specific": {
+          "complete@1": 0,
+          "complete@2": 12,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        },
+        "masked": {
+          "complete@1": 0,
+          "complete@2": 12,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        },
+        "exact": {
+          "complete@1": 0,
+          "complete@2": 12,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        }
+      },
+      "hits": [
+        {"specific": ["fact-1-1", "fact-1-2", "extra-1-1-6", "extra-1-2-3", "extra-1-2-6", "extra-1-1-0", "extra-1-2-5"], "masked": ["fact-1-1", "fact-1-2", "extra-1-1-6", "extra-1-2-3", "extra-1-2-6", "extra-1-1-3", "extra-1-2-5"], "exact": ["fact-1-1", "fact-1-2", "extra-1-1-6", "extra-1-2-3", "extra-1-2-6", "extra-1-1-3", "extra-1-2-5"]},
+        {"specific": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-0"], "masked": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"], "exact": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"]},
+        {"specific": ["fact-3-1", "fact-3-2", "extra-3-1-6", "extra-3-2-7", "extra-3-2-6", "extra-3-2-3", "extra-3-1-0"], "masked": ["fact-3-1", "fact-3-2", "extra-3-1-6", "extra-3-2-7", "extra-3-2-6", "extra-3-2-3", "extra-3-1-3"], "exact": ["fact-3-1", "fact-3-2", "extra-3-1-6", "extra-3-2-7", "extra-3-2-6", "extra-3-2-3", "extra-3-1-3"]},
+        {"specific": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-0"], "masked": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"], "exact": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"]},
+        {"specific": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-2-6", "extra-5-1-7", "extra-5-1-0", "extra-5-1-3"], "masked": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-2-6", "extra-5-1-7", "extra-5-1-3", "extra-5-2-3"], "exact": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-2-6", "extra-5-1-7", "extra-5-1-3", "extra-5-2-3"]},
+        {"specific": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-0"], "masked": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"], "exact": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"]},
+        {"specific": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-1-4"], "masked": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"], "exact": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"]},
+        {"specific": ["fact-8-1", "fact-8-2", "extra-8-1-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-4", "extra-8-1-7"], "masked": ["fact-8-1", "fact-8-2", "extra-8-1-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-2-7"], "exact": ["fact-8-1", "fact-8-2", "extra-8-1-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-2-7"]},
+        {"specific": ["fact-9-1", "fact-9-2", "extra-9-1-2", "extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-1-4"], "masked": ["fact-9-1", "fact-9-2", "extra-9-1-2", "extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-2-7"], "exact": ["fact-9-1", "fact-9-2", "extra-9-1-2", "extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-2-7"]},
+        {"specific": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-4", "extra-10-1-3"], "masked": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"], "exact": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"]},
+        {"specific": ["fact-11-1", "fact-11-2", "extra-11-1-5", "noise-1800", "extra-11-1-2", "noise-747", "extra-11-2-2"], "masked": ["fact-11-1", "fact-11-2", "extra-11-1-5", "noise-1800", "extra-11-1-2", "noise-747", "extra-11-2-2"], "exact": ["fact-11-1", "fact-11-2", "extra-11-1-5", "noise-1800", "extra-11-1-2", "noise-747", "extra-11-2-2"]},
+        {"specific": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-4", "extra-12-1-3"], "masked": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"], "exact": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"]}
+      ]
+    },
+    "8-long-unique": {
+      "size": 2327,
+      "metrics": {
+        "specific": {
+          "complete@1": 0,
+          "complete@2": 9,
+          "complete@3": 11,
+          "complete@7": 12,
+          "negative_hits": 0
+        },
+        "masked": {
+          "complete@1": 0,
+          "complete@2": 12,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        },
+        "exact": {
+          "complete@1": 0,
+          "complete@2": 12,
+          "complete@3": 12,
+          "complete@7": 12,
+          "negative_hits": 0
+        }
+      },
+      "hits": [
+        {"specific": ["fact-1-1", "fact-1-2", "extra-1-1-3", "extra-1-2-3", "extra-1-2-6", "extra-1-1-6", "extra-1-2-5"], "masked": ["fact-1-1", "fact-1-2", "extra-1-1-6", "extra-1-2-3", "extra-1-2-6", "extra-1-1-3", "extra-1-2-5"], "exact": ["fact-1-1", "fact-1-2", "extra-1-1-6", "extra-1-2-3", "extra-1-2-6", "extra-1-1-3", "extra-1-2-5"]},
+        {"specific": ["extra-2-1-3", "fact-2-1", "fact-2-2", "a39", "extra-2-2-3", "extra-2-1-7", "extra-2-1-6"], "masked": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"], "exact": ["fact-2-1", "fact-2-2", "extra-2-1-6", "a39", "extra-2-2-6", "extra-2-1-7", "extra-2-1-3"]},
+        {"specific": ["extra-3-1-3", "fact-3-2", "fact-3-1", "extra-3-1-6", "extra-3-2-7", "extra-3-2-3", "extra-3-1-5"], "masked": ["fact-3-1", "fact-3-2", "extra-3-1-6", "extra-3-2-7", "extra-3-2-6", "extra-3-2-3", "extra-3-1-3"], "exact": ["fact-3-1", "fact-3-2", "extra-3-1-6", "extra-3-2-7", "extra-3-2-6", "extra-3-2-3", "extra-3-1-3"]},
+        {"specific": ["extra-4-1-3", "fact-4-2", "extra-4-2-3", "fact-4-1", "extra-4-1-6", "a23", "extra-4-2-6"], "masked": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"], "exact": ["fact-4-1", "fact-4-2", "extra-4-1-6", "a23", "extra-4-2-6", "extra-4-1-5", "extra-4-1-3"]},
+        {"specific": ["fact-5-1", "fact-5-2", "extra-5-1-3", "extra-5-1-6", "extra-5-2-3", "extra-5-1-7", "extra-5-2-6"], "masked": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-2-6", "extra-5-1-7", "extra-5-1-3", "extra-5-2-3"], "exact": ["fact-5-1", "fact-5-2", "extra-5-1-6", "extra-5-2-6", "extra-5-1-7", "extra-5-1-3", "extra-5-2-3"]},
+        {"specific": ["fact-6-1", "fact-6-2", "extra-6-2-3", "extra-6-1-3", "a28", "extra-6-2-6", "a42"], "masked": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"], "exact": ["fact-6-1", "fact-6-2", "extra-6-1-6", "a28", "extra-6-2-6", "a42", "extra-6-1-3"]},
+        {"specific": ["fact-7-1", "fact-7-2", "extra-7-1-7", "extra-7-1-3", "extra-7-2-7", "extra-7-1-2", "extra-7-2-2"], "masked": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"], "exact": ["fact-7-1", "fact-7-2", "extra-7-1-2", "extra-7-1-3", "extra-7-2-2", "extra-7-1-7", "extra-7-2-7"]},
+        {"specific": ["fact-8-1", "fact-8-2", "extra-8-1-7", "extra-8-2-1", "extra-8-2-7", "extra-8-2-2", "extra-8-1-2"], "masked": ["fact-8-1", "fact-8-2", "extra-8-1-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-2-7"], "exact": ["fact-8-1", "fact-8-2", "extra-8-1-2", "extra-8-2-1", "extra-8-2-2", "extra-8-1-7", "extra-8-2-7"]},
+        {"specific": ["fact-9-1", "fact-9-2", "extra-9-1-7", "extra-9-1-3", "extra-9-2-7", "extra-9-1-2", "extra-9-2-2"], "masked": ["fact-9-1", "fact-9-2", "extra-9-1-2", "extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-2-7"], "exact": ["fact-9-1", "fact-9-2", "extra-9-1-2", "extra-9-1-3", "extra-9-2-2", "extra-9-1-7", "extra-9-2-7"]},
+        {"specific": ["fact-10-1", "fact-10-2", "extra-10-1-7", "extra-10-1-1", "extra-10-2-7", "extra-10-1-2", "extra-10-1-3"], "masked": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"], "exact": ["fact-10-1", "fact-10-2", "extra-10-1-2", "extra-10-1-1", "extra-10-2-2", "extra-10-1-7", "extra-10-1-3"]},
+        {"specific": ["fact-11-1", "fact-11-2", "extra-11-1-7", "noise-1800", "extra-11-2-7", "noise-747", "extra-11-1-5"], "masked": ["fact-11-1", "fact-11-2", "extra-11-1-5", "noise-1800", "extra-11-1-2", "noise-747", "extra-11-2-2"], "exact": ["fact-11-1", "fact-11-2", "extra-11-1-5", "noise-1800", "extra-11-1-2", "noise-747", "extra-11-2-2"]},
+        {"specific": ["fact-12-1", "fact-12-2", "extra-12-2-7", "extra-12-1-2", "extra-12-1-7", "extra-12-1-1", "extra-12-1-3"], "masked": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"], "exact": ["fact-12-1", "fact-12-2", "extra-12-1-2", "extra-12-2-2", "extra-12-1-1", "extra-12-1-7", "extra-12-1-3"]}
+      ]
+    },
+    "codes": {
+      "size": 2329,
+      "metrics": {
+        "specific": {
+          "complete@1": 6,
+          "complete@2": 9,
+          "complete@3": 10,
+          "complete@7": 10,
+          "negative_hits": 4
+        },
+        "masked": {
+          "complete@1": 6,
+          "complete@2": 9,
+          "complete@3": 10,
+          "complete@7": 10,
+          "negative_hits": 4
+        },
+        "exact": {
+          "complete@1": 7,
+          "complete@2": 10,
+          "complete@3": 10,
+          "complete@7": 10,
+          "negative_hits": 2
+        }
+      },
+      "hits": [
+        {"specific": ["a3", "a34", "job-under", "job-dash", "a33"], "masked": ["a3", "a34", "job-under", "job-dash", "a33"], "exact": ["a3"]},
+        {"specific": ["a33", "a34", "a3"], "masked": ["a33", "a34", "a3"], "exact": ["a33"]},
+        {"specific": ["a34", "a3", "a56", "a12", "job-under", "job-dash", "a32"], "masked": ["a34", "a3", "a56", "a12", "job-under", "job-dash", "a32"], "exact": ["a34", "a3", "a56", "a12", "job-under", "job-dash", "a32"]},
+        {"specific": ["a1", "a52", "noise-897", "a53", "noise-1615", "noise-60", "noise-1809"], "masked": ["a1", "a52", "noise-897", "a53", "noise-1615", "noise-60", "noise-1809"], "exact": ["a1", "a52", "noise-897", "a53", "noise-1615", "noise-60", "noise-1809"]},
+        {"specific": ["a53", "a1", "noise-897", "a45", "noise-1615", "a52", "noise-1809"], "masked": ["a53", "a1", "noise-897", "a45", "noise-1615", "a52", "noise-1809"], "exact": ["a53", "a1", "noise-897", "a45", "noise-1615", "a52", "noise-1809"]},
+        {"specific": ["a10", "a40", "a7"], "masked": ["a10", "a40", "a7"], "exact": ["a10", "a40", "a7"]},
+        {"specific": ["extra-4-1-3"], "masked": ["extra-4-1-3"], "exact": ["extra-4-1-3"]},
+        {"specific": ["fact-7-2", "extra-4-1-3", "extra-4-2-3"], "masked": ["fact-7-2", "extra-4-1-3", "extra-4-2-3"], "exact": ["extra-4-1-3", "extra-4-2-3", "fact-7-2"]},
+        {"specific": ["job-dash", "job-under", "a3", "fact-1-1", "extra-1-1-3", "a45", "extra-1-1-6"], "masked": ["job-dash", "job-under", "a3", "fact-1-1", "extra-1-1-6", "a45", "extra-1-1-3"], "exact": ["job-under", "job-dash", "a3", "fact-1-1", "extra-1-1-6", "a45", "extra-1-1-3"]},
+        {"specific": ["job-dash", "job-under", "a9", "a3", "noise-146", "noise-1364", "noise-1281"], "masked": ["job-dash", "job-under", "a9", "a3", "noise-146", "noise-1364", "noise-1281"], "exact": ["job-dash", "job-under", "a9", "a3", "noise-146", "noise-1364", "noise-1281"]},
+        {"specific": ["a34", "a33", "a3"], "masked": ["a34", "a33", "a3"], "exact": []},
+        {"specific": ["a52", "a53", "a1"], "masked": ["a52", "a53", "a1"], "exact": []},
+        {"specific": [], "masked": [], "exact": []},
+        {"specific": [], "masked": [], "exact": []},
+        {"specific": ["a1", "noise-897", "a45", "noise-1615", "a52", "noise-1809", "a53"], "masked": ["a1", "noise-897", "a45", "noise-1615", "a52", "noise-1809", "a53"], "exact": ["a1", "noise-897", "a45", "noise-1615", "a52", "noise-1809", "a53"]},
+        {"specific": ["a34", "a33", "a3", "noise-104", "noise-877", "noise-1737", "noise-230"], "masked": ["a34", "a33", "a3", "noise-104", "noise-877", "noise-1737", "noise-230"], "exact": ["a34", "a33", "a3", "noise-104", "noise-877", "noise-1737", "noise-230"]}
+      ]
+    }
+  }
+}
