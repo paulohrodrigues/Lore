@@ -157,3 +157,5 @@ O hook envia a consulta ao daemon local. Na primeira chamada a carga do modelo p
 Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte. A skill usa `lore remember` no PATH para registrar uma memória privada. Quando o sandbox não permitir a gravação, revise a proposta JSON e forneça-a pela entrada padrão de `"$LORE" remember`. O [ensaio com sessões separadas](docs/decisoes/codex.md) registra os limites observados.
 
 Consulte a [instalação gerenciada em Linux](docs/instalacao.md) para atualização, rollback e remoção.
+
+Veja como [consolidar decisões com revisão humana](docs/consolidacao.md).

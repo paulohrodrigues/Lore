@@ -108,7 +108,11 @@ class Records:
             raise Conflict("Repositório externo incompatível.")
         return cls(config["project"], private, shared)
 
-    def files(self) -> Iterator[Path]:
+    def files(self, *, recovering: bool = False) -> Iterator[Path]:
+        if not recovering and (self.private.parent / "pending-evolution").exists():
+            raise Conflict(
+                "Consolidação interrompida. Execute lore consolidate --resume."
+            )
         for root in (self.private, self.shared):
             for path in sorted(root.iterdir()):
                 if path.suffix.lower() == ".md":
@@ -128,9 +132,11 @@ class Records:
             raise Conflict("Identidade divergente.")
         return record
 
-    def validated_files(self) -> Iterator[tuple[Path, Memory]]:
+    def validated_files(
+        self, *, recovering: bool = False
+    ) -> Iterator[tuple[Path, Memory]]:
         seen: set[UUID] = set()
-        for path in self.files():
+        for path in self.files(recovering=recovering):
             record = self.from_file(path, read_bytes(path))
             if record.metadata.id in seen:
                 raise Conflict("Identidade ambígua.")
