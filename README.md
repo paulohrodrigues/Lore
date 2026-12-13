@@ -112,3 +112,24 @@ systemd-run --user --pipe --wait --quiet --working-directory="$PWD" \
 ```
 
 O teste usa dois repositórios temporários com o mesmo nome e UUID. Ele interrompe uma gravação, repete a captura e compara buscas, fontes e hashes após descartar os índices. A CI usa um namespace de rede isolado no Linux. Executar apenas `pytest` exercita o roteiro sem impor isolamento de rede ao sistema operacional.
+
+## Recuperação híbrida experimental
+
+O comando `recall` combina FTS5 e BGE-M3 em CPU. Para instalar as dependências e baixar explicitamente o modelo verificado (cerca de 2,2 GiB), execute na raiz do Lore.
+
+```bash
+uv sync --locked --group native
+LORE="$PWD/.venv/bin/lore"
+MODELS="$HOME/.cache/lore/models"
+.venv/bin/python -m benchmarks.artifacts "$MODELS" bge-fp32
+"$LORE" benchmark --models "$MODELS" --corpus benchmarks
+```
+
+A avaliação padrão usa o ajuste sintético. Em um projeto inicializado com Lore, use as mesmas variáveis para consultar os arquivos locais. A busca não envia dados a um agente.
+
+```bash
+"$LORE" recall "Qual é o broker atual?" --models "$MODELS" --json
+"$LORE" recall "Qual é o broker atual?" --models "$MODELS" --shared-only
+```
+
+A saída JSON identifica o projeto, os IDs entregues, o contexto e o indicador de truncamento. Cada trecho inclui revisão, seção e fontes. A opção `--shared-only` exclui memórias privadas do retorno. O limite padrão é conservador e conta até 2.000 bytes UTF-8, incluindo delimitadores, para respeitar o teto de 2.000 tokens em BPE por bytes. O contexto pode ficar vazio. Verifique nas fontes se o fato pedido está comprovado.

@@ -6,9 +6,9 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.fts5 import ROOT
+from lore.evaluation import CORPUS
 from lore.retrieval import MODEL, REVISION, accepts
 
-CORPUS = "7f8c337860629eeca7d0cc72214b2d0ec88499a706a0cab4a3c2aeff829b6600"
 PAIRS = "134b66e087809644d63a576ad21d54c7f8c240eb2ca7c7479ecf2fbddf569354"
 
 
