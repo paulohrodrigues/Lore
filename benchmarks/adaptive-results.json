@@ -1,0 +1,606 @@
+{
+  "input_sha256": "bfe7cf16f72d084e7085f9695948d382563ac6cd8082c413b46499ec99be1d7e",
+  "sqlite": "3.45.1",
+  "scales": {
+    "63": {
+      "mini-uint8": {
+        "split3": {
+          "complete": 10,
+          "macro_recall": 0.8888888888888888,
+          "extra": 12,
+          "positions": 36,
+          "bytes": 2245,
+          "hits": [["a58", "a15", "a14"], ["a3", "a33", "a34"], ["a4", "a30", "a24"], ["a25", "a26", "a53"], ["a43", "a47", "a54"], ["a7", "a46", "a27"], ["a6", "a28", "a42"], ["a12", "a13", "a31"], ["a22", "a23", "a31"], ["a8", "a38", "a48"], ["a21", "a39", "a49"], ["a51", "a11", "a19"]]
+        },
+        "split5": {
+          "complete": 10,
+          "macro_recall": 0.9166666666666666,
+          "extra": 35,
+          "positions": 60,
+          "bytes": 3692,
+          "hits": [["a58", "a15", "a14", "a52", "a27"], ["a3", "a33", "a34", "a12", "a24"], ["a4", "a30", "a24", "a65", "a49"], ["a25", "a26", "a53", "a58", "a21"], ["a43", "a47", "a54", "a55", "a29"], ["a7", "a46", "a27", "a45", "a49"], ["a6", "a28", "a42", "a12", "a31"], ["a12", "a13", "a31", "a19", "a63"], ["a22", "a23", "a31", "a49", "a9"], ["a8", "a38", "a48", "a11", "a12"], ["a21", "a39", "a49", "a57", "a48"], ["a51", "a11", "a19", "a15", "a18"]]
+        },
+        "split10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 7418,
+          "hits": [["a58", "a15", "a14", "a52", "a27", "a24", "a54", "a20", "a33", "a19"], ["a3", "a33", "a34", "a12", "a24", "a61", "a19", "a32", "a57", "a38"], ["a4", "a30", "a24", "a65", "a49", "a48", "a9", "a42", "a20", "a63"], ["a25", "a26", "a53", "a58", "a21", "a46", "a52", "a30", "a47", "a59"], ["a43", "a47", "a54", "a55", "a29", "a25", "a11", "a52", "a16", "a49"], ["a7", "a46", "a27", "a45", "a49", "a58", "a38", "a20", "a48", "a55"], ["a6", "a28", "a42", "a12", "a31", "a50", "a3", "a51", "a55", "a63"], ["a12", "a13", "a31", "a19", "a63", "a51", "a43", "a42", "a18", "a65"], ["a22", "a23", "a31", "a49", "a9", "a32", "a46", "a20", "a45", "a42"], ["a8", "a38", "a48", "a11", "a12", "a3", "a24", "a33", "a65", "a40"], ["a21", "a39", "a49", "a57", "a48", "a43", "a65", "a58", "a40", "a6"], ["a51", "a11", "a19", "a15", "a18", "a6", "a44", "a27", "a13", "a38"]]
+        },
+        "combined10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 7476,
+          "hits": [["a15", "a58", "a27", "a14", "a52", "a49", "a24", "a54", "a60", "a20"], ["a34", "a3", "a33", "a24", "a12", "a32", "a9", "a61", "a57", "a19"], ["a4", "a30", "a49", "a24", "a65", "a58", "a48", "a27", "a9", "a43"], ["a26", "a25", "a53", "a58", "a46", "a21", "a47", "a49", "a52", "a30"], ["a47", "a43", "a54", "a55", "a58", "a29", "a16", "a25", "a11", "a44"], ["a46", "a7", "a45", "a27", "a20", "a49", "a58", "a38", "a48", "a55"], ["a6", "a28", "a42", "a65", "a12", "a31", "a13", "a50", "a19", "a3"], ["a13", "a12", "a8", "a31", "a65", "a19", "a48", "a63", "a51", "a43"], ["a49", "a22", "a23", "a31", "a20", "a65", "a9", "a58", "a32", "a59"], ["a8", "a38", "a3", "a48", "a11", "a12", "a33", "a65", "a24", "a18"], ["a57", "a21", "a39", "a49", "a43", "a48", "a40", "a24", "a65", "a50"], ["a11", "a51", "a19", "a6", "a15", "a27", "a18", "a65", "a32", "a44"]]
+        },
+        "dense10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 7476,
+          "hits": [["a58", "a15", "a14", "a27", "a52", "a49", "a24", "a54", "a60", "a20"], ["a3", "a33", "a34", "a24", "a12", "a32", "a9", "a61", "a57", "a19"], ["a4", "a30", "a24", "a49", "a65", "a58", "a48", "a27", "a9", "a43"], ["a25", "a26", "a53", "a58", "a46", "a21", "a47", "a49", "a52", "a30"], ["a43", "a47", "a54", "a55", "a58", "a29", "a16", "a25", "a11", "a44"], ["a7", "a46", "a27", "a45", "a20", "a49", "a58", "a38", "a48", "a55"], ["a6", "a28", "a42", "a65", "a12", "a31", "a13", "a50", "a19", "a3"], ["a12", "a13", "a31", "a8", "a65", "a19", "a48", "a63", "a51", "a43"], ["a22", "a23", "a31", "a49", "a20", "a65", "a9", "a58", "a32", "a59"], ["a8", "a38", "a48", "a3", "a11", "a12", "a33", "a65", "a24", "a18"], ["a21", "a39", "a49", "a57", "a43", "a48", "a40", "a24", "a65", "a50"], ["a51", "a11", "a19", "a6", "a15", "a27", "a18", "a65", "a32", "a44"]]
+        },
+        "hybrid10": {
+          "complete": 12,
+          "macro_recall": 1.0,
+          "extra": 92,
+          "positions": 120,
+          "bytes": 7550,
+          "hits": [["a58", "a15", "a14", "a27", "a52", "a3", "a23", "a49", "a24", "a25"], ["a3", "a33", "a34", "a24", "a12", "a32", "a9", "a61", "a57", "a19"], ["a4", "a30", "a24", "a36", "a49", "a63", "a65", "a9", "a6", "a58"], ["a25", "a26", "a53", "a14", "a58", "a61", "a46", "a21", "a23", "a47"], ["a43", "a47", "a54", "a1", "a29", "a16", "a55", "a58", "a17", "a25"], ["a7", "a46", "a27", "a45", "a26", "a47", "a20", "a49", "a58", "a38"], ["a6", "a28", "a42", "a8", "a65", "a12", "a31", "a13", "a50", "a19"], ["a12", "a13", "a31", "a8", "a65", "a19", "a48", "a63", "a51", "a43"], ["a22", "a23", "a31", "a49", "a20", "a65", "a9", "a58", "a32", "a59"], ["a8", "a38", "a48", "a28", "a3", "a11", "a18", "a12", "a33", "a65"], ["a21", "a39", "a49", "a57", "a43", "a48", "a40", "a24", "a65", "a50"], ["a51", "a11", "a19", "a38", "a6", "a15", "a27", "a18", "a65", "a32"]]
+        },
+        "adaptive_split": {
+          "complete": 10,
+          "macro_recall": 0.8888888888888888,
+          "extra": 12,
+          "positions": 36,
+          "bytes": 2245,
+          "hits": [["a58", "a15", "a14"], ["a3", "a33", "a34"], ["a4", "a30", "a24"], ["a25", "a26", "a53"], ["a43", "a47", "a54"], ["a7", "a46", "a27"], ["a6", "a28", "a42"], ["a12", "a13", "a31"], ["a22", "a23", "a31"], ["a8", "a38", "a48"], ["a21", "a39", "a49"], ["a51", "a11", "a19"]]
+        },
+        "adaptive": {
+          "complete": 10,
+          "macro_recall": 0.8888888888888888,
+          "extra": 12,
+          "positions": 36,
+          "bytes": 2245,
+          "hits": [["a58", "a15", "a14"], ["a3", "a33", "a34"], ["a4", "a30", "a24"], ["a25", "a26", "a53"], ["a43", "a47", "a54"], ["a7", "a46", "a27"], ["a6", "a28", "a42"], ["a12", "a13", "a31"], ["a22", "a23", "a31"], ["a8", "a38", "a48"], ["a21", "a39", "a49"], ["a51", "a11", "a19"]]
+        },
+        "adaptive_hybrid": {
+          "complete": 10,
+          "macro_recall": 0.8888888888888888,
+          "extra": 12,
+          "positions": 36,
+          "bytes": 2245,
+          "hits": [["a58", "a15", "a14"], ["a3", "a33", "a34"], ["a4", "a30", "a24"], ["a25", "a26", "a53"], ["a43", "a47", "a54"], ["a7", "a46", "a27"], ["a6", "a28", "a42"], ["a12", "a13", "a31"], ["a22", "a23", "a31"], ["a8", "a38", "a48"], ["a21", "a39", "a49"], ["a51", "a11", "a19"]]
+        }
+      },
+      "bge-fp32": {
+        "split3": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 9,
+          "positions": 36,
+          "bytes": 2204,
+          "hits": [["a14", "a15", "a58"], ["a3", "a33", "a34"], ["a4", "a30", "a63"], ["a25", "a26", "a36"], ["a29", "a16", "a48"], ["a7", "a46", "a23"], ["a6", "a28", "a51"], ["a12", "a13", "a63"], ["a22", "a23", "a20"], ["a8", "a38", "a47"], ["a21", "a39", "a49"], ["a51", "a11", "a19"]]
+        },
+        "split5": {
+          "complete": 12,
+          "macro_recall": 1.0,
+          "extra": 32,
+          "positions": 60,
+          "bytes": 3677,
+          "hits": [["a14", "a15", "a58", "a6", "a60"], ["a3", "a33", "a34", "a24", "a32"], ["a4", "a30", "a63", "a6", "a36"], ["a25", "a26", "a36", "a23", "a46"], ["a29", "a16", "a48", "a54", "a1"], ["a7", "a46", "a23", "a60", "a45"], ["a6", "a28", "a51", "a30", "a4"], ["a12", "a13", "a63", "a28", "a8"], ["a22", "a23", "a20", "a61", "a46"], ["a8", "a38", "a47", "a40", "a18"], ["a21", "a39", "a49", "a23", "a41"], ["a51", "a11", "a19", "a28", "a38"]]
+        },
+        "split10": {
+          "complete": 12,
+          "macro_recall": 1.0,
+          "extra": 92,
+          "positions": 120,
+          "bytes": 7453,
+          "hits": [["a14", "a15", "a58", "a6", "a60", "a51", "a37", "a13", "a23", "a28"], ["a3", "a33", "a34", "a24", "a32", "a38", "a59", "a61", "a1", "a23"], ["a4", "a30", "a63", "a6", "a36", "a48", "a9", "a65", "a24", "a37"], ["a25", "a26", "a36", "a23", "a46", "a14", "a22", "a54", "a58", "a21"], ["a29", "a16", "a48", "a54", "a1", "a55", "a47", "a60", "a43", "a8"], ["a7", "a46", "a23", "a60", "a45", "a32", "a8", "a11", "a26", "a55"], ["a6", "a28", "a51", "a30", "a4", "a19", "a15", "a8", "a27", "a50"], ["a12", "a13", "a63", "a28", "a8", "a48", "a47", "a43", "a65", "a42"], ["a22", "a23", "a20", "a61", "a46", "a32", "a8", "a65", "a58", "a9"], ["a8", "a38", "a47", "a40", "a18", "a12", "a65", "a60", "a61", "a32"], ["a21", "a39", "a49", "a23", "a41", "a57", "a43", "a48", "a65", "a40"], ["a51", "a11", "a19", "a28", "a38", "a6", "a15", "a32", "a48", "a44"]]
+        },
+        "combined10": {
+          "complete": 12,
+          "macro_recall": 1.0,
+          "extra": 92,
+          "positions": 120,
+          "bytes": 7465,
+          "hits": [["a14", "a15", "a19", "a58", "a51", "a6", "a23", "a60", "a37", "a30"], ["a3", "a34", "a33", "a24", "a57", "a32", "a12", "a38", "a61", "a59"], ["a30", "a4", "a63", "a65", "a6", "a36", "a48", "a9", "a59", "a21"], ["a26", "a25", "a23", "a36", "a58", "a22", "a46", "a14", "a54", "a32"], ["a16", "a29", "a1", "a48", "a54", "a60", "a43", "a55", "a65", "a47"], ["a46", "a7", "a23", "a45", "a60", "a32", "a11", "a26", "a8", "a22"], ["a28", "a6", "a51", "a30", "a15", "a4", "a8", "a19", "a50", "a27"], ["a13", "a12", "a63", "a48", "a28", "a47", "a8", "a29", "a43", "a15"], ["a23", "a22", "a20", "a61", "a59", "a46", "a58", "a32", "a65", "a8"], ["a8", "a38", "a65", "a47", "a61", "a40", "a18", "a12", "a32", "a60"], ["a21", "a39", "a57", "a49", "a23", "a40", "a41", "a42", "a48", "a43"], ["a51", "a19", "a11", "a38", "a28", "a6", "a15", "a48", "a32", "a39"]]
+        },
+        "dense10": {
+          "complete": 12,
+          "macro_recall": 1.0,
+          "extra": 92,
+          "positions": 120,
+          "bytes": 7465,
+          "hits": [["a14", "a15", "a58", "a19", "a51", "a6", "a23", "a60", "a37", "a30"], ["a3", "a33", "a34", "a24", "a57", "a32", "a12", "a38", "a61", "a59"], ["a4", "a30", "a63", "a65", "a6", "a36", "a48", "a9", "a59", "a21"], ["a25", "a26", "a36", "a23", "a58", "a22", "a46", "a14", "a54", "a32"], ["a29", "a16", "a48", "a1", "a54", "a60", "a43", "a55", "a65", "a47"], ["a7", "a46", "a23", "a45", "a60", "a32", "a11", "a26", "a8", "a22"], ["a6", "a28", "a51", "a30", "a15", "a4", "a8", "a19", "a50", "a27"], ["a12", "a13", "a63", "a48", "a28", "a47", "a8", "a29", "a43", "a15"], ["a22", "a23", "a20", "a61", "a59", "a46", "a58", "a32", "a65", "a8"], ["a8", "a38", "a47", "a65", "a61", "a40", "a18", "a12", "a32", "a60"], ["a21", "a39", "a49", "a57", "a23", "a40", "a41", "a42", "a48", "a43"], ["a51", "a11", "a19", "a38", "a28", "a6", "a15", "a48", "a32", "a39"]]
+        },
+        "hybrid10": {
+          "complete": 12,
+          "macro_recall": 1.0,
+          "extra": 92,
+          "positions": 120,
+          "bytes": 7430,
+          "hits": [["a14", "a15", "a58", "a19", "a52", "a51", "a6", "a3", "a23", "a60"], ["a3", "a33", "a34", "a24", "a57", "a32", "a12", "a38", "a61", "a59"], ["a4", "a30", "a63", "a36", "a65", "a6", "a9", "a48", "a59", "a21"], ["a25", "a26", "a36", "a53", "a23", "a14", "a58", "a61", "a22", "a46"], ["a29", "a16", "a48", "a1", "a54", "a55", "a60", "a17", "a43", "a61"], ["a7", "a46", "a23", "a26", "a47", "a45", "a60", "a32", "a11", "a8"], ["a6", "a28", "a51", "a8", "a30", "a15", "a4", "a19", "a50", "a27"], ["a12", "a13", "a63", "a48", "a28", "a47", "a8", "a29", "a43", "a15"], ["a22", "a23", "a20", "a61", "a59", "a46", "a58", "a32", "a65", "a8"], ["a8", "a38", "a47", "a28", "a65", "a11", "a61", "a40", "a18", "a12"], ["a21", "a39", "a49", "a57", "a23", "a40", "a41", "a42", "a48", "a43"], ["a51", "a11", "a19", "a38", "a28", "a6", "a15", "a48", "a32", "a39"]]
+        },
+        "adaptive_split": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 9,
+          "positions": 36,
+          "bytes": 2204,
+          "hits": [["a14", "a15", "a58"], ["a3", "a33", "a34"], ["a4", "a30", "a63"], ["a25", "a26", "a36"], ["a29", "a16", "a48"], ["a7", "a46", "a23"], ["a6", "a28", "a51"], ["a12", "a13", "a63"], ["a22", "a23", "a20"], ["a8", "a38", "a47"], ["a21", "a39", "a49"], ["a51", "a11", "a19"]]
+        },
+        "adaptive": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 9,
+          "positions": 36,
+          "bytes": 2204,
+          "hits": [["a14", "a15", "a58"], ["a3", "a33", "a34"], ["a4", "a30", "a63"], ["a25", "a26", "a36"], ["a29", "a16", "a48"], ["a7", "a46", "a23"], ["a6", "a28", "a51"], ["a12", "a13", "a63"], ["a22", "a23", "a20"], ["a8", "a38", "a47"], ["a21", "a39", "a49"], ["a51", "a11", "a19"]]
+        },
+        "adaptive_hybrid": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 9,
+          "positions": 36,
+          "bytes": 2204,
+          "hits": [["a14", "a15", "a58"], ["a3", "a33", "a34"], ["a4", "a30", "a63"], ["a25", "a26", "a36"], ["a29", "a16", "a48"], ["a7", "a46", "a23"], ["a6", "a28", "a51"], ["a12", "a13", "a63"], ["a22", "a23", "a20"], ["a8", "a38", "a47"], ["a21", "a39", "a49"], ["a51", "a11", "a19"]]
+        }
+      }
+    },
+    "319": {
+      "mini-uint8": {
+        "split3": {
+          "complete": 7,
+          "macro_recall": 0.7638888888888888,
+          "extra": 15,
+          "positions": 36,
+          "bytes": 2443,
+          "hits": [["a58", "a15", "a14"], ["a3", "a33", "a34"], ["a4", "a30", "noise-157"], ["noise-186", "a26", "noise-197"], ["noise-29", "a47", "noise-3"], ["noise-227", "a46", "noise-201"], ["a6", "a28", "noise-100"], ["noise-140", "a13", "a12"], ["a22", "a23", "a31"], ["a8", "a38", "noise-245"], ["noise-239", "a39", "noise-117"], ["a51", "a11", "a19"]]
+        },
+        "split5": {
+          "complete": 8,
+          "macro_recall": 0.8055555555555555,
+          "extra": 38,
+          "positions": 60,
+          "bytes": 4161,
+          "hits": [["a58", "a15", "a14", "noise-161", "a52"], ["a3", "a33", "a34", "noise-132", "a61"], ["a4", "a30", "noise-157", "a65", "noise-40"], ["noise-186", "a26", "noise-197", "noise-52", "a25"], ["noise-29", "a47", "noise-3", "noise-131", "noise-85"], ["noise-227", "a46", "noise-201", "a45", "noise-138"], ["a6", "a28", "noise-100", "a42", "noise-210"], ["noise-140", "a13", "a12", "noise-92", "noise-131"], ["a22", "a23", "a31", "noise-193", "noise-213"], ["a8", "a38", "noise-245", "noise-13", "noise-44"], ["noise-239", "a39", "noise-117", "a57", "noise-64"], ["a51", "a11", "a19", "noise-111", "noise-80"]]
+        },
+        "split10": {
+          "complete": 10,
+          "macro_recall": 0.9166666666666666,
+          "extra": 95,
+          "positions": 120,
+          "bytes": 8527,
+          "hits": [["a58", "a15", "a14", "noise-161", "a52", "noise-176", "noise-226", "noise-195", "noise-157", "noise-177"], ["a3", "a33", "a34", "noise-132", "a61", "a12", "noise-125", "a24", "a19", "a57"], ["a4", "a30", "noise-157", "a65", "noise-40", "noise-153", "noise-93", "noise-20", "noise-129", "noise-246"], ["noise-186", "a26", "noise-197", "noise-52", "a25", "a53", "noise-187", "noise-134", "noise-249", "noise-228"], ["noise-29", "a47", "noise-3", "noise-131", "noise-85", "noise-219", "noise-144", "a29", "noise-89", "noise-201"], ["noise-227", "a46", "noise-201", "a45", "noise-138", "a58", "noise-154", "a20", "a7", "a49"], ["a6", "a28", "noise-100", "a42", "noise-210", "noise-222", "a50", "a51", "a12", "a31"], ["noise-140", "a13", "a12", "noise-92", "noise-131", "noise-76", "noise-144", "noise-164", "a31", "noise-94"], ["a22", "a23", "a31", "noise-193", "noise-213", "noise-196", "noise-181", "a49", "a9", "noise-179"], ["a8", "a38", "noise-245", "noise-13", "noise-44", "noise-66", "noise-79", "a11", "noise-180", "noise-104"], ["noise-239", "a39", "noise-117", "a57", "noise-64", "noise-178", "a21", "a48", "noise-17", "noise-131"], ["a51", "a11", "a19", "noise-111", "noise-80", "a6", "noise-14", "noise-66", "noise-104", "noise-91"]]
+        },
+        "combined10": {
+          "complete": 10,
+          "macro_recall": 0.8888888888888888,
+          "extra": 96,
+          "positions": 120,
+          "bytes": 8837,
+          "hits": [["noise-161", "a58", "noise-176", "a15", "noise-226", "a14", "noise-195", "noise-37", "a52", "noise-254"], ["a34", "a3", "a33", "a24", "noise-132", "a61", "a32", "a12", "a9", "noise-125"], ["a4", "a30", "noise-129", "noise-157", "noise-93", "a65", "noise-40", "noise-153", "a49", "noise-188"], ["a26", "noise-186", "noise-197", "noise-52", "noise-187", "a25", "a53", "noise-134", "noise-249", "noise-27"], ["noise-3", "noise-29", "noise-51", "a47", "noise-178", "noise-247", "noise-131", "noise-109", "noise-85", "noise-89"], ["noise-227", "a46", "noise-201", "a45", "noise-138", "a7", "a58", "noise-145", "noise-154", "noise-170"], ["a6", "noise-100", "a28", "noise-210", "a42", "noise-246", "noise-222", "a65", "a50", "noise-40"], ["a13", "noise-140", "noise-92", "noise-1", "a12", "noise-95", "noise-94", "noise-131", "noise-164", "noise-76"], ["noise-190", "a22", "noise-218", "a23", "noise-179", "a31", "noise-193", "noise-255", "noise-213", "noise-169"], ["a8", "noise-216", "a38", "noise-214", "noise-245", "noise-44", "noise-13", "noise-162", "noise-243", "noise-66"], ["noise-17", "noise-239", "noise-8", "a39", "noise-117", "a57", "noise-64", "noise-215", "noise-178", "a21"], ["noise-111", "a51", "noise-66", "a11", "a19", "noise-42", "noise-13", "noise-80", "noise-139", "a6"]]
+        },
+        "dense10": {
+          "complete": 10,
+          "macro_recall": 0.8888888888888888,
+          "extra": 96,
+          "positions": 120,
+          "bytes": 8837,
+          "hits": [["a58", "a15", "a14", "noise-161", "noise-176", "noise-226", "noise-195", "noise-37", "a52", "noise-254"], ["a3", "a33", "a34", "a24", "noise-132", "a61", "a32", "a12", "a9", "noise-125"], ["a4", "a30", "noise-157", "noise-129", "noise-93", "a65", "noise-40", "noise-153", "a49", "noise-188"], ["noise-186", "a26", "noise-197", "noise-52", "noise-187", "a25", "a53", "noise-134", "noise-249", "noise-27"], ["noise-29", "a47", "noise-3", "noise-51", "noise-178", "noise-247", "noise-131", "noise-109", "noise-85", "noise-89"], ["noise-227", "a46", "noise-201", "a45", "noise-138", "a7", "a58", "noise-145", "noise-154", "noise-170"], ["a6", "a28", "noise-100", "noise-210", "a42", "noise-246", "noise-222", "a65", "a50", "noise-40"], ["noise-140", "a13", "a12", "noise-92", "noise-1", "noise-95", "noise-94", "noise-131", "noise-164", "noise-76"], ["a22", "a23", "a31", "noise-190", "noise-218", "noise-179", "noise-193", "noise-255", "noise-213", "noise-169"], ["a8", "a38", "noise-245", "noise-216", "noise-214", "noise-44", "noise-13", "noise-162", "noise-243", "noise-66"], ["noise-239", "a39", "noise-117", "noise-17", "noise-8", "a57", "noise-64", "noise-215", "noise-178", "a21"], ["a51", "a11", "a19", "noise-111", "noise-66", "noise-42", "noise-13", "noise-80", "noise-139", "a6"]]
+        },
+        "hybrid10": {
+          "complete": 9,
+          "macro_recall": 0.9027777777777778,
+          "extra": 95,
+          "positions": 120,
+          "bytes": 8654,
+          "hits": [["a58", "a15", "a14", "noise-161", "noise-176", "noise-226", "noise-195", "a3", "noise-37", "a52"], ["a3", "a33", "a34", "a24", "noise-132", "a61", "a32", "a12", "a9", "noise-125"], ["a4", "a30", "noise-157", "noise-188", "noise-129", "noise-96", "noise-93", "a65", "noise-124", "noise-40"], ["noise-186", "a26", "noise-197", "noise-52", "a25", "noise-187", "a53", "noise-134", "a61", "noise-150"], ["noise-29", "a47", "noise-3", "noise-60", "a29", "noise-51", "a16", "noise-178", "noise-88", "noise-247"], ["noise-227", "a46", "noise-201", "noise-128", "noise-154", "a26", "a45", "noise-102", "noise-138", "a47"], ["a6", "a28", "noise-100", "noise-62", "noise-210", "noise-232", "noise-222", "a42", "noise-243", "noise-246"], ["noise-140", "a13", "a12", "noise-165", "noise-94", "noise-92", "noise-131", "noise-1", "noise-95", "noise-29"], ["a22", "a23", "a31", "noise-255", "noise-190", "noise-126", "noise-218", "noise-65", "noise-179", "noise-235"], ["a8", "a38", "noise-245", "noise-13", "noise-216", "noise-243", "noise-214", "noise-146", "noise-44", "noise-162"], ["noise-239", "a39", "noise-117", "a21", "noise-17", "noise-23", "noise-8", "noise-203", "a57", "noise-64"], ["a51", "a11", "a19", "noise-111", "noise-13", "noise-66", "noise-104", "noise-11", "noise-42", "noise-146"]]
+        },
+        "adaptive_split": {
+          "complete": 7,
+          "macro_recall": 0.7638888888888888,
+          "extra": 39,
+          "positions": 60,
+          "bytes": 4211,
+          "hits": [["a58", "a15", "a14", "noise-161", "a52", "noise-176", "noise-226", "noise-195", "noise-157", "noise-177"], ["a3", "a33", "a34"], ["a4", "a30", "noise-157"], ["noise-186", "a26", "noise-197"], ["noise-29", "a47", "noise-3", "noise-131", "noise-85"], ["noise-227", "a46", "noise-201"], ["a6", "a28", "noise-100"], ["noise-140", "a13", "a12", "noise-92", "noise-131"], ["a22", "a23", "a31", "noise-193", "noise-213", "noise-196", "noise-181", "a49", "a9", "noise-179"], ["a8", "a38", "noise-245", "noise-13", "noise-44"], ["noise-239", "a39", "noise-117", "a57", "noise-64"], ["a51", "a11", "a19", "noise-111", "noise-80"]]
+        },
+        "adaptive": {
+          "complete": 7,
+          "macro_recall": 0.7638888888888888,
+          "extra": 39,
+          "positions": 60,
+          "bytes": 4358,
+          "hits": [["a58", "a15", "a14", "noise-161", "noise-176", "noise-226", "noise-195", "noise-37", "a52", "noise-254"], ["a3", "a33", "a34"], ["a4", "a30", "noise-157"], ["noise-186", "a26", "noise-197"], ["noise-29", "a47", "noise-3", "noise-51", "noise-178"], ["noise-227", "a46", "noise-201"], ["a6", "a28", "noise-100"], ["noise-140", "a13", "a12", "noise-92", "noise-1"], ["a22", "a23", "a31", "noise-190", "noise-218", "noise-179", "noise-193", "noise-255", "noise-213", "noise-169"], ["a8", "a38", "noise-245", "noise-216", "noise-214"], ["noise-239", "a39", "noise-117", "noise-17", "noise-8"], ["a51", "a11", "a19", "noise-111", "noise-66"]]
+        },
+        "adaptive_hybrid": {
+          "complete": 8,
+          "macro_recall": 0.8333333333333334,
+          "extra": 37,
+          "positions": 60,
+          "bytes": 4231,
+          "hits": [["a58", "a15", "a14", "noise-161", "noise-176", "noise-226", "noise-195", "a3", "noise-37", "a52"], ["a3", "a33", "a34"], ["a4", "a30", "noise-157"], ["noise-186", "a26", "noise-197"], ["noise-29", "a47", "noise-3", "noise-60", "a29"], ["noise-227", "a46", "noise-201"], ["a6", "a28", "noise-100"], ["noise-140", "a13", "a12", "noise-165", "noise-94"], ["a22", "a23", "a31", "noise-255", "noise-190", "noise-126", "noise-218", "noise-65", "noise-179", "noise-235"], ["a8", "a38", "noise-245", "noise-13", "noise-216"], ["noise-239", "a39", "noise-117", "a21", "noise-17"], ["a51", "a11", "a19", "noise-111", "noise-13"]]
+        }
+      },
+      "bge-fp32": {
+        "split3": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 9,
+          "positions": 36,
+          "bytes": 2318,
+          "hits": [["a14", "a15", "noise-142"], ["a3", "a33", "a34"], ["a4", "a30", "noise-188"], ["a25", "a26", "noise-134"], ["noise-60", "a29", "a16"], ["noise-227", "a46", "a7"], ["a6", "a28", "a51"], ["a12", "a13", "a63"], ["a22", "a23", "a20"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-239"], ["a51", "a11", "a19"]]
+        },
+        "split5": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 33,
+          "positions": 60,
+          "bytes": 4023,
+          "hits": [["a14", "a15", "noise-142", "noise-254", "a58"], ["a3", "a33", "a34", "noise-48", "a38"], ["a4", "a30", "noise-188", "noise-172", "noise-33"], ["a25", "a26", "noise-134", "a23", "noise-15"], ["noise-60", "a29", "a16", "noise-88", "noise-109"], ["noise-227", "a46", "a7", "a23", "noise-12"], ["a6", "a28", "a51", "noise-210", "noise-100"], ["a12", "a13", "a63", "noise-94", "noise-140"], ["a22", "a23", "a20", "noise-193", "noise-65"], ["a8", "a38", "noise-216", "noise-13", "noise-243"], ["a21", "a39", "noise-239", "a23", "noise-117"], ["a51", "a11", "a19", "noise-111", "noise-13"]]
+        },
+        "split10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8377,
+          "hits": [["a14", "a15", "noise-142", "noise-254", "a58", "noise-161", "noise-202", "noise-240", "a60", "noise-226"], ["a3", "a33", "a34", "noise-48", "a38", "a24", "a32", "a61", "a59", "noise-86"], ["a4", "a30", "noise-188", "noise-172", "noise-33", "noise-61", "a63", "noise-250", "noise-133", "noise-171"], ["a25", "a26", "noise-134", "a23", "noise-15", "a46", "noise-50", "noise-187", "noise-82", "noise-21"], ["noise-60", "a29", "a16", "noise-88", "noise-109", "noise-173", "noise-20", "noise-3", "noise-118", "noise-85"], ["noise-227", "a46", "a7", "a23", "noise-12", "a45", "noise-201", "a8", "noise-145", "noise-170"], ["a6", "a28", "a51", "noise-210", "noise-100", "a19", "a30", "noise-222", "a15", "a4"], ["a12", "a13", "a63", "noise-94", "noise-140", "noise-95", "a8", "noise-76", "a48", "noise-164"], ["a22", "a23", "a20", "noise-193", "noise-65", "a61", "noise-255", "noise-218", "a46", "noise-146"], ["a8", "a38", "noise-216", "noise-13", "noise-243", "noise-69", "noise-162", "noise-104", "noise-79", "noise-146"], ["a21", "a39", "noise-239", "a23", "noise-117", "noise-17", "noise-8", "noise-64", "noise-131", "noise-158"], ["a51", "a11", "a19", "noise-111", "noise-13", "noise-130", "noise-69", "noise-80", "noise-104", "noise-91"]]
+        },
+        "combined10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8612,
+          "hits": [["a14", "a15", "noise-161", "noise-142", "noise-254", "a58", "noise-240", "noise-202", "noise-226", "noise-182"], ["a3", "a34", "a33", "noise-103", "noise-48", "a38", "noise-86", "a24", "noise-49", "a32"], ["a30", "a4", "noise-33", "noise-188", "noise-172", "noise-250", "noise-61", "noise-133", "a63", "noise-171"], ["a26", "a25", "noise-187", "noise-134", "noise-21", "a23", "noise-186", "noise-15", "a46", "noise-50"], ["a16", "noise-60", "a29", "noise-159", "noise-178", "noise-88", "noise-109", "noise-211", "noise-173", "noise-20"], ["noise-227", "a46", "a7", "noise-201", "a23", "noise-12", "noise-145", "a45", "noise-72", "noise-102"], ["a28", "a6", "a51", "noise-100", "noise-210", "noise-222", "a19", "a30", "noise-232", "a15"], ["a13", "a12", "noise-94", "noise-95", "a63", "noise-92", "noise-140", "noise-1", "noise-76", "a8"], ["noise-255", "a22", "noise-193", "a23", "noise-65", "a20", "noise-135", "noise-218", "a61", "noise-169"], ["a8", "a38", "noise-216", "noise-243", "noise-13", "noise-162", "noise-69", "noise-111", "noise-104", "noise-79"], ["a21", "noise-17", "a39", "noise-239", "noise-215", "a23", "noise-8", "noise-117", "noise-158", "noise-23"], ["a51", "noise-111", "a11", "noise-69", "a19", "noise-121", "noise-248", "noise-13", "noise-14", "noise-130"]]
+        },
+        "dense10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8612,
+          "hits": [["a14", "a15", "noise-142", "noise-161", "noise-254", "a58", "noise-240", "noise-202", "noise-226", "noise-182"], ["a3", "a33", "a34", "noise-103", "noise-48", "a38", "noise-86", "a24", "noise-49", "a32"], ["a4", "a30", "noise-188", "noise-33", "noise-172", "noise-250", "noise-61", "noise-133", "a63", "noise-171"], ["a25", "a26", "noise-134", "noise-187", "noise-21", "a23", "noise-186", "noise-15", "a46", "noise-50"], ["noise-60", "a29", "a16", "noise-159", "noise-178", "noise-88", "noise-109", "noise-211", "noise-173", "noise-20"], ["noise-227", "a46", "a7", "noise-201", "a23", "noise-12", "noise-145", "a45", "noise-72", "noise-102"], ["a6", "a28", "a51", "noise-100", "noise-210", "noise-222", "a19", "a30", "noise-232", "a15"], ["a12", "a13", "a63", "noise-94", "noise-95", "noise-92", "noise-140", "noise-1", "noise-76", "a8"], ["a22", "a23", "a20", "noise-255", "noise-193", "noise-65", "noise-135", "noise-218", "a61", "noise-169"], ["a8", "a38", "noise-216", "noise-243", "noise-13", "noise-162", "noise-69", "noise-111", "noise-104", "noise-79"], ["a21", "a39", "noise-239", "noise-17", "noise-215", "a23", "noise-8", "noise-117", "noise-158", "noise-23"], ["a51", "a11", "a19", "noise-111", "noise-69", "noise-121", "noise-248", "noise-13", "noise-14", "noise-130"]]
+        },
+        "hybrid10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8594,
+          "hits": [["a14", "a15", "noise-142", "a58", "noise-161", "noise-226", "noise-254", "a3", "noise-37", "noise-240"], ["a3", "a33", "a34", "noise-103", "noise-48", "a38", "noise-86", "a24", "noise-49", "a32"], ["a4", "a30", "noise-188", "noise-33", "noise-96", "noise-172", "noise-124", "noise-114", "noise-250", "noise-61"], ["a25", "a26", "noise-134", "noise-52", "noise-187", "noise-21", "a23", "a53", "noise-186", "noise-15"], ["noise-60", "a29", "a16", "noise-159", "noise-88", "noise-178", "noise-109", "noise-173", "noise-211", "noise-118"], ["noise-227", "a46", "a7", "noise-128", "noise-154", "a26", "noise-201", "a23", "noise-102", "noise-12"], ["a6", "a28", "a51", "noise-62", "noise-210", "noise-232", "noise-222", "noise-100", "noise-243", "a19"], ["a12", "a13", "a63", "noise-165", "noise-94", "noise-131", "noise-95", "noise-29", "noise-92", "noise-140"], ["a22", "a23", "a20", "noise-255", "noise-126", "noise-193", "noise-65", "noise-235", "noise-135", "noise-184"], ["a8", "a38", "noise-216", "noise-13", "noise-243", "noise-146", "noise-162", "noise-69", "noise-111", "noise-223"], ["a21", "a39", "noise-239", "noise-23", "noise-17", "noise-203", "noise-215", "a23", "noise-64", "noise-8"], ["a51", "a11", "a19", "noise-111", "noise-13", "noise-104", "noise-69", "noise-11", "noise-121", "noise-146"]]
+        },
+        "adaptive_split": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 20,
+          "positions": 47,
+          "bytes": 3033,
+          "hits": [["a14", "a15", "noise-142"], ["a3", "a33", "a34"], ["a4", "a30", "noise-188"], ["a25", "a26", "noise-134"], ["noise-60", "a29", "a16"], ["noise-227", "a46", "a7"], ["a6", "a28", "a51"], ["a12", "a13", "a63", "noise-94", "noise-140"], ["a22", "a23", "a20", "noise-193", "noise-65", "a61", "noise-255", "noise-218", "a46", "noise-146"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-239"], ["a51", "a11", "a19", "noise-111", "noise-13"]]
+        },
+        "adaptive": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 20,
+          "positions": 47,
+          "bytes": 3047,
+          "hits": [["a14", "a15", "noise-142"], ["a3", "a33", "a34"], ["a4", "a30", "noise-188"], ["a25", "a26", "noise-134"], ["noise-60", "a29", "a16"], ["noise-227", "a46", "a7"], ["a6", "a28", "a51"], ["a12", "a13", "a63", "noise-94", "noise-95"], ["a22", "a23", "a20", "noise-255", "noise-193", "noise-65", "noise-135", "noise-218", "a61", "noise-169"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-239"], ["a51", "a11", "a19", "noise-111", "noise-69"]]
+        },
+        "adaptive_hybrid": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 20,
+          "positions": 47,
+          "bytes": 3080,
+          "hits": [["a14", "a15", "noise-142"], ["a3", "a33", "a34"], ["a4", "a30", "noise-188"], ["a25", "a26", "noise-134"], ["noise-60", "a29", "a16"], ["noise-227", "a46", "a7"], ["a6", "a28", "a51"], ["a12", "a13", "a63", "noise-165", "noise-94"], ["a22", "a23", "a20", "noise-255", "noise-126", "noise-193", "noise-65", "noise-235", "noise-135", "noise-184"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-239"], ["a51", "a11", "a19", "noise-111", "noise-13"]]
+        }
+      }
+    },
+    "1087": {
+      "mini-uint8": {
+        "split3": {
+          "complete": 4,
+          "macro_recall": 0.625,
+          "extra": 19,
+          "positions": 36,
+          "bytes": 2426,
+          "hits": [["a58", "noise-724", "a14"], ["a3", "a33", "a34"], ["a4", "a30", "noise-469"], ["noise-639", "a26", "noise-186"], ["noise-285", "noise-391", "noise-3"], ["noise-227", "a46", "noise-933"], ["noise-489", "a28", "noise-528"], ["noise-140", "a13", "a12"], ["noise-522", "a23", "a31"], ["a8", "a38", "noise-531"], ["noise-239", "a39", "noise-117"], ["a51", "a11", "noise-539"]]
+        },
+        "split5": {
+          "complete": 6,
+          "macro_recall": 0.7361111111111112,
+          "extra": 40,
+          "positions": 60,
+          "bytes": 4218,
+          "hits": [["a58", "noise-724", "a14", "a15", "noise-908"], ["a3", "a33", "a34", "noise-132", "noise-274"], ["a4", "a30", "noise-469", "a65", "noise-663"], ["noise-639", "a26", "noise-186", "noise-52", "noise-921"], ["noise-285", "noise-391", "noise-3", "noise-733", "a47"], ["noise-227", "a46", "noise-933", "a45", "noise-201"], ["noise-489", "a28", "noise-528", "a42", "a6"], ["noise-140", "a13", "a12", "noise-561", "noise-131"], ["noise-522", "a23", "a31", "a22", "noise-286"], ["a8", "a38", "noise-531", "noise-13", "noise-245"], ["noise-239", "a39", "noise-117", "noise-306", "noise-1010"], ["a51", "a11", "noise-539", "noise-111", "noise-913"]]
+        },
+        "split10": {
+          "complete": 8,
+          "macro_recall": 0.8055555555555555,
+          "extra": 98,
+          "positions": 120,
+          "bytes": 8717,
+          "hits": [["a58", "noise-724", "a14", "a15", "noise-908", "noise-612", "noise-929", "noise-161", "a52", "noise-478"], ["a3", "a33", "a34", "noise-132", "noise-274", "a61", "a12", "noise-125", "a24", "noise-539"], ["a4", "a30", "noise-469", "a65", "noise-663", "noise-729", "noise-803", "noise-617", "noise-157", "noise-153"], ["noise-639", "a26", "noise-186", "noise-52", "noise-921", "noise-696", "noise-594", "noise-892", "a53", "noise-197"], ["noise-285", "noise-391", "noise-3", "noise-733", "a47", "noise-842", "noise-958", "noise-85", "noise-219", "noise-400"], ["noise-227", "a46", "noise-933", "a45", "noise-201", "a58", "noise-456", "a20", "noise-603", "a49"], ["noise-489", "a28", "noise-528", "a42", "a6", "noise-855", "a50", "noise-100", "a51", "noise-569"], ["noise-140", "a13", "a12", "noise-561", "noise-131", "noise-909", "noise-889", "noise-437", "noise-942", "noise-382"], ["noise-522", "a23", "a31", "a22", "noise-286", "noise-196", "noise-455", "noise-701", "noise-568", "noise-325"], ["a8", "a38", "noise-531", "noise-13", "noise-245", "noise-66", "noise-44", "a11", "noise-857", "noise-759"], ["noise-239", "a39", "noise-117", "noise-306", "noise-1010", "noise-855", "noise-64", "noise-258", "a21", "a57"], ["a51", "a11", "noise-539", "noise-111", "noise-913", "a19", "noise-498", "noise-421", "a6", "noise-14"]]
+        },
+        "combined10": {
+          "complete": 7,
+          "macro_recall": 0.7638888888888888,
+          "extra": 99,
+          "positions": 120,
+          "bytes": 8884,
+          "hits": [["noise-762", "a58", "noise-512", "noise-724", "noise-929", "a14", "a15", "noise-908", "noise-446", "noise-612"], ["a34", "a3", "a33", "a24", "noise-132", "noise-274", "a61", "a32", "a12", "a9"], ["a4", "noise-803", "a30", "noise-663", "noise-469", "a65", "noise-767", "noise-729", "noise-129", "noise-93"], ["a26", "noise-639", "noise-892", "noise-186", "noise-52", "noise-308", "noise-921", "noise-707", "noise-696", "noise-594"], ["noise-958", "noise-285", "noise-736", "noise-391", "noise-733", "noise-3", "noise-842", "noise-941", "a47", "noise-400"], ["noise-227", "noise-933", "a46", "noise-900", "noise-858", "a45", "noise-201", "a58", "noise-456", "noise-480"], ["a6", "noise-489", "noise-528", "a28", "noise-100", "a42", "noise-855", "noise-687", "a50", "noise-210"], ["noise-561", "noise-140", "a13", "noise-909", "a12", "noise-92", "noise-1021", "noise-131", "noise-382", "noise-454"], ["noise-701", "noise-522", "noise-190", "a23", "noise-398", "a31", "a22", "noise-482", "noise-286", "noise-218"], ["noise-531", "a8", "a38", "noise-216", "noise-485", "noise-13", "noise-719", "noise-245", "noise-214", "noise-66"], ["noise-17", "noise-239", "noise-332", "a39", "noise-8", "noise-117", "noise-306", "a57", "noise-1010", "noise-855"], ["noise-111", "a51", "noise-66", "a11", "noise-539", "noise-673", "noise-606", "noise-913", "noise-850", "a19"]]
+        },
+        "dense10": {
+          "complete": 7,
+          "macro_recall": 0.7638888888888888,
+          "extra": 99,
+          "positions": 120,
+          "bytes": 8884,
+          "hits": [["a58", "noise-724", "a14", "noise-762", "noise-512", "noise-929", "a15", "noise-908", "noise-446", "noise-612"], ["a3", "a33", "a34", "a24", "noise-132", "noise-274", "a61", "a32", "a12", "a9"], ["a4", "a30", "noise-469", "noise-803", "noise-663", "a65", "noise-767", "noise-729", "noise-129", "noise-93"], ["noise-639", "a26", "noise-186", "noise-892", "noise-52", "noise-308", "noise-921", "noise-707", "noise-696", "noise-594"], ["noise-285", "noise-391", "noise-3", "noise-958", "noise-736", "noise-733", "noise-842", "noise-941", "a47", "noise-400"], ["noise-227", "a46", "noise-933", "noise-900", "noise-858", "a45", "noise-201", "a58", "noise-456", "noise-480"], ["noise-489", "a28", "noise-528", "a6", "noise-100", "a42", "noise-855", "noise-687", "a50", "noise-210"], ["noise-140", "a13", "a12", "noise-561", "noise-909", "noise-92", "noise-1021", "noise-131", "noise-382", "noise-454"], ["noise-522", "a23", "a31", "noise-701", "noise-190", "noise-398", "a22", "noise-482", "noise-286", "noise-218"], ["a8", "a38", "noise-531", "noise-216", "noise-485", "noise-13", "noise-719", "noise-245", "noise-214", "noise-66"], ["noise-239", "a39", "noise-117", "noise-17", "noise-332", "noise-8", "noise-306", "a57", "noise-1010", "noise-855"], ["a51", "a11", "noise-539", "noise-111", "noise-66", "noise-673", "noise-606", "noise-913", "noise-850", "a19"]]
+        },
+        "hybrid10": {
+          "complete": 8,
+          "macro_recall": 0.8472222222222222,
+          "extra": 97,
+          "positions": 120,
+          "bytes": 8504,
+          "hits": [["a58", "noise-724", "a14", "noise-762", "a15", "noise-512", "noise-929", "a3", "noise-908", "noise-917"], ["a3", "a33", "a34", "a24", "noise-132", "noise-274", "a61", "a32", "a12", "a9"], ["a4", "a30", "noise-469", "noise-803", "noise-188", "noise-663", "noise-683", "a65", "noise-928", "noise-767"], ["noise-639", "a26", "noise-186", "noise-706", "noise-52", "noise-892", "a25", "noise-979", "noise-308", "noise-921"], ["noise-285", "noise-391", "noise-3", "noise-60", "noise-958", "a29", "noise-736", "a16", "noise-733", "noise-440"], ["noise-227", "a46", "noise-933", "noise-361", "noise-745", "noise-900", "a26", "noise-858", "a45", "noise-493"], ["noise-489", "a28", "noise-528", "noise-687", "a6", "noise-569", "noise-540", "noise-100", "noise-566", "a42"], ["noise-140", "a13", "a12", "noise-438", "noise-561", "noise-384", "noise-977", "noise-909", "noise-495", "noise-92"], ["noise-522", "a23", "a31", "noise-255", "noise-701", "noise-1018", "noise-190", "noise-998", "noise-398", "noise-808"], ["a8", "a38", "noise-531", "noise-677", "noise-243", "noise-216", "noise-13", "noise-485", "noise-719", "noise-245"], ["noise-239", "a39", "noise-117", "a21", "noise-17", "noise-23", "noise-332", "noise-578", "noise-8", "noise-306"], ["a51", "a11", "noise-539", "noise-111", "noise-677", "noise-66", "noise-104", "noise-11", "noise-673", "noise-13"]]
+        },
+        "adaptive_split": {
+          "complete": 7,
+          "macro_recall": 0.7777777777777778,
+          "extra": 51,
+          "positions": 72,
+          "bytes": 5252,
+          "hits": [["a58", "noise-724", "a14", "a15", "noise-908", "noise-612", "noise-929", "noise-161", "a52", "noise-478"], ["a3", "a33", "a34"], ["a4", "a30", "noise-469", "a65", "noise-663"], ["noise-639", "a26", "noise-186"], ["noise-285", "noise-391", "noise-3", "noise-733", "a47", "noise-842", "noise-958", "noise-85", "noise-219", "noise-400"], ["noise-227", "a46", "noise-933"], ["noise-489", "a28", "noise-528", "a42", "a6"], ["noise-140", "a13", "a12", "noise-561", "noise-131"], ["noise-522", "a23", "a31", "a22", "noise-286", "noise-196", "noise-455", "noise-701", "noise-568", "noise-325"], ["a8", "a38", "noise-531"], ["noise-239", "a39", "noise-117", "noise-306", "noise-1010", "noise-855", "noise-64", "noise-258", "a21", "a57"], ["a51", "a11", "noise-539", "noise-111", "noise-913"]]
+        },
+        "adaptive": {
+          "complete": 6,
+          "macro_recall": 0.7361111111111112,
+          "extra": 52,
+          "positions": 72,
+          "bytes": 5221,
+          "hits": [["a58", "noise-724", "a14", "noise-762", "noise-512", "noise-929", "a15", "noise-908", "noise-446", "noise-612"], ["a3", "a33", "a34"], ["a4", "a30", "noise-469", "noise-803", "noise-663"], ["noise-639", "a26", "noise-186"], ["noise-285", "noise-391", "noise-3", "noise-958", "noise-736", "noise-733", "noise-842", "noise-941", "a47", "noise-400"], ["noise-227", "a46", "noise-933"], ["noise-489", "a28", "noise-528", "a6", "noise-100"], ["noise-140", "a13", "a12", "noise-561", "noise-909"], ["noise-522", "a23", "a31", "noise-701", "noise-190", "noise-398", "a22", "noise-482", "noise-286", "noise-218"], ["a8", "a38", "noise-531"], ["noise-239", "a39", "noise-117", "noise-17", "noise-332", "noise-8", "noise-306", "a57", "noise-1010", "noise-855"], ["a51", "a11", "noise-539", "noise-111", "noise-66"]]
+        },
+        "adaptive_hybrid": {
+          "complete": 7,
+          "macro_recall": 0.8055555555555555,
+          "extra": 50,
+          "positions": 72,
+          "bytes": 5113,
+          "hits": [["a58", "noise-724", "a14", "noise-762", "a15", "noise-512", "noise-929", "a3", "noise-908", "noise-917"], ["a3", "a33", "a34"], ["a4", "a30", "noise-469", "noise-803", "noise-188"], ["noise-639", "a26", "noise-186"], ["noise-285", "noise-391", "noise-3", "noise-60", "noise-958", "a29", "noise-736", "a16", "noise-733", "noise-440"], ["noise-227", "a46", "noise-933"], ["noise-489", "a28", "noise-528", "noise-687", "a6"], ["noise-140", "a13", "a12", "noise-438", "noise-561"], ["noise-522", "a23", "a31", "noise-255", "noise-701", "noise-1018", "noise-190", "noise-998", "noise-398", "noise-808"], ["a8", "a38", "noise-531"], ["noise-239", "a39", "noise-117", "a21", "noise-17", "noise-23", "noise-332", "noise-578", "noise-8", "noise-306"], ["a51", "a11", "noise-539", "noise-111", "noise-677"]]
+        }
+      },
+      "bge-fp32": {
+        "split3": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 10,
+          "positions": 36,
+          "bytes": 2327,
+          "hits": [["a14", "a15", "noise-975"], ["a3", "a33", "a34"], ["a4", "a30", "noise-581"], ["a25", "a26", "noise-308"], ["noise-345", "a29", "a16"], ["noise-227", "a46", "noise-933"], ["a6", "a28", "noise-569"], ["a12", "a13", "a63"], ["a22", "a23", "a20"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-239"], ["a51", "a11", "a19"]]
+        },
+        "split5": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 34,
+          "positions": 60,
+          "bytes": 4056,
+          "hits": [["a14", "a15", "noise-975", "noise-571", "noise-478"], ["a3", "a33", "a34", "noise-48", "noise-771"], ["a4", "a30", "noise-581", "noise-365", "noise-188"], ["a25", "a26", "noise-308", "a23", "noise-892"], ["noise-345", "a29", "a16", "noise-548", "noise-651"], ["noise-227", "a46", "noise-933", "a23", "noise-456"], ["a6", "a28", "noise-569", "a51", "noise-566"], ["a12", "a13", "a63", "noise-481", "noise-1013"], ["a22", "a23", "a20", "noise-522", "noise-821"], ["a8", "a38", "noise-216", "noise-677", "noise-243"], ["a21", "a39", "noise-239", "noise-759", "noise-117"], ["a51", "a11", "a19", "noise-606", "noise-385"]]
+        },
+        "split10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8392,
+          "hits": [["a14", "a15", "noise-975", "noise-571", "noise-478", "noise-634", "noise-854", "noise-341", "noise-339", "noise-664"], ["a3", "a33", "a34", "noise-48", "noise-771", "a38", "noise-270", "a61", "noise-356", "noise-686"], ["a4", "a30", "noise-581", "noise-365", "noise-188", "noise-172", "noise-903", "noise-649", "noise-33", "noise-683"], ["a25", "a26", "noise-308", "a23", "noise-892", "a46", "noise-448", "noise-734", "noise-883", "noise-720"], ["noise-345", "a29", "a16", "noise-548", "noise-651", "noise-422", "noise-623", "noise-1003", "noise-878", "noise-629"], ["noise-227", "a46", "noise-933", "a23", "noise-456", "a45", "noise-409", "a8", "noise-865", "a7"], ["a6", "a28", "noise-569", "a51", "noise-566", "noise-540", "noise-489", "noise-855", "noise-945", "noise-210"], ["a12", "a13", "a63", "noise-481", "noise-1013", "noise-495", "noise-816", "noise-94", "noise-140", "noise-384"], ["a22", "a23", "a20", "noise-522", "noise-821", "noise-957", "noise-193", "noise-680", "noise-398", "noise-761"], ["a8", "a38", "noise-216", "noise-677", "noise-243", "noise-13", "noise-396", "noise-655", "noise-779", "noise-497"], ["a21", "a39", "noise-239", "noise-759", "noise-117", "a23", "noise-848", "noise-663", "noise-17", "noise-606"], ["a51", "a11", "a19", "noise-606", "noise-385", "noise-130", "noise-951", "noise-523", "noise-969", "noise-1012"]]
+        },
+        "combined10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8590,
+          "hits": [["a14", "a15", "noise-975", "noise-634", "noise-571", "noise-478", "noise-341", "noise-854", "noise-161", "noise-254"], ["a3", "a34", "a33", "noise-463", "noise-48", "noise-103", "noise-771", "a38", "noise-722", "noise-270"], ["a30", "a4", "noise-365", "noise-581", "noise-683", "noise-188", "noise-33", "noise-172", "noise-903", "noise-649"], ["a26", "a25", "noise-308", "noise-883", "a23", "noise-448", "noise-892", "noise-639", "a46", "noise-734"], ["noise-405", "noise-345", "a16", "a29", "noise-159", "noise-548", "noise-783", "noise-651", "noise-422", "noise-602"], ["noise-227", "noise-745", "a46", "noise-933", "a23", "a7", "noise-456", "noise-409", "a45", "noise-610"], ["a28", "a6", "noise-489", "noise-569", "a51", "noise-855", "noise-566", "noise-540", "noise-945", "noise-100"], ["noise-384", "a12", "noise-495", "a13", "noise-481", "a63", "noise-561", "noise-1013", "noise-909", "noise-1021"], ["noise-255", "a22", "noise-957", "a23", "noise-821", "a20", "noise-193", "noise-522", "noise-65", "noise-986"], ["a8", "a38", "noise-216", "noise-243", "noise-677", "noise-779", "noise-13", "noise-531", "noise-396", "noise-655"], ["a21", "noise-17", "a39", "noise-239", "noise-215", "noise-759", "noise-8", "noise-117", "noise-997", "a23"], ["noise-606", "a51", "noise-1012", "a11", "noise-951", "a19", "noise-351", "noise-385", "noise-111", "noise-130"]]
+        },
+        "dense10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8590,
+          "hits": [["a14", "a15", "noise-975", "noise-634", "noise-571", "noise-478", "noise-341", "noise-854", "noise-161", "noise-254"], ["a3", "a33", "a34", "noise-463", "noise-48", "noise-103", "noise-771", "a38", "noise-722", "noise-270"], ["a4", "a30", "noise-581", "noise-365", "noise-683", "noise-188", "noise-33", "noise-172", "noise-903", "noise-649"], ["a25", "a26", "noise-308", "noise-883", "a23", "noise-448", "noise-892", "noise-639", "a46", "noise-734"], ["noise-345", "a29", "a16", "noise-405", "noise-159", "noise-548", "noise-783", "noise-651", "noise-422", "noise-602"], ["noise-227", "a46", "noise-933", "noise-745", "a23", "a7", "noise-456", "noise-409", "a45", "noise-610"], ["a6", "a28", "noise-569", "noise-489", "a51", "noise-855", "noise-566", "noise-540", "noise-945", "noise-100"], ["a12", "a13", "a63", "noise-384", "noise-495", "noise-481", "noise-561", "noise-1013", "noise-909", "noise-1021"], ["a22", "a23", "a20", "noise-255", "noise-957", "noise-821", "noise-193", "noise-522", "noise-65", "noise-986"], ["a8", "a38", "noise-216", "noise-243", "noise-677", "noise-779", "noise-13", "noise-531", "noise-396", "noise-655"], ["a21", "a39", "noise-239", "noise-17", "noise-215", "noise-759", "noise-8", "noise-117", "noise-997", "a23"], ["a51", "a11", "a19", "noise-606", "noise-1012", "noise-951", "noise-351", "noise-385", "noise-111", "noise-130"]]
+        },
+        "hybrid10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8517,
+          "hits": [["a14", "a15", "noise-975", "a58", "noise-512", "noise-634", "noise-571", "a3", "noise-478", "noise-917"], ["a3", "a33", "a34", "noise-463", "noise-48", "noise-103", "noise-771", "a38", "noise-722", "noise-270"], ["a4", "a30", "noise-581", "noise-188", "noise-365", "noise-683", "noise-928", "noise-714", "noise-33", "noise-172"], ["a25", "a26", "noise-308", "noise-706", "noise-52", "noise-883", "a23", "noise-979", "noise-448", "noise-892"], ["noise-345", "a29", "a16", "noise-60", "noise-405", "noise-440", "noise-159", "noise-548", "noise-749", "noise-783"], ["noise-227", "a46", "noise-933", "noise-361", "noise-745", "a26", "a23", "noise-493", "a7", "noise-456"], ["a6", "a28", "noise-569", "noise-687", "noise-540", "noise-489", "noise-566", "a51", "noise-62", "noise-855"], ["a12", "a13", "a63", "noise-438", "noise-384", "noise-495", "noise-977", "noise-481", "noise-626", "noise-561"], ["a22", "a23", "a20", "noise-255", "noise-1018", "noise-957", "noise-998", "noise-821", "noise-808", "noise-193"], ["a8", "a38", "noise-216", "noise-677", "noise-243", "noise-13", "noise-779", "noise-845", "noise-162", "noise-531"], ["a21", "a39", "noise-239", "noise-23", "noise-17", "noise-578", "noise-215", "noise-759", "noise-1010", "noise-8"], ["a51", "a11", "a19", "noise-111", "noise-606", "noise-677", "noise-1012", "noise-104", "noise-951", "noise-11"]]
+        },
+        "adaptive_split": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 31,
+          "positions": 57,
+          "bytes": 3760,
+          "hits": [["a14", "a15", "noise-975"], ["a3", "a33", "a34"], ["a4", "a30", "noise-581"], ["a25", "a26", "noise-308"], ["noise-345", "a29", "a16"], ["noise-227", "a46", "noise-933"], ["a6", "a28", "noise-569"], ["a12", "a13", "a63", "noise-481", "noise-1013", "noise-495", "noise-816", "noise-94", "noise-140", "noise-384"], ["a22", "a23", "a20", "noise-522", "noise-821", "noise-957", "noise-193", "noise-680", "noise-398", "noise-761"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-239"], ["a51", "a11", "a19", "noise-606", "noise-385", "noise-130", "noise-951", "noise-523", "noise-969", "noise-1012"]]
+        },
+        "adaptive": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 31,
+          "positions": 57,
+          "bytes": 3770,
+          "hits": [["a14", "a15", "noise-975"], ["a3", "a33", "a34"], ["a4", "a30", "noise-581"], ["a25", "a26", "noise-308"], ["noise-345", "a29", "a16"], ["noise-227", "a46", "noise-933"], ["a6", "a28", "noise-569"], ["a12", "a13", "a63", "noise-384", "noise-495", "noise-481", "noise-561", "noise-1013", "noise-909", "noise-1021"], ["a22", "a23", "a20", "noise-255", "noise-957", "noise-821", "noise-193", "noise-522", "noise-65", "noise-986"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-239"], ["a51", "a11", "a19", "noise-606", "noise-1012", "noise-951", "noise-351", "noise-385", "noise-111", "noise-130"]]
+        },
+        "adaptive_hybrid": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 31,
+          "positions": 57,
+          "bytes": 3709,
+          "hits": [["a14", "a15", "noise-975"], ["a3", "a33", "a34"], ["a4", "a30", "noise-581"], ["a25", "a26", "noise-308"], ["noise-345", "a29", "a16"], ["noise-227", "a46", "noise-933"], ["a6", "a28", "noise-569"], ["a12", "a13", "a63", "noise-438", "noise-384", "noise-495", "noise-977", "noise-481", "noise-626", "noise-561"], ["a22", "a23", "a20", "noise-255", "noise-1018", "noise-957", "noise-998", "noise-821", "noise-808", "noise-193"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-239"], ["a51", "a11", "a19", "noise-111", "noise-606", "noise-677", "noise-1012", "noise-104", "noise-951", "noise-11"]]
+        }
+      }
+    },
+    "2111": {
+      "mini-uint8": {
+        "split3": {
+          "complete": 2,
+          "macro_recall": 0.5416666666666666,
+          "extra": 21,
+          "positions": 36,
+          "bytes": 2451,
+          "hits": [["a58", "noise-1241", "a14"], ["a3", "a33", "a34"], ["noise-1362", "a30", "noise-1346"], ["noise-1953", "a26", "noise-1819"], ["noise-1273", "noise-391", "noise-3"], ["noise-227", "a46", "noise-933"], ["noise-1632", "a28", "noise-1690"], ["noise-140", "a13", "noise-1736"], ["noise-522", "a23", "a31"], ["a8", "a38", "noise-1243"], ["noise-239", "a39", "noise-117"], ["a51", "a11", "noise-539"]]
+        },
+        "split5": {
+          "complete": 3,
+          "macro_recall": 0.611111111111111,
+          "extra": 43,
+          "positions": 60,
+          "bytes": 4253,
+          "hits": [["a58", "noise-1241", "a14", "noise-724", "noise-908"], ["a3", "a33", "a34", "noise-132", "noise-274"], ["noise-1362", "a30", "noise-1346", "noise-1889", "a4"], ["noise-1953", "a26", "noise-1819", "noise-1382", "noise-1868"], ["noise-1273", "noise-391", "noise-3", "noise-285", "a47"], ["noise-227", "a46", "noise-933", "a45", "noise-2005"], ["noise-1632", "a28", "noise-1690", "a42", "noise-1704"], ["noise-140", "a13", "noise-1736", "noise-561", "noise-1531"], ["noise-522", "a23", "a31", "a22", "noise-1039"], ["a8", "a38", "noise-1243", "noise-13", "noise-531"], ["noise-239", "a39", "noise-117", "noise-1704", "noise-1010"], ["a51", "a11", "noise-539", "noise-111", "noise-913"]]
+        },
+        "split10": {
+          "complete": 8,
+          "macro_recall": 0.8055555555555555,
+          "extra": 98,
+          "positions": 120,
+          "bytes": 8837,
+          "hits": [["a58", "noise-1241", "a14", "noise-724", "noise-908", "noise-1070", "noise-1790", "a15", "noise-929", "noise-612"], ["a3", "a33", "a34", "noise-132", "noise-274", "a61", "a12", "noise-125", "noise-1504", "a24"], ["noise-1362", "a30", "noise-1346", "noise-1889", "a4", "noise-1759", "a65", "noise-469", "noise-1654", "noise-1166"], ["noise-1953", "a26", "noise-1819", "noise-1382", "noise-1868", "noise-1142", "noise-639", "noise-52", "noise-186", "noise-696"], ["noise-1273", "noise-391", "noise-3", "noise-285", "a47", "noise-842", "noise-733", "noise-2037", "noise-1808", "noise-958"], ["noise-227", "a46", "noise-933", "a45", "noise-2005", "a58", "noise-1054", "a20", "noise-1410", "a49"], ["noise-1632", "a28", "noise-1690", "a42", "noise-1704", "a6", "noise-489", "a50", "noise-528", "a51"], ["noise-140", "a13", "noise-1736", "noise-561", "noise-1531", "noise-1622", "noise-1037", "noise-1521", "a12", "noise-1475"], ["noise-522", "a23", "a31", "a22", "noise-1039", "noise-1877", "noise-2047", "noise-1256", "noise-196", "noise-455"], ["a8", "a38", "noise-1243", "noise-13", "noise-531", "noise-1703", "noise-245", "noise-66", "noise-1129", "noise-1684"], ["noise-239", "a39", "noise-117", "noise-1704", "noise-1010", "noise-306", "noise-64", "noise-855", "a21", "noise-1230"], ["a51", "a11", "noise-539", "noise-111", "noise-913", "a19", "noise-1522", "noise-1297", "noise-1504", "noise-1635"]]
+        },
+        "combined10": {
+          "complete": 5,
+          "macro_recall": 0.6805555555555555,
+          "extra": 101,
+          "positions": 120,
+          "bytes": 8795,
+          "hits": [["noise-1070", "a58", "noise-1053", "noise-1241", "noise-762", "a14", "noise-512", "noise-724", "noise-1790", "noise-908"], ["a34", "a3", "a33", "a24", "noise-132", "noise-274", "a61", "noise-1510", "a12", "a32"], ["noise-1362", "noise-1346", "a30", "noise-1889", "noise-1595", "noise-1594", "a4", "noise-1759", "noise-803", "a65"], ["a26", "noise-1953", "noise-639", "noise-1819", "noise-1868", "noise-1382", "noise-892", "noise-186", "noise-1142", "noise-2027"], ["noise-1273", "noise-958", "noise-391", "noise-736", "noise-3", "noise-1830", "noise-285", "noise-2030", "a47", "noise-733"], ["noise-227", "noise-2005", "a46", "noise-1054", "noise-933", "a45", "noise-900", "noise-1410", "a58", "noise-858"], ["a6", "noise-1632", "noise-1690", "a28", "noise-528", "a42", "noise-100", "noise-1704", "noise-489", "a50"], ["noise-561", "noise-140", "noise-1269", "a13", "noise-1736", "noise-909", "noise-1387", "noise-1531", "noise-1622", "noise-92"], ["noise-1039", "noise-522", "noise-701", "a23", "noise-190", "a31", "noise-398", "a22", "noise-1877", "noise-482"], ["noise-1243", "a8", "noise-531", "a38", "noise-216", "noise-13", "noise-1842", "noise-1574", "noise-1703", "noise-1111"], ["noise-1451", "noise-239", "noise-17", "a39", "noise-332", "noise-117", "noise-8", "noise-1704", "noise-1502", "noise-1010"], ["noise-111", "a51", "noise-66", "a11", "noise-1293", "noise-539", "noise-1992", "noise-913", "noise-1090", "a19"]]
+        },
+        "dense10": {
+          "complete": 5,
+          "macro_recall": 0.6805555555555555,
+          "extra": 101,
+          "positions": 120,
+          "bytes": 8795,
+          "hits": [["a58", "noise-1241", "a14", "noise-1070", "noise-1053", "noise-762", "noise-512", "noise-724", "noise-1790", "noise-908"], ["a3", "a33", "a34", "a24", "noise-132", "noise-274", "a61", "noise-1510", "a12", "a32"], ["noise-1362", "a30", "noise-1346", "noise-1889", "noise-1595", "noise-1594", "a4", "noise-1759", "noise-803", "a65"], ["noise-1953", "a26", "noise-1819", "noise-639", "noise-1868", "noise-1382", "noise-892", "noise-186", "noise-1142", "noise-2027"], ["noise-1273", "noise-391", "noise-3", "noise-958", "noise-736", "noise-1830", "noise-285", "noise-2030", "a47", "noise-733"], ["noise-227", "a46", "noise-933", "noise-2005", "noise-1054", "a45", "noise-900", "noise-1410", "a58", "noise-858"], ["noise-1632", "a28", "noise-1690", "a6", "noise-528", "a42", "noise-100", "noise-1704", "noise-489", "a50"], ["noise-140", "a13", "noise-1736", "noise-561", "noise-1269", "noise-909", "noise-1387", "noise-1531", "noise-1622", "noise-92"], ["noise-522", "a23", "a31", "noise-1039", "noise-701", "noise-190", "noise-398", "a22", "noise-1877", "noise-482"], ["a8", "a38", "noise-1243", "noise-531", "noise-216", "noise-13", "noise-1842", "noise-1574", "noise-1703", "noise-1111"], ["noise-239", "a39", "noise-117", "noise-1451", "noise-17", "noise-332", "noise-8", "noise-1704", "noise-1502", "noise-1010"], ["a51", "a11", "noise-539", "noise-111", "noise-66", "noise-1293", "noise-1992", "noise-913", "noise-1090", "a19"]]
+        },
+        "hybrid10": {
+          "complete": 5,
+          "macro_recall": 0.7222222222222222,
+          "extra": 100,
+          "positions": 120,
+          "bytes": 8482,
+          "hits": [["a58", "noise-1241", "a14", "noise-1070", "noise-1806", "noise-1053", "noise-762", "noise-1978", "noise-512", "noise-724"], ["a3", "a33", "a34", "a24", "noise-132", "noise-274", "a61", "noise-1510", "a12", "a32"], ["noise-1362", "a30", "noise-1346", "a4", "noise-1898", "noise-1889", "noise-683", "noise-1595", "noise-188", "noise-1594"], ["noise-1953", "a26", "noise-1819", "noise-706", "noise-1142", "noise-639", "noise-1868", "noise-1382", "noise-52", "noise-892"], ["noise-1273", "noise-391", "noise-3", "noise-60", "a29", "noise-958", "a16", "noise-736", "noise-2001", "noise-1830"], ["noise-227", "a46", "noise-933", "noise-1930", "noise-2005", "noise-361", "noise-1054", "a26", "a45", "noise-1963"], ["noise-1632", "a28", "noise-1690", "noise-687", "a6", "noise-569", "noise-540", "noise-566", "noise-528", "a42"], ["noise-140", "a13", "noise-1736", "noise-1037", "noise-561", "noise-1938", "noise-1269", "noise-438", "noise-384", "noise-909"], ["noise-522", "a23", "a31", "noise-255", "noise-1039", "noise-2019", "noise-701", "noise-998", "noise-190", "noise-1018"], ["a8", "a38", "noise-1243", "noise-677", "noise-531", "noise-243", "noise-13", "noise-216", "noise-1842", "noise-845"], ["noise-239", "a39", "noise-117", "a21", "noise-1451", "noise-23", "noise-17", "noise-1199", "noise-332", "noise-578"], ["a51", "a11", "noise-539", "noise-111", "noise-677", "noise-66", "noise-104", "noise-1293", "noise-1658", "noise-13"]]
+        },
+        "adaptive_split": {
+          "complete": 5,
+          "macro_recall": 0.6805555555555555,
+          "extra": 51,
+          "positions": 70,
+          "bytes": 5114,
+          "hits": [["a58", "noise-1241", "a14", "noise-724", "noise-908", "noise-1070", "noise-1790", "a15", "noise-929", "noise-612"], ["a3", "a33", "a34"], ["noise-1362", "a30", "noise-1346"], ["noise-1953", "a26", "noise-1819"], ["noise-1273", "noise-391", "noise-3", "noise-285", "a47"], ["noise-227", "a46", "noise-933", "a45", "noise-2005"], ["noise-1632", "a28", "noise-1690"], ["noise-140", "a13", "noise-1736", "noise-561", "noise-1531"], ["noise-522", "a23", "a31", "a22", "noise-1039", "noise-1877", "noise-2047", "noise-1256", "noise-196", "noise-455"], ["a8", "a38", "noise-1243"], ["noise-239", "a39", "noise-117", "noise-1704", "noise-1010", "noise-306", "noise-64", "noise-855", "a21", "noise-1230"], ["a51", "a11", "noise-539", "noise-111", "noise-913", "a19", "noise-1522", "noise-1297", "noise-1504", "noise-1635"]]
+        },
+        "adaptive": {
+          "complete": 3,
+          "macro_recall": 0.5972222222222222,
+          "extra": 53,
+          "positions": 70,
+          "bytes": 5121,
+          "hits": [["a58", "noise-1241", "a14", "noise-1070", "noise-1053", "noise-762", "noise-512", "noise-724", "noise-1790", "noise-908"], ["a3", "a33", "a34"], ["noise-1362", "a30", "noise-1346"], ["noise-1953", "a26", "noise-1819"], ["noise-1273", "noise-391", "noise-3", "noise-958", "noise-736"], ["noise-227", "a46", "noise-933", "noise-2005", "noise-1054"], ["noise-1632", "a28", "noise-1690"], ["noise-140", "a13", "noise-1736", "noise-561", "noise-1269"], ["noise-522", "a23", "a31", "noise-1039", "noise-701", "noise-190", "noise-398", "a22", "noise-1877", "noise-482"], ["a8", "a38", "noise-1243"], ["noise-239", "a39", "noise-117", "noise-1451", "noise-17", "noise-332", "noise-8", "noise-1704", "noise-1502", "noise-1010"], ["a51", "a11", "noise-539", "noise-111", "noise-66", "noise-1293", "noise-1992", "noise-913", "noise-1090", "a19"]]
+        },
+        "adaptive_hybrid": {
+          "complete": 3,
+          "macro_recall": 0.611111111111111,
+          "extra": 53,
+          "positions": 70,
+          "bytes": 4878,
+          "hits": [["a58", "noise-1241", "a14", "noise-1070", "noise-1806", "noise-1053", "noise-762", "noise-1978", "noise-512", "noise-724"], ["a3", "a33", "a34"], ["noise-1362", "a30", "noise-1346"], ["noise-1953", "a26", "noise-1819"], ["noise-1273", "noise-391", "noise-3", "noise-60", "a29"], ["noise-227", "a46", "noise-933", "noise-1930", "noise-2005"], ["noise-1632", "a28", "noise-1690"], ["noise-140", "a13", "noise-1736", "noise-1037", "noise-561"], ["noise-522", "a23", "a31", "noise-255", "noise-1039", "noise-2019", "noise-701", "noise-998", "noise-190", "noise-1018"], ["a8", "a38", "noise-1243"], ["noise-239", "a39", "noise-117", "a21", "noise-1451", "noise-23", "noise-17", "noise-1199", "noise-332", "noise-578"], ["a51", "a11", "noise-539", "noise-111", "noise-677", "noise-66", "noise-104", "noise-1293", "noise-1658", "noise-13"]]
+        }
+      },
+      "bge-fp32": {
+        "split3": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 10,
+          "positions": 36,
+          "bytes": 2330,
+          "hits": [["a14", "a15", "noise-1782"], ["a3", "a33", "a34"], ["a4", "a30", "noise-581"], ["a25", "a26", "noise-308"], ["noise-345", "a29", "a16"], ["noise-227", "a46", "noise-2005"], ["a6", "a28", "noise-569"], ["a12", "a13", "noise-1343"], ["a22", "a23", "a20"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-1818"], ["a51", "a11", "a19"]]
+        },
+        "split5": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 34,
+          "positions": 60,
+          "bytes": 4028,
+          "hits": [["a14", "a15", "noise-1782", "noise-975", "noise-571"], ["a3", "a33", "a34", "noise-48", "noise-771"], ["a4", "a30", "noise-581", "noise-365", "noise-188"], ["a25", "a26", "noise-308", "a23", "noise-1068"], ["noise-345", "a29", "a16", "noise-2001", "noise-651"], ["noise-227", "a46", "noise-2005", "a23", "noise-933"], ["a6", "a28", "noise-569", "a51", "noise-566"], ["a12", "a13", "noise-1343", "noise-481", "a63"], ["a22", "a23", "a20", "noise-2047", "noise-1235"], ["a8", "a38", "noise-216", "noise-677", "noise-243"], ["a21", "a39", "noise-1818", "noise-1364", "noise-1332"], ["a51", "a11", "a19", "noise-1393", "noise-1564"]]
+        },
+        "split10": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 94,
+          "positions": 120,
+          "bytes": 8306,
+          "hits": [["a14", "a15", "noise-1782", "noise-975", "noise-571", "noise-1612", "noise-634", "noise-478", "noise-854", "noise-1139"], ["a3", "a33", "a34", "noise-48", "noise-771", "noise-1563", "noise-270", "a38", "noise-2042", "a61"], ["a4", "a30", "noise-581", "noise-365", "noise-188", "noise-2015", "noise-903", "noise-172", "noise-33", "noise-1036"], ["a25", "a26", "noise-308", "a23", "noise-1068", "a46", "noise-1696", "noise-734", "noise-892", "noise-1192"], ["noise-345", "a29", "a16", "noise-2001", "noise-651", "noise-422", "noise-548", "noise-1003", "noise-878", "noise-1085"], ["noise-227", "a46", "noise-2005", "a23", "noise-933", "a45", "noise-1856", "noise-1270", "noise-1720", "a8"], ["a6", "a28", "noise-569", "a51", "noise-566", "noise-540", "noise-2002", "noise-489", "noise-855", "noise-945"], ["a12", "a13", "noise-1343", "noise-481", "a63", "noise-495", "noise-1892", "noise-94", "noise-1037", "noise-384"], ["a22", "a23", "a20", "noise-2047", "noise-1235", "noise-957", "noise-522", "noise-821", "noise-1702", "noise-193"], ["a8", "a38", "noise-216", "noise-677", "noise-243", "noise-13", "noise-1363", "noise-655", "noise-396", "noise-2026"], ["a21", "a39", "noise-1818", "noise-1364", "noise-1332", "noise-759", "noise-1638", "a23", "noise-1169", "noise-1725"], ["a51", "a11", "a19", "noise-1393", "noise-1564", "noise-1630", "noise-1293", "noise-1791", "noise-1062", "noise-1658"]]
+        },
+        "combined10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8521,
+          "hits": [["a14", "a15", "noise-1782", "noise-975", "noise-634", "noise-571", "noise-1305", "noise-1612", "noise-478", "noise-1139"], ["a3", "a34", "a33", "noise-1181", "noise-48", "noise-463", "noise-771", "noise-103", "noise-1563", "noise-270"], ["a30", "a4", "noise-365", "noise-581", "noise-683", "noise-188", "noise-2015", "noise-1036", "noise-903", "noise-33"], ["a26", "a25", "noise-308", "noise-1192", "a23", "noise-1696", "noise-1068", "noise-1396", "a46", "noise-1244"], ["noise-405", "noise-345", "a16", "a29", "noise-1314", "noise-2001", "noise-1749", "noise-651", "noise-159", "noise-422"], ["noise-227", "noise-745", "a46", "noise-933", "noise-2005", "noise-1856", "a23", "a45", "noise-1720", "a7"], ["a28", "a6", "noise-2002", "noise-569", "noise-489", "a51", "noise-566", "noise-855", "noise-540", "noise-1415"], ["noise-384", "a12", "noise-495", "a13", "noise-481", "noise-1343", "noise-561", "a63", "noise-909", "noise-1442"], ["noise-255", "a22", "noise-957", "a23", "noise-821", "a20", "noise-193", "noise-2047", "noise-65", "noise-1235"], ["a8", "a38", "noise-216", "noise-243", "noise-677", "noise-779", "noise-13", "noise-531", "noise-1363", "noise-655"], ["a21", "noise-1451", "a39", "noise-1502", "noise-1818", "noise-17", "noise-1364", "noise-1332", "noise-215", "noise-759"], ["noise-606", "a51", "noise-1293", "a11", "noise-1012", "a19", "noise-1393", "noise-951", "noise-1564", "noise-1658"]]
+        },
+        "dense10": {
+          "complete": 11,
+          "macro_recall": 0.9722222222222222,
+          "extra": 93,
+          "positions": 120,
+          "bytes": 8521,
+          "hits": [["a14", "a15", "noise-1782", "noise-975", "noise-634", "noise-571", "noise-1305", "noise-1612", "noise-478", "noise-1139"], ["a3", "a33", "a34", "noise-1181", "noise-48", "noise-463", "noise-771", "noise-103", "noise-1563", "noise-270"], ["a4", "a30", "noise-581", "noise-365", "noise-683", "noise-188", "noise-2015", "noise-1036", "noise-903", "noise-33"], ["a25", "a26", "noise-308", "noise-1192", "a23", "noise-1696", "noise-1068", "noise-1396", "a46", "noise-1244"], ["noise-345", "a29", "a16", "noise-405", "noise-1314", "noise-2001", "noise-1749", "noise-651", "noise-159", "noise-422"], ["noise-227", "a46", "noise-2005", "noise-745", "noise-933", "noise-1856", "a23", "a45", "noise-1720", "a7"], ["a6", "a28", "noise-569", "noise-2002", "noise-489", "a51", "noise-566", "noise-855", "noise-540", "noise-1415"], ["a12", "a13", "noise-1343", "noise-384", "noise-495", "noise-481", "noise-561", "a63", "noise-909", "noise-1442"], ["a22", "a23", "a20", "noise-255", "noise-957", "noise-821", "noise-193", "noise-2047", "noise-65", "noise-1235"], ["a8", "a38", "noise-216", "noise-243", "noise-677", "noise-779", "noise-13", "noise-531", "noise-1363", "noise-655"], ["a21", "a39", "noise-1818", "noise-1451", "noise-1502", "noise-17", "noise-1364", "noise-1332", "noise-215", "noise-759"], ["a51", "a11", "a19", "noise-606", "noise-1293", "noise-1012", "noise-1393", "noise-951", "noise-1564", "noise-1658"]]
+        },
+        "hybrid10": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 94,
+          "positions": 120,
+          "bytes": 8468,
+          "hits": [["a14", "a15", "noise-1782", "noise-1806", "a58", "noise-1978", "noise-975", "a3", "noise-634", "noise-571"], ["a3", "a33", "a34", "noise-1181", "noise-48", "noise-463", "noise-771", "noise-103", "noise-1563", "noise-270"], ["a4", "a30", "noise-581", "noise-1898", "noise-365", "noise-683", "noise-188", "noise-1833", "noise-2015", "noise-928"], ["a25", "a26", "noise-308", "noise-706", "noise-1142", "noise-1953", "noise-1192", "a23", "noise-52", "noise-1696"], ["noise-345", "a29", "a16", "noise-60", "noise-405", "noise-1314", "noise-2001", "noise-1580", "noise-1749", "noise-651"], ["noise-227", "a46", "noise-2005", "noise-1930", "noise-745", "noise-361", "noise-933", "a26", "noise-1856", "a23"], ["a6", "a28", "noise-569", "noise-687", "noise-540", "noise-2002", "noise-566", "noise-489", "a51", "noise-1804"], ["a12", "a13", "noise-1343", "noise-1037", "noise-384", "noise-1938", "noise-495", "noise-438", "noise-481", "noise-561"], ["a22", "a23", "a20", "noise-255", "noise-2019", "noise-957", "noise-998", "noise-821", "noise-1018", "noise-193"], ["a8", "a38", "noise-216", "noise-677", "noise-243", "noise-13", "noise-779", "noise-845", "noise-1363", "noise-531"], ["a21", "a39", "noise-1818", "noise-23", "noise-1451", "noise-1199", "noise-1502", "noise-578", "noise-17", "noise-1364"], ["a51", "a11", "a19", "noise-111", "noise-606", "noise-677", "noise-1293", "noise-104", "noise-1012", "noise-1658"]]
+        },
+        "adaptive_split": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 37,
+          "positions": 63,
+          "bytes": 4130,
+          "hits": [["a14", "a15", "noise-1782"], ["a3", "a33", "a34"], ["a4", "a30", "noise-581"], ["a25", "a26", "noise-308"], ["noise-345", "a29", "a16", "noise-2001", "noise-651"], ["noise-227", "a46", "noise-2005", "a23", "noise-933"], ["a6", "a28", "noise-569"], ["a12", "a13", "noise-1343", "noise-481", "a63", "noise-495", "noise-1892", "noise-94", "noise-1037", "noise-384"], ["a22", "a23", "a20", "noise-2047", "noise-1235", "noise-957", "noise-522", "noise-821", "noise-1702", "noise-193"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-1818", "noise-1364", "noise-1332"], ["a51", "a11", "a19", "noise-1393", "noise-1564", "noise-1630", "noise-1293", "noise-1791", "noise-1062", "noise-1658"]]
+        },
+        "adaptive": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 37,
+          "positions": 63,
+          "bytes": 4180,
+          "hits": [["a14", "a15", "noise-1782"], ["a3", "a33", "a34"], ["a4", "a30", "noise-581"], ["a25", "a26", "noise-308"], ["noise-345", "a29", "a16", "noise-405", "noise-1314"], ["noise-227", "a46", "noise-2005", "noise-745", "noise-933"], ["a6", "a28", "noise-569"], ["a12", "a13", "noise-1343", "noise-384", "noise-495", "noise-481", "noise-561", "a63", "noise-909", "noise-1442"], ["a22", "a23", "a20", "noise-255", "noise-957", "noise-821", "noise-193", "noise-2047", "noise-65", "noise-1235"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-1818", "noise-1451", "noise-1502"], ["a51", "a11", "a19", "noise-606", "noise-1293", "noise-1012", "noise-1393", "noise-951", "noise-1564", "noise-1658"]]
+        },
+        "adaptive_hybrid": {
+          "complete": 10,
+          "macro_recall": 0.9305555555555555,
+          "extra": 37,
+          "positions": 63,
+          "bytes": 4160,
+          "hits": [["a14", "a15", "noise-1782"], ["a3", "a33", "a34"], ["a4", "a30", "noise-581"], ["a25", "a26", "noise-308"], ["noise-345", "a29", "a16", "noise-60", "noise-405"], ["noise-227", "a46", "noise-2005", "noise-1930", "noise-745"], ["a6", "a28", "noise-569"], ["a12", "a13", "noise-1343", "noise-1037", "noise-384", "noise-1938", "noise-495", "noise-438", "noise-481", "noise-561"], ["a22", "a23", "a20", "noise-255", "noise-2019", "noise-957", "noise-998", "noise-821", "noise-1018", "noise-193"], ["a8", "a38", "noise-216"], ["a21", "a39", "noise-1818", "noise-23", "noise-1451"], ["a51", "a11", "a19", "noise-111", "noise-606", "noise-677", "noise-1293", "noise-104", "noise-1012", "noise-1658"]]
+        }
+      }
+    }
+  }
+}
