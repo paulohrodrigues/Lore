@@ -14,6 +14,14 @@ uv run lore --help
 uv run lore --version
 ```
 
+## Opções globais
+
+Use as opções globais antes do comando, por exemplo `lore --timeout 2 --verbose search RabbitMQ --json`.
+
+- `--timeout` aceita de 1 a 3600 segundos por espera de trava local, bloqueio do SQLite ou chamada do Git. Uma operação pode fazer várias esperas. Sem a opção, os limites são 5 segundos para as travas locais e o SQLite da busca, 1 segundo para a leitura de diagnóstico do SQLite e 30 segundos para cada chamada do Git.
+- `--verbose` envia o nome do comando e a duração em milissegundos para stderr, preservando o JSON em stdout. A linha de duração não inclui o conteúdo da consulta, o projeto ou os caminhos.
+- Se uma trava ou um processo Git exceder o prazo, a CLI retorna o código 4. A leitura de diagnóstico pode indicar um índice indisponível enquanto os totais do Markdown continuam acessíveis.
+
 ## Inicializar um projeto
 
 Execute na pasta do projeto que receberá as memórias, apontando para a instalação de desenvolvimento do Lore. No Linux, por exemplo

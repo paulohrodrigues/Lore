@@ -14,6 +14,7 @@ from uuid import UUID
 from filelock import FileLock
 
 from lore.memory import MAX_STORED_BYTES, Memory, Metadata
+from lore.runtime import wait_seconds
 from lore.storage import Conflict, Storage, common_dir, orphan, project_location
 
 SECRET = re.compile(
@@ -151,7 +152,9 @@ class Records:
         if shared != approve:
             raise Conflict("Para compartilhar, revise visibility e --approve-share.")
         root = self.shared if shared else self.private
-        with FileLock(str(self.private.parent / "records.lock"), timeout=5):
+        with FileLock(
+            str(self.private.parent / "records.lock"), timeout=wait_seconds.get(5)
+        ):
             private_ids: set[UUID] = set()
             for _, existing in self.validated_files():
                 if existing.metadata.id == meta.id:
@@ -166,7 +169,9 @@ class Records:
     def show(
         self, key: UUID, *, history: bool = False, now: datetime | None = None
     ) -> Memory:
-        with FileLock(str(self.private.parent / "records.lock"), timeout=5):
+        with FileLock(
+            str(self.private.parent / "records.lock"), timeout=wait_seconds.get(5)
+        ):
             record = self.locate(key)[1]
             if not history and not record.metadata.current(now or datetime.now(UTC)):
                 raise Conflict("Memória fora de vigência. Consulte com --history.")
@@ -187,7 +192,9 @@ class Records:
     def forget(
         self, key: UUID, reason: str, approve: bool, *, now: datetime | None = None
     ) -> Memory:
-        with FileLock(str(self.private.parent / "records.lock"), timeout=5):
+        with FileLock(
+            str(self.private.parent / "records.lock"), timeout=wait_seconds.get(5)
+        ):
             path, original, private_ids = self.locate(key)
             meta = original.metadata
             if (meta.visibility == "shared") != approve:

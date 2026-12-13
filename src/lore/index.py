@@ -17,6 +17,7 @@ from markdown_it import MarkdownIt
 
 from lore.memory import Memory
 from lore.records import Records, check_path, read_bytes
+from lore.runtime import wait_seconds
 from lore.storage import Conflict, directory
 
 SCHEMA = """
@@ -167,7 +168,9 @@ def build(path: Path, records: Records) -> dict[str, int]:
 
 
 def rebuild(records: Records) -> dict[str, int]:
-    with FileLock(str(records.private.parent / "records.lock"), timeout=5):
+    with FileLock(
+        str(records.private.parent / "records.lock"), timeout=wait_seconds.get(5)
+    ):
         return build(database(records), records)
 
 
@@ -185,11 +188,13 @@ def search(
     if len(terms) > 64 or len(query) > 2048:
         raise ValueError("Consulta longa.")
     expression = " AND ".join(f'"{term}"' for term in terms)
-    with FileLock(str(records.private.parent / "records.lock"), timeout=5):
+    with FileLock(
+        str(records.private.parent / "records.lock"), timeout=wait_seconds.get(5)
+    ):
         path = database(records)
         if not path.exists():
             build(path, records)
-        with closing(sqlite3.connect(path)) as db, db:
+        with closing(sqlite3.connect(path, timeout=wait_seconds.get(5))) as db, db:
             if db.execute("PRAGMA user_version").fetchone()[0] != 1:
                 raise sqlite3.DatabaseError("Versão inválida.")
             db.execute("BEGIN IMMEDIATE")

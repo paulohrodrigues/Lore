@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético inicial aprovado.
-- **Item atual** — [F05](#f05) — roteiro offline aprovado em Linux.
-- **Próxima ação** — validar a CI remota e concluir as flags globais de F01.
-- **Última validação da ferramenta** — 58 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [C1](#check-in-c1) — fundação local concluída.
+- **Próxima ação** — retomar [P03](#p03) com distratores e julgamentos de relevância antes da comparação dos modelos em P04. P05 pode avançar em paralelo.
+- **Última validação da ferramenta** — 59 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum na matriz nativa inicial.
 
 ## Índice
@@ -111,9 +111,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - [x] Definir schema v1 com exemplos dos cinco tipos, estados, autoria, datas, fontes e revisões.
 - [x] Criar lore init com associação idempotente e diretórios privados por projeto.
-- [ ] Completar e testar as flags comuns, incluindo --timeout e --verbose. Projetos divergentes, --json, stderr e códigos básicos já têm testes.
+- [x] Testar projetos divergentes, opções globais, JSON, stderr e códigos de saída.
 
-**Evidência** — Schema v1 aprovado com 24 testes, incluindo quatro regressões da revisão independente. [Testes de inicialização](../tests/test_init.py) e execução em lore-cobaia. O revisor independente aprovou `lore init` após correções de referência simbólica, histórico misturado e repetição fora do Git. Em instalação limpa, `uv run --locked --no-editable pytest -q` passou nos 14 testes. Os hashes dos arquivos e do índice da main permaneceram iguais. Sem sincronização remota.
+**Evidência** — [Opções globais](../tests/test_cli.py) aprovadas em revisão independente. A CLI preservou o JSON e omitiu a consulta nos diagnósticos. O revisor confirmou que uma chamada Git simulada foi interrompida com código 4 em 1.003 ms com limite de 1 s. Schema v1 aprovado com 24 testes, incluindo quatro regressões da revisão independente. [Testes de inicialização](../tests/test_init.py) e execução em lore-cobaia. O revisor independente aprovou `lore init` após correções de referência simbólica, histórico misturado e repetição fora do Git. Em instalação limpa, `uv run --locked --no-editable pytest -q` passou nos 14 testes. Os hashes dos arquivos e do índice da main permaneceram iguais. Sem sincronização remota.
 
 ### F02
 
@@ -153,13 +153,13 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Repetir após falha de escrita e descarte completo dos índices.
 - [x] Verificar isolamento entre projetos e registrar o resultado reproduzível.
 
-**Evidência** — [Teste F05](../tests/test_offline.py) aprovado em duas execuções Linux com sockets IP bloqueados e instalação não editável. A revisão independente em cópia limpa levou 12,66 s. [Comando de reprodução](../README.md#teste-de-ponta-a-ponta-sem-rede). A CI em namespace isolado ainda será verificada.
+**Evidência** — [Teste F05](../tests/test_offline.py) aprovado em duas execuções Linux com sockets IP bloqueados e instalação não editável. A revisão independente em cópia limpa levou 12,66 s. [Comando de reprodução](../README.md#teste-de-ponta-a-ponta-sem-rede). A [CI 49047934669](https://github.com/paulohrodrigues/Lore/actions/runs/49047934669) confirmou o teste em namespace de rede isolado no Linux.
 
 ### Check-in C1
 
-- [ ] Demonstrar captura, busca, reconstrução e invalidação pelo terminal sem perder a fonte ou expor dados de outro projeto.
+- [x] Demonstrar captura, busca, reconstrução e invalidação pelo terminal sem perder a fonte ou expor dados de outro projeto.
 
-**Resultado e próximo passo** — pendentes.
+**Resultado e próximo passo** — C1 aprovado em revisão independente. Dois repositórios com nome e UUID iguais preservaram isolamento, fontes, estado da main e hashes do Markdown. A falha simulada na publicação permitiu nova captura. A suíte local final passou com 59 testes mais o roteiro isolado. A matriz nativa em Windows e macOS verifica instalação e bibliotecas, enquanto o roteiro completo foi validado em Linux. O check-in C0 segue aberto para o corpus, os modelos e a integração com o agente antes da fase 2.
 
 ## Fase 2
 

@@ -12,6 +12,8 @@ from typing import Any
 from filelock import FileLock
 from platformdirs import user_data_path
 
+from lore.runtime import wait_seconds
+
 BRANCH = "lore/memory"
 REF = f"refs/heads/{BRANCH}"
 MARKER = "lore-memory-v1"
@@ -38,7 +40,7 @@ def git(root: Path, *args: str, data: str = "") -> str:
         capture_output=True,
         encoding="utf-8",
         env=env,
-        timeout=30,
+        timeout=wait_seconds.get(30),
         check=False,
     )
     if args[:2] == ("symbolic-ref", "-q") and result.returncode == 1:
@@ -152,7 +154,7 @@ def initialize(mode: Storage | None, name: str | None) -> dict[str, str | int]:
     home.mkdir(parents=True, exist_ok=True, mode=0o700)
     base = directory(directory(home / "projects") / key)
     config = base / "project.json"
-    with FileLock(str(base / "init.lock"), timeout=5):
+    with FileLock(str(base / "init.lock"), timeout=wait_seconds.get(5)):
         if config.is_symlink():
             raise Conflict("Configuração redirecionada.")
         current: dict[str, Any] = (

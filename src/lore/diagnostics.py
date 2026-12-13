@@ -14,6 +14,7 @@ from filelock import FileLock
 
 from lore.index import chunk_hash, database, manifest, sections
 from lore.records import Records, read_bytes
+from lore.runtime import wait_seconds
 from lore.storage import Conflict
 
 
@@ -26,7 +27,9 @@ def inspect_index(
         return "missing", None
     try:
         with closing(
-            sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)
+            sqlite3.connect(
+                path.as_uri() + "?mode=ro", uri=True, timeout=wait_seconds.get(1)
+            )
         ) as db:
             if db.execute("PRAGMA user_version").fetchone()[0] != 1:
                 return "incompatible", None
@@ -69,7 +72,9 @@ def inspect_index(
 
 
 def stats(records: Records, *, now: datetime | None = None) -> dict[str, Any]:
-    with FileLock(str(records.private.parent / "records.lock"), timeout=5):
+    with FileLock(
+        str(records.private.parent / "records.lock"), timeout=wait_seconds.get(5)
+    ):
         statuses: Counter[str] = Counter()
         visibility: Counter[str] = Counter()
         ids: set[str] = set()

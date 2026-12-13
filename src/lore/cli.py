@@ -5,6 +5,7 @@ from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from importlib.metadata import version
 from pathlib import Path
+from time import monotonic
 from typing import Annotated, Any
 from uuid import UUID
 
@@ -14,6 +15,7 @@ from filelock import Timeout
 from lore import diagnostics, index
 from lore.memory import Memory
 from lore.records import Records
+from lore.runtime import wait_seconds
 from lore.storage import Conflict, Storage, initialize
 
 app = typer.Typer(add_completion=False, rich_markup_mode=None)
@@ -22,6 +24,18 @@ app = typer.Typer(add_completion=False, rich_markup_mode=None)
 @app.callback(invoke_without_command=True)
 def main(
     ctx: typer.Context,
+    timeout: Annotated[
+        int | None,
+        typer.Option(
+            "--timeout",
+            min=1,
+            max=3600,
+            help="Segundos por espera de trava, SQLite ou processo Git.",
+        ),
+    ] = None,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", help="Mostra comando e duração em stderr.")
+    ] = False,
     show_version: Annotated[
         bool, typer.Option("--version", help="Exibe a versão instalada.")
     ] = False,
@@ -32,6 +46,42 @@ def main(
         raise typer.Exit()
     if ctx.invoked_subcommand is None:
         typer.echo(ctx.get_help())
+        return
+    if timeout is not None:
+        token = wait_seconds.set(timeout)
+        ctx.call_on_close(lambda: wait_seconds.reset(token))
+    if verbose:
+        started = monotonic()
+        command = ctx.invoked_subcommand
+        ctx.call_on_close(
+            lambda: typer.echo(
+                f"lore {command} | {(monotonic() - started) * 1000:.0f} ms", err=True
+            )
+        )
+
+
+@contextmanager
+def cli_errors(message: str) -> Generator[None]:
+    try:
+        yield
+    except Conflict as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(5) from exc
+    except (subprocess.TimeoutExpired, Timeout) as exc:
+        typer.echo("Tempo de espera esgotado.", err=True)
+        raise typer.Exit(4) from exc
+    except sqlite3.Error as exc:
+        if getattr(exc, "sqlite_errorcode", None) in (
+            sqlite3.SQLITE_BUSY,
+            sqlite3.SQLITE_LOCKED,
+        ):
+            typer.echo("Índice ocupado. Tente novamente.", err=True)
+        else:
+            typer.echo("Índice indisponível. Tente lore rebuild.", err=True)
+        raise typer.Exit(4) from exc
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        typer.echo(message, err=True)
+        raise typer.Exit(3) from exc
 
 
 @app.command()
@@ -43,21 +93,8 @@ def init(
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
     """Inicializa a memória do projeto sem sincronizar com o remoto."""
-    try:
+    with cli_errors("Falha ao acessar Git ou configuração local."):
         result = initialize(storage, project)
-    except Conflict as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(5) from exc
-    except (
-        OSError,
-        ValueError,
-        KeyError,
-        TypeError,
-        subprocess.TimeoutExpired,
-        Timeout,
-    ) as exc:
-        typer.echo("Falha ao acessar Git ou configuração local.", err=True)
-        raise typer.Exit(3) from exc
     typer.echo(
         json.dumps(result)
         if as_json
@@ -68,24 +105,10 @@ def init(
 def handle_record(
     operation: Callable[[], Memory], as_json: bool, *, full: bool
 ) -> None:
-    try:
+    with cli_errors(
+        "Registro indisponível ou inválido. Confira o projeto, o arquivo e possíveis segredos."
+    ):
         record = operation()
-    except Conflict as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(5) from exc
-    except (
-        OSError,
-        KeyError,
-        TypeError,
-        ValueError,
-        subprocess.TimeoutExpired,
-        Timeout,
-    ) as exc:
-        typer.echo(
-            "Registro indisponível ou inválido. Confira o projeto, o arquivo e possíveis segredos.",
-            err=True,
-        )
-        raise typer.Exit(3) from exc
     if as_json:
         result = record.metadata.model_dump(mode="json")
         result["revision"] = record.revision
@@ -130,26 +153,8 @@ def show(
 
 @contextmanager
 def indexed_project(project: str | None) -> Generator[Records]:
-    try:
+    with cli_errors("Confira a configuração e os arquivos Markdown do projeto."):
         yield Records.open(project)
-    except Conflict as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(5) from exc
-    except sqlite3.Error as exc:
-        typer.echo("Índice indisponível. Tente lore rebuild.", err=True)
-        raise typer.Exit(4) from exc
-    except (
-        OSError,
-        KeyError,
-        TypeError,
-        ValueError,
-        subprocess.TimeoutExpired,
-        Timeout,
-    ) as exc:
-        typer.echo(
-            "Confira a configuração e os arquivos Markdown do projeto.", err=True
-        )
-        raise typer.Exit(3) from exc
 
 
 @app.command()
