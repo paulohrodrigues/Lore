@@ -8,3 +8,125 @@
 {"id":"b3","project":"portal","status":"active","text":"A fila de pedidos usa Kafka em produção."}
 {"id":"b4","project":"portal","status":"active","text":"PAY-042 means the billing export is missing a currency code."}
 {"id":"b5","project":"portal","status":"active","text":"The access token expires after fifteen minutes."}
+{"id": "a6", "project": "loja", "status": "active", "text": "A reserva de estoque é liberada após 30 minutos sem confirmação do pagamento."}
+{"id": "a7", "project": "loja", "status": "active", "text": "O cupom BEMVINDO dá 10% na primeira compra. Não acumula com frete grátis."}
+{"id": "a8", "project": "loja", "status": "active", "text": "Orders above R$ 500 require manual fraud review before dispatch."}
+{"id": "a9", "project": "loja", "status": "active", "text": "O job estoque_noturno reconcilia as quantidades às 03h UTC."}
+{"id": "a10", "project": "loja", "status": "active", "text": "FRETE-503 indica indisponibilidade da transportadora. Tente novamente em cinco minutos."}
+{"id": "a11", "project": "loja", "status": "active", "text": "A chave de idempotência no checkout combina cliente e número do carrinho."}
+{"id": "a12", "project": "loja", "status": "active", "text": "Pedidos cancelados geram um evento de estorno em pagamentos.estorno."}
+{"id": "a13", "project": "loja", "status": "active", "text": "O reembolso por Pix pode levar até duas horas após o cancelamento."}
+{"id": "a14", "project": "loja", "status": "active", "text": "O serviço de catálogo usa PostgreSQL para persistir produtos."}
+{"id": "a15", "project": "loja", "status": "active", "text": "O cache do catálogo usa Redis com expiração de dez minutos."}
+{"id": "a16", "project": "loja", "status": "active", "text": "A fila de webhooks usa Kafka para notificações de entrega."}
+{"id": "a17", "project": "loja", "status": "active", "text": "O consumidor de pedidos envia falhas definitivas para pedidos.dlq após três tentativas."}
+{"id": "a18", "project": "loja", "status": "active", "text": "O endpoint /v1/pedidos exige o escopo orders:read."}
+{"id": "a19", "project": "loja", "status": "active", "text": "Os comprovantes de pagamento ficam no bucket recibos por noventa dias."}
+{"id": "a20", "project": "loja", "status": "active", "text": "A consulta de preços aplica o fuso America/Maceio."}
+{"id": "a21", "project": "loja", "status": "active", "text": "Shipment labels are generated in PDF by the packing service."}
+{"id": "a22", "project": "loja", "status": "active", "text": "A importação de preços aceita CSV em UTF-8 com separador ponto e vírgula."}
+{"id": "a23", "project": "loja", "status": "active", "text": "O lote máximo para atualização de preços é 250 produtos."}
+{"id": "a24", "project": "loja", "status": "active", "text": "O recibo de venda usa o identificador fiscal da filial."}
+{"id": "a25", "project": "loja", "status": "active", "text": "As imagens dos produtos são convertidas para WebP antes da publicação."}
+{"id": "a26", "project": "loja", "status": "active", "text": "O limite de imagens por SKU é doze."}
+{"id": "a27", "project": "loja", "status": "active", "text": "O inventário parcial é executado por depósito."}
+{"id": "a28", "project": "loja", "status": "active", "text": "A reserva manual de retirada expira em dois dias."}
+{"id": "a29", "project": "loja", "status": "active", "text": "A fila de devoluções usa Redis Streams em produção."}
+{"id": "a30", "project": "loja", "status": "active", "text": "O relatório de estoque é gerado toda terça-feira às 09h UTC."}
+{"id": "a31", "project": "loja", "status": "active", "text": "O processamento de boletos ocorre de segunda a sexta às 18h UTC."}
+{"id": "a32", "project": "loja", "status": "active", "text": "A conciliação de pagamentos usa o código de autorização da adquirente."}
+{"id": "a33", "project": "loja", "status": "active", "text": "PAY-024 indica que a moeda informada não é aceita pela adquirente."}
+{"id": "a34", "project": "loja", "status": "active", "text": "PAY-420 indica divergência no valor da parcela."}
+{"id": "a35", "project": "loja", "status": "active", "text": "Os pedidos de teste têm o prefixo DEMO e são excluídos das métricas."}
+{"id": "a36", "project": "loja", "status": "active", "text": "O dashboard de vendas exibe apenas valores líquidos."}
+{"id": "a37", "project": "loja", "status": "active", "text": "The weekly inventory report excludes damaged items."}
+{"id": "a38", "project": "loja", "status": "active", "text": "O log de checkout mascara os dígitos do cartão."}
+{"id": "a39", "project": "loja", "status": "active", "text": "O cliente pode atualizar o endereço até a emissão da etiqueta."}
+{"id": "a40", "project": "loja", "status": "active", "text": "Os códigos postais são validados pelo serviço de frete."}
+{"id": "a41", "project": "loja", "status": "active", "text": "A opção de retirada em loja não gera etiqueta de transporte."}
+{"id": "a42", "project": "loja", "status": "active", "text": "O prazo de entrega é calculado em dias úteis após a expedição."}
+{"id": "a43", "project": "loja", "status": "active", "text": "O rastreamento de pedidos consome notificações da transportadora."}
+{"id": "a44", "project": "loja", "status": "active", "text": "A integração com a transportadora usa uma chave por filial."}
+{"id": "a45", "project": "loja", "status": "active", "text": "O preço promocional prevalece sobre o desconto por volume."}
+{"id": "a46", "project": "loja", "status": "active", "text": "O limite por compra de itens promocionais é de cinco unidades."}
+{"id": "a47", "project": "loja", "status": "active", "text": "A devolução de itens perecíveis requer análise do suporte."}
+{"id": "a48", "project": "loja", "status": "active", "text": "O vendedor recebe aviso de devolução por email."}
+{"id": "a49", "project": "loja", "status": "active", "text": "As taxas de embalagem são calculadas por pedido."}
+{"id": "a50", "project": "loja", "status": "active", "text": "O serviço de carrinho é reiniciado durante a manutenção de domingo."}
+{"id": "a51", "project": "loja", "status": "active", "text": "O carrinho anônimo fica salvo por sete dias."}
+{"id": "a52", "project": "loja", "status": "active", "text": "ADR-071. A pesquisa do catálogo utiliza trigramas."}
+{"id": "a53", "project": "loja", "status": "active", "text": "ADR-107. O processamento de imagens usa workers locais."}
+{"id": "a54", "project": "loja", "status": "active", "text": "O reprocessamento de webhooks permite até quatro tentativas."}
+{"id": "a55", "project": "loja", "status": "active", "text": "A fila de eventos de pagamento usa RabbitMQ com prioridade por valor."}
+{"id": "a56", "project": "loja", "status": "active", "text": "Os pagamentos recusados são excluídos do cálculo de comissão."}
+{"id": "a57", "project": "loja", "status": "active", "text": "O endereço de cobrança pode diferir do endereço de entrega."}
+{"id": "a58", "project": "loja", "status": "active", "text": "A inclusão de produtos no catálogo exige categoria e código de barras."}
+{"id": "a59", "project": "loja", "status": "active", "text": "A tabela de categorias é atualizada pelo ERP a cada hora."}
+{"id": "a60", "project": "loja", "status": "active", "text": "O fluxo de troca preserva o número do pedido original."}
+{"id": "a61", "project": "loja", "status": "active", "text": "Pedidos internacionais são cobrados em dólares."}
+{"id": "a62", "project": "loja", "status": "active", "text": "O formulário de entrega aceita apenas um telefone para contato."}
+{"id": "a63", "project": "loja", "status": "active", "text": "O relatório de cancelamentos é enviado às sextas-feiras."}
+{"id": "a64", "project": "loja", "status": "active", "text": "As notificações por SMS estão desligadas no ambiente de testes."}
+{"id": "a65", "project": "loja", "status": "active", "text": "O log de auditoria de pedidos registra o horário da última alteração."}
+{"id": "b6", "project": "portal", "status": "active", "text": "O limite de sessões simultâneas é três por usuário."}
+{"id": "b7", "project": "portal", "status": "active", "text": "Os convites da organização expiram após 48 horas."}
+{"id": "b8", "project": "portal", "status": "active", "text": "The audit log retains membership changes for 180 days."}
+{"id": "b9", "project": "portal", "status": "active", "text": "A sincronização de grupos com o diretório ocorre às 04h UTC."}
+{"id": "b10", "project": "portal", "status": "active", "text": "AUTH-019 indica que o relógio do provedor está fora de sincronia."}
+{"id": "b11", "project": "portal", "status": "active", "text": "A exportação de cobranças usa arquivos CSV com separador vírgula."}
+{"id": "b12", "project": "portal", "status": "active", "text": "The refresh token is valid for seven days."}
+{"id": "b13", "project": "portal", "status": "active", "text": "A fila de alertas usa RabbitMQ para mensagens internas."}
+{"id": "b14", "project": "portal", "status": "active", "text": "Os eventos de exclusão de conta vão para privacidade.remocao."}
+{"id": "b15", "project": "portal", "status": "active", "text": "O acesso ao painel de faturamento exige a função financeiro."}
+{"id": "b16", "project": "portal", "status": "active", "text": "O tema padrão do portal segue a preferência do navegador."}
+{"id": "b17", "project": "portal", "status": "active", "text": "A configuração de idioma aceita português, espanhol e inglês."}
+{"id": "b18", "project": "portal", "status": "active", "text": "O menu de administração é visível apenas para gestores."}
+{"id": "b19", "project": "portal", "status": "active", "text": "Cada organização pode cadastrar até dez domínios."}
+{"id": "b20", "project": "portal", "status": "active", "text": "A verificação de domínio exige uma entrada DNS do tipo TXT."}
+{"id": "b21", "project": "portal", "status": "active", "text": "O domínio padrão é usado para links nos convites."}
+{"id": "b22", "project": "portal", "status": "active", "text": "A edição de permissões requer confirmação em duas etapas."}
+{"id": "b23", "project": "portal", "status": "active", "text": "A autenticação de dois fatores aceita aplicativos TOTP."}
+{"id": "b24", "project": "portal", "status": "active", "text": "O usuário recebe oito códigos de recuperação na ativação."}
+{"id": "b25", "project": "portal", "status": "active", "text": "A revogação de sessões exige nova autenticação nos dispositivos."}
+{"id": "b26", "project": "portal", "status": "active", "text": "O perfil de visitante permite apenas leitura das páginas públicas."}
+{"id": "b27", "project": "portal", "status": "active", "text": "A API de usuários retorna no máximo 100 itens por página."}
+{"id": "b28", "project": "portal", "status": "active", "text": "O filtro de usuários inativos usa a data do último acesso."}
+{"id": "b29", "project": "portal", "status": "active", "text": "A conta fica bloqueada por dez minutos após cinco falhas consecutivas."}
+{"id": "b30", "project": "portal", "status": "active", "text": "O serviço de auditoria usa PostgreSQL com partições mensais."}
+{"id": "b31", "project": "portal", "status": "active", "text": "A trilha de login registra o provedor e a data de acesso."}
+{"id": "b32", "project": "portal", "status": "active", "text": "The invitation email includes a link to the workspace."}
+{"id": "b33", "project": "portal", "status": "active", "text": "O logotipo da organização deve ser enviado em PNG."}
+{"id": "b34", "project": "portal", "status": "active", "text": "A imagem de perfil aceita até dois megabytes."}
+{"id": "b35", "project": "portal", "status": "active", "text": "O cache de permissões dura sessenta segundos."}
+{"id": "b36", "project": "portal", "status": "active", "text": "As preferências de notificação são salvas por dispositivo."}
+{"id": "b37", "project": "portal", "status": "active", "text": "A página de status é pública durante a manutenção."}
+{"id": "b38", "project": "portal", "status": "active", "text": "A manutenção programada ocorre no primeiro sábado do mês."}
+{"id": "b39", "project": "portal", "status": "active", "text": "O fuso padrão dos relatórios de atividade é UTC."}
+{"id": "b40", "project": "portal", "status": "active", "text": "O relatório de acessos é gerado diariamente às 06h UTC."}
+{"id": "b41", "project": "portal", "status": "active", "text": "As métricas de login não incluem chamadas de serviço."}
+{"id": "b42", "project": "portal", "status": "active", "text": "O cadastro de aplicações exige uma URL de retorno HTTPS."}
+{"id": "b43", "project": "portal", "status": "active", "text": "A validação de URLs de retorno não permite curingas."}
+{"id": "b44", "project": "portal", "status": "active", "text": "ADR-082. As notificações de acesso são processadas em lote."}
+{"id": "b45", "project": "portal", "status": "active", "text": "ADR-208. O cadastro de grupos usa nomes únicos por organização."}
+{"id": "b46", "project": "portal", "status": "active", "text": "A exportação de membros inclui apenas contas ativas."}
+{"id": "b47", "project": "portal", "status": "active", "text": "PAY-024 indica que a conta de cobrança está suspensa."}
+{"id": "b48", "project": "portal", "status": "active", "text": "PAY-420 indica que o arquivo de cobrança está vazio."}
+{"id": "b49", "project": "portal", "status": "active", "text": "O resumo de faturamento é atualizado no dia primeiro."}
+{"id": "b50", "project": "portal", "status": "active", "text": "A visualização de faturas exige verificação do endereço de email."}
+{"id": "b51", "project": "portal", "status": "active", "text": "O portal armazena os anexos de suporte por sessenta dias."}
+{"id": "b52", "project": "portal", "status": "active", "text": "O formulário de suporte aceita até três anexos."}
+{"id": "b53", "project": "portal", "status": "active", "text": "A resposta automática inclui o número do chamado."}
+{"id": "b54", "project": "portal", "status": "active", "text": "Os chamados urgentes são encaminhados à equipe de plantão."}
+{"id": "b55", "project": "portal", "status": "active", "text": "A configuração de webhook exige um endereço HTTPS público."}
+{"id": "b56", "project": "portal", "status": "active", "text": "Eventos de webhook são reenviados após falha de conexão."}
+{"id": "b57", "project": "portal", "status": "active", "text": "O portal permite desativar temporariamente integrações externas."}
+{"id": "b58", "project": "portal", "status": "active", "text": "Os administradores podem transferir a propriedade da organização."}
+{"id": "b59", "project": "portal", "status": "active", "text": "O cadastro de novos membros exige aprovação do gestor."}
+{"id": "b60", "project": "portal", "status": "active", "text": "A importação de membros ignora endereços de email repetidos."}
+{"id": "b61", "project": "portal", "status": "active", "text": "A lista de organizações é ordenada por nome."}
+{"id": "b62", "project": "portal", "status": "active", "text": "O formulário de criação de grupos aceita até oitenta caracteres."}
+{"id": "b63", "project": "portal", "status": "active", "text": "As chaves de serviço são rotacionadas a cada trimestre."}
+{"id": "b64", "project": "portal", "status": "active", "text": "O login via aplicativo móvel abre o navegador do sistema."}
+{"id": "b65", "project": "portal", "status": "active", "text": "A limpeza de sessões encerradas ocorre aos domingos."}
+{"id":"a66","project":"loja","status":"invalidated","text":"ADR-999. A fila de pedidos foi migrada para Kafka."}
+{"id":"b66","project":"portal","status":"invalidated","text":"AUTH-404. O acesso ao painel é liberado para todos os usuários."}
