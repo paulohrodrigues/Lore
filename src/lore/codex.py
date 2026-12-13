@@ -64,11 +64,13 @@ def atomic(path: Path, data: bytes) -> None:
         Path(out.name).unlink(missing_ok=True)
 
 
-def install(home: Path) -> None:
+def install(home: Path, *, remove: bool = False) -> None:
     if sys.platform != "linux":
         raise ValueError
     home = home.absolute()
     check_path(home)
+    if remove and not home.is_dir():
+        return
     directory(home)
     config = home / "hooks.json"
     with FileLock(str(home / ".lore-install.lock"), timeout=2):
@@ -83,6 +85,22 @@ def install(home: Path) -> None:
             raise TypeError("UserPromptSubmit inválido.")
         command = shlex.join([sys.executable, "-I", "-m", "lore.codex"])
         entry = {"hooks": [{"type": "command", "command": command, "timeout": 2}]}
+        if remove:
+            if entry in entries:
+                cast(list[Any], entries).remove(entry)
+                atomic(config, json.dumps(hooks, ensure_ascii=False, indent=2).encode())
+                if "lore.codex" in json.dumps(hooks):
+                    return
+                target = home / "skills" / "historiador"
+                for name in ("SKILL.md", "agents/openai.yaml"):
+                    path = target / name
+                    if (
+                        path.exists()
+                        and read_bytes(path)
+                        == (Path(__file__).parent / "historiador" / name).read_bytes()
+                    ):
+                        path.unlink()
+            return
         if entry not in entries:
             cast(list[Any], entries).append(entry)
         target = directory(directory(home / "skills") / "historiador")

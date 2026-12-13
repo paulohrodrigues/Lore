@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [M06](#m06) — instalação e recuperação.
-- **Próxima ação** — validar atualização e rollback em prefixo isolado. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 130 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [E01](#e01) — seleção incremental.
+- **Próxima ação** — validar seleção por revisão, escopo e fonte. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 134 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -231,23 +231,23 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Testar autorização por projeto, contexto delimitado, instruções indevidas e timeout.
 - [x] Capturar em A e recuperar em B com agente real, comparar resposta e tokens com e sem memória.
 
-**Evidência** — [Ensaio entre sessões](decisoes/codex.md) e integração aprovados em revisão independente. O Codex propôs a memória em JSON e o chamador local executou a gravação após o sandbox impedir a escrita direta. O Codex recuperou a decisão com fonte após autorização e respondeu SEM DADOS antes e após revogação. Localmente passaram 130 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro.
+**Evidência** — [Ensaio entre sessões](decisoes/codex.md) e integração aprovados em revisão independente. O Codex propôs a memória em JSON e o chamador local executou a gravação após o sandbox impedir a escrita direta. O Codex recuperou a decisão com fonte após autorização e respondeu SEM DADOS antes e após revogação. Localmente passaram 130 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #21](https://github.com/paulohrodrigues/Lore/pull/21).
 
 ### M06
 
 **Distribuição**
 
-- [ ] Verificar nome disponível para distribuição, licenças, versões e checksums.
-- [ ] Testar instalação limpa, provisionamento do modelo e recuperação offline por plataforma.
-- [ ] Testar update com backup, falha de migração, restauração e uninstall preservando memórias.
+- [x] Verificar nome disponível para distribuição, licenças, versões e checksums.
+- [x] Testar instalação limpa, provisionamento do modelo e recuperação offline por plataforma.
+- [x] Testar update com backup, falha de migração, restauração e uninstall preservando memórias.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Instalador local Linux](instalacao.md) aprovado após corrigir reutilização de pacote desatualizado e remoção de skill usada por dois Pythons. Foram verificadas a atualização offline, a falha antes da publicação, a restauração da instalação anterior e a preservação do SHA-256 do Markdown após remoção. Esquema v1 mantido. A falha de migração foi simulada, sem mudança real de esquema. Localmente passaram 134 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro.
 
 ### Check-in C2
 
-- [ ] Reproduzir a experiência entre sessões em instalação limpa. Registrar tempos, relevância, falhas e plataformas suportadas. Confirmar que o hook nunca bloqueia o uso nos cenários testados.
+- [x] Reproduzir a experiência entre sessões em instalação limpa. Registrar tempos, relevância, falhas e plataformas suportadas. Confirmar que o hook nunca bloqueia o uso nos cenários testados.
 
-**Resultado e próximo passo** — pendentes.
+**Resultado e próximo passo** — [C2 com captura assistida](decisoes/codex.md#check-in-c2) aprovado em Linux com Codex. O prompt prosseguiu sem dados na indisponibilidade. Proceder com E01. Manter pendente o teste reservado de M03 e o segundo agente.
 
 ## Fase 3
 

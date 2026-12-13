@@ -66,3 +66,32 @@ def test_authorization(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     codex.authorize(records, "off", None)
     assert not codex.context(event, monotonic() + 2)
     assert calls == [True, False]
+
+
+def test_detach(tmp_path: Path) -> None:
+    config = tmp_path / "hooks.json"
+    before: dict[str, Any] = {"hooks": {codex.EVENT: [{"hooks": []}]}}
+    config.write_text(json.dumps(before))
+    codex.install(tmp_path)
+    skill = tmp_path / "skills/historiador"
+    (skill / "SKILL.md").write_text("custom")
+    codex.install(tmp_path, remove=True)
+    codex.install(tmp_path, remove=True)
+    assert json.loads(config.read_bytes()) == before
+    assert (skill / "SKILL.md").read_text() == "custom"
+    assert not (skill / "agents/openai.yaml").exists()
+
+
+def test_detach_preserves_other_installation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    codex.install(tmp_path)
+    original = (tmp_path / "hooks.json").read_bytes()
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "executable", "/tmp/second python")
+        codex.install(tmp_path)
+        codex.install(tmp_path, remove=True)
+    assert (tmp_path / "hooks.json").read_bytes() == original
+    assert (tmp_path / "skills/historiador/SKILL.md").exists()
+    codex.install(tmp_path, remove=True)
+    assert not (tmp_path / "skills/historiador/SKILL.md").exists()
