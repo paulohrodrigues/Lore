@@ -80,6 +80,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Modelos locais**
 
+- [x] Medir [cobertura de múltiplas fontes](../benchmarks/cobertura.md) até 2.111 memórias. Revisão independente aprovada nas 72 combinações, com reprodução offline do MiniLM e recálculo das métricas do BGE. BGE-M3 por partes cobriu 10 de 12 perguntas com três posições. Distratores sintéticos, sem avaliação de respostas. Próximo passo é testar expansão seletiva do contexto. Linux local com Ruff, Pyright, 74 testes regulares, um offline, CLI e instalação dupla. CI remota acompanhada no PR.
 - [x] Medir FTS5 como referência no conjunto de ajuste.
 - [x] Comparar E5 e BGE-M3 nos runtimes viáveis, incluindo execução offline.
 - [x] Registrar qualidade, memória, latência, tamanho e licença e justificar a seleção provisória.

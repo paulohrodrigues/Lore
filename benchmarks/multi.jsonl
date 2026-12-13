@@ -1,0 +1,12 @@
+{"split":"dev","project":"loja","query":"Qual banco persiste os produtos do catálogo? Quanto dura o cache do catálogo?","expected":["a14","a15"]}
+{"split":"dev","project":"loja","query":"O que significa PAY-042? O que significa PAY-024? O que significa PAY-420?","expected":["a3","a33","a34"]}
+{"split":"dev","project":"loja","query":"Quando é gerado o relatório de vendas? Quando é gerado o relatório de estoque?","expected":["a4","a30"]}
+{"split":"dev","project":"loja","query":"Qual formato é usado para as imagens de produtos? Quantas imagens são permitidas por SKU?","expected":["a25","a26"]}
+{"split":"dev","project":"loja","query":"Qual a tecnologia da fila de pedidos? Qual a tecnologia da fila de devoluções? Qual a tecnologia da fila de webhooks?","expected":["a1","a29","a16"]}
+{"split":"dev","project":"loja","query":"Como funciona o cupom de primeira compra? Qual o limite por compra de itens promocionais?","expected":["a7","a46"]}
+{"split":"dev","project":"loja","query":"When is an unpaid stock reservation released? How long does a manual pickup reservation last?","expected":["a6","a28"]}
+{"split":"dev","project":"loja","query":"What event does order cancellation trigger? How long does a Pix refund take?","expected":["a12","a13"]}
+{"split":"dev","project":"loja","query":"What encoding does the price import accept? How many products can a price update batch include? What time zone is used for price queries?","expected":["a22","a23","a20"]}
+{"split":"dev","project":"loja","query":"Which orders require manual fraud review? How are card digits protected in checkout logs?","expected":["a8","a38"]}
+{"split":"dev","project":"loja","query":"Which service generates shipment labels? Until when can a customer update the address?","expected":["a21","a39"]}
+{"split":"dev","project":"loja","query":"How long is an anonymous cart saved? How is checkout idempotency keyed? How long are payment receipts stored?","expected":["a51","a11","a19"]}
