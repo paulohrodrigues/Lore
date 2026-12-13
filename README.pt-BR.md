@@ -10,6 +10,8 @@ Lore é uma ferramenta experimental de memória local para agentes de programaç
 
 [Notas da versão experimental](docs/notas-versao.md) · [Resultados de escala](benchmarks/escala.md)
 
+No [teste independente de recuperação](benchmarks/confirmation.md), uma política experimental entregou evidências completas em 77% das perguntas respondíveis, abaixo da meta de superar 90%. O Lore continua usando a v1. Confira os trechos citados antes de confiar na resposta.
+
 ## Desenvolvimento
 
 Com uv instalado, execute na raiz do projeto.
