@@ -16,6 +16,7 @@ import typer
 from filelock import Timeout
 
 from lore import codex, daemon, diagnostics, evolution, index
+from lore import sync as sharing
 from lore.evaluation import benchmark
 from lore.memory import Memory
 from lore.recall import recall
@@ -486,3 +487,25 @@ def consolidate(
                 raise ValueError
             result = evolution.groups(records, limit, shared=shared)
         typer.echo(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+@app.command("sync")
+def sync_command(
+    remote: Annotated[str | None, typer.Option("--remote")] = None,
+    approve: Annotated[str | None, typer.Option("--approve")] = None,
+    resume: Annotated[bool, typer.Option("--resume")] = False,
+    pull: Annotated[bool, typer.Option("--pull")] = False,
+) -> None:
+    """Revise o diff local. Use --approve para enviar ou --pull apenas para receber."""
+    with indexed_project(None) as records:
+        if remote:
+            if approve or resume or pull:
+                raise ValueError
+            sharing.bind(records, remote)
+        typer.echo(
+            json.dumps(
+                sharing.sync(records, approve=approve, resume=resume, pull=pull),
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
