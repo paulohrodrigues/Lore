@@ -4,7 +4,7 @@ Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositóri
 
 ## Acompanhamento
 
-**Próximo passo** — confirmar a revisão humana de [P03](checklist.md#p03) antes de executar o teste reservado de M03. A [política v1](../benchmarks/politica.md) permanece fixa. As [notas da versão experimental](notas-versao.md) delimitam o suporte com Codex e o [checklist](checklist.md) registra as pendências, incluindo Claude adiado por preferência do usuário.
+**Next step** — [diagnose retrieval losses and target over 90% complete evidence](retrieval-90.md). The [v1 policy](../benchmarks/politica.md) remains frozen. Human review of [P03](checklist.md#p03) is pending before running the M03 holdout. See the [experimental release notes](notas-versao.md) for Codex support and the [checklist](checklist.md) for outstanding work. Claude remains deferred.
 
 ## O que vamos demonstrar
 

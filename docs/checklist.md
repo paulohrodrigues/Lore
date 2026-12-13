@@ -14,8 +14,8 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — piloto Linux com Codex. [Notas da versão experimental](notas-versao.md).
-- **Item atual** — [S04](#s04) parcial. Claude Code adiado por preferência do usuário.
-- **Próxima ação** — confirmar revisão humana dos rótulos de P03 antes do teste reservado de M03.
+- **Current item** — [R01](#phase-6). [S04](#s04) remains partial. Claude Code testing is deferred.
+- **Next step** — diagnose five misses and three false positives at 10,000 notes. Confirm human label review before running the original M03 holdout.
 - **Última validação da ferramenta** — 151 testes, roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Limites conhecidos** — cobertura abaixo de 90% e p95 quente acima de 500 ms em dez mil notas.
 
@@ -27,6 +27,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [Fase 3 — Evolução da memória](#fase-3)
 - [Fase 4 — Colaboração](#fase-4)
 - [Fase 5 — Escala e extensões](#fase-5)
+- [Phase 6 — Complete evidence above 90%](#phase-6)
 
 ## Fase 0
 
@@ -379,3 +380,13 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Revisar resultados de escala, paridade das interfaces e limitações conhecidas. Registrar quais recursos e plataformas estão prontos para distribuição.
 
 **Resultado e próximo passo** — Revisão independente concluída para o piloto Linux com Codex. CLI e MCP consultam as mesmas fontes autorizadas, mas o MCP apenas propõe alterações. A versão estável segue pendente. Concluir P03, M03 e o ensaio do segundo agente, além de investigar perda de cobertura e latência em escala. Validação local de S01, S02 e documentação de S04 com 151 testes, roteiro offline, instalação, Ruff e Pyright. Acompanhar separadamente a [CI remota do PR](https://github.com/paulohrodrigues/Lore/pull/26/checks).
+
+## Phase 6
+
+[Retrieval plan](retrieval-90.md). Record evidence, limitations, the decision and next steps at each check-in following AGENTS.md.
+
+- [ ] R01 / C6 — reproduce v1 and explain each miss and false positive.
+- [ ] R02 / C7 — validate two projects with 10,000 distinct texts each and seal the new test.
+- [ ] R03 / C8 — compare variants and measure complete coverage among 50 candidates.
+- [ ] R04 / C9 — measure hook delivery, abstention and cost. Freeze the approved candidate.
+- [ ] R05 / C10 — compare against v1 on the new holdout, validate with Codex and decide whether to promote or retain v1.
