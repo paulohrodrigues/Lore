@@ -49,3 +49,5 @@ As três métricas de ranking são médias por consulta com resposta, com relev�
 Por exemplo, `fila de pedidos` encontrou a decisão a1. A pergunta `Já migramos a fila de pedidos para Kafka?` ficou sem resposta porque a busca exige todos os termos na mesma seção. A comparação futura deve medir se uma alternativa recupera essa evidência sem tratar a migração planejada como concluída.
 
 Em uma execução em Linux x86_64, Ryzen 5 1600, 31 GiB de RAM, Python 3.12.3 e SQLite 3.45.1, a reconstrução levou 404 ms. Nas 24 consultas seguintes, a mediana foi 13,2 ms e o p95 foi 19,1 ms. O tempo inclui conferência dos arquivos, consulta e validação dos resultados dentro do processo. A criação das fixtures e a inicialização da CLI ficam fora da medição. Essa amostra pequena não verifica a meta de 10 mil trechos, o isolamento entre repositórios ou a qualidade de respostas de um agente.
+
+Veja também a [comparação de modelos e estratégias de busca](comparacao.md) e as [referências técnicas e acadêmicas](referencias.md).
