@@ -1,8 +1,11 @@
 import json
+import os
 import sqlite3
 import subprocess
+import sys
 from collections.abc import Callable, Generator
 from contextlib import contextmanager
+from enum import StrEnum
 from importlib.metadata import version
 from pathlib import Path
 from time import monotonic
@@ -12,7 +15,7 @@ from uuid import UUID
 import typer
 from filelock import Timeout
 
-from lore import daemon, diagnostics, index
+from lore import codex, daemon, diagnostics, index
 from lore.evaluation import benchmark
 from lore.memory import Memory
 from lore.recall import recall
@@ -22,6 +25,16 @@ from lore.storage import Conflict, Storage, initialize
 from lore.vectors import Provider, local
 
 app = typer.Typer(add_completion=False, rich_markup_mode=None)
+
+
+class Agent(StrEnum):
+    CODEX = "codex"
+
+
+class Scope(StrEnum):
+    OFF = "off"
+    SHARED = "shared"
+    ALL = "all"
 
 
 @app.callback(invoke_without_command=True)
@@ -390,3 +403,42 @@ def stop() -> None:
         except ConnectionRefusedError:
             pass
         typer.echo(json.dumps({"running": False}))
+
+
+@app.command()
+def remember() -> None:
+    """Registra uma decisão privada em JSON pela entrada padrão."""
+    with indexed_project(None) as records:
+        data = sys.stdin.buffer.read(65537)
+        if len(data) > 65536:
+            raise ValueError
+        memory = codex.remember(records, codex.Note.model_validate_json(data))
+        typer.echo(
+            json.dumps({"id": str(memory.metadata.id), "revision": memory.revision})
+        )
+
+
+@app.command()
+def install(
+    agent: Agent, home: Annotated[Path | None, typer.Option("--home")] = None
+) -> None:
+    """Instala a skill e o hook, sem conceder acesso às memórias."""
+    with cli_errors("Instalação incompleta. Confira a pasta e hooks.json."):
+        codex.install(
+            home or Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+        )
+        typer.echo(
+            "Revise o hook em /hooks no Codex e autorize cada projeto com lore agent-access."
+        )
+
+
+@app.command("agent-access")
+def agent_access(
+    agent: Agent,
+    scope: Scope,
+    models: Annotated[Path | None, typer.Option("--models")] = None,
+) -> None:
+    """Permite ao Codex receber contexto deste projeto ou revoga a permissão."""
+    with indexed_project(None) as records:
+        codex.authorize(records, scope.value, models)
+        typer.echo(scope.value)
