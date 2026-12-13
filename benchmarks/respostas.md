@@ -64,3 +64,41 @@ O cliente identificou o modelo como `gpt-6.3-astra` nas 24 sessões. A tabela se
 As afirmações que responderam aos fatos pedidos estavam apoiadas nas notas citadas. Citar o conjunto todo ao apontar falta de informação não prova ausência em outras fontes. Neste recorte, as três novas respostas completas usaram notas nas posições 4, 5 e 9. A pergunta sobre o catálogo continuou incompleta porque a14, a fonte sobre PostgreSQL, não foi recuperada. A ausência de erros nas duas negativas é insuficiente para concluir que o agente sempre ignora distrações.
 
 **Decisão provisória** — manter dez resultados como referência ampla e três como controle. O próximo teste deve incluir mais negativas plausíveis, pedidos com histórico contraditório e consultas que recuperem a fonte ausente sem depender da pontuação do usuário. A comparação com Claude permanece pendente por falha de autenticação. Nenhuma resposta dele foi incluída. A CLI do Lore e o teste reservado permanecem inalterados.
+
+## Busca complementar com Codex
+
+A rodada seguinte usa somente Codex. Selecionamos retrospectivamente os seis pedidos que ficaram parciais ou sem resposta com três notas (1, 2, 4, 5, 6 e 8). Os quatro respondíveis dependem de oito fontes. Os pedidos 4 e 8 continuam sem resposta no corpus. A seleção manual não mede se o agente consegue decidir sozinho quando buscar novamente.
+
+O artigo [Query Rewriting for Retrieval-Augmented Large Language Models](https://arxiv.org/abs/2305.14283) e a [expansão de consultas do QMD](https://github.com/tobi/qmd#readme) motivaram testar reformulações. Reutilizamos a implementação local de busca parcial BM25. Para cada pedido preservamos as três primeiras notas vetoriais e completamos até dez referências únicas de três maneiras.
+
+- **Original** usa o pedido inteiro como consulta textual.
+- **Reformulada** usa os [termos gerados pelo Codex](rewrites.jsonl) a partir do pedido, das três notas e da resposta anterior. A instrução solicita termos em português, inclusive para perguntas em inglês. Reformulação e tradução variam juntas.
+- **Intercalada** alterna as posições das duas listas textuais, começando pela original. Testamos essa hipótese depois de observar erros complementares. Ela precisa de validação em outros pedidos.
+
+Apenas o gerador de termos recebe a resposta anterior. O agente que redige cada resposta final vê o pedido original e as notas numeradas na mesma configuração de sessões efêmeras do piloto. As citações apontam para a lista de IDs de cada linha de [resultados](followup-results.jsonl). As notas vêm exclusivamente das 2.111 memórias ativas da loja sintética. Os registros antigos, contestados e invalidados não entram no índice. A premissa falsa sobre Kafka testa se o agente distingue a proposta da decisão vigente e a fila de pedidos da de webhooks.
+
+### Reprodução da busca
+
+```bash
+for mode in rewrite original rewrite_bm25 mixed; do
+  uv run --locked --offline python -m benchmarks.followup "$mode"
+done
+```
+
+O modo `rewrite` imprime as entradas da reformulação. Os demais reconstroem o índice SQLite em diretórios temporários e imprimem as referências e prompts das respostas finais. Esses comandos funcionam localmente com o ambiente já instalado. Não iniciam sessões do Codex. A rodada usou seis gerações de termos e dezoito respostas finais, com reaproveitamento dos termos na intercalada. Em uso real, a estratégia original exige uma consulta textual e outra geração de resposta. A intercalada acrescenta uma geração de termos e uma segunda consulta textual. Não medimos custo financeiro nem latência de ponta a ponta.
+
+### Resultados da busca complementar
+
+A tabela usa somente os seis pedidos selecionados, inclusive nas duas linhas de referência do piloto. As negativas foram avaliadas separadamente.
+
+| Busca | Fontes nas positivas | Completas | Parciais | Abstenções nas positivas | Negativas sem valor inventado |
+|---|---:|---:|---:|---:|---:|
+| Vetorial, três notas | 3/8 | 0 | 3 | 1 | 2/2 |
+| Vetorial, dez notas | 7/8 | 3 | 1 | 0 | 2/2 |
+| Original | 6/8 | 2 | 2 | 0 | 2/2 |
+| Reformulada | 7/8 | 3 | 1 | 0 | 2/2 |
+| Intercalada | 8/8 | 4 | 0 | 0 | 2/2 |
+
+O pedido original encontrou a14 sobre PostgreSQL e a1 sobre RabbitMQ. Não encontrou a25 sobre WebP ou a23 sobre o limite de 250 produtos. A reformulação recuperou essas duas, mas incorporou termos do portal de parceiros no pedido sobre filas e perdeu a1. Intercalar preservou os acertos das duas listas. Nos seis pedidos, o modelo usado para reformular e responder foi `gpt-6.3-astra`.
+
+Manter a intercalada como hipótese experimental. Na próxima rodada, usar perguntas novas com casos de histórico contraditório e mais negativas, além de testar uma regra de acionamento sem selecionar falhas manualmente. O piloto não alterou a CLI nem consultou o conjunto reservado.
