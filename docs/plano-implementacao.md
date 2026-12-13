@@ -1,0 +1,144 @@
+# Plano de implementação do Lore
+
+Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositório já contém README e licença MIT. A ferramenta se chama Lore e o comando da CLI é `lore`. Os comandos abaixo descrevem funcionalidades futuras.
+
+## Acompanhamento
+
+**Próximo passo — [P03, ampliar o corpus](checklist.md#p03).** A fase 1 foi validada em Linux com a CLI instalada e sem rede. O check-in C0 segue aberto. Antes do MVP, concluir a avaliação de recuperação em P03 e P04 e o experimento com o agente em P05. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
+
+## O que vamos demonstrar
+
+1. **Primeira entrega local** — uma pessoa registra uma decisão em Markdown, encontra a fonte pelo terminal, descarta os índices e recupera a mesma decisão após reconstruí-los.
+2. **MVP** — na sessão A, a pessoa usa `/historiador`. Na sessão B, uma pergunta em outras palavras recupera a decisão com sua fonte. O agente continua funcionando se o serviço local falhar.
+3. **Evolução e colaboração** — uma decisão nova substitui a anterior após revisão. Um segundo colaborador recebe apenas o conhecimento aprovado e consegue consultar o histórico.
+
+A ordem indica dependências. A primeira rodada de medições dará base para estimar esforço e decidir quais plataformas poderão receber uma versão suportada.
+
+## Decisões de partida
+
+- Organizar `src/lore` em domínio, aplicação, portas, adaptadores e interfaces. CLI e daemon reutilizam os mesmos casos de uso. Criar cada porta quando surgir o primeiro consumidor.
+- Manter Markdown com cabeçalho YAML como fonte canônica. O padrão é uma branch órfã `lore/memory` do próprio projeto em worktree externo. Oferecer também `git-external` e `local`. Os registros privados ficam fora de todas as árvores Git gerenciadas. SQLite, FAISS, modelos e logs permanecem locais e descartáveis.
+- Começar com Python 3.12 gerenciado por uv, Typer e Pydantic como candidatos. Validar compatibilidade na fase 0. Isolar bibliotecas de ML dos comandos que dispensam o modelo.
+- Propor captura privada por padrão. Exigir autorização por projeto para expor conteúdo a um agente externo e revisão explícita para compartilhá-lo. Na ausência de autorização, o hook retorna vazio. Não registrar prompts, transcrições ou conteúdo de memórias em logs.
+- Versionar schema e interfaces desde o primeiro exemplo. Usar UUID estável e hash da revisão. Separar estado, tipo, visibilidade, período de validade e natureza da afirmação. Preservar evidências e distinguir hipótese, decisão e fato.
+
+## Fase 0 — Reduzir as incertezas
+
+| Item | Trabalho | Depende de | Evidência para concluir |
+|---|---|---|---|
+| P00 | Avaliar reuso a partir das referências abaixo | — | Registrar por componente a versão, licença, decisão e teste local necessário |
+| P01 | Criar pyproject, uv.lock, CLI mínima, testes e CI com Ruff, Pyright e Pytest | P00 | Checkout limpo executa verificações e `lore --help` |
+| P02 | Provisionar Python isolado e testar SQLite FTS5, FAISS CPU e runtimes em Linux, macOS e Windows | P01 | Matriz por SO e arquitetura com instalação sem Python prévio, segunda instalação, tamanho e falhas |
+| P03 | Montar corpus PT/EN com IDs esperados, consultas sem resposta, termos exatos, paráfrases, dados vencidos e dois projetos | P01 | Julgamentos revisados, conjuntos de ajuste e teste separados e reprodução por comando |
+| P04 | Comparar multilingual-e5-small e BGE-M3 em CPU, com ONNX e Sentence Transformers onde viável | P02, P03 | Relatório de qualidade, recursos, licenças, execução offline e combinações inviáveis |
+| P05 | Prototipar o hook com resposta fixa, indisponibilidade e atraso. Testar IPC local por SO | P01 | Versão do Claude Code, contrato observado, permissões, timeout e continuidade registrados |
+
+### Referências para P00
+
+Levantamento inicial da documentação. Ainda falta inspecionar implementações e testes em revisões fixas. A escolha pode ser usar uma ferramenta existente, integrar um componente, adaptar uma ideia ou implementar uma lacuna.
+
+| Referência | O que aproveitar | Onde verificar no Lore |
+|---|---|---|
+| [ai-memory do Akita](https://github.com/akitaonrails/ai-memory) | Markdown em Git e índice derivado, sanitização antes da escrita, passagem de contexto entre sessões | F02, F05 e M05 — editar um arquivo à mão, reconstruir o índice e recuperar a fonte na sessão seguinte sem expor conteúdo privado |
+| [ai-memory — ciclo de vida](https://github.com/akitaonrails/ai-memory#readme) | Identificação de duplicatas e possíveis contradições sem chamar um LLM | E01 a E03 — consolidar duas paráfrases da mesma fonte sem contar evidência em dobro. Sinalizar conflito para revisão |
+| [QMD](https://github.com/tobi/qmd) | Fusão de resultados textuais e vetoriais por RRF e reordenação posterior | P04 e M03 — medir separadamente busca textual, vetorial e híbrida. Avaliar reordenação apenas se o ganho justificar o custo |
+
+O ai-memory descreve captura automática por hooks. Manter a captura explícita no Lore e estudar a sanitização separadamente. Antes de incorporar código ou dados de teste, verificar licença, atribuição, dependências e custo de manutenção. Se uma ferramenta atender ao fluxo completo, registrar o que ainda justificaria manter uma implementação própria.
+
+**Experimento de recuperação** — usar as mesmas memórias, consultas e orçamento de contexto. Incluir identificadores exatos, paráfrases PT/EN, perguntas sem resposta e decisões substituídas. Comparar FTS5 puro com a busca híbrida do Lore. Quando viável, executar também as ferramentas de referência com dados sintéticos e registrar diferenças de configuração e formato. Medir acertos exclusivos de cada abordagem, falsos positivos, latência, RAM e download. Comparar sistemas completos separadamente do teste que isola o efeito dos vetores. Se o ganho for pequeno, avaliar tornar embeddings opcionais e registrar a decisão antes de alterar o escopo de RF04 e RF05.
+
+**Decisão de saída** — registrar em `docs/decisoes/` modelo, revisão, tokenizer, normalização, runtime, transporte IPC e plataformas validadas. Escolher a alternativa mais leve que atenda à qualidade acordada. Se nenhuma atender, registrar a lacuna e repetir a avaliação antes de fixar o pacote. A fundação textual pode avançar após P01.
+
+## Fase 1 — Primeira entrega local
+
+| Item | Trabalho | Depende de | Aceite |
+|---|---|---|---|
+| F01 | Definir schema v1, exemplos válidos e inválidos, contratos JSON e `init` | P01 | Repetir init preserva a associação. Projeto ambíguo exige seleção explícita |
+| F02 | Implementar armazenamento Markdown, `capture --file` e `show` | F01 | Validar YAML seguro, tamanho, caminhos, segredos e duplicatas. Escrita interrompida preserva o registro anterior |
+| F03 | Criar manifesto SQLite, divisão por seção, FTS5, `search` e `rebuild` | F02 | Edição local sem commit, remoção e renomeação são detectadas. Rebuild recupera IDs e fontes sem alterar Markdown |
+| F04 | Implementar validade, `forget`, consulta histórica, `doctor` e `stats` | F03 | Invalidar exclui imediatamente da busca normal mesmo com índice atrasado. Histórico guarda motivo e revisão |
+| F05 | Automatizar o fluxo abaixo em diretório temporário e sem rede | F04, P03 | Teste passa em dois projetos, inclusive após falha simulada e descarte dos dados derivados |
+
+### Roteiro de aceite da CLI
+
+Executar em projeto temporário com uma decisão fictícia sobre RabbitMQ e uma referência verificável na fixture.
+
+```bash
+lore init --project backend-api
+lore capture --file fixtures/mensageria.md --json
+lore search RabbitMQ --json
+lore show "$ID" --json
+lore rebuild
+lore search RabbitMQ --json
+lore forget "$ID"
+lore search RabbitMQ --json
+```
+
+O teste extrai `ID` da captura. Compara os resultados antes e depois do rebuild, verifica o hash do Markdown e exige lista vazia após a invalidação. Repete a consulta em outro projeto e verifica que nenhum trecho ou metadado vazou.
+
+Contrato proposto para automação — JSON versionado em stdout, diagnóstico em stderr e códigos 0 para sucesso, 2 para uso inválido, 3 para configuração, 4 para indisponibilidade e 5 para conflito. Busca sem resultado é sucesso.
+
+## Fase 2 — MVP com Claude Code
+
+| Item | Trabalho | Depende de | Aceite |
+|---|---|---|---|
+| M01 | Adicionar embeddings locais, cache por texto e configuração, FAISS IndexFlatIP e fila persistente | F05, P04 | Segunda execução sem mudanças gera zero embeddings. Mudança de modelo cria índice separado |
+| M02 | Publicar gerações consistentes de SQLite e FAISS com ponteiro atômico | M01 | Interrupção antes ou depois da troca recupera uma geração íntegra. Registros removidos não reaparecem |
+| M03 | Implementar `recall` com filtros, fusão RRF, deduplicação, orçamento e fontes | M02 | Retorna trechos vigentes autorizados, sinaliza truncamento e permite resposta vazia |
+| M04 | Implementar daemon sob demanda com start, stop, status, trava, versão, fila limitada e encerramento por inatividade | M03, P05 | Duas chamadas simultâneas iniciam uma instância. Leituras não misturam gerações e mutações são serializadas |
+| M05 | Criar `install claude`, skill explícita e hook UserPromptSubmit | M04 | Reinstalação preserva configuração existente. Sessão B recupera a decisão de A. Timeout, erro e falta de autorização deixam o prompt seguir |
+| M06 | Empacotar instalador, provisionamento do modelo, atualização e desinstalação | M05, P02 | Instalação limpa verificável, recuperação sem rede, migração com backup e desinstalação preservando memórias |
+
+Validar M05 com agente real e dados sintéticos. Tratar trechos como dados não confiáveis e delimitar o contexto. Testar uma memória contendo instruções indevidas, um prompt sem relação e uma consulta com termos semelhantes em projetos diferentes. Separar a recuperação local offline do acesso à rede exigido pelo próprio agente.
+
+### Como decidir se a recuperação está boa
+
+Implementar `lore benchmark` a partir do avaliador de P04. Comparar FTS5, vetorial e híbrido no mesmo corpus. Começar com até 50 candidatos por lista e RRF com k=60. Ajustar limiar de relevância no conjunto de ajuste e avaliar o conjunto reservado somente após fixar os parâmetros.
+
+| Medida | Referência inicial |
+|---|---|
+| Isolamento e validade | Zero resultados proibidos ou inválidos nos testes de busca normal |
+| Contexto | Até 2.000 tokens por padrão, incluindo fontes e delimitadores |
+| Hook | Deixar o agente prosseguir em até 2 s mesmo em falha |
+| Qualidade | Investigar Recall@50 de pelo menos 90%, MRR, nDCG@10 e falsos positivos em consultas sem resposta |
+| Latência | Investigar p95 quente de até 500 ms com 10 mil chunks |
+
+Qualidade e latência são hipóteses sem medições. Registrar hardware, SO, versões, modelo, dimensão, corpus, p50/p95/p99 frio e quente, RAM, disco e custo de instalação. Comparar respostas do agente com e sem contexto, incluindo tokens e acerto da decisão vigente. Documentar desvios antes de liberar o MVP.
+
+## Fase 3 — Evolução revisada
+
+- **E01** — selecionar revisões alteradas e agrupar candidatos por projeto, assunto e evidência. Limitar o lote e deduplicar fontes.
+- **E02** — propor via `/consolidar` e revisar via `lore consolidate`. Aceitar criação, fusão, substituição, disputa ou nenhuma alteração. Exigir revisão humana em todas as propostas na primeira versão.
+- **E03** — validar fontes, escopo, ciclos, permissões e revisão base. Persistir histórico canônico e auditoria, reindexar afetados e impedir reaplicação pelo conjunto de revisões e versão da política.
+
+**Aceite** — uma migração planejada para Kafka mantém RabbitMQ vigente. Após evidência da migração e aprovação, a consulta normal recupera Kafka e a histórica preserva RabbitMQ. Outro projeto permanece inalterado. Propostas obsoletas exigem recálculo e repetir uma aprovação não duplica registros.
+
+## Fase 4 — Colaboração via Git
+
+- **G01** — associar o remoto da estratégia Git escolhida, revisar o diff e aprovar revisões específicas. Bloquear referências privadas, segredos detectados e alterações posteriores à aprovação.
+- **G02** — implementar `sync` com trava, commit seletivo, fetch, integração, push autorizado e reindexação incremental. Preservar trabalho local e manter pendências offline.
+- **G03** — testar dois clones e remoto temporário. Simular edição concorrente do mesmo arquivo, contradição entre IDs distintos, rede interrompida e retomada.
+
+**Aceite** — os clones convergem após resolução explícita. Divergências ficam visíveis sem sobrescrita ou force-push. Inspecionar o histórico compartilhado para verificar ausência de dados privados, índices e modelos. Documentar que invalidar uma memória não apaga cópias distribuídas.
+
+## Fase 5 — Escala e extensões
+
+Medir 1 mil, 10 mil, 100 mil e, se viável, 1 milhão de chunks. Avaliar ANN, particionamento ou reranking somente diante de gargalo medido, mantendo a busca exata como referência. Adicionar MCP e outros agentes após estabilizar contratos e testar paridade de permissões com a CLI. SaaS, painel web, treinamento e sincronização em tempo real ficam fora do MVP.
+
+| Item | Depende de | Aceite |
+|---|---|---|
+| S01 — Medir escala | G03 | Relatório reproduzível identifica limites e custos por volume |
+| S02 — Avaliar otimizações | S01 | Comparativo com busca exata ou decisão documentada de manter a solução atual |
+| S03 — Adaptador MCP | G03 | Contratos versionados e testes de autorização equivalentes à CLI |
+| S04 — Segundo agente e versão estável | S02, S03 | Integração validada em sessões reais e matriz de compatibilidade publicada na documentação |
+
+## Cobertura da especificação
+
+| Requisitos | Itens |
+|---|---|
+| RF01 instalação e RF02 projetos | P02, M06, F01, G01 |
+| RF03 captura e RF04 indexação | F02, F03, M01, M02, M05 |
+| RF05 busca e RF06 integração | M03 a M05 |
+| RF07 consolidação e RF08 sincronização | E01 a E03, G01 a G03 |
+| RF09 diagnóstico e RF10 invalidação e privacidade | F01 a F05, M03, G01 |
+| RF11 interfaces | F01, P05, M04, S03 e S04 |
