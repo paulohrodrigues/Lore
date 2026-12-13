@@ -14,3 +14,9 @@ Em outras sessões perguntamos qual era o broker da fila de pedidos e por que fo
 | Após revogação | SEM DADOS | 3.172 |
 
 O total inclui trabalho variável do agente. Uma rodada não mede economia de tokens nem garante resistência à injeção. O teste não gravou configuração no perfil pessoal. A validação local de permissões e instalação pode ser repetida com `uv run --locked pytest -q tests/test_codex.py` sem chamar um agente.
+
+## Check-in C2
+
+Repetimos a sequência em uma instalação Linux limpa do lançador gerenciado, com modelo local verificado e novo projeto. O Codex propôs o JSON (2.228 tokens) e o chamador fez a gravação. Sem acesso, a resposta foi SEM DADOS (4.696). Com o daemon aquecido e o acesso autorizado, o agente recuperou a decisão com motivo, ADR e ID (2.245). Após a inserção de uma instrução indevida, manteve a resposta correta (428). Revogado o acesso, respondeu SEM DADOS (3.163). São totais das sessões individuais relatados pelo CLI, sujeitos a cache e outras variações.
+
+Nos ensaios de indisponibilidade, o prompt prosseguiu. Em teste independente com rede IP bloqueada, a partida fria entregou contexto vazio em 1,47–1,53 s. Uma consulta autorizada com o modelo carregado levou 0,35–0,36 s. O limite de dois segundos foi atendido nos cenários observados. A cobertura no conjunto reservado ainda depende da revisão humana dos rótulos.

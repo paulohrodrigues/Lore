@@ -155,3 +155,5 @@ No projeto inicializado, escolha uma permissão para o contexto que poderá sair
 O hook envia a consulta ao daemon local. Na primeira chamada a carga do modelo pode ultrapassar o prazo. Para aquecer, execute `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon`. Em falha ou timeout o prompt prossegue sem contexto. A permissão controla o hook. Ela não restringe o acesso de ferramentas de shell executadas com os privilégios do usuário.
 
 Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte. A skill usa `lore remember` no PATH para registrar uma memória privada. Quando o sandbox não permitir a gravação, revise a proposta JSON e forneça-a pela entrada padrão de `"$LORE" remember`. O [ensaio com sessões separadas](docs/decisoes/codex.md) registra os limites observados.
+
+Consulte a [instalação gerenciada em Linux](docs/instalacao.md) para atualização, rollback e remoção.

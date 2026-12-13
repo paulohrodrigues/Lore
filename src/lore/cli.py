@@ -442,3 +442,15 @@ def agent_access(
     with indexed_project(None) as records:
         codex.authorize(records, scope.value, models)
         typer.echo(scope.value)
+
+
+@app.command()
+def uninstall(
+    agent: Agent, home: Annotated[Path | None, typer.Option("--home")] = None
+) -> None:
+    """Retira o hook deste Python e os arquivos originais da skill."""
+    with cli_errors("Confira a pasta e hooks.json."):
+        codex.install(
+            home or Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")),
+            remove=True,
+        )
