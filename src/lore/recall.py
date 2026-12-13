@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -9,9 +10,10 @@ from itertools import islice
 from typing import Any
 
 from lore.index import sections
-from lore.records import Records
+from lore.memory import Memory
+from lore.records import Records, read_bytes
 from lore.retrieval import CONTEXT, TOKEN_BUDGET, WINDOW, fuse
-from lore.snapshot import snapshot
+from lore.snapshot import fingerprint, snapshot
 from lore.storage import Conflict
 from lore.vectors import Provider
 
@@ -48,11 +50,27 @@ def recall(
         closing(view.connect()) as db,
     ):
         instant = now or datetime.now(UTC)
+        cache_key = (
+            records.private.absolute(),
+            records.shared.absolute(),
+            records.project,
+            view.source,
+        )
+        metadata = provider.access.get(cache_key)
+        if metadata is None:
+            metadata = {
+                str(m.metadata.id): (path, m.metadata)
+                for path, m in records.validated_files()
+            }
+            if fingerprint(records) != view.source:
+                raise Conflict("Memórias alteradas durante validação.")
+            provider.access.clear()
+            provider.access[cache_key] = metadata
         allowed = {
-            str(m.metadata.id): m
-            for _, m in records.validated_files()
-            if m.metadata.current(instant)
-            and (not shared_only or m.metadata.visibility == "shared")
+            key: path
+            for key, (path, meta) in metadata.items()
+            if meta.current(instant)
+            and (not shared_only or meta.visibility == "shared")
         }
         if not allowed:
             return Ranking([], [], [], [], "", False)
@@ -83,12 +101,20 @@ def recall(
         for row in rows:
             if row[1] in strict and matches[row[1]] == row[0]:
                 selected[row[1]] = row
+
+        def verified(key: str) -> Memory:
+            path = allowed[key]
+            memory = records.from_file(path, read_bytes(path))
+            if memory.metadata != metadata[key][1]:
+                raise Conflict("Metadados divergentes.")
+            return memory
+
         return pack(
             hybrid,
             strict,
             dense,
             selected,
-            allowed,
+            verified,
             budget,
         )
 
@@ -98,7 +124,7 @@ def pack(
     strict: list[str],
     dense: list[str],
     selected: dict[str, Any],
-    allowed: dict[str, Any],
+    resolve: Callable[[str], Memory],
     budget: int,
 ) -> Ranking:
     delivered: list[str] = []
@@ -108,7 +134,7 @@ def pack(
         if len(delivered) >= CONTEXT:
             break
         _, _, ordinal, revision, body = selected[key]
-        memory = allowed[key]
+        memory = resolve(key)
         if (
             memory.revision != revision
             or ordinal < 0

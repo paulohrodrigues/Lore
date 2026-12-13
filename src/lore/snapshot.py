@@ -5,6 +5,8 @@ import json
 import os
 import re
 import sqlite3
+import stat
+import sys
 from collections.abc import Generator
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
@@ -16,20 +18,59 @@ from uuid import uuid4
 from filelock import FileLock
 
 from lore.index import build
-from lore.records import Records, check_path, read_bytes
+from lore.memory import MAX_STORED_BYTES
+from lore.records import Records, check_path, read_bytes, recover_publish
 from lore.runtime import wait_seconds
 from lore.storage import Conflict, directory
 from lore.vectors import Provider, build_vectors, cache_path
 
 
+def linux_entries(records: Records) -> list[tuple[str, str]]:
+    """Read through directory descriptors without rewalking ancestors for every file."""
+    if (records.private.parent / "pending-evolution").exists():
+        raise Conflict("Consolidação interrompida. Execute lore consolidate --resume.")
+    entries: list[tuple[str, str]] = []
+    for root in (records.private, records.shared):
+        check_path(root.absolute())
+        relative = root.relative_to(records.private.parent).as_posix()
+        descriptor = os.open(root, os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            for name in os.listdir(descriptor):
+                if not name.lower().endswith(".md"):
+                    continue
+                flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+                with os.fdopen(os.open(name, flags, dir_fd=descriptor), "rb") as stream:
+                    info = os.fstat(stream.fileno())
+                    if info.st_nlink == 2:
+                        recover_publish(root / name)
+                        info = os.fstat(stream.fileno())
+                    if (
+                        info.st_nlink != 1
+                        or not stat.S_ISREG(info.st_mode)
+                        or info.st_size > MAX_STORED_BYTES
+                    ):
+                        raise ValueError("Arquivo inválido.")
+                    raw = stream.read(MAX_STORED_BYTES + 1)
+                    if len(raw) != info.st_size:
+                        raise Conflict("Edição durante leitura.")
+                entries.append((relative + "/" + name, hashlib.sha256(raw).hexdigest()))
+        finally:
+            os.close(descriptor)
+    return entries
+
+
 def fingerprint(records: Records) -> str:
-    entries = [
-        (
-            p.relative_to(records.private.parent).as_posix(),
-            hashlib.sha256(read_bytes(p)).hexdigest(),
-        )
-        for p in records.files()
-    ]
+    entries = (
+        linux_entries(records)
+        if sys.platform == "linux"
+        else [
+            (
+                p.relative_to(records.private.parent).as_posix(),
+                hashlib.sha256(read_bytes(p)).hexdigest(),
+            )
+            for p in records.files()
+        ]
+    )
     return hashlib.sha256(json.dumps(sorted(entries)).encode()).hexdigest()
 
 

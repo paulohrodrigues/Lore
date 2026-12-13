@@ -13,11 +13,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Retomada
 
-- **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [S01](#s01) — escala da recuperação.
-- **Próxima ação** — medir cobertura e custo por volume. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 149 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
-- **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
+- **Estado** — piloto Linux com Codex. [Notas da versão experimental](notas-versao.md).
+- **Item atual** — [S04](#s04) parcial. Claude Code adiado por preferência do usuário.
+- **Próxima ação** — confirmar revisão humana dos rótulos de P03 antes do teste reservado de M03.
+- **Última validação da ferramenta** — 151 testes, roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Limites conhecidos** — cobertura abaixo de 90% e p95 quente acima de 500 ms em dez mil notas.
 
 ## Índice
 
@@ -337,21 +337,21 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **Limites medidos**
 
-- [ ] Gerar conjuntos reproduzíveis de 1 mil e 10 mil trechos.
-- [ ] Executar 100 mil e 1 milhão quando viável e registrar limites de hardware.
-- [ ] Comparar qualidade, percentis, RAM, disco, indexação e recuperação após falha.
+- [x] Gerar conjuntos reproduzíveis de 1 mil e 10 mil trechos.
+- [x] Executar 100 mil e 1 milhão quando viável e registrar limites de hardware.
+- [x] Comparar qualidade, percentis, RAM, disco, indexação e recuperação após falha.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Relatório e dados de escala](../benchmarks/escala.md) revisados. Ensaios completos com mil e dez mil notas, somente vetoriais com cem mil e um milhão. Dez mil notas incluem 2.111 textos distintos. A entrega caiu de 14/18 para 13/18 com o aumento do volume.
 
 ### S02
 
 **Otimizações condicionais**
 
-- [ ] Identificar gargalo e definir ganho mínimo e perda de qualidade tolerável.
-- [ ] Se justificado, comparar ANN, particionamento ou reranking com a referência exata.
-- [ ] Registrar decisão e testar retorno ao índice exato caso uma otimização seja adotada.
+- [x] Identificar gargalo e definir ganho mínimo e perda de qualidade tolerável.
+- [x] Se justificado, comparar ANN, particionamento ou reranking com a referência exata.
+- [x] Registrar decisão e testar retorno ao índice exato caso uma otimização seja adotada.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — Revisão independente aprovou o cache de metadados e a leitura Linux por descritor com verificação de conteúdo. A mediana quente caiu de 5,55 s para 461 ms em mil notas. Em dez mil, o p95 quente foi 1,51 s. Mantido FAISS exato em todos os caminhos. A busca vetorial isolada levou 5,46 ms no p95 nesse volume.
 
 ### S03
 
@@ -361,20 +361,21 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Reutilizar casos de uso e exigir autorização para mutações.
 - [x] Comparar resultados e recusas de acesso com a CLI em dois projetos.
 
-**Evidência** — [MCP por stdio](mcp.md) aprovado após alinhar propostas com a validação local, impedir a repetição de entradas inválidas no erro e aguardar as respostas no ensaio de transporte. O servidor propõe sem aplicar mudanças. O Codex recuperou a referência documental com permissão e respondeu SEM DADOS após revogação. Localmente passaram 149 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. Executado durante as medições independentes de S01 e S02.
+**Evidência** — [MCP por stdio](mcp.md) aprovado após alinhar propostas com a validação local, impedir a repetição de entradas inválidas no erro e aguardar as respostas no ensaio de transporte. O servidor propõe sem aplicar mudanças. O Codex recuperou a referência documental com permissão e respondeu SEM DADOS após revogação. Localmente passaram 149 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #25](https://github.com/paulohrodrigues/Lore/pull/25). Executado durante as medições independentes de S01 e S02.
 
 ### S04
 
 **Segundo agente e versão estável**
 
-- [ ] Escolher o próximo agente e documentar o contrato de integração.
+- [x] Escolher o próximo agente e documentar o contrato de integração.
 - [ ] Executar captura e recuperação entre sessões e testar indisponibilidade.
-- [ ] Revalidar instalação, migração, rollback e compatibilidade e preparar notas da versão.
+- [x] Revalidar instalação, rollback e compatibilidade e preparar notas da versão.
+- [ ] Validar migração entre esquemas quando houver uma nova versão do formato.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Contrato e matriz de compatibilidade](notas-versao.md) revisados. Ensaio Linux offline em diretório temporário com atualização, falha por ausência de modelo, rollback, remoção e conferência do hash da nota privada. O formato v1 permaneceu inalterado. A migração entre esquemas ainda não foi validada. O segundo agente aguarda liberação para testes.
 
 ### Check-in C5
 
-- [ ] Revisar resultados de escala, paridade das interfaces e limitações conhecidas. Registrar quais recursos e plataformas estão prontos para distribuição.
+- [x] Revisar resultados de escala, paridade das interfaces e limitações conhecidas. Registrar quais recursos e plataformas estão prontos para distribuição.
 
-**Resultado e próximo passo** — pendentes.
+**Resultado e próximo passo** — Revisão independente concluída para o piloto Linux com Codex. CLI e MCP consultam as mesmas fontes autorizadas, mas o MCP apenas propõe alterações. A versão estável segue pendente. Concluir P03, M03 e o ensaio do segundo agente, além de investigar perda de cobertura e latência em escala. Validação local de S01, S02 e documentação de S04 com 151 testes, roteiro offline, instalação, Ruff e Pyright. Acompanhar separadamente a [CI remota do PR](https://github.com/paulohrodrigues/Lore/pull/26/checks).

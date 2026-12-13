@@ -5,7 +5,7 @@ import json
 import sqlite3
 from collections.abc import Callable, Sequence
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib import import_module
 from itertools import batched
 from pathlib import Path
@@ -14,6 +14,7 @@ from typing import Any
 from filelock import FileLock
 
 from lore.artifacts import MANIFEST, VARIANTS, inputs, verify_variant
+from lore.memory import Metadata
 from lore.onnx import onnx_encoder
 from lore.records import Records, check_path
 from lore.retrieval import MODEL
@@ -26,6 +27,15 @@ class Provider:
     identity: str
     dimension: int
     encode: Callable[[list[str]], Any]
+
+    # Retain only one verified project generation. Do not cache memory bodies.
+    access: dict[tuple[Path, Path, str, str], dict[str, tuple[Path, Metadata]]] = field(
+        default_factory=dict[
+            tuple[Path, Path, str, str], dict[str, tuple[Path, Metadata]]
+        ],
+        compare=False,
+        repr=False,
+    )
 
     def normalized(self, texts: list[str]) -> Any:
         np = import_module("numpy")

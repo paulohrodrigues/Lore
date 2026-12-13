@@ -1,0 +1,40 @@
+{
+  "size": 10000,
+  "unique": 2111,
+  "hash": "a94210dec6190357b9dfd93f678ac8208670debaa1930f8b583e5576daf01b39",
+  "peak_mib": 1834.42578125,
+  "bytes": 62160050,
+  "load_s": 5.4264299320057034,
+  "index_s": 422.06069153547287,
+  "repair_s": 70.73103187140077,
+  "latency_ms": {
+    "50": 6179.248,
+    "95": 7175.847,
+    "99": 57740.888
+  },
+  "search_only_ms": {
+    "50": 4.084,
+    "95": 5.203,
+    "99": 5.654
+  },
+  "quality": {
+    "hybrid": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7222222222222222,
+      "mrr@50": 0.6574074074074074,
+      "ndcg@10": 0.673940541865081,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "delivered": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7222222222222222,
+      "mrr@50": 0.6574074074074074,
+      "ndcg@10": 0.673940541865081,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    }
+  }
+}
