@@ -14,7 +14,7 @@ jobs:
       - run: uv run --locked --no-editable ruff format --check .
       - run: uv run --locked --no-editable ruff check .
       - run: uv run --locked --no-editable pyright
-      - run: uv run --locked --no-editable pytest -q --ignore=tests/test_offline.py
+      - run: uv run --locked --no-editable --group native pytest -q --ignore=tests/test_offline.py
       - name: Verify installed CLI in an isolated network namespace
         run: |
           sudo unshare --net --setgid="$(id -g)" --setuid="$(id -u)" -- \
