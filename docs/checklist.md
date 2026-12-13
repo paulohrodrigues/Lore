@@ -14,8 +14,8 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — piloto Linux com Codex. [Notas da versão experimental](notas-versao.md).
-- **Current item** — [R01](#phase-6). [S04](#s04) remains partial. Claude Code testing is deferred.
-- **Next step** — diagnose five misses and three false positives at 10,000 notes. Confirm human label review before running the original M03 holdout.
+- **Current item** — [R02](#phase-6). [S04](#s04) remains partial. Claude Code testing is deferred.
+- **Next step** — validate the independent evidence benchmark and hook protocol. Confirm human label review before running the original M03 holdout.
 - **Última validação da ferramenta** — 151 testes, roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Limites conhecidos** — cobertura abaixo de 90% e p95 quente acima de 500 ms em dez mil notas.
 
@@ -385,7 +385,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 [Retrieval plan](retrieval-90.md). Record evidence, limitations, the decision and next steps at each check-in following AGENTS.md.
 
-- [ ] R01 / C6 — reproduce v1 and explain each miss and false positive.
+- [x] R01 / C6 — reproduce v1 and explain each miss and false positive.
 - [ ] R02 / C7 — validate two projects with 10,000 distinct texts each and seal the new test.
 - [ ] R03 / C8 — compare variants and measure complete coverage among 50 candidates.
 - [ ] R04 / C9 — measure hook delivery, abstention and cost. Freeze the approved candidate.
@@ -394,3 +394,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ### Contribution language
 
 English is the default for new commits, PRs and reviews. Independent review verified both README workflows and local links. Local checks passed with 151 tests, the isolated offline scenario, Ruff, Pyright and installation checks. See the [remote CI checks](https://github.com/paulohrodrigues/Lore/pull/28/checks). Historical commits retain their IDs. Existing Portuguese CLI messages and earlier reports remain. Continue with R01.
+
+### C6 — Approved
+
+[Rank traces and diagnosis](../benchmarks/diagnosis.md) reproduced 13/18 delivered sources and 3/6 false positives. Four questions lost a source at the window and one at fusion. Independent review checked all 72 traces. This measures local source IDs. R02 will score complete passages through the hook. Local checks passed with 153 tests, one offline scenario, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/29/checks).
