@@ -1,0 +1,49 @@
+{
+  "sha256": "7f8c337860629eeca7d0cc72214b2d0ec88499a706a0cab4a3c2aeff829b6600",
+  "split": "dev",
+  "provider": "[\"bge-fp32\", \"5617a9f61b028005a4858fdac845db406aefb181\", {\"onnx/Constant_7_attr__value\": \"cdf16f72c5d07b36484056e601ed9687f78477e5d85cee85a34f2406b7fb5906\", \"onnx/model.onnx\": \"f84251230831afb359ab26d9fd37d5936d4d9bb5d1d5410e66442f630f24435b\", \"onnx/model.onnx_data\": \"1eebfb28493f67bba03ce0ef64bfdc7fc5a3bd9d7493f818bb1d78cd798416b4\", \"onnx/tokenizer.json\": \"6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790\"}, \"onnx-cpu-v1\", 1024]",
+  "metrics": {
+    "lexical": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.5,
+      "mrr@50": 0.5,
+      "ndcg@10": 0.5,
+      "false_positives": 0,
+      "false_positive_rate": 0.0
+    },
+    "dense": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 1.0,
+      "mrr@50": 0.8357142857142857,
+      "ndcg@10": 0.8591257270502661,
+      "false_positives": 6,
+      "false_positive_rate": 1.0
+    },
+    "hybrid": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 1.0,
+      "mrr@50": 0.8833333333333333,
+      "ndcg@10": 0.8961627640873032,
+      "false_positives": 2,
+      "false_positive_rate": 0.3333333333333333
+    },
+    "delivered": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.9444444444444444,
+      "mrr@50": 0.8796296296296297,
+      "ndcg@10": 0.8961627640873032,
+      "false_positives": 2,
+      "false_positive_rate": 0.3333333333333333
+    }
+  },
+  "cold_ms": 6812.276746,
+  "warm_ms": {
+    "50": 376.785996,
+    "95": 411.760322,
+    "99": 420.844881
+  }
+}

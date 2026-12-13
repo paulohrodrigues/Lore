@@ -13,10 +13,13 @@ import typer
 from filelock import Timeout
 
 from lore import diagnostics, index
+from lore.evaluation import benchmark
 from lore.memory import Memory
+from lore.recall import recall
 from lore.records import Records
 from lore.runtime import wait_seconds
 from lore.storage import Conflict, Storage, initialize
+from lore.vectors import Provider, local
 
 app = typer.Typer(add_completion=False, rich_markup_mode=None)
 
@@ -248,3 +251,73 @@ def doctor(
         report(result, as_json)
         if not result["ok"]:
             raise typer.Exit(4)
+
+
+def load_provider(models: Path) -> Provider:
+    try:
+        return local(models)
+    except (ImportError, RuntimeError, OSError, ValueError) as exc:
+        typer.echo(
+            "Confira as dependências nativas e os arquivos locais do BGE-M3.", err=True
+        )
+        raise typer.Exit(3) from exc
+
+
+@app.command("recall")
+def recall_command(
+    query: str,
+    models: Annotated[
+        Path, typer.Option("--models", help="Diretório local com bge-full.")
+    ],
+    project: Annotated[str | None, typer.Option()] = None,
+    shared_only: Annotated[bool, typer.Option("--shared-only")] = False,
+    budget: Annotated[int, typer.Option("--budget", min=1, max=2000)] = 2000,
+    as_json: Annotated[bool, typer.Option("--json")] = False,
+) -> None:
+    """Recupera contexto local com FTS5 e vetores, sem chamar um agente."""
+    with indexed_project(project) as records:
+        result = recall(
+            records,
+            load_provider(models),
+            query,
+            budget=budget,
+            shared_only=shared_only,
+        )
+        if as_json:
+            typer.echo(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "project": records.project,
+                        "context": result.context,
+                        "ids": result.delivered,
+                        "truncated": result.truncated,
+                    },
+                    ensure_ascii=False,
+                )
+            )
+        else:
+            typer.echo(result.context, nl=False)
+            if result.truncated:
+                typer.echo("Contexto limitado.", err=True)
+
+
+@app.command("benchmark")
+def benchmark_command(
+    models: Annotated[Path, typer.Option("--models")],
+    corpus: Annotated[Path, typer.Option("--corpus")] = Path("benchmarks"),
+    reserved: Annotated[
+        bool,
+        typer.Option(
+            "--reserved", help="Usa o conjunto reservado após revisão dos rótulos."
+        ),
+    ] = False,
+) -> None:
+    """Compara FTS5, vetores, fusão e contexto entregue no corpus fixado."""
+    with cli_errors("Confira o corpus e os modelos locais."):
+        typer.echo(
+            json.dumps(
+                benchmark(corpus, load_provider(models), "test" if reserved else "dev"),
+                indent=2,
+            )
+        )

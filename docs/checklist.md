@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [M03](#m03) — recuperação híbrida.
-- **Próxima ação** — validar filtros, cobertura e orçamento em desenvolvimento. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 124 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [M04](#m04) — daemon local.
+- **Próxima ação** — validar concorrência e indisponibilidade do daemon. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 126 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -201,17 +201,17 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Interromper antes e depois da publicação e reconciliar na inicialização.
 - [x] Testar exclusão durante recuperação e reconstrução após corrupção.
 
-**Evidência** — Nove testes em `tests/test_snapshot.py` com FAISS e provedor sintético. A primeira revisão reproduziu alteração de leitura por WAL residual. A versão aprovada lê SQLite imutável e reconstrói gerações com auxiliares inesperados. Os vetores são armazenados em float32 e carregados em IndexFlatIP. A troca atômica cobre interrupção de processo. Não simulamos perda de energia. Localmente passaram 124 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro.
+**Evidência** — Nove testes em `tests/test_snapshot.py` com FAISS e provedor sintético. A primeira revisão reproduziu alteração de leitura por WAL residual. A versão aprovada lê SQLite imutável e reconstrói gerações com auxiliares inesperados. Os vetores são armazenados em float32 e carregados em IndexFlatIP. A troca atômica cobre interrupção de processo. Não simulamos perda de energia. Localmente passaram 124 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #18](https://github.com/paulohrodrigues/Lore/pull/18).
 
 ### M03
 
 **Recuperação híbrida**
 
-- [ ] Implementar recall com filtros de acesso, RRF, deduplicação, fontes e limite de tokens.
-- [ ] Calibrar top-k e resposta vazia no conjunto de ajuste e congelar parâmetros.
+- [x] Implementar recall com filtros de acesso, RRF, deduplicação, fontes e limite de tokens.
+- [x] Calibrar top-k e resposta vazia no conjunto de ajuste e congelar parâmetros.
 - [ ] Executar lore benchmark no conjunto reservado e comparar com as metas do plano.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Implementação e avaliação em desenvolvimento](../benchmarks/politica.md) aprovadas em revisão independente. A fusão encontrou 18/18 fontes. O contexto com limite conservador entregou 17/18 e houve 2/6 falsos positivos. O revisor confirmou a vigência e o filtro de compartilhamento diante de 59 registros privados mais bem pontuados. Localmente passaram 126 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. O teste reservado aguarda a revisão humana de P03. O daemon pode usar o contrato já validado.
 
 ### M04
 

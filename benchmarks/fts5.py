@@ -6,98 +6,26 @@ import math
 import platform
 import sqlite3
 import statistics
-from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
-from typing import Any, Literal
-from uuid import NAMESPACE_URL, uuid5
+from typing import Any
 
-from pydantic import BaseModel
-
+from lore.evaluation import AS_OF, VERSION, Case, Document, materialize, metrics
 from lore.index import rebuild, search
-from lore.memory import Memory, Metadata
-from lore.records import Records
+
+__all__ = [
+    "AS_OF",
+    "ROOT",
+    "VERSION",
+    "Case",
+    "Document",
+    "evaluate",
+    "materialize",
+    "metrics",
+]
 
 ROOT = Path(__file__).parent
-AS_OF = datetime(2026, 12, 1, tzinfo=UTC)
-VERSION = "synthetic-v2"
-
-
-class Case(BaseModel):
-    split: Literal["dev", "test"]
-    project: str
-    query: str
-    expected: list[str]
-
-
-class Document(BaseModel):
-    id: str
-    project: str
-    text: str
-    status: Literal["active", "expired", "disputed", "superseded", "invalidated"]
-
-
-def materialize(
-    root: Path, project: str, documents: list[Document]
-) -> tuple[Records, dict[str, str]]:
-    records = Records(project, root / "private", root / "shared")
-    records.private.mkdir()
-    records.shared.mkdir()
-    eligible: dict[str, str] = {}
-    for doc in documents:
-        if doc.project != project:
-            continue
-        identifier = uuid5(NAMESPACE_URL, f"lore/{project}/{doc.id}")
-        meta = Metadata(
-            schema_version=1,
-            id=identifier,
-            project=project,
-            type="semantic",
-            status=doc.status,
-            claim_kind="fact",
-            author="synthetic",
-            created_at=AS_OF,
-            updated_at=AS_OF,
-            valid_from=AS_OF,
-        )
-        record = Memory(metadata=meta, body=f"# —\n\n{doc.text}\n")
-        with (records.private / f"{identifier}.md").open("xb") as out:
-            out.write(record.render())
-        if doc.status == "active":
-            eligible[str(identifier)] = doc.id
-    return records, eligible
-
-
-def metrics(results: list[tuple[list[str], list[str]]]) -> dict[str, float | int]:
-    """Binary relevance, macro average. Empty labels are evaluated separately."""
-    recall: list[float] = []
-    reciprocal: list[float] = []
-    ndcg: list[float] = []
-    negatives = false_positives = 0
-    for expected, ranked in results:
-        if len(set(ranked)) != len(ranked) or len(set(expected)) != len(expected):
-            raise ValueError("IDs duplicados")
-        if not expected:
-            negatives += 1
-            false_positives += int(bool(ranked))
-            continue
-        ranks = [i for i, key in enumerate(ranked[:50], 1) if key in expected]
-        recall.append(len(ranks) / len(expected))
-        reciprocal.append(1 / ranks[0] if ranks else 0)
-        ideal = sum(1 / math.log2(i + 1) for i in range(1, min(10, len(expected)) + 1))
-        ndcg.append(sum(1 / math.log2(i + 1) for i in ranks if i <= 10) / ideal)
-    if not negatives or not recall:
-        raise ValueError("São necessárias consultas com e sem resposta.")
-    return {
-        "answerable": len(recall),
-        "unanswerable": negatives,
-        "recall@50": statistics.mean(recall),
-        "mrr@50": statistics.mean(reciprocal),
-        "ndcg@10": statistics.mean(ndcg),
-        "false_positives": false_positives,
-        "false_positive_rate": false_positives / negatives,
-    }
 
 
 def evaluate() -> dict[str, Any]:
