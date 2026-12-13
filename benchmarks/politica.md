@@ -18,7 +18,7 @@ O corte falha em distinguir fatos ausentes sobre assuntos conhecidos. É uma pol
 
 ## M03 — Contexto entregue em desenvolvimento
 
-Executamos o comando instalado com a rede IP bloqueada e os artefatos locais verificados. O [relatório](recall-dev.json) usa as 24 consultas originais da loja e a política v1 congelada. Para reproduzir, use `lore benchmark --models "$MODELS" --corpus benchmarks` com o [ambiente nativo](../README.md#recuperação-híbrida-experimental). O modelo já estava carregado no início da medição. A primeira consulta inclui construção do índice. As outras 23 reabrem o snapshot.
+Executamos o comando instalado com a rede IP bloqueada e os artefatos locais verificados. O [relatório](recall-dev.json) usa as 24 consultas originais da loja e a política v1 congelada. Para reproduzir, use `lore benchmark --models "$MODELS" --corpus benchmarks` com o [ambiente nativo](../README.md#experimental-hybrid-retrieval). O modelo já estava carregado no início da medição. A primeira consulta inclui construção do índice. As outras 23 reabrem o snapshot.
 
 | Lista | Cobertura em 18 respondíveis | MRR | nDCG@10 | Falsos positivos em 6 negativas |
 |---|---:|---:|---:|---:|

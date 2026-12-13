@@ -14,7 +14,7 @@ export PATH="$PREFIX/current:$PATH"
 lore --version
 ```
 
-O prefixo deve ser exclusivo, privado e separado dos modelos e memórias. Use o lançador `current/lore` para que o hook mantenha um caminho estável entre versões. [Autorize o Codex](../README.md#codex-em-linux) separadamente por projeto. A instalação repetida verifica a versão ativa. Uma alteração no checkout exige atualização.
+O prefixo deve ser exclusivo, privado e separado dos modelos e memórias. Use o lançador `current/lore` para que o hook mantenha um caminho estável entre versões. [Autorize o Codex](../README.md#codex-on-linux) separadamente por projeto. A instalação repetida verifica a versão ativa. Uma alteração no checkout exige atualização.
 
 ## Atualizar e restaurar
 

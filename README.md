@@ -1,14 +1,14 @@
 # Lore
 
-[Plano de implementação do Lore](docs/plano-implementacao.md)
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-[Checklist de execução e check-ins](docs/checklist.md)
+Lore gives coding agents a local memory of project decisions. Keep decisions in Markdown, retrieve the current evidence and choose what to share with Codex. Notes are private by default and live outside your code worktree.
 
-[Notas da versão experimental](docs/notas-versao.md) · [Resultados de escala](benchmarks/escala.md)
+**Experimental Linux release.** Start with [managed installation](docs/instalacao.md) or use the development checkout below. See [release notes](docs/notas-versao.md), [scale results](benchmarks/escala.md), the [implementation plan](docs/plano-implementacao.md), the [retrieval goal](docs/retrieval-90.md) and the [checklist](docs/checklist.md).
 
-## Desenvolvimento
+## Development
 
-Com uv instalado, execute na raiz do projeto.
+With uv installed, run these commands from the Lore checkout.
 
 ```sh
 uv sync --locked
@@ -16,50 +16,50 @@ uv run lore --help
 uv run lore --version
 ```
 
-## Opções globais
+## Global options
 
-Use as opções globais antes do comando, por exemplo `lore --timeout 2 --verbose search RabbitMQ --json`.
+Place global flags before the command, as in `lore --timeout 2 --verbose search RabbitMQ --json`.
 
-- `--timeout` aceita de 1 a 3600 segundos por espera de trava local, bloqueio do SQLite ou chamada do Git. Uma operação pode fazer várias esperas. Sem a opção, os limites são 5 segundos para as travas locais e o SQLite da busca, 1 segundo para a leitura de diagnóstico do SQLite e 30 segundos para cada chamada do Git.
-- `--verbose` envia o nome do comando e a duração em milissegundos para stderr, preservando o JSON em stdout. A linha de duração não inclui o conteúdo da consulta, o projeto ou os caminhos.
-- Se uma trava ou um processo Git exceder o prazo, a CLI retorna o código 4. A leitura de diagnóstico pode indicar um índice indisponível enquanto os totais do Markdown continuam acessíveis.
+- `--timeout` accepts 1–3600 seconds per local lock wait, SQLite lock wait or Git call. One operation may wait multiple times. Defaults are five seconds for local locks and search SQLite, one second for diagnostic SQLite reads and 30 seconds per Git call.
+- `--verbose` writes the command name and elapsed milliseconds to stderr, leaving JSON on stdout. Timing output omits query text, project and paths.
+- Lock or Git timeouts return exit code 4. Diagnostics may report an unavailable index while Markdown totals remain readable.
 
-## Inicializar um projeto
+## Initialize a project
 
-Execute na pasta do projeto que receberá as memórias, apontando para a instalação de desenvolvimento do Lore. No Linux, por exemplo
-
-```sh
-~/ia-projects/Lore/.venv/bin/lore init --json
-```
-
-| Opção na primeira execução | Comportamento |
-|---|---|
-| `--storage git-orphan` (padrão) | Cria a branch local `lore/memory` com um commit raiz contendo apenas `.lore-memory` e abre um worktree externo |
-| `--storage git-external` | Cria um repositório Git local independente, sem remoto configurado |
-| `--storage local` | Usa um diretório sem versionamento, inclusive fora de projetos Git |
-
-O nome opcional `--project` é um rótulo. Worktrees do mesmo repositório compartilham a associação. O comando exibe o caminho de `memories`. Com `--json` também mostra as pastas privadas e de índices, ambas fora do worktree. O diretório padrão no Linux é `~/.local/share/lore/projects/<id>/`.
-
-Repetir o comando preserva a escolha. Trocas de estratégia e colisões de branch são recusadas. O Lore não faz fetch, push nem merge. Se uma referência remota de memória já for conhecida e faltar a branch local, a inicialização para antes de criar histórico divergente. A branch órfã compartilha as permissões do repositório. Um push manual de todas as branches também pode publicá-la.
-
-## Capturar e consultar uma memória
-
-Use [decisao.md](examples/decisao.md) como modelo. O exemplo a seguir pressupõe um projeto inicializado com o nome `lore-cobaia`. Em outro projeto, ajuste o campo `project` em uma cópia fora da árvore de código e gere outro UUID. O arquivo de entrada permanece onde você o criou.
+Set the path to your Lore checkout and run the following from the project where you want to use memory. The sample below uses the project label expected by the example note.
 
 ```sh
 LORE="$HOME/ia-projects/Lore/.venv/bin/lore"
+"$LORE" init --project lore-cobaia --json
+```
+
+| First-run option | Storage |
+|---|---|
+| `--storage git-orphan` (default) | Creates a local `lore/memory` branch with only `.lore-memory` in its root commit and opens an external worktree |
+| `--storage git-external` | Creates a separate local Git repository without a remote |
+| `--storage local` | Uses an unversioned directory, even outside Git projects |
+
+The optional `--project` is a label. Worktrees of the same repository share an association. The command prints the memories path. JSON also includes private and index directories outside the worktree. Linux defaults to `~/.local/share/lore/projects/<id>/`.
+
+Running init again preserves the original choice. Lore rejects strategy changes and branch collisions. Initialization does not fetch, push or merge. If a known remote memory ref lacks a local branch, initialization stops to prevent divergent history. The orphan branch shares repository permissions. Pushing all branches manually can publish it.
+
+## Capture and inspect a note
+
+Use the [Portuguese example](examples/decisao.md) for the sample project. For another project, copy it outside the code tree, change `project` and generate a new UUID. Capture leaves the input file in place.
+
+```sh
 "$LORE" capture --file "$HOME/ia-projects/Lore/examples/decisao.md" --json
 "$LORE" show 550e8400-e29b-41d4-a716-446655440000
 ```
 
-- O cabeçalho YAML aceita até 16 KiB e o Markdown completo até 256 KiB em UTF-8. Inclua um título de nível 1, conteúdo, autoria e datas UTC. O [schema v1](src/lore/memory.py) define os campos e os valores aceitos.
-- Sem `visibility`, a memória fica privada. Para gravar na pasta compartilhável, revise o documento, defina `visibility: shared` e use `capture --approve-share --file CAMINHO`. Isso não cria commit nem publica o arquivo. A detecção de segredos é heurística e não substitui a revisão.
-- A captura inicial retorna o UUID. Com `--json`, retorna também os metadados e o SHA-256 da representação normalizada. O comando `show` aceita `--json` e inclui o corpo. Um UUID repetido é recusado sem sobrescrever o arquivo existente.
-- Os dois comandos aceitam `--project` para conferir a associação atual. Um nome divergente gera conflito. A CLI envia diagnósticos a stderr e usa código 2 para uso inválido, 3 para arquivo ou configuração inválida ou indisponível e 5 para conflito.
+- The YAML header may use up to 16 KiB and the complete UTF-8 Markdown file up to 256 KiB. Include a level-one heading, body, author and UTC dates. See [schema v1](src/lore/memory.py).
+- Without `visibility`, the note stays private. To share, review the note, set `visibility: shared` and run `capture --approve-share --file PATH`. This neither commits nor publishes it. Secret detection is heuristic. Review the contents yourself.
+- Capture returns a UUID. JSON adds metadata and the normalized representation's SHA-256 digest. The `show` command supports JSON and includes the body. Duplicate UUIDs are rejected without overwriting files.
+- Both commands accept `--project` to check the current association. Diagnostics go to stderr. Exit codes include 2 for invalid usage, 3 for invalid or unavailable files or configuration, and 5 for conflicts such as a mismatched project.
 
-## Buscar e reconstruir o índice
+## Search and rebuild
 
-No mesmo projeto, com a variável `LORE` do exemplo anterior, execute
+Run these commands in the same project. The second query matches the sample note's language.
 
 ```sh
 "$LORE" search RabbitMQ
@@ -67,44 +67,40 @@ No mesmo projeto, com a variável `LORE` do exemplo anterior, execute
 "$LORE" rebuild --json
 ```
 
-A busca textual exige todos os termos na mesma seção, incluindo o título do documento. Usa SQLite FTS5 e BM25, retorna até 10 memórias por padrão e seleciona o melhor trecho de cada uma. O resultado JSON inclui UUID, revisão, fontes, visibilidade, identificador e hash do trecho. Uma consulta sem correspondência retorna uma lista vazia. Apenas memórias ativas e dentro da validade entram na resposta. A consulta local inclui as privadas.
+Text search requires every term in one section, including the document title. SQLite FTS5 and BM25 return the best passage per note, up to ten notes by default. JSON includes UUID, revision, sources, visibility, passage ID and hash. No match produces an empty list. Local search includes private notes and defaults to active, currently valid evidence.
 
-O índice local fica em `indexes/metadata.sqlite` e contém texto privado. Mantenha-o fora do Git. A primeira busca cria o índice. As seguintes leem os arquivos Markdown diretamente nas pastas privada e compartilhável, sem percorrer subpastas. O Lore compara hashes e atualiza os trechos alterados mesmo antes de um commit. Um nome livre como `pedidos.md` preserva a identidade pelo cabeçalho. Se o nome for um UUID, deve coincidir com o do registro.
+The local index at `indexes/metadata.sqlite` contains private text. Keep it out of Git. First search creates the index. Subsequent searches read Markdown directly from private and shared directories without traversing subdirectories. Lore checks hashes and refreshes changed passages even before a commit. A filename such as `orders.md` uses the header identity. A UUID filename must match the record.
 
-Use `rebuild` após corrupção ou descarte do índice. Ele monta outra base e só substitui a anterior após processar os arquivos. Um Markdown inválido ou uma identidade duplicada interrompe a operação para evitar resultados desatualizados. Código 4 indica falha do SQLite.
+Use `rebuild` if the index is corrupt or missing. It builds a replacement before swapping databases. Invalid Markdown or duplicate identities stop the operation to prevent stale results. SQLite failures return code 4. For a non-editable installation check, see [CI](.github/workflows/ci.yml).
 
-Busca semântica e sincronização remota ainda estão no plano.
+## Validity and history
 
-Para validar uma instalação não editável como na CI, execute os passos de [ci.yml](.github/workflows/ci.yml).
-
-## Vigência e histórico
-
-`show` e `search` consultam por padrão os registros ativos a partir de `valid_from` e antes de `valid_until`, quando definido. No projeto atual, use `--history` para incluir também registros fora de vigência. Para invalidar uma memória, substitua `ID` pelo UUID retornado na captura.
+By default, `show` and `search` include active notes from `valid_from` up to but excluding `valid_until`, when set. Use `--history` to include inactive records. Replace ID with the captured UUID to invalidate a note.
 
 ```sh
-"$LORE" forget ID --reason "Decisão corrigida pela equipe"
+"$LORE" forget ID --reason "The team corrected this decision"
 "$LORE" show ID --history --json
 "$LORE" search RabbitMQ --history
 ```
 
-A invalidação preserva o corpo e registra `status: invalidated`, o motivo, a data UTC e o hash da revisão anterior no Markdown. O histórico registra a transição de estado. Ele não mantém uma cópia de cada edição manual. Quando o motivo é omitido, a CLI registra que a invalidação foi solicitada pelo usuário. A revisão invalidada dispõe de até 16 KiB adicionais para os metadados de histórico, inclusive em memórias que já atingiram os limites da captura.
+Invalidation preserves the body and records `status: invalidated`, reason, UTC timestamp and previous revision hash in Markdown. History tracks state transitions without copying every manual edit. The default reason records a user request. Invalidation allows an extra 16 KiB for history metadata even at the capture limits.
 
-Uma memória compartilhada requer `--approve-share` também na invalidação. O motivo ficará no mesmo arquivo compartilhável. Não inclua informações privadas. O comando não envia nada ao remoto, não apaga cópias físicas e não altera o histórico Git. A próxima busca atualiza o índice antes de consultar os resultados.
+Invalidating a shared note requires `--approve-share`. Its reason becomes part of the shared file. Avoid private details. Invalidation does not push, delete physical copies or change Git history. The next search refreshes the index.
 
-## Estatísticas e diagnóstico
+## Diagnostics
 
 ```sh
 "$LORE" stats --json
 "$LORE" doctor --json
 ```
 
-Em um projeto inicializado, `stats` conta os documentos por estado e visibilidade e informa quantos estão vigentes. O número de trechos se refere ao último índice disponível. Os comandos verificam os arquivos canônicos e o SQLite sem atualizar o índice. Essa conferência percorre o acervo e pode demorar em projetos grandes.
+In an initialized project, `stats` counts documents by status and visibility and reports how many are current. Passage counts reflect the last available index. Both commands inspect canonical files and SQLite without refreshing the index. This scan can take time on large collections.
 
-`doctor` mostra as versões de Python e SQLite, disponibilidade de FTS5 e Git e a situação do índice. O modelo aparece como `not_configured` até a etapa de embeddings. Um índice pronto aparece como `ready`. Se estiver ausente, desatualizado, incompatível ou corrompido, o comando retorna código 4 com uma ação sugerida. A consulta `stats` permite ver as contagens mesmo quando o índice precisa de reconstrução.
+`doctor` reports Python and SQLite versions, FTS5 and Git availability and index status. Text index diagnostics do not validate the embedding model. A healthy index reports `ready`. Missing, stale, incompatible or corrupt indexes return code 4 with a suggested action. Document counts remain available via `stats`.
 
-## Teste de ponta a ponta sem rede
+## Offline end-to-end test
 
-Em Linux com systemd de usuário, provisione as dependências e execute a CLI instalada com sockets IP bloqueados.
+On Linux with user systemd, provision dependencies and run the installed CLI with IP sockets blocked.
 
 ```sh
 uv sync --locked --no-editable --reinstall-package lore
@@ -113,11 +109,11 @@ systemd-run --user --pipe --wait --quiet --working-directory="$PWD" \
   "$PWD/.venv/bin/python" -m pytest -q tests/test_offline.py
 ```
 
-O teste usa dois repositórios temporários com o mesmo nome e UUID. Ele interrompe uma gravação, repete a captura e compara buscas, fontes e hashes após descartar os índices. A CI usa um namespace de rede isolado no Linux. Executar apenas `pytest` exercita o roteiro sem impor isolamento de rede ao sistema operacional.
+Two temporary repositories share a name and UUID. The test interrupts a write, retries capture and compares searches, sources and hashes after dropping indexes. Linux CI uses an isolated network namespace. Running pytest alone does not impose OS network isolation.
 
-## Recuperação híbrida experimental
+## Experimental hybrid retrieval
 
-O comando `recall` combina FTS5 e BGE-M3 em CPU. Para instalar as dependências e baixar explicitamente o modelo verificado (cerca de 2,2 GiB), execute na raiz do Lore.
+`recall` combines FTS5 and BGE-M3 on CPU. From the Lore checkout, install dependencies and explicitly download the verified model (about 2.2 GiB).
 
 ```bash
 uv sync --locked --group native
@@ -127,41 +123,40 @@ MODELS="$HOME/.cache/lore/models"
 "$LORE" benchmark --models "$MODELS" --corpus benchmarks
 ```
 
-A avaliação padrão usa o ajuste sintético. Em um projeto inicializado com Lore, use as mesmas variáveis para consultar os arquivos locais. A busca não envia dados a um agente.
+The default evaluation uses synthetic development data. Switch to an initialized project and keep the same variables to query local files. Search sends nothing to an agent.
 
 ```bash
-"$LORE" recall "Qual é o broker atual?" --models "$MODELS" --json
-"$LORE" recall "Qual é o broker atual?" --models "$MODELS" --shared-only
+"$LORE" recall "Which broker is in use?" --models "$MODELS" --json
+"$LORE" recall "Which broker is in use?" --models "$MODELS" --shared-only
 ```
 
-A saída JSON identifica o projeto, os IDs entregues, o contexto e o indicador de truncamento. Cada trecho inclui revisão, seção e fontes. A opção `--shared-only` exclui memórias privadas do retorno. O limite padrão é conservador e conta até 2.000 bytes UTF-8, incluindo delimitadores, para respeitar o teto de 2.000 tokens em BPE por bytes. O contexto pode ficar vazio. Verifique nas fontes se o fato pedido está comprovado.
+JSON identifies the project, delivered IDs, context and truncation flag. Each passage includes revision, section and sources. Use `--shared-only` to exclude private notes. A conservative 2,000-byte UTF-8 budget including delimiters bounds byte-level BPE token usage. Context may be empty. Verify the requested fact against the sources.
 
-## Daemon experimental em Linux
+## Experimental Linux daemon
 
-Use `"$LORE" start --models "$MODELS" --idle 300` no projeto. A primeira consulta carrega o modelo. `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon` também inicia o serviço sob demanda. Consulte `"$LORE" status` e encerre com `"$LORE" stop`.
+Run `"$LORE" start --models "$MODELS" --idle 300` inside the project. The first query loads the model. Running `"$LORE" recall "order queue" --models "$MODELS" --daemon` also starts the service on demand. Check `"$LORE" status` and stop with `"$LORE" stop`.
 
-Um processo por projeto atende pedidos em série por socket Unix abstrato com verificação do UID. Há até oito posições solicitadas na fila de escuta. A CLI aguarda até 30 segundos na consulta por padrão. Uma inferência já iniciada pode continuar após o prazo. A fila preserva consistência com a trava de registros usada pelas gravações locais. O daemon não aceita comandos de escrita de memórias. Encerre o processo antes de trocar o diretório de modelos.
+One process per project serves requests serially over an abstract Unix socket with UID checks and a requested listen backlog of eight. The default CLI query timeout is 30 seconds. Inference may continue after timeout. The queue uses the same record lock as local writes. The daemon accepts no memory writes. Stop it before switching model directories.
 
-## Codex em Linux
+## Codex on Linux
 
-Instale com `"$LORE" install codex` e revise o comando em `/hooks` antes de confiar nele. O instalador usa `CODEX_HOME` ou `~/.codex`. Para testar separadamente, use `--home` com um diretório temporário. A instalação não autoriza nenhum projeto.
+Run `"$LORE" install codex` and review the command in `/hooks` before trusting it. The installer uses `CODEX_HOME` or `~/.codex`. Use `--home` with a temporary directory for isolated tests. Installation grants no project access.
 
-No projeto inicializado, escolha uma permissão para o contexto que poderá sair da máquina com o prompt do Codex.
+Choose which context may leave the machine with a Codex prompt in the initialized project.
 
-| Comando | Efeito |
+| Command | Access |
 |---|---|
-| `"$LORE" agent-access codex shared --models "$MODELS"` | Somente fontes compartilhadas |
-| `"$LORE" agent-access codex all --models "$MODELS"` | Inclui fontes privadas |
-| `"$LORE" agent-access codex off` | Revoga o acesso do hook |
+| `"$LORE" agent-access codex shared --models "$MODELS"` | Shared sources only |
+| `"$LORE" agent-access codex all --models "$MODELS"` | Includes private sources |
+| `"$LORE" agent-access codex off` | Revokes hook access |
 
-O hook envia a consulta ao daemon local. Na primeira chamada a carga do modelo pode ultrapassar o prazo. Para aquecer, execute `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon`. Em falha ou timeout o prompt prossegue sem contexto. A permissão controla o hook. Ela não restringe o acesso de ferramentas de shell executadas com os privilégios do usuário.
+The hook queries the local daemon. Initial model loading may exceed the deadline. Warm it with `"$LORE" recall "order queue" --models "$MODELS" --daemon`. On error or timeout, the prompt proceeds without context. Hook permissions do not restrict shell tools running with your user privileges.
 
-Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte. A skill usa `lore remember` no PATH para registrar uma memória privada. Quando o sandbox não permitir a gravação, revise a proposta JSON e forneça-a pela entrada padrão de `"$LORE" remember`. O [ensaio com sessões separadas](docs/decisoes/codex.md) registra os limites observados.
+Explicitly invoke `$historiador` in Codex with the decision and its source. The skill uses `lore remember` on PATH for private capture. If the sandbox blocks writes, review the JSON proposal and pass it to `"$LORE" remember` on standard input. See the [separate-session trial](docs/decisoes/codex.md).
 
-Consulte a [instalação gerenciada em Linux](docs/instalacao.md) para atualização, rollback e remoção.
+## Further reading
 
-Veja como [consolidar decisões com revisão humana](docs/consolidacao.md).
-
-Veja a [sincronização de memórias compartilhadas com Git](docs/sincronizacao.md).
-
-Consulte o [adaptador MCP local e as permissões](docs/mcp.md).
+- [Managed Linux installation, updates, rollback and removal](docs/instalacao.md)
+- [Consolidation with human review](docs/consolidacao.md)
+- [Git synchronization for shared notes](docs/sincronizacao.md)
+- [Local MCP adapter and permissions](docs/mcp.md)
