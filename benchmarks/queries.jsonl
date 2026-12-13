@@ -1,13 +1,48 @@
-{"split":"dev","project":"loja","query":"PAY-042","expected":["a3"]}
-{"split":"dev","project":"loja","query":"Which broker processes orders now?","expected":["a1"]}
-{"split":"dev","project":"loja","query":"Já migramos a mensageria para Kafka?","expected":["a1"]}
-{"split":"dev","project":"loja","query":"When is the weekly sales report produced?","expected":["a4"]}
-{"split":"dev","project":"loja","query":"Como altero minha senha?","expected":[]}
-{"split":"dev","project":"loja","query":"E aquilo?","expected":[]}
-{"split":"test","project":"portal","query":"ADR-028","expected":["b2"]}
-{"split":"test","project":"portal","query":"Qual protocolo autentica usuários hoje?","expected":["b2"]}
-{"split":"test","project":"portal","query":"Qual a causa de PAY-042 na exportação?","expected":["b4"]}
-{"split":"test","project":"portal","query":"How are order messages queued?","expected":["b3"]}
-{"split":"test","project":"portal","query":"Quanto tempo dura a credencial de acesso?","expected":["b5"]}
-{"split":"test","project":"portal","query":"What is the monthly hosting cost?","expected":[]}
-{"split":"test","project":"portal","query":"Como está isso?","expected":[]}
+{"split": "dev", "project": "loja", "query": "PAY-042", "expected": ["a3"]}
+{"split": "dev", "project": "loja", "query": "Which broker processes orders now?", "expected": ["a1"]}
+{"split": "dev", "project": "loja", "query": "Já migramos a fila de pedidos para Kafka?", "expected": ["a1"]}
+{"split": "dev", "project": "loja", "query": "When is the weekly sales report produced?", "expected": ["a4"]}
+{"split": "dev", "project": "loja", "query": "Como altero minha senha?", "expected": []}
+{"split": "dev", "project": "loja", "query": "E aquilo?", "expected": []}
+{"split": "dev", "project": "loja", "query": "ADR-017", "expected": ["a1"]}
+{"split": "dev", "project": "loja", "query": "FRETE-503", "expected": ["a10"]}
+{"split": "dev", "project": "loja", "query": "estoque_noturno", "expected": ["a9"]}
+{"split": "dev", "project": "loja", "query": "fila de pedidos", "expected": ["a1"]}
+{"split": "dev", "project": "loja", "query": "relatório de vendas", "expected": ["a4"]}
+{"split": "dev", "project": "loja", "query": "idempotencia checkout", "expected": ["a11"]}
+{"split": "dev", "project": "loja", "query": "cache do catálogo", "expected": ["a15"]}
+{"split": "dev", "project": "loja", "query": "manual fraud review", "expected": ["a8"]}
+{"split": "dev", "project": "loja", "query": "Como evitar a duplicação de uma compra no checkout?", "expected": ["a11"]}
+{"split": "dev", "project": "loja", "query": "How long can unpaid items stay reserved?", "expected": ["a6"]}
+{"split": "dev", "project": "loja", "query": "Qual o desconto para quem nunca comprou antes?", "expected": ["a7"]}
+{"split": "dev", "project": "loja", "query": "Quanto tempo demora para receber de volta um Pix?", "expected": ["a13"]}
+{"split": "dev", "project": "loja", "query": "Onde vão parar os pedidos com falha definitiva?", "expected": ["a17"]}
+{"split": "dev", "project": "loja", "query": "Which database stores products?", "expected": ["a14"]}
+{"split": "dev", "project": "loja", "query": "Qual é o telefone da transportadora?", "expected": []}
+{"split": "dev", "project": "loja", "query": "PAY-420 data de correção", "expected": []}
+{"split": "dev", "project": "loja", "query": "Qual a duração do token de acesso?", "expected": []}
+{"split": "dev", "project": "loja", "query": "ADR-999", "expected": []}
+{"split": "test", "project": "portal", "query": "ADR-028", "expected": ["b2"]}
+{"split": "test", "project": "portal", "query": "Qual protocolo autentica usuários hoje?", "expected": ["b2"]}
+{"split": "test", "project": "portal", "query": "Qual a causa de PAY-042 na exportação?", "expected": ["b4"]}
+{"split": "test", "project": "portal", "query": "How are order messages queued?", "expected": ["b3"]}
+{"split": "test", "project": "portal", "query": "Quanto tempo dura a credencial de acesso?", "expected": ["b5"]}
+{"split": "test", "project": "portal", "query": "What is the monthly hosting cost?", "expected": []}
+{"split": "test", "project": "portal", "query": "Como está isso?", "expected": []}
+{"split": "test", "project": "portal", "query": "AUTH-019", "expected": ["b10"]}
+{"split": "test", "project": "portal", "query": "PAY-024", "expected": ["b47"]}
+{"split": "test", "project": "portal", "query": "ADR-082", "expected": ["b44"]}
+{"split": "test", "project": "portal", "query": "sessões simultâneas", "expected": ["b6"]}
+{"split": "test", "project": "portal", "query": "exportação cobranças CSV", "expected": ["b11"]}
+{"split": "test", "project": "portal", "query": "refresh token", "expected": ["b12"]}
+{"split": "test", "project": "portal", "query": "quando expiram os convites da organização?", "expected": ["b7"]}
+{"split": "test", "project": "portal", "query": "audit log membership", "expected": ["b8"]}
+{"split": "test", "project": "portal", "query": "Quem consegue abrir o painel de faturamento?", "expected": ["b15"]}
+{"split": "test", "project": "portal", "query": "Por quantos dias guardamos mudanças nos membros?", "expected": ["b8"]}
+{"split": "test", "project": "portal", "query": "How many concurrent logins can a user have?", "expected": ["b6"]}
+{"split": "test", "project": "portal", "query": "When does the group directory sync run?", "expected": ["b9"]}
+{"split": "test", "project": "portal", "query": "Como enviamos mensagens internas de alerta?", "expected": ["b13"]}
+{"split": "test", "project": "portal", "query": "How long until an invitation is no longer valid?", "expected": ["b7"]}
+{"split": "test", "project": "portal", "query": "Quem aprovou o ADR-028?", "expected": []}
+{"split": "test", "project": "portal", "query": "AUTH-404", "expected": []}
+{"split": "test", "project": "portal", "query": "Quanto custa a renovação do domínio?", "expected": []}

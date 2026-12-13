@@ -36,8 +36,11 @@ native = [
 ]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "benchmarks"]
 typeCheckingMode = "strict"
 
 [tool.ruff.lint]
 extend-select = ["I", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

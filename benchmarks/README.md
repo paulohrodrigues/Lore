@@ -1,7 +1,51 @@
-# Corpus sintético inicial
+# Avaliação de recuperação do Lore
 
-Ajustar com `dev` e reservar `test` para avaliação após congelar os parâmetros. Indexar os dois projetos para verificar isolamento. Cada linha de memories.jsonl representa uma unidade de busca simplificada. Os IDs locais servem apenas à avaliação. O schema Markdown virá em F01.
+O conjunto `synthetic-v2` contém apenas exemplos fictícios em português e inglês. O objetivo é medir o que uma busca textual já resolve antes de adicionar embeddings. A revisão humana dos rótulos ainda está pendente.
 
-Os rótulos propostos indicam as únicas fontes vigentes que respondem à pergunta no projeto. Lista vazia exige abstenção. Não fornecer histórico às perguntas vagas. A proposta da loja ainda não foi aprovada. A mudança no portal já ocorreu. PAY-042 tem sentidos diferentes conforme o projeto.
+| Conjunto | Projeto | Memórias | Ativas | Perguntas com resposta | Sem resposta |
+|---|---|---:|---:|---:|---:|
+| Ajuste (`dev`) | loja | 66 | 63 | 18 | 6 |
+| Teste reservado (`test`) | portal | 66 | 64 | 19 | 5 |
 
-A amostra serve para regressões e para testar o avaliador. Com menos de 50 candidatos, Recall@50 é insuficiente para decidir entre modelos. Antes de escolher um modelo, ampliar com distratores e consultas anonimizadas revisadas por pessoas. Medir posição do primeiro acerto, falsos positivos em consultas vazias e violações de escopo separadamente.
+## Como revisar os rótulos
+
+Em [queries.jsonl](queries.jsonl), confira cada consulta contra [memories.jsonl](memories.jsonl) do mesmo projeto. O campo `expected` lista as fontes vigentes que respondem à consulta. Uma lista vazia indica que o agente deveria se abster. Para sugerir uma correção, comente na linha da pergunta com o ID da evidência e a justificativa.
+
+- Na loja, a migração da fila de pedidos para Kafka é uma proposta. Outras filas do mesmo projeto já usam Kafka. No portal, a fila de pedidos já usa Kafka.
+- PAY-042 tem causas diferentes nos dois projetos. Os códigos ADR-999 e AUTH-404 só aparecem em registros invalidados.
+- Verifique se uma pergunta aceita outras fontes ativas ou depende de contexto ausente. A avaliação não inclui histórico de conversa.
+
+Antes de escolher um modelo, revisar os rótulos com pessoas, incluir casos reais anonimizados quando disponíveis e fixar a versão avaliada. O conjunto de teste é público para revisão. Os parâmetros devem ser congelados antes de executar a recuperação nele.
+
+## Como reproduzir a referência textual
+
+Com o ambiente provisionado, execute na raiz do repositório
+
+```sh
+uv run --locked --offline python -m benchmarks.fts5
+```
+
+O avaliador usa diretórios temporários, sem acessar o armazenamento de projetos do usuário. Somente a loja é materializada em Markdown v1. Cada registro tem um título neutro e um trecho. Os UUIDs são determinísticos e a data de consulta é fixa. A execução usa as funções de reconstrução e busca do Lore com até 50 resultados. IDs desconhecidos ou inativos interrompem a avaliação.
+
+O JSON mostra o ranking por pergunta e o SHA-256 do texto UTF-8 dos dois arquivos JSONL com quebras de linha LF, separados por um byte nulo. Versão medida nesta rodada
+
+```text
+7f8c337860629eeca7d0cc72214b2d0ec88499a706a0cab4a3c2aeff829b6600
+```
+
+## Resultado local em dev
+
+A busca retornou a fonte correta em primeiro lugar em 9 das 18 consultas com resposta. Nas outras 9, não retornou resultados. As 6 consultas sem resposta geraram listas vazias.
+
+| Métrica | Valor |
+|---|---:|
+| Recall@50 | 0,500 |
+| MRR@50 | 0,500 |
+| nDCG@10 | 0,500 |
+| Falsos positivos nas consultas sem resposta | 0/6 |
+
+As três métricas de ranking são médias por consulta com resposta, com relevância binária. Coincidem porque há uma fonte esperada por pergunta e os acertos ocorreram na primeira posição. Este conjunto mede melhor a cobertura do que a ordenação de vários candidatos.
+
+Por exemplo, `fila de pedidos` encontrou a decisão a1. A pergunta `Já migramos a fila de pedidos para Kafka?` ficou sem resposta porque a busca exige todos os termos na mesma seção. A comparação futura deve medir se uma alternativa recupera essa evidência sem tratar a migração planejada como concluída.
+
+Em uma execução em Linux x86_64, Ryzen 5 1600, 31 GiB de RAM, Python 3.12.3 e SQLite 3.45.1, a reconstrução levou 404 ms. Nas 24 consultas seguintes, a mediana foi 13,2 ms e o p95 foi 19,1 ms. O tempo inclui conferência dos arquivos, consulta e validação dos resultados dentro do processo. A criação das fixtures e a inicialização da CLI ficam fora da medição. Essa amostra pequena não verifica a meta de 10 mil trechos, o isolamento entre repositórios ou a qualidade de respostas de um agente.

@@ -13,10 +13,10 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Retomada
 
-- **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético inicial aprovado.
-- **Item atual** — [C1](#check-in-c1) — fundação local concluída.
-- **Próxima ação** — retomar [P03](#p03) com distratores e julgamentos de relevância antes da comparação dos modelos em P04. P05 pode avançar em paralelo.
-- **Última validação da ferramenta** — 59 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
+- **Item atual** — [P04](#p04) — referência FTS5 medida em dev.
+- **Próxima ação** — revisar os rótulos de [P03](#p03) no PR e comparar os modelos locais em P04. P05 continua independente.
+- **Última validação da ferramenta** — 63 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum na matriz nativa inicial.
 
 ## Índice
@@ -71,19 +71,20 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Criar dois projetos fictícios com decisões vigentes, vencidas e conflitantes.
 - [x] Escrever consultas PT/EN exatas, vagas, por paráfrase e sem resposta.
 - [x] Conferir IDs e separar ajuste e teste em arquivos de avaliação reproduzíveis.
-- [ ] Ampliar a amostra com distratores, obter revisão humana e registrar a versão do conjunto antes da escolha de modelo.
+- [x] Ampliar a amostra com distratores e registrar a versão synthetic-v2.
+- [ ] Obter revisão humana dos rótulos e fixar o corpus antes da escolha de modelo.
 
-**Evidência** — [corpus inicial](../benchmarks/README.md). Revisão independente aprovou os 13 rótulos de 10 memórias em dois projetos. Executar `uv run --locked pytest -q tests/test_corpus.py`. A suíte local completa passou com 5 testes.
+**Evidência** — [Corpus synthetic-v2](../benchmarks/README.md) com 132 memórias e 48 consultas. O revisor independente aprovou os rótulos após correção da pergunta ambígua sobre os convites. A revisão humana é uma etapa separada. Executar `uv run --locked pytest -q tests/test_corpus.py`.
 
 ### P04
 
 **Modelos locais**
 
-- [ ] Medir FTS5 como referência no conjunto de ajuste.
+- [x] Medir FTS5 como referência no conjunto de ajuste.
 - [ ] Comparar E5 e BGE-M3 nos runtimes viáveis, incluindo execução offline.
 - [ ] Registrar qualidade, memória, latência, tamanho e licença e justificar a escolha.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Referência textual](../benchmarks/README.md) reproduzida e aprovada em revisão independente. Executar `uv run --locked --offline python -m benchmarks.fts5`. A fonte correta apareceu em primeiro lugar em 9 das 18 consultas com resposta. Nenhum falso positivo nas seis negativas. Apenas dev foi avaliado. A comparação com embeddings permanece aberta.
 
 ### P05
 

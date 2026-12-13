@@ -29,3 +29,17 @@ def test_relevance_labels() -> None:
             assert memories[key]["status"] == "active"
     assert projects["dev"] and projects["test"]
     assert projects["dev"].isdisjoint(projects["test"])
+
+
+def test_candidate_pools() -> None:
+    memories = read_rows("memories.jsonl")
+    queries = read_rows("queries.jsonl")
+    assert len({row["text"] for row in memories}) == len(memories)
+    for split, project in (("dev", "loja"), ("test", "portal")):
+        pool = [r for r in memories if r["project"] == project]
+        cases = [r for r in queries if r["split"] == split]
+        assert len([m for m in pool if m["status"] == "active"]) > 50
+        assert any(m["status"] == "invalidated" for m in pool)
+        assert len(cases) == 24
+        assert any(not q["expected"] for q in cases)
+        assert all(q["project"] == project for q in cases)
