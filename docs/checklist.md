@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [M02](#m02) — snapshots consistentes.
-- **Próxima ação** — validar interrupção, corrupção e remoção de fontes. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 115 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [M03](#m03) — recuperação híbrida.
+- **Próxima ação** — validar filtros, cobertura e orçamento em desenvolvimento. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 124 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -191,17 +191,17 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Persistir fila e cache por texto, versão do chunker, modelo e parâmetros.
 - [x] Testar repetição sem recomputação, edição de um trecho e troca de modelo.
 
-**Evidência** — BGE FP32 e MiniLM UINT8 offline em CPU calcularam dois vetores, zero ao repetir e um ao editar um texto. MiniLM usa inferência unitária porque a quantização dinâmica variou com o lote. A primeira revisão encontrou reaproveitamento após troca de arquivos entre modelos. A revisão independente aprovou a correção que inclui projeto, modelo e configuração no digest de cada tarefa. A fila retomou só os itens pendentes. Executar `uv run --locked --group native pytest -q tests/test_vectors.py`. Validação local em Linux com 115 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. Integração com Markdown em M02.
+**Evidência** — BGE FP32 e MiniLM UINT8 offline em CPU calcularam dois vetores, zero ao repetir e um ao editar um texto. MiniLM usa inferência unitária porque a quantização dinâmica variou com o lote. A primeira revisão encontrou reaproveitamento após troca de arquivos entre modelos. A revisão independente aprovou a correção que inclui projeto, modelo e configuração no digest de cada tarefa. A fila retomou só os itens pendentes. Executar `uv run --locked --group native pytest -q tests/test_vectors.py`. Validação local em Linux com 115 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #17](https://github.com/paulohrodrigues/Lore/pull/17). Integração com Markdown em M02.
 
 ### M02
 
 **Consistência**
 
-- [ ] Gerar snapshots com manifesto, hashes e ponteiro atômico.
-- [ ] Interromper antes e depois da publicação e reconciliar na inicialização.
-- [ ] Testar exclusão durante recuperação e reconstrução após corrupção.
+- [x] Gerar snapshots com manifesto, hashes e ponteiro atômico.
+- [x] Interromper antes e depois da publicação e reconciliar na inicialização.
+- [x] Testar exclusão durante recuperação e reconstrução após corrupção.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — Nove testes em `tests/test_snapshot.py` com FAISS e provedor sintético. A primeira revisão reproduziu alteração de leitura por WAL residual. A versão aprovada lê SQLite imutável e reconstrói gerações com auxiliares inesperados. Os vetores são armazenados em float32 e carregados em IndexFlatIP. A troca atômica cobre interrupção de processo. Não simulamos perda de energia. Localmente passaram 124 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro.
 
 ### M03
 
