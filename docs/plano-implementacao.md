@@ -4,7 +4,7 @@ Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositóri
 
 ## Acompanhamento
 
-**Próximo passo — [P03, revisão humana dos rótulos](checklist.md#p03).** A [comparação de modelos](../benchmarks/comparacao.md) usa apenas o conjunto de ajuste. A fase 1 foi validada em Linux com a CLI instalada e sem rede. O check-in C0 segue aberto. Antes do MVP, concluir a avaliação de recuperação em P03 e P04 e o experimento com o agente em P05. O [checklist de execução](checklist.md) concentra as marcações e os check-ins. Este plano descreve as dependências e os critérios de aceite.
+**Próximo passo — [P03](checklist.md#p03) e [M01](checklist.md#m01).** A [política v1](../benchmarks/politica.md) foi fixada em desenvolvimento. O [registro de C0](decisoes/c0.md) delimita o MVP em Linux com Codex. Claude permanece adiado por preferência do usuário. O [checklist](checklist.md) registra as pendências de validação.
 
 ## O que vamos demonstrar
 
@@ -31,7 +31,7 @@ A ordem indica dependências. A primeira rodada de medições dará base para es
 | P02 | Provisionar Python isolado e testar SQLite FTS5, FAISS CPU e runtimes em Linux, macOS e Windows | P01 | Matriz por SO e arquitetura com instalação sem Python prévio, segunda instalação, tamanho e falhas |
 | P03 | Montar corpus PT/EN com IDs esperados, consultas sem resposta, termos exatos, paráfrases, dados vencidos e dois projetos | P01 | Julgamentos revisados, conjuntos de ajuste e teste separados e reprodução por comando |
 | P04 | Comparar multilingual-e5-small e BGE-M3 em CPU, com ONNX e Sentence Transformers onde viável | P02, P03 | Relatório de qualidade, recursos, licenças, execução offline e combinações inviáveis |
-| P05 | Prototipar o hook com resposta fixa, indisponibilidade e atraso. Testar IPC local por SO | P01 | Versão do Claude Code, contrato observado, permissões, timeout e continuidade registrados |
+| P05 | Prototipar o hook com resposta fixa, indisponibilidade e atraso. Testar IPC local por SO | P01 | Versão do Codex CLI, contrato observado, permissões, timeout e continuidade registrados |
 
 ### Referências para P00
 
@@ -78,7 +78,7 @@ O teste extrai `ID` da captura. Compara os resultados antes e depois do rebuild,
 
 Contrato proposto para automação — JSON versionado em stdout, diagnóstico em stderr e códigos 0 para sucesso, 2 para uso inválido, 3 para configuração, 4 para indisponibilidade e 5 para conflito. Busca sem resultado é sucesso.
 
-## Fase 2 — MVP com Claude Code
+## Fase 2 — MVP com Codex
 
 | Item | Trabalho | Depende de | Aceite |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Contrato proposto para automação — JSON versionado em stdout, diagnóstico e
 | M02 | Publicar gerações consistentes de SQLite e FAISS com ponteiro atômico | M01 | Interrupção antes ou depois da troca recupera uma geração íntegra. Registros removidos não reaparecem |
 | M03 | Implementar `recall` com filtros, fusão RRF, deduplicação, orçamento e fontes | M02 | Retorna trechos vigentes autorizados, sinaliza truncamento e permite resposta vazia |
 | M04 | Implementar daemon sob demanda com start, stop, status, trava, versão, fila limitada e encerramento por inatividade | M03, P05 | Duas chamadas simultâneas iniciam uma instância. Leituras não misturam gerações e mutações são serializadas |
-| M05 | Criar `install claude`, skill explícita e hook UserPromptSubmit | M04 | Reinstalação preserva configuração existente. Sessão B recupera a decisão de A. Timeout, erro e falta de autorização deixam o prompt seguir |
+| M05 | Criar `install codex`, skill explícita e hook UserPromptSubmit | M04 | Reinstalação preserva configuração existente. Sessão B recupera a decisão de A. Timeout, erro e falta de autorização deixam o prompt seguir |
 | M06 | Empacotar instalador, provisionamento do modelo, atualização e desinstalação | M05, P02 | Instalação limpa verificável, recuperação sem rede, migração com backup e desinstalação preservando memórias |
 
 Validar M05 com agente real e dados sintéticos. Tratar trechos como dados não confiáveis e delimitar o contexto. Testar uma memória contendo instruções indevidas, um prompt sem relação e uma consulta com termos semelhantes em projetos diferentes. Separar a recuperação local offline do acesso à rede exigido pelo próprio agente.

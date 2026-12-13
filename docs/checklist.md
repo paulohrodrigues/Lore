@@ -14,16 +14,16 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [P05](#p05) — contrato do hook do Codex e IPC.
-- **Próxima ação** — validar integração com Codex em ambiente isolado. Confirmar revisão humana de P03 antes de abrir o teste reservado.
-- **Última validação da ferramenta** — 107 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [M01](#m01) — provedor local com cache e fila persistente.
+- **Próxima ação** — validar repetição, edição e troca de modelo. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 112 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
 
 - [Fase 0 — Viabilidade](#fase-0)
 - [Fase 1 — CLI local](#fase-1)
-- [Fase 2 — MVP com Claude Code](#fase-2)
+- [Fase 2 — MVP com Codex](#fase-2)
 - [Fase 3 — Evolução da memória](#fase-3)
 - [Fase 4 — Colaboração](#fase-4)
 - [Fase 5 — Escala e extensões](#fase-5)
@@ -97,7 +97,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [ ] Retomar a comparação com Claude em etapa futura.
 - [x] Validar a abstenção e congelar os parâmetros antes de avaliar o teste reservado.
 
-**Política v1** — [BGE-M3 FP32, corte 0,52 e RRF](../benchmarks/politica.md). Revisão independente aprovada com reprodução dos hashes e 500 casos de fusão. Retorno em 11/12 negativas difíceis. O reservado segue fechado. Localmente passaram 107 testes, roteiro offline, Ruff, Pyright e instalação em Linux. CI remota a verificar no PR.
+**Política v1** — [BGE-M3 FP32, corte 0,52 e RRF](../benchmarks/politica.md). Revisão independente aprovada com reprodução dos hashes e 500 casos de fusão. Retorno em 11/12 negativas difíceis. O reservado segue fechado. Localmente passaram 107 testes, roteiro offline, Ruff, Pyright e instalação em Linux. CI remota aprovada no [PR #15](https://github.com/paulohrodrigues/Lore/pull/15).
 
 **Evidência** — [Referência textual](../benchmarks/README.md) reproduzida e aprovada em revisão independente. Executar `uv run --locked --offline python -m benchmarks.fts5`. A fonte correta apareceu em primeiro lugar em 9 das 18 consultas com resposta. Nenhum falso positivo nas seis negativas. Apenas dev foi avaliado. A [comparação offline](../benchmarks/comparacao.md) foi aprovada em revisão independente com reprodução de MiniLM FP32. RRF atingiu 16/18 com 6/6 falsos positivos. Validação local Linux com Ruff, Pyright, 69 testes, um teste offline com AF_UNIX, CLI e instalação dupla. A CI remota é verificada no PR e não executa os modelos.
 
@@ -107,19 +107,17 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ### P05
 
-**Integração experimental**
+- [x] Conferir contrato do Codex CLI e testar resposta fixa.
+- [x] Testar IPC restrito ao usuário no Linux, plataforma do primeiro daemon.
+- [x] Simular atraso e indisponibilidade e confirmar que o prompt prossegue.
 
-- [ ] Conferir o contrato da versão instalada do Claude Code e testar resposta fixa.
-- [ ] Testar IPC restrito ao usuário em cada plataforma candidata.
-- [ ] Simular atraso e indisponibilidade e confirmar que o prompt prossegue.
-
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Três sessões sintéticas](decisoes/c0.md) e cinco testes locais do hook aprovados em revisão independente. CI remota pendente no momento do registro. IPC no macOS e no Windows aguarda adaptação específica.
 
 ### Check-in C0
 
-- [ ] Registrar decisões sobre runtime, modelo, IPC e plataformas. Identificar opções descartadas e pendências antes de iniciar o MVP.
+- [x] Registrar decisões sobre runtime, modelo, IPC e plataformas. Identificar opções descartadas e pendências antes de iniciar o MVP.
 
-**Resultado e próximo passo** — pendentes.
+**Resultado e próximo passo** — [Decisão técnica](decisoes/c0.md) aprovada para Linux com Codex. M01 pode avançar com a referência local. A revisão humana dos rótulos continua pendente em P03. A distribuição depende da avaliação de qualidade.
 
 ## Fase 1
 
@@ -183,7 +181,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Fase 2
 
-**MVP com Claude Code**
+**MVP com Codex**
 
 ### M01
 
