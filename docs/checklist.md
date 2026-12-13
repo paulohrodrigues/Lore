@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [P04](#p04) — comparação de oito variantes aprovada em dev, escolha final pendente.
-- **Próxima ação** — revisar os rótulos de [P03](#p03) no PR e avaliar pedidos independentes com códigos ausentes e várias fontes por código em P04. P05 continua independente.
-- **Última validação da ferramenta** — 105 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [P05](#p05) — contrato do hook do Codex e IPC.
+- **Próxima ação** — validar integração com Codex em ambiente isolado. Confirmar revisão humana de P03 antes de abrir o teste reservado.
+- **Última validação da ferramenta** — 107 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -95,7 +95,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Comparar [códigos explícitos e incidentais](../benchmarks/codigos.md). Revisão independente reproduziu cinco cenários, conferiu 16 pedidos e quatro respostas. Busca exata cobriu 10 de 10 positivas em até duas posições. Duas negativas com texto adicional receberam sugestões. Avaliar ambiguidades antes de promover. Linux local com Ruff, Pyright, 102 testes, um offline, CLI e instalação dupla. CI remota acompanhada no PR.
 - [x] Avaliar [códigos ambíguos](../benchmarks/ambiguidade.md). Revisão independente reproduziu os 16 rankings e conferiu nove respostas. Primeiro resultado pertinente em 12 de 14 pedidos, com uma negação não reconhecida. Avaliar pedidos com partes independentes. Linux local com Ruff, Pyright, 105 testes, um offline, CLI e instalação dupla. CI remota acompanhada no PR.
 - [ ] Retomar a comparação com Claude em etapa futura.
-- [ ] Validar a abstenção e congelar os parâmetros antes de avaliar o teste reservado.
+- [x] Validar a abstenção e congelar os parâmetros antes de avaliar o teste reservado.
+
+**Política v1** — [BGE-M3 FP32, corte 0,52 e RRF](../benchmarks/politica.md). Revisão independente aprovada com reprodução dos hashes e 500 casos de fusão. Retorno em 11/12 negativas difíceis. O reservado segue fechado. Localmente passaram 107 testes, roteiro offline, Ruff, Pyright e instalação em Linux. CI remota a verificar no PR.
 
 **Evidência** — [Referência textual](../benchmarks/README.md) reproduzida e aprovada em revisão independente. Executar `uv run --locked --offline python -m benchmarks.fts5`. A fonte correta apareceu em primeiro lugar em 9 das 18 consultas com resposta. Nenhum falso positivo nas seis negativas. Apenas dev foi avaliado. A [comparação offline](../benchmarks/comparacao.md) foi aprovada em revisão independente com reprodução de MiniLM FP32. RRF atingiu 16/18 com 6/6 falsos positivos. Validação local Linux com Ruff, Pyright, 69 testes, um teste offline com AF_UNIX, CLI e instalação dupla. A CI remota é verificada no PR e não executa os modelos.
 
