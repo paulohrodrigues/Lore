@@ -15,8 +15,8 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
 - **Item atual** — [P04](#p04) — comparação de oito variantes aprovada em dev, escolha final pendente.
-- **Próxima ação** — revisar os rótulos de [P03](#p03) no PR e testar a influência de identificadores solicitados e irrelevantes na ordenação em P04. P05 continua independente.
-- **Última validação da ferramenta** — 97 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Próxima ação** — revisar os rótulos de [P03](#p03) no PR e avaliar códigos ambíguos, negados e parcialmente ausentes em P04. P05 continua independente.
+- **Última validação da ferramenta** — 102 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -92,6 +92,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Medir [acionamento de busca pelo Codex](../benchmarks/decisao.md). Revisão independente aprovou 20 respostas e reproduziu dez rankings textuais. A decisão usaria 15 chamadas em vez de 20 com busca obrigatória. Nenhum complemento melhorou a cobertura. Próximo passo é investigar a1 e testar pedidos recuperáveis na segunda etapa. Linux local com Ruff, Pyright, 91 testes, um offline, CLI e instalação dupla. CI remota acompanhada no PR.
 - [x] Testar [diversificação da busca complementar](../benchmarks/diversidade.md). Revisão independente reproduziu 16 rankings por método e conferiu sete respostas. Pares com raridade recuperaram 18 de 18 fontes, uma a mais que a referência. Validar com perguntas inéditas e termos raros irrelevantes. Linux local com Ruff, Pyright, 94 testes, um offline, CLI e instalação dupla. CI remota acompanhada no PR.
 - [x] Medir [robustez a identificadores exclusivos](../benchmarks/robustez.md). Reprodução independente aprovada nos sete cenários e 35 combinações. A raridade manteve 24 fontes em sete vagas por pedido, mas perdeu uma em três vagas. Próximo passo é testar o tratamento de códigos explícitos e incidentais. Linux local com Ruff, Pyright, 97 testes, um offline, CLI e instalação dupla. CI remota acompanhada no PR.
+- [x] Comparar [códigos explícitos e incidentais](../benchmarks/codigos.md). Revisão independente reproduziu cinco cenários, conferiu 16 pedidos e quatro respostas. Busca exata cobriu 10 de 10 positivas em até duas posições. Duas negativas com texto adicional receberam sugestões. Avaliar ambiguidades antes de promover. Linux local com Ruff, Pyright, 102 testes, um offline, CLI e instalação dupla. CI remota acompanhada no PR.
 - [ ] Retomar a comparação com Claude em etapa futura.
 - [ ] Validar a abstenção e congelar os parâmetros antes de avaliar o teste reservado.
 
