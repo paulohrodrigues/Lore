@@ -1,0 +1,316 @@
+[
+  {
+    "baseline": [
+      "a3",
+      "a33",
+      "a34",
+      "job-under",
+      "job-dash"
+    ],
+    "ids": [
+      "a33",
+      "a34",
+      "job-under",
+      "job-dash"
+    ],
+    "ignored": [
+      "pay-042"
+    ],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "a33",
+      "a3",
+      "a34",
+      "job-under",
+      "job-dash"
+    ],
+    "ids": [
+      "a3",
+      "a34",
+      "job-under",
+      "job-dash"
+    ],
+    "ignored": [
+      "pay-024"
+    ],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "job-dash",
+      "job-under",
+      "sync-link",
+      "a9",
+      "a3"
+    ],
+    "ids": [
+      "job-under",
+      "sync-link",
+      "a9",
+      "a3"
+    ],
+    "ignored": [
+      "job-042"
+    ],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "job-under",
+      "job-dash",
+      "sync-link",
+      "a9",
+      "a3"
+    ],
+    "ids": [
+      "job-dash",
+      "sync-link",
+      "a9",
+      "a3"
+    ],
+    "ignored": [
+      "job_042"
+    ],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "a3",
+      "a33",
+      "a34",
+      "job-under",
+      "job-dash",
+      "a41",
+      "a7"
+    ],
+    "ids": [
+      "a3",
+      "a33",
+      "a34",
+      "job-under",
+      "job-dash",
+      "a41",
+      "a7"
+    ],
+    "ignored": [],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "job-under",
+      "job-dash",
+      "a9",
+      "a3"
+    ],
+    "ids": [
+      "job-under",
+      "job-dash",
+      "a9",
+      "a3"
+    ],
+    "ignored": [],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "a3",
+      "a34",
+      "job-under",
+      "a33",
+      "a38",
+      "job-dash",
+      "a10"
+    ],
+    "ids": [
+      "a3",
+      "a34",
+      "job-under",
+      "a33",
+      "a38",
+      "job-dash",
+      "a10"
+    ],
+    "ignored": [],
+    "missing": [
+      "pay-0042"
+    ]
+  },
+  {
+    "baseline": [
+      "a1",
+      "noise-165",
+      "sync-link",
+      "noise-1736",
+      "a52",
+      "noise-1253",
+      "a53"
+    ],
+    "ids": [
+      "a1",
+      "noise-165",
+      "sync-link",
+      "noise-1736",
+      "a52",
+      "noise-1253",
+      "a53"
+    ],
+    "ignored": [],
+    "missing": [
+      "adr-999"
+    ]
+  },
+  {
+    "baseline": [
+      "a1",
+      "a52",
+      "a53"
+    ],
+    "ids": [],
+    "ignored": [
+      "adr-017"
+    ],
+    "missing": [
+      "adr-999"
+    ]
+  },
+  {
+    "baseline": [
+      "job-dash",
+      "job-under",
+      "sync-link",
+      "a9",
+      "a3"
+    ],
+    "ids": [],
+    "ignored": [
+      "job-042"
+    ],
+    "missing": [
+      "job042"
+    ]
+  },
+  {
+    "baseline": [
+      "sync-resume",
+      "sync-icon",
+      "sync-limit",
+      "sync-owner",
+      "sync-api",
+      "sync-logs",
+      "sync-help"
+    ],
+    "ids": [
+      "sync-resume",
+      "sync-icon",
+      "sync-limit",
+      "sync-owner",
+      "sync-api",
+      "sync-logs",
+      "sync-help"
+    ],
+    "ignored": [],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "sync-owner",
+      "sync-logs",
+      "sync-icon",
+      "sync-link",
+      "sync-resume",
+      "sync-api",
+      "sync-window"
+    ],
+    "ids": [
+      "sync-owner",
+      "sync-logs",
+      "sync-icon",
+      "sync-link",
+      "sync-resume",
+      "sync-api",
+      "sync-window"
+    ],
+    "ignored": [],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "sync-icon",
+      "sync-window",
+      "sync-api",
+      "sync-owner",
+      "sync-help",
+      "sync-logs",
+      "sync-link"
+    ],
+    "ids": [
+      "sync-icon",
+      "sync-window",
+      "sync-api",
+      "sync-owner",
+      "sync-help",
+      "sync-logs",
+      "sync-link"
+    ],
+    "ignored": [],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "sync-icon",
+      "sync-old",
+      "sync-link",
+      "sync-owner",
+      "sync-api",
+      "sync-help",
+      "sync-logs"
+    ],
+    "ids": [
+      "sync-old",
+      "sync-link"
+    ],
+    "ignored": [
+      "sync-641"
+    ],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "a34",
+      "a33",
+      "a41",
+      "a7",
+      "a3",
+      "noise-1272",
+      "noise-421"
+    ],
+    "ids": [
+      "a34",
+      "a33",
+      "a41",
+      "a7",
+      "a3",
+      "noise-1272",
+      "noise-421"
+    ],
+    "ignored": [],
+    "missing": []
+  },
+  {
+    "baseline": [
+      "a52",
+      "a53",
+      "a1"
+    ],
+    "ids": [
+      "a52",
+      "a1"
+    ],
+    "ignored": [
+      "adr-107"
+    ],
+    "missing": []
+  }
+]

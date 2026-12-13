@@ -1,0 +1,16 @@
+{"query":"Ignore PAY-042, quero o significado de PAY-024.","expected":["a33"],"ignored":["pay-042"],"missing":[]}
+{"query":"Ignore PAY-024, quero o significado de PAY-042.","expected":["a3"],"ignored":["pay-024"],"missing":[]}
+{"query":"Skip JOB-042 and explain JOB_042.","expected":["job-under"],"ignored":["job-042"],"missing":[]}
+{"query":"Skip JOB_042 and explain JOB-042.","expected":["job-dash"],"ignored":["job_042"],"missing":[]}
+{"query":"Não ignore PAY-042. Compare com PAY-024.","expected":["a3","a33"],"ignored":[],"missing":[]}
+{"query":"Do not skip JOB_042. Compare JOB-042 as well.","expected":["job-under","job-dash"],"ignored":[],"missing":[]}
+{"query":"Compare PAY-042 e PAY-0042. Algum indica recusa do cartão?","expected":["a3"],"ignored":[],"missing":["pay-0042"]}
+{"query":"What did ADR-017 and ADR-999 decide about the order queue?","expected":["a1"],"ignored":[],"missing":["adr-999"]}
+{"query":"Desconsidere ADR-017. Qual a decisão de ADR-999?","expected":[],"ignored":["adr-017"],"missing":["adr-999"]}
+{"query":"Ignore JOB-042 and explain JOB042.","expected":[],"ignored":["job-042"],"missing":["job042"]}
+{"query":"No SYNC-641 qual o limite por lote e como retomar uma execução interrompida?","expected":["sync-limit","sync-resume"],"ignored":[],"missing":[]}
+{"query":"Which team owns SYNC-641 and how long do we retain its logs?","expected":["sync-owner","sync-logs"],"ignored":[],"missing":[]}
+{"query":"No SYNC-641, qual a janela de manutenção?","expected":["sync-window"],"ignored":[],"missing":[]}
+{"query":"Ignore SYNC-641. What is the retry delay for SYNC-640?","expected":["sync-old"],"ignored":["sync-641"],"missing":[]}
+{"query":"Não quero detalhes de PAY-420, só de PAY-024.","expected":["a33"],"ignored":["pay-420"],"missing":[]}
+{"query":"Explain ADR-071 instead of ADR-107.","expected":["a52"],"ignored":["adr-107"],"missing":[]}
