@@ -16,7 +16,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
 - **Item atual** — [S01](#s01) — escala da recuperação.
 - **Próxima ação** — medir cobertura e custo por volume. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 147 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Última validação da ferramenta** — 149 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -327,7 +327,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - [x] Confirmar convergência, preservação do trabalho local e ausência de dados privados no histórico de teste. Documentar os limites de forget em clones e backups.
 
-**Resultado e próximo passo** — C4 aprovado em revisão independente com histórico sintético privado ausente no remoto e índice da aplicação preservado. HTTPS e contradições gerais não foram validados. Invalidar não apaga clones e backups. Localmente passaram 147 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. Seguir com S01.
+**Resultado e próximo passo** — C4 aprovado em revisão independente com histórico sintético privado ausente no remoto e índice da aplicação preservado. HTTPS e contradições gerais não foram validados. Invalidar não apaga clones e backups. Localmente passaram 147 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #24](https://github.com/paulohrodrigues/Lore/pull/24). Seguir com S01.
 
 ## Fase 5
 
@@ -357,11 +357,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 **MCP**
 
-- [ ] Versionar contratos de busca, leitura e propostas de memória e consolidação.
-- [ ] Reutilizar casos de uso e exigir autorização para mutações.
-- [ ] Comparar resultados e recusas de acesso com a CLI em dois projetos.
+- [x] Versionar contratos de busca, leitura e propostas de memória e consolidação.
+- [x] Reutilizar casos de uso e exigir autorização para mutações.
+- [x] Comparar resultados e recusas de acesso com a CLI em dois projetos.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [MCP por stdio](mcp.md) aprovado após alinhar propostas com a validação local, impedir a repetição de entradas inválidas no erro e aguardar as respostas no ensaio de transporte. O servidor propõe sem aplicar mudanças. O Codex recuperou a referência documental com permissão e respondeu SEM DADOS após revogação. Localmente passaram 149 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro. Executado durante as medições independentes de S01 e S02.
 
 ### S04
 

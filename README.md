@@ -161,3 +161,5 @@ Consulte a [instalação gerenciada em Linux](docs/instalacao.md) para atualiza�
 Veja como [consolidar decisões com revisão humana](docs/consolidacao.md).
 
 Veja a [sincronização de memórias compartilhadas com Git](docs/sincronizacao.md).
+
+Consulte o [adaptador MCP local e as permissões](docs/mcp.md).

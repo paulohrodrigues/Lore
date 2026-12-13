@@ -15,7 +15,7 @@ from uuid import UUID
 import typer
 from filelock import Timeout
 
-from lore import codex, daemon, diagnostics, evolution, index
+from lore import codex, daemon, diagnostics, evolution, index, mcp_server
 from lore import sync as sharing
 from lore.evaluation import benchmark
 from lore.memory import Memory
@@ -509,3 +509,24 @@ def sync_command(
                 indent=2,
             )
         )
+
+
+@app.command("mcp-access")
+def mcp_access(
+    scope: Scope, models: Annotated[Path | None, typer.Option("--models")] = None
+) -> None:
+    """Autoriza o servidor MCP local separadamente do hook Codex."""
+    with indexed_project(None) as records:
+        mcp_server.grant(records, scope.value, models)
+        typer.echo(scope.value)
+
+
+@app.command("mcp")
+def mcp_command() -> None:
+    """Atende o projeto atual por MCP em stdio, sem aplicar propostas."""
+    with indexed_project(None) as records:
+        try:
+            mcp_server.serve(records)
+        except ImportError as exc:
+            typer.echo("Instale o grupo native para usar MCP.", err=True)
+            raise typer.Exit(3) from exc

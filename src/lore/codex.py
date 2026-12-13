@@ -31,7 +31,7 @@ class Note(BaseModel):
     source: Text
 
 
-def remember(records: Records, note: Note) -> Memory:
+def draft(records: Records, note: Note) -> Memory:
     now = datetime.now(UTC)
     meta = Metadata(
         schema_version=1,
@@ -48,6 +48,11 @@ def remember(records: Records, note: Note) -> Memory:
         sources=(note.source,),
     )
     memory = Memory(metadata=meta, body=f"# {note.title}\n\n{note.text.strip()}\n")
+    return records.validate(memory.render())
+
+
+def remember(records: Records, note: Note) -> Memory:
+    memory = draft(records, note)
     with TemporaryDirectory(dir=records.private.parent) as temp:
         source = Path(temp) / "note.md"
         source.write_bytes(memory.render())
