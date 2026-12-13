@@ -14,8 +14,8 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — piloto Linux com Codex. [Notas da versão experimental](notas-versao.md).
-- **Current item** — [R04](#phase-6). [S04](#s04) remains partial. Claude Code testing is deferred.
-- **Next step** — test passage support, abstention and hook latency. Confirm human label review before running the original M03 holdout.
+- **Current item** — [R05](#phase-6). [S04](#s04) remains partial. Claude Code testing is deferred.
+- **Next step** — run independent confirmation without changing the frozen candidate. Confirm human label review before running the original M03 holdout.
 - **Última validação da ferramenta** — 151 testes, roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Limites conhecidos** — cobertura abaixo de 90% e p95 quente acima de 500 ms em dez mil notas.
 
@@ -388,7 +388,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] R01 / C6 — reproduce v1 and explain each miss and false positive.
 - [x] R02 / C7 — validate two projects with 10,000 distinct texts each and seal the new test.
 - [x] R03 / C8 — compare variants and measure complete coverage among 50 candidates.
-- [ ] R04 / C9 — measure hook delivery, abstention and cost. Freeze the approved candidate.
+- [x] R04 / C9 — measure hook delivery, abstention and cost. Freeze the approved candidate.
 - [ ] R05 / C10 — compare against v1 on the new holdout, validate with Codex and decide whether to promote or retain v1.
 
 ### Contribution language
@@ -406,3 +406,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C8 — Candidate coverage approved for development
 
 [Window experiments](../benchmarks/windows.md) recovered all required candidates on 198/200 questions with v1 and 200/200 with entity scoping. Both returned candidates on every negative. Keep production unchanged until R04 measures passage support and actual delivery. Independent review checked all 34 results. Local checks passed with 158 tests, isolated offline verification, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/31/checks).
+
+### C9 — Frozen for confirmation
+
+[Structured question trial](../benchmarks/attribute.md) improved initial delivery to 188/200 with 92/100 valid abstentions. Warm p95 was 1.01 s. The independent reviewer verified evidence, source checks, trial hashes and the confirmation protocol. This authorizes R05 evaluation, not promotion. The runtime remains v1. Local checks passed with 160 tests, the isolated offline scenario, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/32/checks).
