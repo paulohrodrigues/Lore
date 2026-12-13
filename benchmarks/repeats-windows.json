@@ -1,0 +1,395 @@
+{
+  "rrf-50": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7222222222222222,
+      "mrr@50": 0.6574074074074074,
+      "ndcg@10": 0.673940541865081,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 13,
+    "missed": [
+      2,
+      10,
+      11,
+      14,
+      15
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "group-50": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.8888888888888888,
+      "mrr@50": 0.6755230407712677,
+      "ndcg@10": 0.6979383057114943,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 16,
+    "missed": [
+      2,
+      10
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "rrf-100": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7222222222222222,
+      "mrr@50": 0.6574074074074074,
+      "ndcg@10": 0.673940541865081,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 13,
+    "missed": [
+      2,
+      10,
+      11,
+      14,
+      15
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "group-100": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.8888888888888888,
+      "mrr@50": 0.6755755755755756,
+      "ndcg@10": 0.6979383057114943,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 16,
+    "missed": [
+      2,
+      10
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "rrf-250": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7777777777777778,
+      "mrr@50": 0.658641975308642,
+      "ndcg@10": 0.673940541865081,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 14,
+    "missed": [
+      2,
+      10,
+      14,
+      15
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "group-250": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.8888888888888888,
+      "mrr@50": 0.6755755755755756,
+      "ndcg@10": 0.6979383057114943,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 16,
+    "missed": [
+      2,
+      10
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "scope-group": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.8888888888888888,
+      "mrr@50": 0.6755230407712677,
+      "ndcg@10": 0.6979383057114943,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 16,
+    "missed": [
+      2,
+      10
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "rare": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.8333333333333334,
+      "mrr@50": 0.678341384863124,
+      "ndcg@10": 0.7010037052361632,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 15,
+    "missed": [
+      2,
+      10,
+      15
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "scope-group-rare": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.8888888888888888,
+      "mrr@50": 0.690960190960191,
+      "ndcg@10": 0.7089921948412731,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 16,
+    "missed": [
+      2,
+      10
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "partial": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7777777777777778,
+      "mrr@50": 0.49657287157287155,
+      "ndcg@10": 0.5330662689153471,
+      "false_positives": 6,
+      "false_positive_rate": 1.0
+    },
+    "complete": 14,
+    "missed": [
+      2,
+      10,
+      11,
+      14
+    ],
+    "false_positive_cases": [
+      5,
+      6,
+      21,
+      22,
+      23,
+      24
+    ]
+  },
+  "scope": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7222222222222222,
+      "mrr@50": 0.6574074074074074,
+      "ndcg@10": 0.673940541865081,
+      "false_positives": 3,
+      "false_positive_rate": 0.5
+    },
+    "complete": 13,
+    "missed": [
+      2,
+      10,
+      11,
+      14,
+      15
+    ],
+    "false_positive_cases": [
+      5,
+      21,
+      22
+    ]
+  },
+  "scope-partial": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7777777777777778,
+      "mrr@50": 0.49657287157287155,
+      "ndcg@10": 0.5330662689153471,
+      "false_positives": 5,
+      "false_positive_rate": 0.8333333333333334
+    },
+    "complete": 14,
+    "missed": [
+      2,
+      10,
+      11,
+      14
+    ],
+    "false_positive_cases": [
+      5,
+      6,
+      21,
+      22,
+      23
+    ]
+  },
+  "cut-0.55": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.7222222222222222,
+      "mrr@50": 0.6574074074074074,
+      "ndcg@10": 0.673940541865081,
+      "false_positives": 2,
+      "false_positive_rate": 0.3333333333333333
+    },
+    "complete": 13,
+    "missed": [
+      2,
+      10,
+      11,
+      14,
+      15
+    ],
+    "false_positive_cases": [
+      21,
+      22
+    ]
+  },
+  "cut-0.6": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.6666666666666666,
+      "mrr@50": 0.6018518518518519,
+      "ndcg@10": 0.6183849863095254,
+      "false_positives": 2,
+      "false_positive_rate": 0.3333333333333333
+    },
+    "complete": 12,
+    "missed": [
+      2,
+      10,
+      11,
+      14,
+      15,
+      17
+    ],
+    "false_positive_cases": [
+      21,
+      22
+    ]
+  },
+  "cut-0.65": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.5555555555555556,
+      "mrr@50": 0.5185185185185185,
+      "ndcg@10": 0.5277777777777778,
+      "false_positives": 0,
+      "false_positive_rate": 0.0
+    },
+    "complete": 10,
+    "missed": [
+      2,
+      10,
+      11,
+      14,
+      15,
+      16,
+      17,
+      20
+    ],
+    "false_positive_cases": []
+  },
+  "cut-0.7": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.5,
+      "mrr@50": 0.46296296296296297,
+      "ndcg@10": 0.4722222222222222,
+      "false_positives": 0,
+      "false_positive_rate": 0.0
+    },
+    "complete": 9,
+    "missed": [
+      2,
+      10,
+      11,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20
+    ],
+    "false_positive_cases": []
+  },
+  "cut-0.75": {
+    "metrics": {
+      "answerable": 18,
+      "unanswerable": 6,
+      "recall@50": 0.3888888888888889,
+      "mrr@50": 0.35185185185185186,
+      "ndcg@10": 0.3611111111111111,
+      "false_positives": 0,
+      "false_positive_rate": 0.0
+    },
+    "complete": 7,
+    "missed": [
+      2,
+      3,
+      4,
+      10,
+      11,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20
+    ],
+    "false_positive_cases": []
+  }
+}
