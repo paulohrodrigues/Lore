@@ -1,0 +1,5 @@
+interface:
+  display_name: "Historiador"
+  short_description: "Registrar decisões privadas no Lore"
+policy:
+  allow_implicit_invocation: false

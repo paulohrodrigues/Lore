@@ -14,9 +14,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [M05](#m05) — integração Codex.
-- **Próxima ação** — validar a captura explícita e recuperação entre sessões. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
-- **Última validação da ferramenta** — 128 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
+- **Item atual** — [M06](#m06) — instalação e recuperação.
+- **Próxima ação** — validar atualização e rollback em prefixo isolado. Confirmar revisão humana de P03 antes de abrir o conjunto reservado em M03.
+- **Última validação da ferramenta** — 130 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum para o piloto com Codex. Claude adiado por preferência do usuário.
 
 ## Índice
@@ -221,17 +221,17 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Validar identidade local, versão, tamanho das mensagens, fila e prazos.
 - [x] Testar partida simultânea, leituras concorrentes, escrita serializada e reinício.
 
-**Evidência** — A revisão independente aprovou o daemon Linux após corrigir a versão booleana e fixar o caminho do modelo na partida. Duas consultas simultâneas com BGE offline produziram respostas idênticas no mesmo processo. A fila do socket é limitada e o atendimento é serial. O prazo limita a espera do cliente e uma inferência iniciada pode continuar. As mutações seguem pela CLI sob a trava de registros. Localmente passaram 128 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro.
+**Evidência** — A revisão independente aprovou o daemon Linux após corrigir a versão booleana e fixar o caminho do modelo na partida. Duas consultas simultâneas com BGE offline produziram respostas idênticas no mesmo processo. A fila do socket é limitada e o atendimento é serial. O prazo limita a espera do cliente e uma inferência iniciada pode continuar. As mutações seguem pela CLI sob a trava de registros. Localmente passaram 128 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #20](https://github.com/paulohrodrigues/Lore/pull/20).
 
 ### M05
 
 **Sessões do agente**
 
-- [ ] Instalar /historiador e o hook de forma idempotente preservando configurações.
-- [ ] Testar autorização por projeto, contexto delimitado, instruções indevidas e timeout.
-- [ ] Capturar em A e recuperar em B com agente real, comparar resposta e tokens com e sem memória.
+- [x] Instalar `$historiador` no Codex e o hook de forma idempotente preservando configurações.
+- [x] Testar autorização por projeto, contexto delimitado, instruções indevidas e timeout.
+- [x] Capturar em A e recuperar em B com agente real, comparar resposta e tokens com e sem memória.
 
-**Evidência** — pendente. Registrar comando, resultado e referência ao teste ou relatório.
+**Evidência** — [Ensaio entre sessões](decisoes/codex.md) e integração aprovados em revisão independente. O Codex propôs a memória em JSON e o chamador local executou a gravação após o sandbox impedir a escrita direta. O Codex recuperou a decisão com fonte após autorização e respondeu SEM DADOS antes e após revogação. Localmente passaram 130 testes, roteiro offline, instalação, Ruff e Pyright. CI remota pendente no momento do registro.
 
 ### M06
 

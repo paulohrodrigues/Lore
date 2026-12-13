@@ -139,3 +139,19 @@ A saída JSON identifica o projeto, os IDs entregues, o contexto e o indicador d
 Use `"$LORE" start --models "$MODELS" --idle 300` no projeto. A primeira consulta carrega o modelo. `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon` também inicia o serviço sob demanda. Consulte `"$LORE" status` e encerre com `"$LORE" stop`.
 
 Um processo por projeto atende pedidos em série por socket Unix abstrato com verificação do UID. Há até oito posições solicitadas na fila de escuta. A CLI aguarda até 30 segundos na consulta por padrão. Uma inferência já iniciada pode continuar após o prazo. A fila preserva consistência com a trava de registros usada pelas gravações locais. O daemon não aceita comandos de escrita de memórias. Encerre o processo antes de trocar o diretório de modelos.
+
+## Codex em Linux
+
+Instale com `"$LORE" install codex` e revise o comando em `/hooks` antes de confiar nele. O instalador usa `CODEX_HOME` ou `~/.codex`. Para testar separadamente, use `--home` com um diretório temporário. A instalação não autoriza nenhum projeto.
+
+No projeto inicializado, escolha uma permissão para o contexto que poderá sair da máquina com o prompt do Codex.
+
+| Comando | Efeito |
+|---|---|
+| `"$LORE" agent-access codex shared --models "$MODELS"` | Somente fontes compartilhadas |
+| `"$LORE" agent-access codex all --models "$MODELS"` | Inclui fontes privadas |
+| `"$LORE" agent-access codex off` | Revoga o acesso do hook |
+
+O hook envia a consulta ao daemon local. Na primeira chamada a carga do modelo pode ultrapassar o prazo. Para aquecer, execute `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon`. Em falha ou timeout o prompt prossegue sem contexto. A permissão controla o hook. Ela não restringe o acesso de ferramentas de shell executadas com os privilégios do usuário.
+
+Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte. A skill usa `lore remember` no PATH para registrar uma memória privada. Quando o sandbox não permitir a gravação, revise a proposta JSON e forneça-a pela entrada padrão de `"$LORE" remember`. O [ensaio com sessões separadas](docs/decisoes/codex.md) registra os limites observados.
