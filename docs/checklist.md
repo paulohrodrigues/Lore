@@ -14,8 +14,8 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Retomada
 
 - **Estado** — P00 e P01 aprovados. P02 validada em Linux, macOS e Windows e P03 com corpus sintético ampliado em revisão humana.
-- **Item atual** — [P04](#p04) — referência FTS5 medida em dev.
-- **Próxima ação** — revisar os rótulos de [P03](#p03) no PR e comparar os modelos locais em P04. P05 continua independente.
+- **Item atual** — [P04](#p04) — comparação de oito variantes aprovada em dev, escolha final pendente.
+- **Próxima ação** — revisar os rótulos de [P03](#p03) no PR e ampliar as negativas para validar a abstenção em P04. P05 continua independente.
 - **Última validação da ferramenta** — 63 testes e um roteiro offline isolado, Ruff, Pyright e reinstalação offline em Linux.
 - **Bloqueios conhecidos** — nenhum na matriz nativa inicial.
 
@@ -81,10 +81,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 **Modelos locais**
 
 - [x] Medir FTS5 como referência no conjunto de ajuste.
-- [ ] Comparar E5 e BGE-M3 nos runtimes viáveis, incluindo execução offline.
-- [ ] Registrar qualidade, memória, latência, tamanho e licença e justificar a escolha.
+- [x] Comparar E5 e BGE-M3 nos runtimes viáveis, incluindo execução offline.
+- [x] Registrar qualidade, memória, latência, tamanho e licença e justificar a seleção provisória.
+- [ ] Validar a abstenção e congelar os parâmetros antes de avaliar o teste reservado.
 
-**Evidência** — [Referência textual](../benchmarks/README.md) reproduzida e aprovada em revisão independente. Executar `uv run --locked --offline python -m benchmarks.fts5`. A fonte correta apareceu em primeiro lugar em 9 das 18 consultas com resposta. Nenhum falso positivo nas seis negativas. Apenas dev foi avaliado. A comparação com embeddings permanece aberta.
+**Evidência** — [Referência textual](../benchmarks/README.md) reproduzida e aprovada em revisão independente. Executar `uv run --locked --offline python -m benchmarks.fts5`. A fonte correta apareceu em primeiro lugar em 9 das 18 consultas com resposta. Nenhum falso positivo nas seis negativas. Apenas dev foi avaliado. A [comparação offline](../benchmarks/comparacao.md) foi aprovada em revisão independente com reprodução de MiniLM FP32. RRF atingiu 16/18 com 6/6 falsos positivos. Validação local Linux com Ruff, Pyright, 69 testes, um teste offline com AF_UNIX, CLI e instalação dupla. A CI remota é verificada no PR e não executa os modelos.
 
 ### P05
 
