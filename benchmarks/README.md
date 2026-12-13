@@ -57,3 +57,5 @@ Veja também a [comparação de modelos e estratégias de busca](comparacao.md) 
 [Respostas a perguntas naturais com zero, três e dez notas](respostas.md).
 
 [Decisão do Codex de buscar mais contexto](decisao.md).
+
+[Diversificação dos candidatos da busca complementar](diversidade.md).

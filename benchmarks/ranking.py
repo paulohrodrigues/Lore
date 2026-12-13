@@ -57,7 +57,7 @@ STOP = {
 
 
 def partial(
-    db: sqlite3.Connection, query: str, eligible: dict[str, str]
+    db: sqlite3.Connection, query: str, eligible: dict[str, str], *, limit: int = 50
 ) -> dict[str, float]:
     """OR + BM25 on the synthetic index, which has one chunk per record."""
     tokens = re.findall(r"[^\W_]+", query.lower())
@@ -71,9 +71,9 @@ def partial(
         SELECT f.id, -bm25(search,3.0,1.0) AS score
         FROM search JOIN chunks c ON c.rowid=search.rowid JOIN files f ON f.id=c.memory
         WHERE search MATCH ? AND f.status='active' AND f.start<=? AND (f.end IS NULL OR f.end>?)
-        ORDER BY score DESC,f.id LIMIT 50
+        ORDER BY score DESC,f.id LIMIT ?
     """,
-        (expression, now, now),
+        (expression, now, now, limit),
     )
     return {eligible[key]: score for key, score in rows}
 
