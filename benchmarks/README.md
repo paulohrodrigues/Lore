@@ -59,3 +59,5 @@ Veja também a [comparação de modelos e estratégias de busca](comparacao.md) 
 [Decisão do Codex de buscar mais contexto](decisao.md).
 
 [Diversificação dos candidatos da busca complementar](diversidade.md).
+
+[Teste de robustez com identificadores raros](robustez.md).

@@ -65,7 +65,8 @@ class Diversifier:
             best = max(
                 remaining,
                 key=lambda key: (
-                    scores[key] - max(self.similarity(key, prev) for prev in chosen)
+                    scores[key]
+                    - max((self.similarity(key, prev) for prev in chosen), default=0.0)
                 ),
             )
             remaining.remove(best)
