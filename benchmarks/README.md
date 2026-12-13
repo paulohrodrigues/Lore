@@ -63,3 +63,5 @@ Veja também a [comparação de modelos e estratégias de busca](comparacao.md) 
 [Teste de robustez com identificadores raros](robustez.md).
 
 [Códigos explícitos e identificadores incidentais](codigos.md).
+
+[Pedidos ambíguos, negações e códigos ausentes](ambiguidade.md).
