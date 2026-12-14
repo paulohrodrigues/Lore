@@ -24,17 +24,23 @@ def variants() -> dict[str, str]:
     }
 
 
-def corpus() -> dict[str, str]:
+def shared_delivery() -> dict[str, str]:
     project = delivery.generate()
     if project.digest() != DIGEST:
         raise ValueError("Unexpected project")
+    return {project.uid(n.key): n.text for n in project.notes if n.state == "shared"}
+
+
+def corpus() -> dict[str, str]:
     return {
-        **{project.uid(n.key): n.text for n in project.notes if n.state == "shared"},
+        **shared_delivery(),
         **{str(i): text for i, text in enumerate(NOTES)},
     }
 
 
-def lexical(texts: dict[str, str]) -> dict[str, list[str]]:
+def lexical(
+    texts: dict[str, str], questions: list[str] | None = None
+) -> dict[str, list[str]]:
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE VIRTUAL TABLE docs USING fts5(id UNINDEXED, body)")
         db.executemany("INSERT INTO docs VALUES (?,?)", texts.items())
@@ -46,11 +52,32 @@ def lexical(texts: dict[str, str]) -> dict[str, list[str]]:
                     (" OR ".join(f'"{word}"' for word in re.findall(r"\w+", q)),),
                 )
             ]
-            for q, _ in TASKS
+            for q in (
+                questions
+                if questions is not None
+                else [question for question, _ in TASKS]
+            )
         }
 
 
 def dense(folder: Path, root: Path, texts: dict[str, str]) -> dict[str, list[str]]:
+    extra = [k for k in texts if k.startswith("alt-")]
+    return rank_dense(
+        folder,
+        root,
+        texts,
+        [*map(str, range(len(NOTES))), *extra],
+        [q for q, _ in TASKS],
+    )
+
+
+def rank_dense(
+    folder: Path,
+    root: Path,
+    texts: dict[str, str],
+    additional: list[str],
+    questions: list[str],
+) -> dict[str, list[str]]:
     np = import_module("numpy")
     (path,) = folder.glob("data/lore/projects/*/snapshots/*/*/index.sqlite")
     with closing(sqlite3.connect(path.as_uri() + "?immutable=1", uri=True)) as db:
@@ -68,20 +95,17 @@ def dense(folder: Path, root: Path, texts: dict[str, str]) -> dict[str, list[str
             raise ValueError("Expected the recorded C13 inline vectors")
     docs = np.fromfile(vectors, dtype="<f4").reshape(len(keys), 768)
     encode: Any = gemma.local(root).encode
-    extra = [k for k in texts if k.startswith("alt-")]
     matrix = np.concatenate(
         [
             docs[valid],
             *[
                 encode(list(batch), documents=True)
-                for batch in batched([*NOTES, *(texts[k] for k in extra)], 8)
+                for batch in batched([texts[k] for k in additional], 8)
             ],
         ]
     )
-    queries = np.concatenate(
-        [encode([q for q, _ in batch]) for batch in batched(TASKS, 8)]
-    )
-    ids = [keys[i] for i in valid] + list(map(str, range(len(NOTES)))) + extra
+    queries = np.concatenate([encode(list(batch)) for batch in batched(questions, 8)])
+    ids = [keys[i] for i in valid] + additional
     if sorted(ids) != sorted(texts):
         raise ValueError("Unexpected eligible keys")
     for rows in (matrix, queries):
@@ -91,15 +115,15 @@ def dense(folder: Path, root: Path, texts: dict[str, str]) -> dict[str, list[str
         raise ValueError("Invalid embeddings")
     return {
         q: [ids[i] for i in np.argsort(-row, kind="stable")[:32]]
-        for (q, _), row in zip(TASKS, scores, strict=True)
+        for q, row in zip(questions, scores, strict=True)
     }
 
 
-def fuse(a: list[str], b: list[str]) -> list[str]:
+def fuse(a: list[str], b: list[str], *, constant: int = 60) -> list[str]:
     scores: dict[str, float] = {}
     for ranking in (a, b):
         for position, key in enumerate(ranking, 1):
-            scores[key] = scores.get(key, 0) + 1 / (60 + position)
+            scores[key] = scores.get(key, 0) + 1 / (constant + position)
     return sorted(scores, key=lambda k: (-scores[k], k))[:32]
 
 
