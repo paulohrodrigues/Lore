@@ -24,6 +24,10 @@ def accepted(question: str, patterns: list[str], answer: str, digest: str) -> li
 
     if hashlib.sha256(prompt(question, patterns).encode()).hexdigest() != digest:
         raise ValueError("Prompt mismatch")
+    return selected(patterns, answer)
+
+
+def selected(patterns: list[str], answer: str) -> list[str]:
     raw: object = json.loads(answer)
     if not isinstance(raw, list):
         raise TypeError("Expected an array")

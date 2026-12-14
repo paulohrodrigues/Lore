@@ -1,0 +1,194 @@
+{
+  "What status should a duplicate label test assert in Parcel API v3?": {
+    "answer": "[8]",
+    "tokens": 2414,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f1bfc108fb1ce2f077d567ce9c43f31eb25b6f6c2022886bb673cd8c4ee741d8"
+  },
+  "Rill 1.10 perdeu a configuração da fila. Qual variável devo definir?": {
+    "answer": "[22]",
+    "tokens": 2417,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c0721be3e88a7f67a39d5758c6c1343d8e955e2a255520df8572e2b470c0dad9"
+  },
+  "Which time unit should my Finch 4 SQLite reader assume for dates?": {
+    "answer": "[30]",
+    "tokens": 2416,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "5ec43eeff34f5a2d56fecda30dd83cc719dfcb925b3931788796782e02f2fccc"
+  },
+  "Onde ficam os tiles do Orbit SDK 12 no iOS?": {
+    "answer": "[12]",
+    "tokens": 2415,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f8cb22f4c83f7ad7084b0653ee607e56ea6c2305c27198077e5251fdbb7427d7"
+  },
+  "What does an empty field become in Lumen parser 3.0?": {
+    "answer": "[11]",
+    "tokens": 2417,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ac5021b682cfeb11ae2c6bfd9521c34784a69eaed2ad2666185a5499ebdc5ff2"
+  },
+  "Preciso simular uma renomeação no Oak CLI 2.14. Qual opção uso?": {
+    "answer": "[5]",
+    "tokens": 2420,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "5bf0e5749f1c61b0d34cf0f385be68738d42b281b9f30829a77f429cd7b0b03e"
+  },
+  "Which decompressor should I wire into Quartz sync protocol 8?": {
+    "answer": "[25]",
+    "tokens": 2417,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "32e8421428b6dbeca427514a878b1f261cfc0f70c5bdcc36aa080490a1cb7612"
+  },
+  "No Drift renderer 7, que orçamento por frame vale a 60 Hz?": {
+    "answer": "[19]",
+    "tokens": 2418,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e2122127a31a52d1efeba6cfe4a2499faaadc9e2c734bfd060865a117ebcaf7e"
+  },
+  "Compare duplicate label status codes in Parcel API v2 and v3.": {
+    "answer": "[8,18]",
+    "tokens": 2414,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6f9816495578062e30f34f51ff4361ee854f4cdc4bec8f95bb5cc3b2f9ef09a5"
+  },
+  "Para o Rill 1.10, de onde vem a fila e para onde vão os eventos malformados?": {
+    "answer": "[13,30]",
+    "tokens": 2424,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "bdacf9d0425608b06bb4db58321f3a8491c24173ed957f444669c13a017ade3f"
+  },
+  "Which column gets indexed and how are dates stored in Finch 5 SQLite exports?": {
+    "answer": "[20,21]",
+    "tokens": 2418,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "90717234c714bc5b77bd963505f265e802b9bc32a861e469ad5ac886c9bdc0b8"
+  },
+  "Como mudou o armazenamento de tiles no iOS do Orbit SDK 11 para o 12?": {
+    "answer": "[5,11]",
+    "tokens": 2423,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b68d348dc38e0dfd285d676fe8e72a7aaea1d4a4c374671c97d76bf3a12991d9"
+  },
+  "Compare empty fields in Lumen parser 3.0 versus 3.1.": {
+    "answer": "[5,29]",
+    "tokens": 2417,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "100baf92f90c0af8d404f315b5963da1ea4346715a1738ed38bb597d0459d354"
+  },
+  "No Oak CLI 2.4, qual a flag de prévia da renomeação e o código se faltar o workspace?": {
+    "answer": "[9,20]",
+    "tokens": 2428,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a79e69dabea5c697c753df0b3f17926489bf7a9da9451e28b700d29f6f1bd2a5"
+  },
+  "Give the batch ceiling and compression codec for Quartz sync protocol 9.": {
+    "answer": "[12,24]",
+    "tokens": 2416,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "96bf6fb7a185ac93ecad8bb5e2c3c9870d825ff43d478fcce5758a5824d5c242"
+  },
+  "Compare os tempos por frame a 120 Hz nas versões 6 e 7 do Drift renderer.": {
+    "answer": "[10,16]",
+    "tokens": 2424,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "72e01e0a295ad6bf4eb9d53daf6bbdaff14df7c12e20bd507c5c2db230ee6cce"
+  },
+  "I'm editing the label creation client for v3. Which idempotency header goes on the request?": {
+    "answer": "[10]",
+    "tokens": 2422,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "070c46f7b2fc9f26e0ae0769ce9013916ef47fb5e830def660d3401fe8195716"
+  },
+  "Quem consome a fila na versão 1.9 precisa de qual variável de ambiente?": {
+    "answer": "[27]",
+    "tokens": 2418,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6251ff50140ea694fb8deb8f8622d06e824796d432d69fd74c7d8da425bcd17f"
+  },
+  "My CSV export in release 4 has dates. Which format should I parse?": {
+    "answer": "[1]",
+    "tokens": 2418,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "175b1ad00274449d5116eb66f6c73c661db9fef9831beb3e73d96f3690197370"
+  },
+  "Estou no Android com a versão 12. Depois de quanto tempo os mapas são removidos?": {
+    "answer": "[31]",
+    "tokens": 2421,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "856adae21f6093779c4f96bc0941735165b8a8908285c8e0933c37eac6a28bd9"
+  },
+  "How many days does Parcel API v2 keep label PDFs and what is its upload limit?": {
+    "answer": "[17]",
+    "tokens": 2420,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "fdb35a3e0791c08540e81f2e974c103d55a5ef5c13efb4ff7d198d4c999b0615"
+  },
+  "Quantas vezes o Rill 1.9 repete eventos malformados e com qual intervalo?": {
+    "answer": "[16]",
+    "tokens": 2419,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ec70512e7bdf993003293c66650656c92f897c67b87abcc0be0b50ea3a373fde"
+  },
+  "What does Lumen formatter 3.1 emit for encoding and line endings?": {
+    "answer": "[19]",
+    "tokens": 2418,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "1d2bb70b85f7241e70a718be7a7e9a8092e1ed419a212980e06ab5bb71c755a7"
+  },
+  "Qual é o limite de registros do lote e o timeout no Quartz sync protocolo 8?": {
+    "answer": "[12]",
+    "tokens": 2420,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8ef4e65364017041170b30b92b5dce5eeae1128cafd3ad4e8f35b18cdbf88d65"
+  },
+  "Which header handles idempotency in Parcel API v2?": {
+    "answer": "[]",
+    "tokens": 2410,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4b77cd2c308195a9f2bf5fa4bc9428b12d737da04cf74003d28bf9114c507ada"
+  },
+  "Qual o nome do tópico de quarentena do Rill 1.9?": {
+    "answer": "[]",
+    "tokens": 2414,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "189a6aa792bec2af9e40a56d9a697204350ea8493e2b744b0aa2ab63dfd3c7c8"
+  },
+  "What date format does Finch 5 use in CSV exports?": {
+    "answer": "[]",
+    "tokens": 2410,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d21cc20d1d27aacabc628606ef45e94215eb90e0813f6d7c6af82ce58edeb765"
+  },
+  "Onde o Orbit SDK 11 salva tiles no Android?": {
+    "answer": "[]",
+    "tokens": 2409,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "313990692d8b4872d926a602d2ba4e1b8201ac9a4dade2df9fa0b9b31fd8cc1e"
+  },
+  "Does Lumen parser 3.0 accept UTF-16 with a BOM?": {
+    "answer": "[]",
+    "tokens": 2412,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b106ca9fa6317ce5c18b21af0ef019647a90014e6f287b556782b02a03ac4171"
+  },
+  "Qual código o Oak CLI 2.14 retorna quando falta o arquivo de configuração?": {
+    "answer": "[]",
+    "tokens": 2419,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9effb5a3fd313b03bf9166adc3adc65a08aea0fed8eb5510ad76e6a94dbfcf27"
+  },
+  "Which codec does Quartz sync protocol 10 negotiate?": {
+    "answer": "[]",
+    "tokens": 2410,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e890a82790f7d2bed218f74e4c0722eb05fb680356730dd492e4993d67e0fbf9"
+  },
+  "Qual é o tempo por frame a 90 Hz no Drift renderer 6?": {
+    "answer": "[]",
+    "tokens": 2414,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8408abb6825d2bb22a51370d6bb755fc0310ac98bac1d32d9a2c3b6ef9944dfc"
+  }
+}
