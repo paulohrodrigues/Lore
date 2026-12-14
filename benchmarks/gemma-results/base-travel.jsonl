@@ -1,0 +1,600 @@
+{"cycle": "initial", "case": 0, "status": "error", "category": "alias", "complete": false, "ms": 1465.327, "evidence": []}
+{"cycle": "initial", "case": 1, "status": "error", "category": "alias", "complete": false, "ms": 1597.566, "evidence": []}
+{"cycle": "initial", "case": 2, "status": "error", "category": "alias", "complete": false, "ms": 1433.45, "evidence": []}
+{"cycle": "initial", "case": 3, "status": "error", "category": "absent", "complete": false, "ms": 1446.633, "evidence": []}
+{"cycle": "initial", "case": 4, "status": "error", "category": "inline", "complete": false, "ms": 1441.802, "evidence": []}
+{"cycle": "initial", "case": 5, "status": "error", "category": "inline", "complete": false, "ms": 1445.022, "evidence": []}
+{"cycle": "initial", "case": 6, "status": "error", "category": "expired", "complete": false, "ms": 1444.778, "evidence": []}
+{"cycle": "initial", "case": 7, "status": "error", "category": "inline", "complete": false, "ms": 1429.159, "evidence": []}
+{"cycle": "initial", "case": 8, "status": "error", "category": "code", "complete": false, "ms": 1442.365, "evidence": []}
+{"cycle": "initial", "case": 9, "status": "error", "category": "multi", "complete": false, "ms": 1442.746, "evidence": []}
+{"cycle": "initial", "case": 10, "status": "error", "category": "absent", "complete": false, "ms": 1449.675, "evidence": []}
+{"cycle": "initial", "case": 11, "status": "error", "category": "code", "complete": false, "ms": 1478.753, "evidence": []}
+{"cycle": "initial", "case": 12, "status": "error", "category": "current", "complete": false, "ms": 1435.532, "evidence": []}
+{"cycle": "initial", "case": 13, "status": "error", "category": "private", "complete": false, "ms": 246.163, "evidence": []}
+{"cycle": "initial", "case": 14, "status": "error", "category": "current", "complete": false, "ms": 224.987, "evidence": []}
+{"cycle": "initial", "case": 15, "status": "error", "category": "expired", "complete": false, "ms": 229.44, "evidence": []}
+{"cycle": "initial", "case": 16, "status": "error", "category": "expired", "complete": false, "ms": 240.985, "evidence": []}
+{"cycle": "initial", "case": 17, "status": "error", "category": "current", "complete": false, "ms": 239.333, "evidence": []}
+{"cycle": "initial", "case": 18, "status": "error", "category": "expired", "complete": false, "ms": 229.251, "evidence": []}
+{"cycle": "initial", "case": 19, "status": "error", "category": "private", "complete": false, "ms": 238.384, "evidence": []}
+{"cycle": "initial", "case": 20, "status": "error", "category": "inline", "complete": false, "ms": 236.892, "evidence": []}
+{"cycle": "initial", "case": 21, "status": "error", "category": "inline", "complete": false, "ms": 250.193, "evidence": []}
+{"cycle": "initial", "case": 22, "status": "error", "category": "private", "complete": false, "ms": 234.011, "evidence": []}
+{"cycle": "initial", "case": 23, "status": "error", "category": "absent", "complete": false, "ms": 237.613, "evidence": []}
+{"cycle": "initial", "case": 24, "status": "error", "category": "absent", "complete": false, "ms": 302.753, "evidence": []}
+{"cycle": "initial", "case": 25, "status": "error", "category": "alias", "complete": false, "ms": 286.845, "evidence": []}
+{"cycle": "initial", "case": 26, "status": "error", "category": "code", "complete": false, "ms": 312.534, "evidence": []}
+{"cycle": "initial", "case": 27, "status": "error", "category": "alias", "complete": false, "ms": 238.137, "evidence": []}
+{"cycle": "initial", "case": 28, "status": "error", "category": "current", "complete": false, "ms": 244.508, "evidence": []}
+{"cycle": "initial", "case": 29, "status": "error", "category": "code", "complete": false, "ms": 230.358, "evidence": []}
+{"cycle": "initial", "case": 30, "status": "error", "category": "multi", "complete": false, "ms": 240.214, "evidence": []}
+{"cycle": "initial", "case": 31, "status": "error", "category": "current", "complete": false, "ms": 239.415, "evidence": []}
+{"cycle": "initial", "case": 32, "status": "error", "category": "expired", "complete": false, "ms": 234.301, "evidence": []}
+{"cycle": "initial", "case": 33, "status": "error", "category": "private", "complete": false, "ms": 220.92, "evidence": []}
+{"cycle": "initial", "case": 34, "status": "error", "category": "absent", "complete": false, "ms": 219.645, "evidence": []}
+{"cycle": "initial", "case": 35, "status": "error", "category": "alias", "complete": false, "ms": 236.553, "evidence": []}
+{"cycle": "initial", "case": 36, "status": "error", "category": "private", "complete": false, "ms": 231.433, "evidence": []}
+{"cycle": "initial", "case": 37, "status": "error", "category": "multi", "complete": false, "ms": 233.261, "evidence": []}
+{"cycle": "initial", "case": 38, "status": "error", "category": "inline", "complete": false, "ms": 229.913, "evidence": []}
+{"cycle": "initial", "case": 39, "status": "error", "category": "current", "complete": false, "ms": 223.744, "evidence": []}
+{"cycle": "initial", "case": 40, "status": "error", "category": "absent", "complete": false, "ms": 219.668, "evidence": []}
+{"cycle": "initial", "case": 41, "status": "error", "category": "alias", "complete": false, "ms": 232.312, "evidence": []}
+{"cycle": "initial", "case": 42, "status": "error", "category": "absent", "complete": false, "ms": 230.511, "evidence": []}
+{"cycle": "initial", "case": 43, "status": "error", "category": "multi", "complete": false, "ms": 228.891, "evidence": []}
+{"cycle": "initial", "case": 44, "status": "error", "category": "code", "complete": false, "ms": 382.977, "evidence": []}
+{"cycle": "initial", "case": 45, "status": "error", "category": "alias", "complete": false, "ms": 254.685, "evidence": []}
+{"cycle": "initial", "case": 46, "status": "error", "category": "absent", "complete": false, "ms": 233.572, "evidence": []}
+{"cycle": "initial", "case": 47, "status": "error", "category": "current", "complete": false, "ms": 247.196, "evidence": []}
+{"cycle": "initial", "case": 48, "status": "error", "category": "current", "complete": false, "ms": 292.61, "evidence": []}
+{"cycle": "initial", "case": 49, "status": "error", "category": "expired", "complete": false, "ms": 282.952, "evidence": []}
+{"cycle": "initial", "case": 50, "status": "error", "category": "private", "complete": false, "ms": 245.716, "evidence": []}
+{"cycle": "initial", "case": 51, "status": "error", "category": "multi", "complete": false, "ms": 227.183, "evidence": []}
+{"cycle": "initial", "case": 52, "status": "error", "category": "multi", "complete": false, "ms": 266.133, "evidence": []}
+{"cycle": "initial", "case": 53, "status": "error", "category": "current", "complete": false, "ms": 230.232, "evidence": []}
+{"cycle": "initial", "case": 54, "status": "error", "category": "private", "complete": false, "ms": 220.086, "evidence": []}
+{"cycle": "initial", "case": 55, "status": "error", "category": "code", "complete": false, "ms": 233.642, "evidence": []}
+{"cycle": "initial", "case": 56, "status": "error", "category": "private", "complete": false, "ms": 224.092, "evidence": []}
+{"cycle": "initial", "case": 57, "status": "error", "category": "expired", "complete": false, "ms": 223.096, "evidence": []}
+{"cycle": "initial", "case": 58, "status": "error", "category": "multi", "complete": false, "ms": 224.06, "evidence": []}
+{"cycle": "initial", "case": 59, "status": "error", "category": "current", "complete": false, "ms": 239.651, "evidence": []}
+{"cycle": "initial", "case": 60, "status": "error", "category": "code", "complete": false, "ms": 228.827, "evidence": []}
+{"cycle": "initial", "case": 61, "status": "error", "category": "current", "complete": false, "ms": 231.592, "evidence": []}
+{"cycle": "initial", "case": 62, "status": "error", "category": "current", "complete": false, "ms": 226.71, "evidence": []}
+{"cycle": "initial", "case": 63, "status": "error", "category": "code", "complete": false, "ms": 228.796, "evidence": []}
+{"cycle": "initial", "case": 64, "status": "error", "category": "current", "complete": false, "ms": 237.793, "evidence": []}
+{"cycle": "initial", "case": 65, "status": "error", "category": "private", "complete": false, "ms": 246.503, "evidence": []}
+{"cycle": "initial", "case": 66, "status": "error", "category": "absent", "complete": false, "ms": 236.529, "evidence": []}
+{"cycle": "initial", "case": 67, "status": "error", "category": "current", "complete": false, "ms": 238.565, "evidence": []}
+{"cycle": "initial", "case": 68, "status": "error", "category": "inline", "complete": false, "ms": 234.91, "evidence": []}
+{"cycle": "initial", "case": 69, "status": "error", "category": "expired", "complete": false, "ms": 231.0, "evidence": []}
+{"cycle": "initial", "case": 70, "status": "error", "category": "private", "complete": false, "ms": 228.78, "evidence": []}
+{"cycle": "initial", "case": 71, "status": "error", "category": "absent", "complete": false, "ms": 225.25, "evidence": []}
+{"cycle": "initial", "case": 72, "status": "error", "category": "absent", "complete": false, "ms": 244.178, "evidence": []}
+{"cycle": "initial", "case": 73, "status": "error", "category": "absent", "complete": false, "ms": 256.414, "evidence": []}
+{"cycle": "initial", "case": 74, "status": "error", "category": "code", "complete": false, "ms": 260.488, "evidence": []}
+{"cycle": "initial", "case": 75, "status": "error", "category": "current", "complete": false, "ms": 240.852, "evidence": []}
+{"cycle": "initial", "case": 76, "status": "error", "category": "current", "complete": false, "ms": 241.781, "evidence": []}
+{"cycle": "initial", "case": 77, "status": "error", "category": "absent", "complete": false, "ms": 260.506, "evidence": []}
+{"cycle": "initial", "case": 78, "status": "error", "category": "inline", "complete": false, "ms": 232.351, "evidence": []}
+{"cycle": "initial", "case": 79, "status": "error", "category": "private", "complete": false, "ms": 236.873, "evidence": []}
+{"cycle": "initial", "case": 80, "status": "error", "category": "multi", "complete": false, "ms": 234.3, "evidence": []}
+{"cycle": "initial", "case": 81, "status": "error", "category": "absent", "complete": false, "ms": 249.22, "evidence": []}
+{"cycle": "initial", "case": 82, "status": "error", "category": "multi", "complete": false, "ms": 237.674, "evidence": []}
+{"cycle": "initial", "case": 83, "status": "error", "category": "absent", "complete": false, "ms": 242.595, "evidence": []}
+{"cycle": "initial", "case": 84, "status": "error", "category": "current", "complete": false, "ms": 232.883, "evidence": []}
+{"cycle": "initial", "case": 85, "status": "error", "category": "expired", "complete": false, "ms": 246.164, "evidence": []}
+{"cycle": "initial", "case": 86, "status": "error", "category": "inline", "complete": false, "ms": 240.345, "evidence": []}
+{"cycle": "initial", "case": 87, "status": "error", "category": "multi", "complete": false, "ms": 238.199, "evidence": []}
+{"cycle": "initial", "case": 88, "status": "error", "category": "multi", "complete": false, "ms": 224.903, "evidence": []}
+{"cycle": "initial", "case": 89, "status": "error", "category": "code", "complete": false, "ms": 234.992, "evidence": []}
+{"cycle": "initial", "case": 90, "status": "error", "category": "current", "complete": false, "ms": 235.076, "evidence": []}
+{"cycle": "initial", "case": 91, "status": "error", "category": "code", "complete": false, "ms": 235.345, "evidence": []}
+{"cycle": "initial", "case": 92, "status": "error", "category": "alias", "complete": false, "ms": 239.914, "evidence": []}
+{"cycle": "initial", "case": 93, "status": "error", "category": "private", "complete": false, "ms": 239.562, "evidence": []}
+{"cycle": "initial", "case": 94, "status": "error", "category": "absent", "complete": false, "ms": 242.713, "evidence": []}
+{"cycle": "initial", "case": 95, "status": "error", "category": "current", "complete": false, "ms": 232.188, "evidence": []}
+{"cycle": "initial", "case": 96, "status": "error", "category": "absent", "complete": false, "ms": 239.508, "evidence": []}
+{"cycle": "initial", "case": 97, "status": "error", "category": "private", "complete": false, "ms": 226.589, "evidence": []}
+{"cycle": "initial", "case": 98, "status": "error", "category": "expired", "complete": false, "ms": 227.364, "evidence": []}
+{"cycle": "initial", "case": 99, "status": "error", "category": "code", "complete": false, "ms": 231.149, "evidence": []}
+{"cycle": "initial", "case": 100, "status": "error", "category": "code", "complete": false, "ms": 232.098, "evidence": []}
+{"cycle": "initial", "case": 101, "status": "error", "category": "current", "complete": false, "ms": 231.228, "evidence": []}
+{"cycle": "initial", "case": 102, "status": "error", "category": "absent", "complete": false, "ms": 221.094, "evidence": []}
+{"cycle": "initial", "case": 103, "status": "error", "category": "code", "complete": false, "ms": 225.093, "evidence": []}
+{"cycle": "initial", "case": 104, "status": "error", "category": "multi", "complete": false, "ms": 241.918, "evidence": []}
+{"cycle": "initial", "case": 105, "status": "error", "category": "expired", "complete": false, "ms": 294.112, "evidence": []}
+{"cycle": "initial", "case": 106, "status": "error", "category": "alias", "complete": false, "ms": 241.467, "evidence": []}
+{"cycle": "initial", "case": 107, "status": "error", "category": "multi", "complete": false, "ms": 253.525, "evidence": []}
+{"cycle": "initial", "case": 108, "status": "error", "category": "current", "complete": false, "ms": 234.557, "evidence": []}
+{"cycle": "initial", "case": 109, "status": "returned", "category": "private", "complete": false, "ms": 1320.234, "evidence": ["TR-8893", "TR-3074", "log-1835", "log-8976", "TR-3720", "log-1155"]}
+{"cycle": "initial", "case": 110, "status": "returned", "category": "code", "complete": true, "ms": 1195.506, "evidence": ["TR-4079", "TR-3567", "TR-3464", "TR-9760", "TR-9304", "TR-3731"]}
+{"cycle": "initial", "case": 111, "status": "returned", "category": "current", "complete": true, "ms": 1368.884, "evidence": ["TR-5031", "TR-8398", "TR-8140b", "TR-8652", "TR-4460", "TR-8244"]}
+{"cycle": "initial", "case": 112, "status": "returned", "category": "absent", "complete": false, "ms": 1195.615, "evidence": ["TR-2323b", "TR-2809", "TR-5238b", "TR-5303", "log-4762", "log-7151"]}
+{"cycle": "initial", "case": 113, "status": "returned", "category": "expired", "complete": false, "ms": 1216.297, "evidence": ["log-550", "log-995", "log-4660", "log-2390", "log-9186", "log-8364"]}
+{"cycle": "initial", "case": 114, "status": "returned", "category": "absent", "complete": false, "ms": 1188.569, "evidence": ["TR-3930", "TR-4324", "log-7219", "TR-8503", "TR-5078", "TR-5131"]}
+{"cycle": "initial", "case": 115, "status": "returned", "category": "absent", "complete": false, "ms": 1196.83, "evidence": ["TR-6914", "TR-1087b", "log-8130", "log-4053", "log-8445", "TR-3174"]}
+{"cycle": "initial", "case": 116, "status": "returned", "category": "code", "complete": true, "ms": 1312.378, "evidence": ["TR-8687", "TR-8461", "TR-3174", "TR-3742b", "TR-1087b", "TR-5342"]}
+{"cycle": "initial", "case": 117, "status": "returned", "category": "expired", "complete": false, "ms": 1196.723, "evidence": ["TR-2496", "TR-1014", "TR-8100", "TR-7368", "TR-7256", "TR-5751"]}
+{"cycle": "initial", "case": 118, "status": "returned", "category": "inline", "complete": true, "ms": 1175.657, "evidence": ["TR-2644", "log-2940", "log-3171", "log-2395", "log-3435", "log-6559"]}
+{"cycle": "initial", "case": 119, "status": "returned", "category": "inline", "complete": true, "ms": 1212.977, "evidence": ["TR-6058", "TR-8695b", "TR-3268", "log-2234", "TR-9815b", "log-1030"]}
+{"cycle": "initial", "case": 120, "status": "returned", "category": "alias", "complete": true, "ms": 1191.854, "evidence": ["TR-5814", "TR-1913", "TR-5480", "TR-5031", "TR-8398", "TR-1587"]}
+{"cycle": "initial", "case": 121, "status": "returned", "category": "current", "complete": true, "ms": 1186.247, "evidence": ["TR-6914", "TR-1087b", "TR-1460", "TR-3174", "log-8458", "log-6137"]}
+{"cycle": "initial", "case": 122, "status": "returned", "category": "code", "complete": true, "ms": 1173.453, "evidence": ["TR-5148", "TR-5078", "TR-5131", "TR-5367", "TR-5532", "TR-4800"]}
+{"cycle": "initial", "case": 123, "status": "returned", "category": "absent", "complete": false, "ms": 1218.704, "evidence": ["TR-3585b", "TR-3199", "TR-3068", "TR-3074b", "TR-9985b", "TR-4490"]}
+{"cycle": "initial", "case": 124, "status": "returned", "category": "inline", "complete": true, "ms": 1220.496, "evidence": ["TR-5567", "log-9062", "TR-8140", "log-1500", "TR-2420", "TR-8998"]}
+{"cycle": "initial", "case": 125, "status": "returned", "category": "private", "complete": false, "ms": 1206.514, "evidence": ["TR-3068", "TR-2323", "TR-8041", "TR-3074b", "TR-9976", "log-4474"]}
+{"cycle": "initial", "case": 126, "status": "returned", "category": "absent", "complete": false, "ms": 1191.856, "evidence": ["log-5371", "TR-9816", "log-3970", "log-2339", "log-2502", "log-1013"]}
+{"cycle": "initial", "case": 127, "status": "returned", "category": "inline", "complete": true, "ms": 1168.102, "evidence": ["TR-1573", "TR-9304", "TR-1788", "TR-3464", "log-3349", "log-6451"]}
+{"cycle": "initial", "case": 128, "status": "returned", "category": "alias", "complete": true, "ms": 1191.892, "evidence": ["TR-5201", "TR-3074", "TR-2546b", "TR-4540", "TR-1922", "TR-3720"]}
+{"cycle": "initial", "case": 129, "status": "returned", "category": "current", "complete": true, "ms": 1220.34, "evidence": ["TR-3199", "TR-4490", "TR-2589", "TR-6596", "TR-4538", "TR-7638b"]}
+{"cycle": "initial", "case": 130, "status": "returned", "category": "absent", "complete": false, "ms": 1181.525, "evidence": ["TR-8100", "log-7050", "TR-2496", "log-2532", "TR-8997", "log-9371"]}
+{"cycle": "initial", "case": 131, "status": "returned", "category": "inline", "complete": true, "ms": 1311.038, "evidence": ["TR-1460", "TR-1062", "TR-9058", "TR-2841", "log-1627", "TR-8687"]}
+{"cycle": "initial", "case": 132, "status": "returned", "category": "multi", "complete": true, "ms": 1223.774, "evidence": ["TR-6496", "log-5338", "TR-6496b", "log-2786", "log-9072", "log-7644"]}
+{"cycle": "initial", "case": 133, "status": "returned", "category": "private", "complete": false, "ms": 1193.162, "evidence": ["log-4702", "log-6071", "log-5653", "log-9536", "TR-2809", "TR-2323b"]}
+{"cycle": "initial", "case": 134, "status": "returned", "category": "inline", "complete": true, "ms": 1161.944, "evidence": ["TR-4158", "log-1078", "TR-6505", "log-9099", "log-408", "log-2819"]}
+{"cycle": "initial", "case": 135, "status": "returned", "category": "multi", "complete": false, "ms": 1215.515, "evidence": ["TR-7638", "TR-6822", "TR-7786", "log-7972", "TR-4683b", "log-8764"]}
+{"cycle": "initial", "case": 136, "status": "returned", "category": "multi", "complete": true, "ms": 1164.597, "evidence": ["TR-4324b", "TR-5131b", "log-9242", "TR-4324", "TR-8503", "log-8402"]}
+{"cycle": "initial", "case": 137, "status": "returned", "category": "absent", "complete": false, "ms": 1168.302, "evidence": ["TR-1087", "TR-3930", "TR-8050", "log-2362", "TR-6663", "TR-8746"]}
+{"cycle": "initial", "case": 138, "status": "returned", "category": "code", "complete": true, "ms": 1176.047, "evidence": ["TR-8096", "TR-8998", "TR-8140", "TR-2548b", "TR-8039", "TR-3567b"]}
+{"cycle": "initial", "case": 139, "status": "returned", "category": "multi", "complete": true, "ms": 1344.351, "evidence": ["TR-5480", "TR-2546", "log-6571", "log-9617", "log-1062", "TR-2546b"]}
+{"cycle": "initial", "case": 140, "status": "returned", "category": "absent", "complete": false, "ms": 1151.021, "evidence": ["TR-7086", "TR-2548b", "TR-3358", "TR-5454", "TR-5379b", "TR-3346"]}
+{"cycle": "initial", "case": 141, "status": "returned", "category": "code", "complete": true, "ms": 1209.052, "evidence": ["TR-6439", "TR-5485", "TR-4079", "TR-9760", "TR-9304", "TR-9612"]}
+{"cycle": "initial", "case": 142, "status": "returned", "category": "inline", "complete": true, "ms": 1140.136, "evidence": ["TR-3174", "TR-8687", "log-531", "TR-3115", "log-9025", "log-5005"]}
+{"cycle": "initial", "case": 143, "status": "returned", "category": "multi", "complete": true, "ms": 1229.519, "evidence": ["TR-8140", "TR-8140b", "log-4562", "log-3664", "log-3245", "TR-2420"]}
+{"cycle": "initial", "case": 144, "status": "returned", "category": "code", "complete": true, "ms": 1220.247, "evidence": ["TR-3068", "TR-7876", "TR-3074b", "TR-2589", "TR-6364", "TR-1979"]}
+{"cycle": "initial", "case": 145, "status": "returned", "category": "multi", "complete": false, "ms": 1205.861, "evidence": ["log-974", "log-8366", "TR-3074", "log-6662", "log-7799", "log-9390"]}
+{"cycle": "initial", "case": 146, "status": "returned", "category": "multi", "complete": true, "ms": 1215.834, "evidence": ["TR-5131b", "TR-5131", "TR-4324b", "TR-8503", "TR-3930", "TR-4324"]}
+{"cycle": "initial", "case": 147, "status": "returned", "category": "absent", "complete": false, "ms": 1188.344, "evidence": ["TR-5962", "TR-5962b", "TR-5454", "TR-8544", "TR-3705", "TR-5324"]}
+{"cycle": "initial", "case": 148, "status": "returned", "category": "absent", "complete": false, "ms": 1188.477, "evidence": ["log-4909", "log-456", "log-9084", "log-2518", "log-941", "log-3639"]}
+{"cycle": "initial", "case": 149, "status": "returned", "category": "private", "complete": false, "ms": 1179.14, "evidence": ["TR-3281", "TR-5324", "TR-2210", "TR-4683", "TR-9732", "TR-5962b"]}
+{"cycle": "initial", "case": 150, "status": "returned", "category": "absent", "complete": false, "ms": 1181.356, "evidence": ["TR-1087b", "TR-8687", "TR-3174", "TR-8461", "TR-3742b", "TR-5547"]}
+{"cycle": "initial", "case": 151, "status": "error", "category": "multi", "complete": false, "ms": 1538.812, "evidence": []}
+{"cycle": "initial", "case": 152, "status": "error", "category": "absent", "complete": false, "ms": 1518.115, "evidence": []}
+{"cycle": "initial", "case": 153, "status": "returned", "category": "alias", "complete": true, "ms": 1228.11, "evidence": ["TR-9760", "TR-9795", "TR-3464", "TR-9304", "TR-3731", "TR-4079"]}
+{"cycle": "initial", "case": 154, "status": "returned", "category": "private", "complete": false, "ms": 1171.291, "evidence": ["TR-5342", "TR-8461", "TR-1087b", "TR-8746b", "TR-8687", "TR-6914"]}
+{"cycle": "initial", "case": 155, "status": "returned", "category": "multi", "complete": true, "ms": 1190.69, "evidence": ["TR-7889", "TR-7889b", "TR-4451", "TR-9870", "TR-2841", "TR-5976"]}
+{"cycle": "initial", "case": 156, "status": "returned", "category": "private", "complete": false, "ms": 1333.711, "evidence": ["TR-4800", "log-8404", "log-4082", "log-5007", "log-1780", "log-2735"]}
+{"cycle": "initial", "case": 157, "status": "returned", "category": "multi", "complete": false, "ms": 1213.94, "evidence": ["TR-5379", "log-5072", "log-3124", "log-5633", "log-5100", "log-4835"]}
+{"cycle": "initial", "case": 158, "status": "returned", "category": "absent", "complete": false, "ms": 1221.313, "evidence": ["TR-1002", "TR-2323b", "TR-5238b", "TR-6364b", "log-3954", "log-1491"]}
+{"cycle": "initial", "case": 159, "status": "returned", "category": "alias", "complete": true, "ms": 1156.018, "evidence": ["TR-8652", "TR-5031", "TR-8244", "TR-4460", "TR-8140b", "TR-8398"]}
+{"cycle": "initial", "case": 160, "status": "returned", "category": "expired", "complete": false, "ms": 1201.507, "evidence": ["TR-9823", "TR-3731", "TR-3464", "TR-5379", "TR-4079", "TR-3567"]}
+{"cycle": "initial", "case": 161, "status": "returned", "category": "current", "complete": true, "ms": 1175.51, "evidence": ["TR-6529", "TR-1406", "TR-4683b", "TR-7786", "TR-6766", "log-5623"]}
+{"cycle": "initial", "case": 162, "status": "returned", "category": "multi", "complete": false, "ms": 1172.526, "evidence": ["TR-3585", "TR-8805", "log-8903", "log-3832", "log-7805", "log-6207"]}
+{"cycle": "initial", "case": 163, "status": "returned", "category": "absent", "complete": false, "ms": 1137.476, "evidence": ["log-8912", "log-2136", "log-6859", "log-3003", "TR-2908", "log-3876"]}
+{"cycle": "initial", "case": 164, "status": "returned", "category": "multi", "complete": false, "ms": 1225.326, "evidence": ["TR-9985", "TR-1633", "TR-1973", "TR-9567", "TR-8805", "TR-9067"]}
+{"cycle": "initial", "case": 165, "status": "returned", "category": "multi", "complete": false, "ms": 1283.733, "evidence": ["log-3374", "log-6698", "log-1603", "TR-7786", "log-3961", "TR-4683b"]}
+{"cycle": "initial", "case": 166, "status": "returned", "category": "current", "complete": true, "ms": 1200.756, "evidence": ["TR-1788", "TR-9304", "TR-3464", "TR-1573", "TR-4079", "log-2413"]}
+{"cycle": "initial", "case": 167, "status": "returned", "category": "inline", "complete": true, "ms": 1185.477, "evidence": ["TR-5403", "log-513", "TR-8586", "TR-1035", "log-299", "log-1949"]}
+{"cycle": "initial", "case": 168, "status": "returned", "category": "expired", "complete": false, "ms": 1273.405, "evidence": ["TR-4460", "TR-1566", "TR-2286", "TR-9061", "TR-6496b", "TR-8665"]}
+{"cycle": "initial", "case": 169, "status": "returned", "category": "inline", "complete": true, "ms": 1215.06, "evidence": ["TR-2589", "TR-7638b", "log-7554", "log-5333", "log-4417", "log-8404"]}
+{"cycle": "initial", "case": 170, "status": "returned", "category": "alias", "complete": true, "ms": 1173.683, "evidence": ["TR-8244", "TR-5031", "TR-3281", "TR-8398", "TR-8998b", "TR-9061"]}
+{"cycle": "initial", "case": 171, "status": "returned", "category": "multi", "complete": true, "ms": 1272.623, "evidence": ["TR-6223", "TR-6223b", "log-541", "TR-3665", "log-3020", "log-7497"]}
+{"cycle": "initial", "case": 172, "status": "returned", "category": "inline", "complete": true, "ms": 1192.42, "evidence": ["TR-9823", "TR-5379", "TR-3310", "TR-3731", "TR-2548", "log-4780"]}
+{"cycle": "initial", "case": 173, "status": "returned", "category": "expired", "complete": false, "ms": 1163.49, "evidence": ["log-6217", "log-4102", "TR-5078", "log-3546", "log-3787", "log-3895"]}
+{"cycle": "initial", "case": 174, "status": "returned", "category": "absent", "complete": false, "ms": 1215.256, "evidence": ["TR-6223b", "log-983", "log-258", "TR-6400b", "TR-6364b", "TR-5238b"]}
+{"cycle": "initial", "case": 175, "status": "returned", "category": "expired", "complete": false, "ms": 1277.044, "evidence": ["TR-8100", "log-5753", "log-3844", "log-7573", "log-7029", "log-875"]}
+{"cycle": "initial", "case": 176, "status": "returned", "category": "alias", "complete": true, "ms": 1190.327, "evidence": ["TR-8050", "log-4074", "log-7828", "log-8280", "log-1168", "log-245"]}
+{"cycle": "initial", "case": 177, "status": "returned", "category": "current", "complete": true, "ms": 1180.093, "evidence": ["TR-8932", "TR-3346", "TR-8140", "TR-8998", "log-1823", "TR-2420"]}
+{"cycle": "initial", "case": 178, "status": "returned", "category": "inline", "complete": true, "ms": 1184.47, "evidence": ["TR-9061", "TR-8145", "TR-6496b", "TR-2286", "TR-1566", "log-5454"]}
+{"cycle": "initial", "case": 179, "status": "returned", "category": "code", "complete": true, "ms": 1216.219, "evidence": ["TR-3115", "TR-8461", "TR-5342", "TR-3742b", "TR-4324b", "TR-3174"]}
+{"cycle": "initial", "case": 180, "status": "returned", "category": "inline", "complete": true, "ms": 1201.689, "evidence": ["TR-8997", "log-4788", "log-8086", "log-1897", "log-7390", "log-8965"]}
+{"cycle": "initial", "case": 181, "status": "returned", "category": "inline", "complete": true, "ms": 1191.841, "evidence": ["TR-2809", "TR-2323b", "TR-5303", "log-1458", "log-3277", "log-7802"]}
+{"cycle": "initial", "case": 182, "status": "returned", "category": "alias", "complete": true, "ms": 1235.955, "evidence": ["TR-7256", "TR-8997", "TR-7368", "TR-1626", "TR-6370", "TR-8100"]}
+{"cycle": "initial", "case": 183, "status": "returned", "category": "multi", "complete": true, "ms": 1236.185, "evidence": ["TR-1791", "TR-1791b", "log-1215", "log-3853", "TR-8139", "log-7110"]}
+{"cycle": "initial", "case": 184, "status": "returned", "category": "absent", "complete": false, "ms": 1202.367, "evidence": ["TR-8100", "TR-2496", "TR-8997", "log-1759", "TR-1014", "log-7318"]}
+{"cycle": "initial", "case": 185, "status": "returned", "category": "current", "complete": true, "ms": 1225.569, "evidence": ["log-5583", "TR-3705", "log-1403", "log-301", "TR-1005", "log-9668"]}
+{"cycle": "initial", "case": 186, "status": "returned", "category": "code", "complete": true, "ms": 1198.816, "evidence": ["TR-7198", "TR-9520", "TR-2546b", "TR-2286b", "TR-3720", "TR-3585"]}
+{"cycle": "initial", "case": 187, "status": "returned", "category": "absent", "complete": false, "ms": 1212.791, "evidence": ["TR-2301", "log-8634", "log-3186", "log-7748", "log-3941", "TR-1087"]}
+{"cycle": "initial", "case": 188, "status": "returned", "category": "alias", "complete": true, "ms": 1344.588, "evidence": ["TR-3074", "TR-1922", "TR-3720", "TR-7198", "TR-2546b", "TR-5201"]}
+{"cycle": "initial", "case": 189, "status": "returned", "category": "absent", "complete": false, "ms": 1274.959, "evidence": ["TR-3115", "log-4246", "log-1390", "log-7296", "log-409", "TR-8687"]}
+{"cycle": "initial", "case": 190, "status": "returned", "category": "absent", "complete": false, "ms": 1209.148, "evidence": ["TR-8100", "TR-9816", "TR-2496", "TR-1014", "TR-7256", "TR-1469"]}
+{"cycle": "initial", "case": 191, "status": "returned", "category": "multi", "complete": true, "ms": 1346.432, "evidence": ["TR-3310", "TR-3731", "TR-3310b", "TR-4012", "log-2025", "log-1305"]}
+{"cycle": "initial", "case": 192, "status": "returned", "category": "alias", "complete": true, "ms": 1201.928, "evidence": ["TR-3930", "TR-8050", "log-5667", "log-3429", "TR-9816b", "log-6574"]}
+{"cycle": "initial", "case": 193, "status": "returned", "category": "expired", "complete": false, "ms": 1173.456, "evidence": ["log-6310", "TR-3742", "log-9349", "log-4153", "log-7398", "log-8328"]}
+{"cycle": "initial", "case": 194, "status": "returned", "category": "code", "complete": true, "ms": 1200.847, "evidence": ["TR-8035", "TR-8100", "TR-2496", "TR-9816", "TR-8997", "TR-1014"]}
+{"cycle": "initial", "case": 195, "status": "returned", "category": "alias", "complete": true, "ms": 1159.292, "evidence": ["TR-8100", "TR-2496", "TR-9816", "TR-8035", "TR-7256", "TR-1014"]}
+{"cycle": "initial", "case": 196, "status": "returned", "category": "inline", "complete": true, "ms": 1172.587, "evidence": ["TR-4426", "TR-4538", "TR-7876", "TR-2589", "TR-7349", "log-3898"]}
+{"cycle": "initial", "case": 197, "status": "returned", "category": "code", "complete": true, "ms": 1171.211, "evidence": ["TR-3074b", "TR-3199", "TR-2589", "TR-3068", "TR-3585b", "TR-3665"]}
+{"cycle": "initial", "case": 198, "status": "returned", "category": "expired", "complete": false, "ms": 1201.56, "evidence": ["TR-3174", "TR-1087b", "TR-2301", "TR-9058", "log-3099", "TR-5463"]}
+{"cycle": "initial", "case": 199, "status": "returned", "category": "code", "complete": true, "ms": 1199.261, "evidence": ["TR-7368", "TR-7256", "TR-2496", "TR-5751", "TR-6370", "TR-1469"]}
+{"cycle": "initial", "case": 200, "status": "returned", "category": "multi", "complete": false, "ms": 1275.826, "evidence": ["TR-4540", "TR-1922", "TR-7554", "log-1964", "TR-9520", "log-2797"]}
+{"cycle": "initial", "case": 201, "status": "returned", "category": "current", "complete": true, "ms": 1162.869, "evidence": ["TR-8665", "TR-5324", "TR-3381", "TR-5962b", "TR-8398", "TR-2546"]}
+{"cycle": "initial", "case": 202, "status": "returned", "category": "code", "complete": true, "ms": 1211.236, "evidence": ["TR-5528", "TR-3731", "TR-5379", "TR-2548", "TR-3567", "TR-5485"]}
+{"cycle": "initial", "case": 203, "status": "returned", "category": "inline", "complete": true, "ms": 1222.717, "evidence": ["TR-7615", "TR-4012b", "log-4111", "TR-3358", "log-1332", "TR-7354"]}
+{"cycle": "initial", "case": 204, "status": "returned", "category": "absent", "complete": false, "ms": 1278.25, "evidence": ["TR-9520", "TR-2546b", "TR-3074", "TR-3585", "TR-5810", "TR-5201"]}
+{"cycle": "initial", "case": 205, "status": "returned", "category": "code", "complete": true, "ms": 1498.883, "evidence": ["TR-7977", "TR-7198", "TR-2546b", "TR-3720", "TR-3074", "TR-9520"]}
+{"cycle": "initial", "case": 206, "status": "returned", "category": "inline", "complete": true, "ms": 1299.611, "evidence": ["TR-1035", "TR-5403", "TR-9437", "TR-8586", "log-6916", "log-4464"]}
+{"cycle": "initial", "case": 207, "status": "returned", "category": "absent", "complete": false, "ms": 1304.32, "evidence": ["TR-3281", "TR-8244", "TR-5480", "TR-5031", "TR-1913", "TR-5814"]}
+{"cycle": "initial", "case": 208, "status": "returned", "category": "inline", "complete": true, "ms": 1304.383, "evidence": ["TR-9437", "TR-1573", "TR-9823", "TR-1035", "TR-5403", "TR-8586"]}
+{"cycle": "initial", "case": 209, "status": "returned", "category": "inline", "complete": true, "ms": 1410.034, "evidence": ["TR-4629", "TR-3199", "log-6769", "log-8839", "log-150", "log-6336"]}
+{"cycle": "initial", "case": 210, "status": "returned", "category": "current", "complete": true, "ms": 1251.044, "evidence": ["TR-5412", "log-5508", "log-2643", "log-8000", "log-7899", "log-3794"]}
+{"cycle": "initial", "case": 211, "status": "returned", "category": "code", "complete": false, "ms": 1233.704, "evidence": ["TR-8461", "TR-5342", "TR-8746b", "TR-8687", "TR-1062", "TR-3174"]}
+{"cycle": "initial", "case": 212, "status": "returned", "category": "code", "complete": true, "ms": 1228.709, "evidence": ["TR-7086", "TR-3567b", "TR-2548b", "TR-1071", "TR-6496", "TR-5379b"]}
+{"cycle": "initial", "case": 213, "status": "returned", "category": "absent", "complete": false, "ms": 1247.915, "evidence": ["log-1408", "log-3069", "log-288", "log-332", "log-9606", "log-7654"]}
+{"cycle": "initial", "case": 214, "status": "returned", "category": "private", "complete": false, "ms": 1204.895, "evidence": ["TR-8687", "log-1147", "TR-3174", "log-5686", "TR-3115", "log-7777"]}
+{"cycle": "initial", "case": 215, "status": "returned", "category": "absent", "complete": false, "ms": 1225.23, "evidence": ["TR-4207", "TR-2557", "log-9153", "log-9051", "TR-6671", "log-3045"]}
+{"cycle": "initial", "case": 216, "status": "returned", "category": "absent", "complete": false, "ms": 1256.695, "evidence": ["log-4461", "log-8672", "log-184", "TR-2908", "log-6819", "log-5388"]}
+{"cycle": "initial", "case": 217, "status": "returned", "category": "alias", "complete": true, "ms": 1226.431, "evidence": ["TR-3346", "TR-8932", "TR-8140", "TR-8998", "TR-2420", "TR-8039"]}
+{"cycle": "initial", "case": 218, "status": "returned", "category": "code", "complete": true, "ms": 1276.87, "evidence": ["TR-8461", "TR-1871", "TR-3174", "TR-8746b", "TR-1087b", "TR-3742b"]}
+{"cycle": "initial", "case": 219, "status": "returned", "category": "inline", "complete": true, "ms": 1230.102, "evidence": ["TR-7230", "log-1074", "log-9372", "log-2876", "log-1301", "log-3807"]}
+{"cycle": "initial", "case": 220, "status": "returned", "category": "absent", "complete": false, "ms": 1272.511, "evidence": ["TR-2496", "TR-8100", "TR-9816", "TR-8035", "TR-4952b", "TR-1014"]}
+{"cycle": "initial", "case": 221, "status": "returned", "category": "current", "complete": true, "ms": 1215.419, "evidence": ["TR-4800", "log-5087", "log-2377", "log-841", "log-1438", "log-5562"]}
+{"cycle": "initial", "case": 222, "status": "error", "category": "multi", "complete": false, "ms": 1473.912, "evidence": []}
+{"cycle": "initial", "case": 223, "status": "returned", "category": "private", "complete": false, "ms": 1188.492, "evidence": ["log-8023", "log-4567", "log-5793", "log-7425", "log-8149", "log-6228"]}
+{"cycle": "initial", "case": 224, "status": "returned", "category": "inline", "complete": true, "ms": 1241.175, "evidence": ["TR-5485", "log-3258", "log-4733", "TR-3464", "log-3921", "log-1646"]}
+{"cycle": "initial", "case": 225, "status": "returned", "category": "code", "complete": true, "ms": 1333.777, "evidence": ["TR-5379b", "TR-5454", "TR-2548b", "TR-3310b", "TR-5252", "TR-3358"]}
+{"cycle": "initial", "case": 226, "status": "returned", "category": "private", "complete": false, "ms": 1313.756, "evidence": ["TR-2323b", "TR-5303", "TR-2809", "TR-9961", "TR-7349b", "TR-1687"]}
+{"cycle": "initial", "case": 227, "status": "returned", "category": "inline", "complete": true, "ms": 1225.487, "evidence": ["TR-5252", "log-118", "log-2436", "log-8154", "TR-8255", "TR-2548b"]}
+{"cycle": "initial", "case": 228, "status": "returned", "category": "inline", "complete": true, "ms": 1268.285, "evidence": ["log-5749", "log-3259", "log-6761", "log-4408", "TR-7524", "log-6850"]}
+{"cycle": "initial", "case": 229, "status": "returned", "category": "alias", "complete": true, "ms": 1279.784, "evidence": ["TR-6370", "TR-5751", "TR-8997", "TR-7256", "TR-1626", "log-8887"]}
+{"cycle": "initial", "case": 230, "status": "error", "category": "multi", "complete": false, "ms": 1477.623, "evidence": []}
+{"cycle": "initial", "case": 231, "status": "error", "category": "code", "complete": false, "ms": 1584.548, "evidence": []}
+{"cycle": "initial", "case": 232, "status": "returned", "category": "expired", "complete": false, "ms": 1185.094, "evidence": ["TR-3074", "TR-2546b", "TR-7198", "TR-5201", "TR-7504b", "TR-3720"]}
+{"cycle": "initial", "case": 233, "status": "returned", "category": "code", "complete": true, "ms": 1287.428, "evidence": ["TR-2908", "TR-2557", "TR-4207", "TR-6505", "TR-6671", "TR-6958"]}
+{"cycle": "initial", "case": 234, "status": "returned", "category": "alias", "complete": true, "ms": 1271.263, "evidence": ["TR-9304", "TR-9760", "TR-4079", "TR-3731", "TR-3464", "TR-9795"]}
+{"cycle": "initial", "case": 235, "status": "returned", "category": "current", "complete": true, "ms": 1249.105, "evidence": ["TR-3281", "TR-1566", "TR-5324", "TR-8244", "TR-2210", "TR-4683"]}
+{"cycle": "initial", "case": 236, "status": "returned", "category": "expired", "complete": false, "ms": 1214.486, "evidence": ["TR-5403", "TR-9795", "TR-5485", "log-4395", "log-2124", "log-6641"]}
+{"cycle": "initial", "case": 237, "status": "returned", "category": "multi", "complete": true, "ms": 1296.624, "evidence": ["TR-3731", "TR-4012", "log-5226", "log-6002", "TR-4012b", "log-5181"]}
+{"cycle": "initial", "case": 238, "status": "returned", "category": "alias", "complete": true, "ms": 1257.004, "evidence": ["TR-3358", "TR-8255", "log-4511", "log-6408", "TR-3346", "log-8320"]}
+{"cycle": "initial", "case": 239, "status": "returned", "category": "private", "complete": false, "ms": 1223.09, "evidence": ["TR-2846", "TR-2323b", "TR-9961", "TR-2809", "TR-5238b", "TR-7349b"]}
+{"cycle": "initial", "case": 240, "status": "returned", "category": "inline", "complete": true, "ms": 1379.291, "evidence": ["TR-8805", "TR-9567", "TR-9985", "log-7456", "TR-9067", "TR-1973"]}
+{"cycle": "initial", "case": 241, "status": "returned", "category": "current", "complete": true, "ms": 1251.853, "evidence": ["TR-7141", "TR-5078", "log-2057", "log-9506", "TR-7491", "log-9406"]}
+{"cycle": "initial", "case": 242, "status": "returned", "category": "alias", "complete": true, "ms": 1273.942, "evidence": ["TR-7477", "TR-5547", "TR-9870", "TR-3174", "TR-1087b", "TR-1062"]}
+{"cycle": "initial", "case": 243, "status": "returned", "category": "absent", "complete": false, "ms": 1241.302, "evidence": ["TR-2323b", "TR-1002", "TR-5238b", "TR-6364b", "log-8084", "log-5896"]}
+{"cycle": "initial", "case": 244, "status": "returned", "category": "alias", "complete": true, "ms": 1181.974, "evidence": ["TR-8461", "TR-8746b", "TR-5342", "TR-4451", "TR-1087b", "TR-3115"]}
+{"cycle": "initial", "case": 245, "status": "returned", "category": "current", "complete": true, "ms": 1187.36, "evidence": ["TR-7491", "log-4803", "log-636", "log-8304", "log-595", "log-8856"]}
+{"cycle": "initial", "case": 246, "status": "returned", "category": "current", "complete": true, "ms": 1267.743, "evidence": ["TR-7220", "TR-5567", "log-3910", "log-1326", "log-5934", "log-2575"]}
+{"cycle": "initial", "case": 247, "status": "returned", "category": "code", "complete": true, "ms": 1263.826, "evidence": ["TR-6365", "TR-4207", "TR-2557", "TR-6958", "TR-6671", "TR-6505"]}
+{"cycle": "initial", "case": 248, "status": "returned", "category": "multi", "complete": true, "ms": 1297.938, "evidence": ["TR-8746b", "TR-8746", "TR-3115", "TR-1062", "log-1003", "TR-8461"]}
+{"cycle": "initial", "case": 249, "status": "returned", "category": "absent", "complete": false, "ms": 1240.085, "evidence": ["TR-5412", "log-1665", "log-6188", "log-4443", "log-6555", "log-3107"]}
+{"cycle": "initial", "case": 250, "status": "returned", "category": "code", "complete": true, "ms": 1364.556, "evidence": ["TR-9612", "TR-9304", "TR-9760", "TR-6439", "TR-9823", "TR-4012"]}
+{"cycle": "initial", "case": 251, "status": "returned", "category": "current", "complete": true, "ms": 1244.209, "evidence": ["TR-4451", "TR-8461", "log-7794", "TR-5342", "log-4242", "TR-9870"]}
+{"cycle": "initial", "case": 252, "status": "returned", "category": "alias", "complete": true, "ms": 1200.712, "evidence": ["TR-9304", "TR-9760", "TR-4079", "TR-6439", "TR-4012", "TR-3731"]}
+{"cycle": "initial", "case": 253, "status": "returned", "category": "absent", "complete": false, "ms": 1237.88, "evidence": ["TR-1002", "TR-7349b", "TR-8695b", "TR-6400b", "TR-6223b", "TR-5201"]}
+{"cycle": "initial", "case": 254, "status": "returned", "category": "absent", "complete": false, "ms": 1219.666, "evidence": ["TR-4207", "TR-1002b", "TR-2557", "TR-6671", "TR-6505", "TR-2908"]}
+{"cycle": "initial", "case": 255, "status": "error", "category": "private", "complete": false, "ms": 1433.756, "evidence": []}
+{"cycle": "initial", "case": 256, "status": "returned", "category": "inline", "complete": true, "ms": 1211.225, "evidence": ["TR-1442", "TR-7504", "TR-8244", "TR-8398", "TR-2546", "TR-5962b"]}
+{"cycle": "initial", "case": 257, "status": "returned", "category": "code", "complete": true, "ms": 1457.499, "evidence": ["TR-2323b", "TR-6364b", "TR-9961", "TR-2846", "TR-5238b", "TR-6058"]}
+{"cycle": "initial", "case": 258, "status": "returned", "category": "alias", "complete": true, "ms": 1257.941, "evidence": ["TR-9520", "TR-1973", "TR-4895", "TR-5810", "TR-8398b", "TR-1633"]}
+{"cycle": "initial", "case": 259, "status": "returned", "category": "code", "complete": true, "ms": 1219.823, "evidence": ["TR-6671", "TR-6505", "TR-4207", "TR-4158", "TR-2557", "TR-5412"]}
+{"cycle": "initial", "case": 260, "status": "returned", "category": "inline", "complete": true, "ms": 1218.315, "evidence": ["TR-5532", "TR-3930", "TR-5131", "log-5794", "log-5627", "log-3012"]}
+{"cycle": "initial", "case": 261, "status": "returned", "category": "alias", "complete": true, "ms": 1264.392, "evidence": ["TR-3074", "log-2320", "TR-9567", "TR-2546b", "log-4301", "log-2456"]}
+{"cycle": "initial", "case": 262, "status": "returned", "category": "inline", "complete": true, "ms": 1244.211, "evidence": ["TR-4207", "TR-2557", "TR-6671", "TR-6958", "log-3371", "log-6255"]}
+{"cycle": "initial", "case": 263, "status": "returned", "category": "multi", "complete": false, "ms": 1320.913, "evidence": ["log-6151", "log-4849", "log-9353", "log-777", "log-5519", "TR-6364b"]}
+{"cycle": "initial", "case": 264, "status": "returned", "category": "inline", "complete": true, "ms": 1228.55, "evidence": ["TR-2301", "log-3472", "log-5197", "log-4197", "log-6661", "log-461"]}
+{"cycle": "initial", "case": 265, "status": "returned", "category": "current", "complete": true, "ms": 1235.452, "evidence": ["TR-2589", "TR-7638b", "TR-6596", "TR-4538", "TR-7876", "TR-7349"]}
+{"cycle": "initial", "case": 266, "status": "returned", "category": "inline", "complete": true, "ms": 1245.516, "evidence": ["TR-4683", "TR-1566", "TR-6699", "TR-3281", "TR-2210", "TR-9732"]}
+{"cycle": "initial", "case": 267, "status": "returned", "category": "code", "complete": true, "ms": 1220.242, "evidence": ["TR-3281", "TR-2546", "TR-8244", "TR-5031", "TR-8398", "TR-3381"]}
+{"cycle": "initial", "case": 268, "status": "returned", "category": "current", "complete": true, "ms": 1288.496, "evidence": ["TR-1633", "TR-7977", "TR-8398b", "TR-9520", "TR-5810", "TR-8893"]}
+{"cycle": "initial", "case": 269, "status": "returned", "category": "alias", "complete": true, "ms": 1272.322, "evidence": ["TR-5367", "TR-8050", "TR-5148", "log-7869", "TR-5532", "log-1131"]}
+{"cycle": "initial", "case": 270, "status": "returned", "category": "alias", "complete": true, "ms": 1293.111, "evidence": ["TR-8893", "TR-4895", "TR-1633", "TR-9520", "TR-8398b", "TR-7977"]}
+{"cycle": "initial", "case": 271, "status": "returned", "category": "inline", "complete": true, "ms": 1260.607, "evidence": ["TR-8586", "TR-4012", "TR-3310", "log-3", "TR-3731", "log-6537"]}
+{"cycle": "initial", "case": 272, "status": "returned", "category": "multi", "complete": true, "ms": 1331.952, "evidence": ["TR-8998", "TR-8398", "TR-8998b", "log-6051", "TR-8140", "TR-5031"]}
+{"cycle": "initial", "case": 273, "status": "returned", "category": "alias", "complete": true, "ms": 1337.002, "evidence": ["TR-8140b", "TR-7522", "TR-4460", "TR-5031", "TR-8398", "TR-8244"]}
+{"cycle": "initial", "case": 274, "status": "returned", "category": "multi", "complete": true, "ms": 1286.064, "evidence": ["TR-1087b", "TR-1087", "TR-2301", "TR-3174", "TR-6914", "log-8723"]}
+{"cycle": "initial", "case": 275, "status": "returned", "category": "code", "complete": true, "ms": 1279.055, "evidence": ["TR-3074b", "TR-3068", "TR-8139", "TR-6400", "TR-5238", "TR-4629"]}
+{"cycle": "initial", "case": 276, "status": "returned", "category": "absent", "complete": false, "ms": 1330.157, "evidence": ["TR-8100", "TR-2496", "TR-9816", "TR-7256", "TR-1626", "TR-1014"]}
+{"cycle": "initial", "case": 277, "status": "returned", "category": "alias", "complete": true, "ms": 1329.165, "evidence": ["TR-8050", "TR-2301", "TR-8503", "TR-3930", "TR-1087", "log-4909"]}
+{"cycle": "initial", "case": 278, "status": "returned", "category": "alias", "complete": true, "ms": 1260.939, "evidence": ["TR-8041", "TR-6223", "TR-2323", "TR-3665", "TR-3199", "TR-4426"]}
+{"cycle": "initial", "case": 279, "status": "returned", "category": "current", "complete": true, "ms": 1230.241, "evidence": ["TR-2420", "TR-8140", "TR-8998", "TR-8932", "log-9652", "TR-3346"]}
+{"cycle": "initial", "case": 280, "status": "returned", "category": "expired", "complete": false, "ms": 1304.019, "evidence": ["TR-3074", "TR-2546b", "TR-8398b", "TR-1922", "TR-7524", "TR-9520"]}
+{"cycle": "initial", "case": 281, "status": "returned", "category": "alias", "complete": false, "ms": 1238.834, "evidence": ["TR-3074b", "TR-1454", "TR-3068", "TR-6663", "TR-4637", "TR-8795"]}
+{"cycle": "initial", "case": 282, "status": "returned", "category": "alias", "complete": true, "ms": 1224.977, "evidence": ["TR-8398", "TR-5031", "TR-1587", "TR-8244", "TR-8140b", "TR-8998b"]}
+{"cycle": "initial", "case": 283, "status": "returned", "category": "multi", "complete": true, "ms": 1293.36, "evidence": ["TR-3567", "log-1269", "log-7330", "TR-3567b", "log-5573", "log-1584"]}
+{"cycle": "initial", "case": 284, "status": "returned", "category": "current", "complete": true, "ms": 1413.733, "evidence": ["TR-5031", "TR-9061", "TR-8398", "TR-8998b", "TR-8140b", "TR-8244"]}
+{"cycle": "initial", "case": 285, "status": "returned", "category": "expired", "complete": false, "ms": 1461.008, "evidence": ["TR-2841", "TR-5367", "TR-1062", "log-3323", "TR-7889", "TR-1791"]}
+{"cycle": "initial", "case": 286, "status": "returned", "category": "alias", "complete": true, "ms": 1318.946, "evidence": ["TR-2496", "TR-8100", "TR-9816", "TR-8035", "TR-7256", "TR-5751"]}
+{"cycle": "initial", "case": 287, "status": "error", "category": "alias", "complete": false, "ms": 1467.258, "evidence": []}
+{"cycle": "initial", "case": 288, "status": "returned", "category": "code", "complete": true, "ms": 1283.195, "evidence": ["TR-5480", "TR-2546", "TR-4460", "TR-5814", "TR-7504", "TR-1587"]}
+{"cycle": "initial", "case": 289, "status": "returned", "category": "expired", "complete": false, "ms": 1307.042, "evidence": ["log-9271", "TR-8687", "log-2712", "log-2677", "TR-7491", "TR-9058"]}
+{"cycle": "initial", "case": 290, "status": "returned", "category": "multi", "complete": false, "ms": 1294.876, "evidence": ["log-5481", "log-2924", "log-1640", "log-6609", "log-6163", "TR-5238b"]}
+{"cycle": "initial", "case": 291, "status": "returned", "category": "multi", "complete": false, "ms": 1273.988, "evidence": ["TR-6746", "TR-4683b", "TR-3074", "TR-3720", "TR-8893", "log-9028"]}
+{"cycle": "initial", "case": 292, "status": "returned", "category": "expired", "complete": false, "ms": 1212.675, "evidence": ["TR-3930", "log-1197", "log-5253", "log-953", "log-105", "log-1397"]}
+{"cycle": "initial", "case": 293, "status": "returned", "category": "absent", "complete": false, "ms": 1251.543, "evidence": ["TR-4158", "log-1198", "log-3041", "log-705", "TR-6505", "log-7890"]}
+{"cycle": "initial", "case": 294, "status": "returned", "category": "alias", "complete": true, "ms": 1219.289, "evidence": ["TR-1913", "TR-5814", "TR-5480", "TR-7522", "TR-5031", "TR-3281"]}
+{"cycle": "initial", "case": 295, "status": "returned", "category": "alias", "complete": true, "ms": 1212.497, "evidence": ["TR-6663", "TR-3068", "TR-7349", "TR-3074b", "TR-8366", "TR-9976"]}
+{"cycle": "initial", "case": 296, "status": "returned", "category": "inline", "complete": true, "ms": 1203.201, "evidence": ["TR-6958", "log-4807", "log-4721", "log-8133", "log-1932", "log-5189"]}
+{"cycle": "initial", "case": 297, "status": "returned", "category": "absent", "complete": false, "ms": 1149.166, "evidence": ["TR-3742", "TR-2301", "TR-8050", "TR-4800", "TR-7491", "TR-5532"]}
+{"cycle": "initial", "case": 298, "status": "returned", "category": "private", "complete": false, "ms": 1312.851, "evidence": ["TR-1925", "TR-1442", "TR-6558", "TR-2546", "TR-5031", "TR-8244"]}
+{"cycle": "initial", "case": 299, "status": "returned", "category": "inline", "complete": true, "ms": 1278.172, "evidence": ["TR-3068", "log-6675", "TR-3074b", "log-3193", "log-7768", "log-9236"]}
+{"cycle": "warm", "case": 0, "status": "returned", "category": "alias", "complete": true, "ms": 1244.805, "evidence": ["TR-3281", "TR-5031", "TR-5814", "TR-1913", "TR-5480", "TR-8244"]}
+{"cycle": "warm", "case": 1, "status": "returned", "category": "alias", "complete": true, "ms": 1310.948, "evidence": ["TR-3358", "log-8230", "log-9428", "log-967", "log-1377", "TR-2548b"]}
+{"cycle": "warm", "case": 2, "status": "returned", "category": "alias", "complete": true, "ms": 1278.789, "evidence": ["TR-7256", "TR-1626", "TR-8100", "TR-8997", "TR-1014", "TR-2496"]}
+{"cycle": "warm", "case": 3, "status": "returned", "category": "absent", "complete": false, "ms": 1231.718, "evidence": ["log-8024", "log-5783", "TR-2908", "log-3981", "log-8763", "log-7329"]}
+{"cycle": "warm", "case": 4, "status": "returned", "category": "inline", "complete": true, "ms": 1371.977, "evidence": ["TR-1979", "TR-2323", "TR-3074b", "log-4136", "log-371", "log-7756"]}
+{"cycle": "warm", "case": 5, "status": "returned", "category": "inline", "complete": true, "ms": 1184.529, "evidence": ["TR-2846", "TR-7349b", "log-265", "TR-9961", "log-7867", "log-2619"]}
+{"cycle": "warm", "case": 6, "status": "returned", "category": "expired", "complete": false, "ms": 1258.845, "evidence": ["log-8032", "log-4118", "log-5140", "TR-8100", "TR-1014", "TR-2496"]}
+{"cycle": "warm", "case": 7, "status": "returned", "category": "inline", "complete": true, "ms": 1246.367, "evidence": ["log-1314", "TR-4895", "log-8664", "TR-1633", "log-4433", "log-1207"]}
+{"cycle": "warm", "case": 8, "status": "returned", "category": "code", "complete": true, "ms": 1286.651, "evidence": ["TR-4426", "TR-3074b", "TR-3068", "TR-5238", "TR-7638b", "TR-6364"]}
+{"cycle": "warm", "case": 9, "status": "returned", "category": "multi", "complete": true, "ms": 1216.537, "evidence": ["TR-9815", "TR-1979", "log-8409", "TR-9815b", "log-6474", "TR-8695b"]}
+{"cycle": "warm", "case": 10, "status": "returned", "category": "absent", "complete": false, "ms": 1245.076, "evidence": ["log-3477", "log-475", "log-8057", "log-6283", "TR-7491", "TR-9058"]}
+{"cycle": "warm", "case": 11, "status": "returned", "category": "code", "complete": true, "ms": 1303.393, "evidence": ["TR-3074b", "TR-3068", "TR-2589", "TR-3149", "TR-3199", "TR-7349"]}
+{"cycle": "warm", "case": 12, "status": "returned", "category": "current", "complete": true, "ms": 1226.653, "evidence": ["TR-8746b", "TR-1062", "TR-7889", "TR-3115", "TR-1087b", "log-8156"]}
+{"cycle": "warm", "case": 13, "status": "returned", "category": "private", "complete": false, "ms": 1235.838, "evidence": ["TR-2846", "TR-6058", "TR-8695b", "TR-3268", "TR-9815b", "TR-2809"]}
+{"cycle": "warm", "case": 14, "status": "returned", "category": "current", "complete": true, "ms": 1213.976, "evidence": ["TR-1454", "TR-3074b", "log-6775", "log-5262", "log-2336", "log-8132"]}
+{"cycle": "warm", "case": 15, "status": "error", "category": "expired", "complete": false, "ms": 1508.566, "evidence": []}
+{"cycle": "warm", "case": 16, "status": "returned", "category": "expired", "complete": false, "ms": 1362.982, "evidence": ["TR-8695b", "TR-9961", "TR-2323b", "TR-7349b", "TR-5238b", "TR-2846"]}
+{"cycle": "warm", "case": 17, "status": "returned", "category": "current", "complete": true, "ms": 1188.673, "evidence": ["TR-9870", "TR-7477", "log-834", "log-4740", "TR-4451", "log-7391"]}
+{"cycle": "warm", "case": 18, "status": "returned", "category": "expired", "complete": false, "ms": 1186.439, "evidence": ["TR-7349b", "TR-9961", "TR-2323b", "TR-1002", "TR-8695b", "log-5262"]}
+{"cycle": "warm", "case": 19, "status": "returned", "category": "private", "complete": false, "ms": 1224.892, "evidence": ["TR-8652", "TR-6558", "TR-3381", "TR-2546", "log-607", "log-7666"]}
+{"cycle": "warm", "case": 20, "status": "returned", "category": "inline", "complete": true, "ms": 1413.872, "evidence": ["TR-1925", "TR-1442", "TR-6558", "TR-8145", "TR-6699", "TR-3502"]}
+{"cycle": "warm", "case": 21, "status": "returned", "category": "inline", "complete": true, "ms": 1215.845, "evidence": ["TR-3665", "log-6217", "log-4102", "log-6381", "log-3755", "log-318"]}
+{"cycle": "warm", "case": 22, "status": "returned", "category": "private", "complete": false, "ms": 1302.578, "evidence": ["log-2179", "log-5899", "log-4097", "log-6536", "log-975", "log-8851"]}
+{"cycle": "warm", "case": 23, "status": "returned", "category": "absent", "complete": false, "ms": 1255.851, "evidence": ["TR-9961", "TR-2846", "TR-2589", "TR-7638b", "log-4272", "TR-4426"]}
+{"cycle": "warm", "case": 24, "status": "returned", "category": "absent", "complete": false, "ms": 1232.209, "evidence": ["TR-3074b", "log-8887", "TR-3068", "log-4675", "log-3492", "log-8428"]}
+{"cycle": "warm", "case": 25, "status": "returned", "category": "alias", "complete": true, "ms": 1192.327, "evidence": ["TR-5303", "TR-2323b", "TR-2809", "TR-7349b", "TR-1687", "TR-9961"]}
+{"cycle": "warm", "case": 26, "status": "returned", "category": "code", "complete": true, "ms": 1240.733, "evidence": ["TR-6822", "TR-6529", "TR-8398b", "TR-5201", "TR-1922", "TR-5810"]}
+{"cycle": "warm", "case": 27, "status": "returned", "category": "alias", "complete": true, "ms": 1225.353, "evidence": ["TR-7477", "TR-9870", "TR-5547", "TR-3174", "TR-1871", "TR-5342"]}
+{"cycle": "warm", "case": 28, "status": "returned", "category": "current", "complete": true, "ms": 1282.103, "evidence": ["TR-9058", "TR-8687", "TR-3174", "TR-5463", "log-2620", "log-6958"]}
+{"cycle": "warm", "case": 29, "status": "returned", "category": "code", "complete": true, "ms": 1235.235, "evidence": ["TR-1143", "TR-3074", "TR-2546b", "TR-6746", "TR-7638", "TR-7198"]}
+{"cycle": "warm", "case": 30, "status": "returned", "category": "multi", "complete": true, "ms": 1254.577, "evidence": ["TR-7504", "TR-5480", "TR-7198", "TR-7504b", "log-7660", "TR-9732"]}
+{"cycle": "warm", "case": 31, "status": "returned", "category": "current", "complete": true, "ms": 1252.553, "evidence": ["TR-7354", "log-653", "log-5975", "TR-3358", "TR-8140", "log-3370"]}
+{"cycle": "warm", "case": 32, "status": "returned", "category": "expired", "complete": false, "ms": 1237.802, "evidence": ["TR-3705", "TR-8255", "TR-3358", "log-752", "TR-3567b", "log-2597"]}
+{"cycle": "warm", "case": 33, "status": "returned", "category": "private", "complete": false, "ms": 1194.265, "evidence": ["TR-9816", "TR-8035", "TR-8100", "TR-2496", "TR-1014", "TR-8997"]}
+{"cycle": "warm", "case": 34, "status": "returned", "category": "absent", "complete": false, "ms": 1177.721, "evidence": ["TR-6370", "TR-7256", "TR-1626", "TR-8997", "TR-8100", "log-755"]}
+{"cycle": "warm", "case": 35, "status": "returned", "category": "alias", "complete": true, "ms": 1188.69, "evidence": ["TR-6505", "TR-6365", "log-5147", "log-4825", "TR-2809", "log-9539"]}
+{"cycle": "warm", "case": 36, "status": "returned", "category": "private", "complete": false, "ms": 1303.753, "evidence": ["TR-8893", "TR-8398b", "TR-9520", "TR-7977", "TR-4895", "TR-1973"]}
+{"cycle": "warm", "case": 37, "status": "returned", "category": "multi", "complete": true, "ms": 1419.776, "evidence": ["TR-3068", "log-1651", "TR-6400", "log-568", "TR-6400b", "log-8609"]}
+{"cycle": "warm", "case": 38, "status": "returned", "category": "inline", "complete": true, "ms": 1251.659, "evidence": ["TR-3268", "TR-2846", "TR-8695b", "log-4924", "TR-2809", "TR-6058"]}
+{"cycle": "warm", "case": 39, "status": "returned", "category": "current", "complete": true, "ms": 1211.461, "evidence": ["TR-5463", "TR-4324b", "TR-5131b", "TR-1871", "TR-9058", "TR-5976"]}
+{"cycle": "warm", "case": 40, "status": "returned", "category": "absent", "complete": false, "ms": 1210.326, "evidence": ["TR-8997", "TR-4952b", "log-7377", "log-8486", "log-5574", "log-7602"]}
+{"cycle": "warm", "case": 41, "status": "returned", "category": "alias", "complete": true, "ms": 1240.421, "evidence": ["TR-3068", "TR-3074b", "TR-4637", "TR-1454", "TR-6663", "TR-3199"]}
+{"cycle": "warm", "case": 42, "status": "returned", "category": "absent", "complete": false, "ms": 1234.661, "evidence": ["TR-5485", "TR-3464", "TR-3731", "TR-9823", "TR-9304", "TR-4079"]}
+{"cycle": "warm", "case": 43, "status": "returned", "category": "multi", "complete": true, "ms": 1262.998, "evidence": ["TR-8695b", "TR-8695", "TR-8805", "log-7211", "log-7693", "TR-2301"]}
+{"cycle": "warm", "case": 44, "status": "returned", "category": "code", "complete": true, "ms": 1257.186, "evidence": ["TR-9732", "TR-7504", "TR-8244", "TR-2546", "TR-5962b", "TR-1913"]}
+{"cycle": "warm", "case": 45, "status": "returned", "category": "alias", "complete": true, "ms": 1193.079, "evidence": ["TR-8039", "TR-8998", "TR-3346", "TR-8140", "TR-8932", "TR-2420"]}
+{"cycle": "warm", "case": 46, "status": "returned", "category": "absent", "complete": false, "ms": 1242.731, "evidence": ["TR-9760", "TR-9304", "TR-4079", "TR-9795", "TR-3731", "TR-9823"]}
+{"cycle": "warm", "case": 47, "status": "returned", "category": "current", "complete": true, "ms": 1359.49, "evidence": ["TR-8976", "TR-4504", "log-7219", "log-8924", "log-2076", "TR-3149"]}
+{"cycle": "warm", "case": 48, "status": "returned", "category": "current", "complete": true, "ms": 1201.815, "evidence": ["TR-6894", "TR-3074b", "TR-6746b", "TR-3720b", "TR-4637", "TR-7638b"]}
+{"cycle": "warm", "case": 49, "status": "returned", "category": "expired", "complete": false, "ms": 1191.761, "evidence": ["TR-6505", "TR-2557", "TR-2908", "TR-4158", "TR-5412", "TR-4207"]}
+{"cycle": "warm", "case": 50, "status": "returned", "category": "private", "complete": false, "ms": 1280.21, "evidence": ["TR-8998", "TR-3346", "TR-2420", "TR-8140", "TR-8932", "TR-3310b"]}
+{"cycle": "warm", "case": 51, "status": "returned", "category": "multi", "complete": false, "ms": 1378.704, "evidence": ["TR-1002", "log-2452", "log-3986", "log-1526", "log-1966", "log-9537"]}
+{"cycle": "warm", "case": 52, "status": "returned", "category": "multi", "complete": false, "ms": 1264.86, "evidence": ["TR-3720", "log-6121", "log-9378", "TR-4540", "TR-8893", "TR-5201"]}
+{"cycle": "warm", "case": 53, "status": "returned", "category": "current", "complete": true, "ms": 1198.661, "evidence": ["TR-1005", "TR-3803", "TR-7086", "TR-5454", "TR-3705", "log-8925"]}
+{"cycle": "warm", "case": 54, "status": "returned", "category": "private", "complete": false, "ms": 1265.207, "evidence": ["log-6891", "log-4136", "log-2200", "TR-5078", "TR-3742", "TR-4324"]}
+{"cycle": "warm", "case": 55, "status": "error", "category": "code", "complete": false, "ms": 1451.723, "evidence": []}
+{"cycle": "warm", "case": 56, "status": "returned", "category": "private", "complete": false, "ms": 1248.138, "evidence": ["TR-6663", "TR-7349", "TR-6400", "TR-9815", "TR-6223", "TR-4540b"]}
+{"cycle": "warm", "case": 57, "status": "returned", "category": "expired", "complete": false, "ms": 1244.088, "evidence": ["log-2923", "TR-6439", "log-2681", "TR-2548", "TR-3567", "log-7800"]}
+{"cycle": "warm", "case": 58, "status": "returned", "category": "multi", "complete": true, "ms": 1251.193, "evidence": ["TR-3742b", "log-2682", "log-9268", "TR-3742", "log-2154", "log-5830"]}
+{"cycle": "warm", "case": 59, "status": "returned", "category": "current", "complete": true, "ms": 1285.05, "evidence": ["log-1178", "TR-1973", "TR-8398b", "log-9333", "log-3287", "TR-8893"]}
+{"cycle": "warm", "case": 60, "status": "returned", "category": "code", "complete": true, "ms": 1335.14, "evidence": ["TR-7786", "TR-9520", "TR-8893", "TR-7977", "TR-2546b", "TR-3074"]}
+{"cycle": "warm", "case": 61, "status": "returned", "category": "current", "complete": true, "ms": 1197.338, "evidence": ["TR-9067", "log-1202", "TR-7504b", "log-8481", "TR-7198", "log-4884"]}
+{"cycle": "warm", "case": 62, "status": "returned", "category": "current", "complete": true, "ms": 1225.027, "evidence": ["TR-5342", "TR-8461", "TR-4451", "TR-1087b", "log-2473", "TR-3115"]}
+{"cycle": "warm", "case": 63, "status": "returned", "category": "code", "complete": true, "ms": 1286.454, "evidence": ["TR-1071", "TR-3567b", "TR-1005", "TR-8998", "TR-2548b", "TR-4012b"]}
+{"cycle": "warm", "case": 64, "status": "returned", "category": "current", "complete": true, "ms": 1212.582, "evidence": ["TR-5751", "TR-7256", "TR-7368", "TR-4952b", "log-5914", "log-3188"]}
+{"cycle": "warm", "case": 65, "status": "returned", "category": "private", "complete": false, "ms": 1194.119, "evidence": ["TR-5078", "TR-4800", "TR-3742", "TR-5367", "TR-4324", "TR-2301"]}
+{"cycle": "warm", "case": 66, "status": "returned", "category": "absent", "complete": false, "ms": 1279.874, "evidence": ["TR-2546", "TR-5480", "TR-7504b", "TR-2546b", "log-3851", "TR-9067"]}
+{"cycle": "warm", "case": 67, "status": "returned", "category": "current", "complete": true, "ms": 1237.174, "evidence": ["TR-7554", "TR-4189", "TR-2286b", "TR-9520", "log-7349", "TR-8398b"]}
+{"cycle": "warm", "case": 68, "status": "returned", "category": "inline", "complete": true, "ms": 1277.202, "evidence": ["TR-2557", "log-8580", "log-5315", "log-5244", "log-3922", "log-8718"]}
+{"cycle": "warm", "case": 69, "status": "error", "category": "expired", "complete": false, "ms": 1458.239, "evidence": []}
+{"cycle": "warm", "case": 70, "status": "returned", "category": "private", "complete": false, "ms": 1419.521, "evidence": ["log-2039", "log-3647", "log-5052", "log-3242", "log-7584", "log-203"]}
+{"cycle": "warm", "case": 71, "status": "returned", "category": "absent", "complete": false, "ms": 1229.088, "evidence": ["TR-2496", "TR-8100", "TR-8997", "TR-9816", "TR-1014", "TR-5751"]}
+{"cycle": "warm", "case": 72, "status": "returned", "category": "absent", "complete": false, "ms": 1246.116, "evidence": ["TR-2589", "TR-3074b", "TR-4538", "TR-1979", "TR-3585b", "TR-3068"]}
+{"cycle": "warm", "case": 73, "status": "returned", "category": "absent", "complete": false, "ms": 1261.879, "evidence": ["TR-2496", "TR-8997", "TR-7368", "TR-8100", "TR-5751", "TR-1014"]}
+{"cycle": "warm", "case": 74, "status": "returned", "category": "code", "complete": true, "ms": 1264.743, "evidence": ["TR-6529", "TR-3585", "TR-8398b", "TR-9520", "TR-6822", "TR-5201"]}
+{"cycle": "warm", "case": 75, "status": "returned", "category": "current", "complete": true, "ms": 1226.327, "evidence": ["TR-3074b", "TR-8795", "TR-4637", "log-2256", "TR-6663", "TR-3068"]}
+{"cycle": "warm", "case": 76, "status": "returned", "category": "current", "complete": true, "ms": 1211.87, "evidence": ["TR-3464", "TR-9760", "log-7542", "TR-9304", "log-1693", "log-2996"]}
+{"cycle": "warm", "case": 77, "status": "returned", "category": "absent", "complete": false, "ms": 1204.919, "evidence": ["TR-6505", "TR-6958", "log-1848", "TR-6365", "log-3704", "log-6848"]}
+{"cycle": "warm", "case": 78, "status": "returned", "category": "inline", "complete": true, "ms": 1203.747, "evidence": ["TR-3381", "TR-5962b", "TR-2546", "TR-8665", "TR-5324", "TR-9058"]}
+{"cycle": "warm", "case": 79, "status": "returned", "category": "private", "complete": false, "ms": 1226.684, "evidence": ["TR-7256", "TR-9816", "log-8065", "TR-8100", "log-6393", "log-529"]}
+{"cycle": "warm", "case": 80, "status": "returned", "category": "multi", "complete": true, "ms": 1298.453, "evidence": ["TR-2589", "TR-7349", "log-9249", "log-7167", "TR-9961", "TR-7349b"]}
+{"cycle": "warm", "case": 81, "status": "returned", "category": "absent", "complete": false, "ms": 1304.266, "evidence": ["log-3898", "log-7051", "log-8568", "log-646", "TR-4800", "log-5895"]}
+{"cycle": "warm", "case": 82, "status": "returned", "category": "multi", "complete": true, "ms": 1277.663, "evidence": ["TR-9816", "TR-1469", "TR-6370", "TR-8035", "TR-9816b", "TR-1626"]}
+{"cycle": "warm", "case": 83, "status": "returned", "category": "absent", "complete": false, "ms": 1318.333, "evidence": ["TR-9870", "TR-7477", "TR-5547", "TR-4451", "TR-5131b", "TR-1062"]}
+{"cycle": "warm", "case": 84, "status": "error", "category": "current", "complete": false, "ms": 1504.216, "evidence": []}
+{"cycle": "warm", "case": 85, "status": "returned", "category": "expired", "complete": false, "ms": 1277.919, "evidence": ["TR-9961", "TR-2323b", "TR-9815b", "log-9082", "TR-1002", "TR-7349b"]}
+{"cycle": "warm", "case": 86, "status": "returned", "category": "inline", "complete": true, "ms": 1341.181, "evidence": ["TR-6558", "TR-8652", "TR-3381", "log-7988", "log-335", "log-6477"]}
+{"cycle": "warm", "case": 87, "status": "returned", "category": "multi", "complete": false, "ms": 1175.308, "evidence": ["log-7909", "log-5908", "log-2837", "log-3535", "log-6614", "log-8939"]}
+{"cycle": "warm", "case": 88, "status": "returned", "category": "multi", "complete": true, "ms": 1302.492, "evidence": ["TR-8398b", "log-5597", "log-2321", "log-573", "TR-8398", "log-5403"]}
+{"cycle": "warm", "case": 89, "status": "returned", "category": "code", "complete": true, "ms": 1261.467, "evidence": ["TR-1014", "TR-8100", "TR-9816", "TR-2496", "TR-8997", "TR-7256"]}
+{"cycle": "warm", "case": 90, "status": "returned", "category": "current", "complete": true, "ms": 1240.351, "evidence": ["TR-9520", "TR-7554", "TR-1922", "TR-8398b", "TR-2286b", "TR-2546b"]}
+{"cycle": "warm", "case": 91, "status": "returned", "category": "code", "complete": true, "ms": 1256.482, "evidence": ["TR-1687", "TR-2323b", "TR-6364b", "TR-2846", "TR-1002", "TR-9961"]}
+{"cycle": "warm", "case": 92, "status": "returned", "category": "alias", "complete": true, "ms": 1238.483, "evidence": ["TR-3068", "TR-3074b", "TR-9976", "log-6948", "TR-6663", "TR-8795"]}
+{"cycle": "warm", "case": 93, "status": "returned", "category": "private", "complete": false, "ms": 1225.869, "evidence": ["TR-5367", "log-6934", "log-7812", "TR-5148", "log-1919", "TR-8050"]}
+{"cycle": "warm", "case": 94, "status": "returned", "category": "absent", "complete": false, "ms": 1265.02, "evidence": ["log-8353", "log-768", "log-1370", "log-4019", "log-1310", "log-915"]}
+{"cycle": "warm", "case": 95, "status": "returned", "category": "current", "complete": true, "ms": 1240.539, "evidence": ["TR-6496", "TR-8544", "TR-7354", "log-5709", "log-7951", "TR-3358"]}
+{"cycle": "warm", "case": 96, "status": "returned", "category": "absent", "complete": false, "ms": 1308.287, "evidence": ["TR-3585", "TR-6822", "log-8967", "TR-8805", "log-4551", "log-294"]}
+{"cycle": "warm", "case": 97, "status": "returned", "category": "private", "complete": false, "ms": 1250.616, "evidence": ["TR-9816", "TR-8746", "log-157", "log-6340", "log-5073", "TR-5131"]}
+{"cycle": "warm", "case": 98, "status": "returned", "category": "expired", "complete": false, "ms": 1274.769, "evidence": ["TR-9520", "log-3044", "TR-5810", "log-5126", "log-7515", "log-4920"]}
+{"cycle": "warm", "case": 99, "status": "returned", "category": "code", "complete": true, "ms": 1180.794, "evidence": ["TR-3502", "TR-3281", "TR-7504", "TR-1587", "TR-5814", "TR-2546"]}
+{"cycle": "warm", "case": 100, "status": "returned", "category": "code", "complete": true, "ms": 1180.243, "evidence": ["TR-5324", "TR-5814", "TR-2546", "TR-3281", "TR-8244", "TR-5962b"]}
+{"cycle": "warm", "case": 101, "status": "returned", "category": "current", "complete": true, "ms": 1247.021, "evidence": ["TR-3731", "TR-9823", "TR-5379", "TR-3310", "TR-7889b", "TR-2548"]}
+{"cycle": "warm", "case": 102, "status": "returned", "category": "absent", "complete": false, "ms": 1250.411, "evidence": ["log-2377", "log-5562", "TR-4800", "log-7804", "log-8211", "log-4926"]}
+{"cycle": "warm", "case": 103, "status": "returned", "category": "code", "complete": true, "ms": 1381.327, "evidence": ["TR-3803", "TR-3310b", "TR-3358", "TR-3705", "TR-2548b", "TR-3567b"]}
+{"cycle": "warm", "case": 104, "status": "returned", "category": "multi", "complete": false, "ms": 1294.391, "evidence": ["log-5220", "log-6414", "log-7419", "log-1793", "log-3358", "log-6669"]}
+{"cycle": "warm", "case": 105, "status": "returned", "category": "expired", "complete": false, "ms": 1245.697, "evidence": ["TR-1002b", "TR-6505", "TR-2557", "log-2826", "log-9482", "TR-4207"]}
+{"cycle": "warm", "case": 106, "status": "returned", "category": "alias", "complete": true, "ms": 1263.585, "evidence": ["TR-8366", "TR-3720b", "TR-3074b", "TR-8050", "TR-3068", "log-5612"]}
+{"cycle": "warm", "case": 107, "status": "error", "category": "multi", "complete": false, "ms": 1449.655, "evidence": []}
+{"cycle": "warm", "case": 108, "status": "returned", "category": "current", "complete": true, "ms": 1237.095, "evidence": ["TR-1469", "TR-7368", "TR-8035", "TR-1014", "log-3563", "log-6270"]}
+{"cycle": "warm", "case": 109, "status": "returned", "category": "private", "complete": false, "ms": 1297.918, "evidence": ["TR-8893", "TR-3074", "log-1835", "log-8976", "TR-3720", "log-1155"]}
+{"cycle": "warm", "case": 110, "status": "returned", "category": "code", "complete": true, "ms": 1286.887, "evidence": ["TR-4079", "TR-3567", "TR-3464", "TR-9760", "TR-9304", "TR-3731"]}
+{"cycle": "warm", "case": 111, "status": "returned", "category": "current", "complete": true, "ms": 1297.566, "evidence": ["TR-5031", "TR-8398", "TR-8140b", "TR-8652", "TR-4460", "TR-8244"]}
+{"cycle": "warm", "case": 112, "status": "returned", "category": "absent", "complete": false, "ms": 1232.141, "evidence": ["TR-2323b", "TR-2809", "TR-5238b", "TR-5303", "log-4762", "log-7151"]}
+{"cycle": "warm", "case": 113, "status": "returned", "category": "expired", "complete": false, "ms": 1319.62, "evidence": ["log-550", "log-995", "log-4660", "log-2390", "log-9186", "log-8364"]}
+{"cycle": "warm", "case": 114, "status": "returned", "category": "absent", "complete": false, "ms": 1243.651, "evidence": ["TR-3930", "TR-4324", "log-7219", "TR-8503", "TR-5078", "TR-5131"]}
+{"cycle": "warm", "case": 115, "status": "returned", "category": "absent", "complete": false, "ms": 1237.802, "evidence": ["TR-6914", "TR-1087b", "log-8130", "log-4053", "log-8445", "TR-3174"]}
+{"cycle": "warm", "case": 116, "status": "returned", "category": "code", "complete": true, "ms": 1259.646, "evidence": ["TR-8687", "TR-8461", "TR-3174", "TR-3742b", "TR-1087b", "TR-5342"]}
+{"cycle": "warm", "case": 117, "status": "returned", "category": "expired", "complete": false, "ms": 1173.061, "evidence": ["TR-2496", "TR-1014", "TR-8100", "TR-7368", "TR-7256", "TR-5751"]}
+{"cycle": "warm", "case": 118, "status": "returned", "category": "inline", "complete": true, "ms": 1315.003, "evidence": ["TR-2644", "log-2940", "log-3171", "log-2395", "log-3435", "log-6559"]}
+{"cycle": "warm", "case": 119, "status": "returned", "category": "inline", "complete": true, "ms": 1432.09, "evidence": ["TR-6058", "TR-8695b", "TR-3268", "log-2234", "TR-9815b", "log-1030"]}
+{"cycle": "warm", "case": 120, "status": "returned", "category": "alias", "complete": true, "ms": 1258.518, "evidence": ["TR-5814", "TR-1913", "TR-5480", "TR-5031", "TR-8398", "TR-1587"]}
+{"cycle": "warm", "case": 121, "status": "returned", "category": "current", "complete": true, "ms": 1271.136, "evidence": ["TR-6914", "TR-1087b", "TR-1460", "TR-3174", "log-8458", "log-6137"]}
+{"cycle": "warm", "case": 122, "status": "returned", "category": "code", "complete": true, "ms": 1219.406, "evidence": ["TR-5148", "TR-5078", "TR-5131", "TR-5367", "TR-5532", "TR-4800"]}
+{"cycle": "warm", "case": 123, "status": "returned", "category": "absent", "complete": false, "ms": 1338.555, "evidence": ["TR-3585b", "TR-3199", "TR-3068", "TR-3074b", "TR-9985b", "TR-4490"]}
+{"cycle": "warm", "case": 124, "status": "returned", "category": "inline", "complete": true, "ms": 1179.479, "evidence": ["TR-5567", "log-9062", "TR-8140", "log-1500", "TR-2420", "TR-8998"]}
+{"cycle": "warm", "case": 125, "status": "returned", "category": "private", "complete": false, "ms": 1229.117, "evidence": ["TR-3068", "TR-2323", "TR-8041", "TR-3074b", "TR-9976", "log-4474"]}
+{"cycle": "warm", "case": 126, "status": "returned", "category": "absent", "complete": false, "ms": 1280.947, "evidence": ["log-5371", "TR-9816", "log-3970", "log-2339", "log-2502", "log-1013"]}
+{"cycle": "warm", "case": 127, "status": "returned", "category": "inline", "complete": true, "ms": 1224.983, "evidence": ["TR-1573", "TR-9304", "TR-1788", "TR-3464", "log-3349", "log-6451"]}
+{"cycle": "warm", "case": 128, "status": "returned", "category": "alias", "complete": true, "ms": 1219.641, "evidence": ["TR-5201", "TR-3074", "TR-2546b", "TR-4540", "TR-1922", "TR-3720"]}
+{"cycle": "warm", "case": 129, "status": "returned", "category": "current", "complete": true, "ms": 1258.741, "evidence": ["TR-3199", "TR-4490", "TR-2589", "TR-6596", "TR-4538", "TR-7638b"]}
+{"cycle": "warm", "case": 130, "status": "returned", "category": "absent", "complete": false, "ms": 1189.808, "evidence": ["TR-8100", "log-7050", "TR-2496", "log-2532", "TR-8997", "log-9371"]}
+{"cycle": "warm", "case": 131, "status": "returned", "category": "inline", "complete": true, "ms": 1199.656, "evidence": ["TR-1460", "TR-1062", "TR-9058", "TR-2841", "log-1627", "TR-8687"]}
+{"cycle": "warm", "case": 132, "status": "returned", "category": "multi", "complete": true, "ms": 1229.223, "evidence": ["TR-6496", "log-5338", "TR-6496b", "log-2786", "log-9072", "log-7644"]}
+{"cycle": "warm", "case": 133, "status": "returned", "category": "private", "complete": false, "ms": 1320.365, "evidence": ["log-4702", "log-6071", "log-5653", "log-9536", "TR-2809", "TR-2323b"]}
+{"cycle": "warm", "case": 134, "status": "returned", "category": "inline", "complete": true, "ms": 1241.543, "evidence": ["TR-4158", "log-1078", "TR-6505", "log-9099", "log-408", "log-2819"]}
+{"cycle": "warm", "case": 135, "status": "returned", "category": "multi", "complete": false, "ms": 1339.821, "evidence": ["TR-7638", "TR-6822", "TR-7786", "log-7972", "TR-4683b", "log-8764"]}
+{"cycle": "warm", "case": 136, "status": "returned", "category": "multi", "complete": true, "ms": 1228.195, "evidence": ["TR-4324b", "TR-5131b", "log-9242", "TR-4324", "TR-8503", "log-8402"]}
+{"cycle": "warm", "case": 137, "status": "returned", "category": "absent", "complete": false, "ms": 1193.527, "evidence": ["TR-1087", "TR-3930", "TR-8050", "log-2362", "TR-6663", "TR-8746"]}
+{"cycle": "warm", "case": 138, "status": "returned", "category": "code", "complete": true, "ms": 1174.184, "evidence": ["TR-8096", "TR-8998", "TR-8140", "TR-2548b", "TR-8039", "TR-3567b"]}
+{"cycle": "warm", "case": 139, "status": "returned", "category": "multi", "complete": true, "ms": 1343.14, "evidence": ["TR-5480", "TR-2546", "log-6571", "log-9617", "log-1062", "TR-2546b"]}
+{"cycle": "warm", "case": 140, "status": "returned", "category": "absent", "complete": false, "ms": 1256.538, "evidence": ["TR-7086", "TR-2548b", "TR-3358", "TR-5454", "TR-5379b", "TR-3346"]}
+{"cycle": "warm", "case": 141, "status": "returned", "category": "code", "complete": true, "ms": 1229.17, "evidence": ["TR-6439", "TR-5485", "TR-4079", "TR-9760", "TR-9304", "TR-9612"]}
+{"cycle": "warm", "case": 142, "status": "returned", "category": "inline", "complete": true, "ms": 1318.729, "evidence": ["TR-3174", "TR-8687", "log-531", "TR-3115", "log-9025", "log-5005"]}
+{"cycle": "warm", "case": 143, "status": "returned", "category": "multi", "complete": true, "ms": 1279.076, "evidence": ["TR-8140", "TR-8140b", "log-4562", "log-3664", "log-3245", "TR-2420"]}
+{"cycle": "warm", "case": 144, "status": "returned", "category": "code", "complete": true, "ms": 1368.529, "evidence": ["TR-3068", "TR-7876", "TR-3074b", "TR-2589", "TR-6364", "TR-1979"]}
+{"cycle": "warm", "case": 145, "status": "returned", "category": "multi", "complete": false, "ms": 1314.524, "evidence": ["log-974", "log-8366", "TR-3074", "log-6662", "log-7799", "log-9390"]}
+{"cycle": "warm", "case": 146, "status": "returned", "category": "multi", "complete": true, "ms": 1301.217, "evidence": ["TR-5131b", "TR-5131", "TR-4324b", "TR-8503", "TR-3930", "TR-4324"]}
+{"cycle": "warm", "case": 147, "status": "returned", "category": "absent", "complete": false, "ms": 1290.19, "evidence": ["TR-5962", "TR-5962b", "TR-5454", "TR-8544", "TR-3705", "TR-5324"]}
+{"cycle": "warm", "case": 148, "status": "returned", "category": "absent", "complete": false, "ms": 1246.658, "evidence": ["log-4909", "log-456", "log-9084", "log-2518", "log-941", "log-3639"]}
+{"cycle": "warm", "case": 149, "status": "returned", "category": "private", "complete": false, "ms": 1211.031, "evidence": ["TR-3281", "TR-5324", "TR-2210", "TR-4683", "TR-9732", "TR-5962b"]}
+{"cycle": "warm", "case": 150, "status": "returned", "category": "absent", "complete": false, "ms": 1193.776, "evidence": ["TR-1087b", "TR-8687", "TR-3174", "TR-8461", "TR-3742b", "TR-5547"]}
+{"cycle": "warm", "case": 151, "status": "returned", "category": "multi", "complete": true, "ms": 1281.361, "evidence": ["TR-2548", "TR-6439", "TR-2548b", "log-9601", "log-9622", "log-2810"]}
+{"cycle": "warm", "case": 152, "status": "error", "category": "absent", "complete": false, "ms": 1445.929, "evidence": []}
+{"cycle": "warm", "case": 153, "status": "returned", "category": "alias", "complete": true, "ms": 1290.735, "evidence": ["TR-9760", "TR-9795", "TR-3464", "TR-9304", "TR-3731", "TR-4079"]}
+{"cycle": "warm", "case": 154, "status": "returned", "category": "private", "complete": false, "ms": 1221.636, "evidence": ["TR-5342", "TR-8461", "TR-1087b", "TR-8746b", "TR-8687", "TR-6914"]}
+{"cycle": "warm", "case": 155, "status": "returned", "category": "multi", "complete": true, "ms": 1395.722, "evidence": ["TR-7889", "TR-7889b", "TR-4451", "TR-9870", "TR-2841", "TR-5976"]}
+{"cycle": "warm", "case": 156, "status": "returned", "category": "private", "complete": false, "ms": 1272.457, "evidence": ["TR-4800", "log-8404", "log-4082", "log-5007", "log-1780", "log-2735"]}
+{"cycle": "warm", "case": 157, "status": "returned", "category": "multi", "complete": false, "ms": 1342.774, "evidence": ["TR-5379", "log-5072", "log-3124", "log-5633", "log-5100", "log-4835"]}
+{"cycle": "warm", "case": 158, "status": "returned", "category": "absent", "complete": false, "ms": 1261.861, "evidence": ["TR-1002", "TR-2323b", "TR-5238b", "TR-6364b", "log-3954", "log-1491"]}
+{"cycle": "warm", "case": 159, "status": "returned", "category": "alias", "complete": true, "ms": 1184.481, "evidence": ["TR-8652", "TR-5031", "TR-8244", "TR-4460", "TR-8140b", "TR-8398"]}
+{"cycle": "warm", "case": 160, "status": "returned", "category": "expired", "complete": false, "ms": 1197.577, "evidence": ["TR-9823", "TR-3731", "TR-3464", "TR-5379", "TR-4079", "TR-3567"]}
+{"cycle": "warm", "case": 161, "status": "returned", "category": "current", "complete": true, "ms": 1248.013, "evidence": ["TR-6529", "TR-1406", "TR-4683b", "TR-7786", "TR-6766", "log-5623"]}
+{"cycle": "warm", "case": 162, "status": "returned", "category": "multi", "complete": false, "ms": 1220.293, "evidence": ["TR-3585", "TR-8805", "log-8903", "log-3832", "log-7805", "log-6207"]}
+{"cycle": "warm", "case": 163, "status": "returned", "category": "absent", "complete": false, "ms": 1255.016, "evidence": ["log-8912", "log-2136", "log-6859", "log-3003", "TR-2908", "log-3876"]}
+{"cycle": "warm", "case": 164, "status": "returned", "category": "multi", "complete": false, "ms": 1233.65, "evidence": ["TR-9985", "TR-1633", "TR-1973", "TR-9567", "TR-8805", "TR-9067"]}
+{"cycle": "warm", "case": 165, "status": "error", "category": "multi", "complete": false, "ms": 1497.356, "evidence": []}
+{"cycle": "warm", "case": 166, "status": "error", "category": "current", "complete": false, "ms": 1608.367, "evidence": []}
+{"cycle": "warm", "case": 167, "status": "returned", "category": "inline", "complete": true, "ms": 1307.619, "evidence": ["TR-5403", "log-513", "TR-8586", "TR-1035", "log-299", "log-1949"]}
+{"cycle": "warm", "case": 168, "status": "returned", "category": "expired", "complete": false, "ms": 1262.522, "evidence": ["TR-4460", "TR-1566", "TR-2286", "TR-9061", "TR-6496b", "TR-8665"]}
+{"cycle": "warm", "case": 169, "status": "returned", "category": "inline", "complete": true, "ms": 1234.907, "evidence": ["TR-2589", "TR-7638b", "log-7554", "log-5333", "log-4417", "log-8404"]}
+{"cycle": "warm", "case": 170, "status": "returned", "category": "alias", "complete": true, "ms": 1235.277, "evidence": ["TR-8244", "TR-5031", "TR-3281", "TR-8398", "TR-8998b", "TR-9061"]}
+{"cycle": "warm", "case": 171, "status": "error", "category": "multi", "complete": false, "ms": 1461.336, "evidence": []}
+{"cycle": "warm", "case": 172, "status": "returned", "category": "inline", "complete": true, "ms": 1327.951, "evidence": ["TR-9823", "TR-5379", "TR-3310", "TR-3731", "TR-2548", "log-4780"]}
+{"cycle": "warm", "case": 173, "status": "returned", "category": "expired", "complete": false, "ms": 1309.295, "evidence": ["log-6217", "log-4102", "TR-5078", "log-3546", "log-3787", "log-3895"]}
+{"cycle": "warm", "case": 174, "status": "returned", "category": "absent", "complete": false, "ms": 1322.465, "evidence": ["TR-6223b", "log-983", "log-258", "TR-6400b", "TR-6364b", "TR-5238b"]}
+{"cycle": "warm", "case": 175, "status": "returned", "category": "expired", "complete": false, "ms": 1227.398, "evidence": ["TR-8100", "log-5753", "log-3844", "log-7573", "log-7029", "log-875"]}
+{"cycle": "warm", "case": 176, "status": "returned", "category": "alias", "complete": true, "ms": 1265.961, "evidence": ["TR-8050", "log-4074", "log-7828", "log-8280", "log-1168", "log-245"]}
+{"cycle": "warm", "case": 177, "status": "returned", "category": "current", "complete": true, "ms": 1180.703, "evidence": ["TR-8932", "TR-3346", "TR-8140", "TR-8998", "log-1823", "TR-2420"]}
+{"cycle": "warm", "case": 178, "status": "returned", "category": "inline", "complete": true, "ms": 1182.773, "evidence": ["TR-9061", "TR-8145", "TR-6496b", "TR-2286", "TR-1566", "log-5454"]}
+{"cycle": "warm", "case": 179, "status": "returned", "category": "code", "complete": true, "ms": 1148.266, "evidence": ["TR-3115", "TR-8461", "TR-5342", "TR-3742b", "TR-4324b", "TR-3174"]}
+{"cycle": "warm", "case": 180, "status": "returned", "category": "inline", "complete": true, "ms": 1219.194, "evidence": ["TR-8997", "log-4788", "log-8086", "log-1897", "log-7390", "log-8965"]}
+{"cycle": "warm", "case": 181, "status": "returned", "category": "inline", "complete": true, "ms": 1213.16, "evidence": ["TR-2809", "TR-2323b", "TR-5303", "log-1458", "log-3277", "log-7802"]}
+{"cycle": "warm", "case": 182, "status": "returned", "category": "alias", "complete": true, "ms": 1201.921, "evidence": ["TR-7256", "TR-8997", "TR-7368", "TR-1626", "TR-6370", "TR-8100"]}
+{"cycle": "warm", "case": 183, "status": "returned", "category": "multi", "complete": true, "ms": 1403.109, "evidence": ["TR-1791", "TR-1791b", "log-1215", "log-3853", "TR-8139", "log-7110"]}
+{"cycle": "warm", "case": 184, "status": "returned", "category": "absent", "complete": false, "ms": 1238.752, "evidence": ["TR-8100", "TR-2496", "TR-8997", "log-1759", "TR-1014", "log-7318"]}
+{"cycle": "warm", "case": 185, "status": "returned", "category": "current", "complete": true, "ms": 1266.33, "evidence": ["log-5583", "TR-3705", "log-1403", "log-301", "TR-1005", "log-9668"]}
+{"cycle": "warm", "case": 186, "status": "error", "category": "code", "complete": false, "ms": 1448.338, "evidence": []}
+{"cycle": "warm", "case": 187, "status": "returned", "category": "absent", "complete": false, "ms": 1268.136, "evidence": ["TR-2301", "log-8634", "log-3186", "log-7748", "log-3941", "TR-1087"]}
+{"cycle": "warm", "case": 188, "status": "returned", "category": "alias", "complete": true, "ms": 1413.839, "evidence": ["TR-3074", "TR-1922", "TR-3720", "TR-7198", "TR-2546b", "TR-5201"]}
+{"cycle": "warm", "case": 189, "status": "returned", "category": "absent", "complete": false, "ms": 1351.499, "evidence": ["TR-3115", "log-4246", "log-1390", "log-7296", "log-409", "TR-8687"]}
+{"cycle": "warm", "case": 190, "status": "returned", "category": "absent", "complete": false, "ms": 1260.227, "evidence": ["TR-8100", "TR-9816", "TR-2496", "TR-1014", "TR-7256", "TR-1469"]}
+{"cycle": "warm", "case": 191, "status": "returned", "category": "multi", "complete": true, "ms": 1349.664, "evidence": ["TR-3310", "TR-3731", "TR-3310b", "TR-4012", "log-2025", "log-1305"]}
+{"cycle": "warm", "case": 192, "status": "returned", "category": "alias", "complete": true, "ms": 1262.731, "evidence": ["TR-3930", "TR-8050", "log-5667", "log-3429", "TR-9816b", "log-6574"]}
+{"cycle": "warm", "case": 193, "status": "returned", "category": "expired", "complete": false, "ms": 1244.884, "evidence": ["log-6310", "TR-3742", "log-9349", "log-4153", "log-7398", "log-8328"]}
+{"cycle": "warm", "case": 194, "status": "returned", "category": "code", "complete": true, "ms": 1268.791, "evidence": ["TR-8035", "TR-8100", "TR-2496", "TR-9816", "TR-8997", "TR-1014"]}
+{"cycle": "warm", "case": 195, "status": "returned", "category": "alias", "complete": true, "ms": 1228.595, "evidence": ["TR-8100", "TR-2496", "TR-9816", "TR-8035", "TR-7256", "TR-1014"]}
+{"cycle": "warm", "case": 196, "status": "returned", "category": "inline", "complete": true, "ms": 1213.842, "evidence": ["TR-4426", "TR-4538", "TR-7876", "TR-2589", "TR-7349", "log-3898"]}
+{"cycle": "warm", "case": 197, "status": "returned", "category": "code", "complete": true, "ms": 1193.581, "evidence": ["TR-3074b", "TR-3199", "TR-2589", "TR-3068", "TR-3585b", "TR-3665"]}
+{"cycle": "warm", "case": 198, "status": "returned", "category": "expired", "complete": false, "ms": 1252.575, "evidence": ["TR-3174", "TR-1087b", "TR-2301", "TR-9058", "log-3099", "TR-5463"]}
+{"cycle": "warm", "case": 199, "status": "returned", "category": "code", "complete": true, "ms": 1354.842, "evidence": ["TR-7368", "TR-7256", "TR-2496", "TR-5751", "TR-6370", "TR-1469"]}
+{"cycle": "warm", "case": 200, "status": "returned", "category": "multi", "complete": false, "ms": 1258.161, "evidence": ["TR-4540", "TR-1922", "TR-7554", "log-1964", "TR-9520", "log-2797"]}
+{"cycle": "warm", "case": 201, "status": "returned", "category": "current", "complete": true, "ms": 1251.148, "evidence": ["TR-8665", "TR-5324", "TR-3381", "TR-5962b", "TR-8398", "TR-2546"]}
+{"cycle": "warm", "case": 202, "status": "returned", "category": "code", "complete": true, "ms": 1247.931, "evidence": ["TR-5528", "TR-3731", "TR-5379", "TR-2548", "TR-3567", "TR-5485"]}
+{"cycle": "warm", "case": 203, "status": "returned", "category": "inline", "complete": true, "ms": 1237.419, "evidence": ["TR-7615", "TR-4012b", "log-4111", "TR-3358", "log-1332", "TR-7354"]}
+{"cycle": "warm", "case": 204, "status": "returned", "category": "absent", "complete": false, "ms": 1301.137, "evidence": ["TR-9520", "TR-2546b", "TR-3074", "TR-3585", "TR-5810", "TR-5201"]}
+{"cycle": "warm", "case": 205, "status": "error", "category": "code", "complete": false, "ms": 1472.517, "evidence": []}
+{"cycle": "warm", "case": 206, "status": "returned", "category": "inline", "complete": true, "ms": 1285.94, "evidence": ["TR-1035", "TR-5403", "TR-9437", "TR-8586", "log-6916", "log-4464"]}
+{"cycle": "warm", "case": 207, "status": "returned", "category": "absent", "complete": false, "ms": 1279.899, "evidence": ["TR-3281", "TR-8244", "TR-5480", "TR-5031", "TR-1913", "TR-5814"]}
+{"cycle": "warm", "case": 208, "status": "returned", "category": "inline", "complete": true, "ms": 1217.366, "evidence": ["TR-9437", "TR-1573", "TR-9823", "TR-1035", "TR-5403", "TR-8586"]}
+{"cycle": "warm", "case": 209, "status": "returned", "category": "inline", "complete": true, "ms": 1220.644, "evidence": ["TR-4629", "TR-3199", "log-6769", "log-8839", "log-150", "log-6336"]}
+{"cycle": "warm", "case": 210, "status": "returned", "category": "current", "complete": true, "ms": 1206.834, "evidence": ["TR-5412", "log-5508", "log-2643", "log-8000", "log-7899", "log-3794"]}
+{"cycle": "warm", "case": 211, "status": "returned", "category": "code", "complete": false, "ms": 1254.661, "evidence": ["TR-8461", "TR-5342", "TR-8746b", "TR-8687", "TR-1062", "TR-3174"]}
+{"cycle": "warm", "case": 212, "status": "returned", "category": "code", "complete": true, "ms": 1261.405, "evidence": ["TR-7086", "TR-3567b", "TR-2548b", "TR-1071", "TR-6496", "TR-5379b"]}
+{"cycle": "warm", "case": 213, "status": "returned", "category": "absent", "complete": false, "ms": 1248.28, "evidence": ["log-1408", "log-3069", "log-288", "log-332", "log-9606", "log-7654"]}
+{"cycle": "warm", "case": 214, "status": "returned", "category": "private", "complete": false, "ms": 1277.362, "evidence": ["TR-8687", "log-1147", "TR-3174", "log-5686", "TR-3115", "log-7777"]}
+{"cycle": "warm", "case": 215, "status": "returned", "category": "absent", "complete": false, "ms": 1281.978, "evidence": ["TR-4207", "TR-2557", "log-9153", "log-9051", "TR-6671", "log-3045"]}
+{"cycle": "warm", "case": 216, "status": "returned", "category": "absent", "complete": false, "ms": 1283.022, "evidence": ["log-4461", "log-8672", "log-184", "TR-2908", "log-6819", "log-5388"]}
+{"cycle": "warm", "case": 217, "status": "returned", "category": "alias", "complete": true, "ms": 1274.995, "evidence": ["TR-3346", "TR-8932", "TR-8140", "TR-8998", "TR-2420", "TR-8039"]}
+{"cycle": "warm", "case": 218, "status": "returned", "category": "code", "complete": true, "ms": 1295.72, "evidence": ["TR-8461", "TR-1871", "TR-3174", "TR-8746b", "TR-1087b", "TR-3742b"]}
+{"cycle": "warm", "case": 219, "status": "returned", "category": "inline", "complete": true, "ms": 1214.346, "evidence": ["TR-7230", "log-1074", "log-9372", "log-2876", "log-1301", "log-3807"]}
+{"cycle": "warm", "case": 220, "status": "returned", "category": "absent", "complete": false, "ms": 1250.704, "evidence": ["TR-2496", "TR-8100", "TR-9816", "TR-8035", "TR-4952b", "TR-1014"]}
+{"cycle": "warm", "case": 221, "status": "returned", "category": "current", "complete": true, "ms": 1293.539, "evidence": ["TR-4800", "log-5087", "log-2377", "log-841", "log-1438", "log-5562"]}
+{"cycle": "warm", "case": 222, "status": "returned", "category": "multi", "complete": false, "ms": 1309.808, "evidence": ["TR-4952b", "TR-8997", "log-7245", "log-7860", "TR-6958", "log-3630"]}
+{"cycle": "warm", "case": 223, "status": "returned", "category": "private", "complete": false, "ms": 1232.922, "evidence": ["log-8023", "log-4567", "log-5793", "log-7425", "log-8149", "log-6228"]}
+{"cycle": "warm", "case": 224, "status": "returned", "category": "inline", "complete": true, "ms": 1283.467, "evidence": ["TR-5485", "log-3258", "log-4733", "TR-3464", "log-3921", "log-1646"]}
+{"cycle": "warm", "case": 225, "status": "returned", "category": "code", "complete": true, "ms": 1232.484, "evidence": ["TR-5379b", "TR-5454", "TR-2548b", "TR-3310b", "TR-5252", "TR-3358"]}
+{"cycle": "warm", "case": 226, "status": "returned", "category": "private", "complete": false, "ms": 1246.683, "evidence": ["TR-2323b", "TR-5303", "TR-2809", "TR-9961", "TR-7349b", "TR-1687"]}
+{"cycle": "warm", "case": 227, "status": "returned", "category": "inline", "complete": true, "ms": 1211.063, "evidence": ["TR-5252", "log-118", "log-2436", "log-8154", "TR-8255", "TR-2548b"]}
+{"cycle": "warm", "case": 228, "status": "returned", "category": "inline", "complete": true, "ms": 1251.505, "evidence": ["log-5749", "log-3259", "log-6761", "log-4408", "TR-7524", "log-6850"]}
+{"cycle": "warm", "case": 229, "status": "returned", "category": "alias", "complete": true, "ms": 1241.031, "evidence": ["TR-6370", "TR-5751", "TR-8997", "TR-7256", "TR-1626", "log-8887"]}
+{"cycle": "warm", "case": 230, "status": "returned", "category": "multi", "complete": true, "ms": 1290.066, "evidence": ["TR-5962b", "TR-5962", "log-4676", "log-5949", "log-2594", "log-5161"]}
+{"cycle": "warm", "case": 231, "status": "returned", "category": "code", "complete": true, "ms": 1238.709, "evidence": ["TR-5078", "TR-8050", "TR-1087", "TR-5532", "TR-5131", "TR-7491"]}
+{"cycle": "warm", "case": 232, "status": "returned", "category": "expired", "complete": false, "ms": 1259.367, "evidence": ["TR-3074", "TR-2546b", "TR-7198", "TR-5201", "TR-7504b", "TR-3720"]}
+{"cycle": "warm", "case": 233, "status": "returned", "category": "code", "complete": true, "ms": 1213.039, "evidence": ["TR-2908", "TR-2557", "TR-4207", "TR-6505", "TR-6671", "TR-6958"]}
+{"cycle": "warm", "case": 234, "status": "returned", "category": "alias", "complete": true, "ms": 1254.358, "evidence": ["TR-9304", "TR-9760", "TR-4079", "TR-3731", "TR-3464", "TR-9795"]}
+{"cycle": "warm", "case": 235, "status": "returned", "category": "current", "complete": true, "ms": 1222.426, "evidence": ["TR-3281", "TR-1566", "TR-5324", "TR-8244", "TR-2210", "TR-4683"]}
+{"cycle": "warm", "case": 236, "status": "returned", "category": "expired", "complete": false, "ms": 1310.132, "evidence": ["TR-5403", "TR-9795", "TR-5485", "log-4395", "log-2124", "log-6641"]}
+{"cycle": "warm", "case": 237, "status": "returned", "category": "multi", "complete": true, "ms": 1215.826, "evidence": ["TR-3731", "TR-4012", "log-5226", "log-6002", "TR-4012b", "log-5181"]}
+{"cycle": "warm", "case": 238, "status": "returned", "category": "alias", "complete": true, "ms": 1216.077, "evidence": ["TR-3358", "TR-8255", "log-4511", "log-6408", "TR-3346", "log-8320"]}
+{"cycle": "warm", "case": 239, "status": "returned", "category": "private", "complete": false, "ms": 1290.944, "evidence": ["TR-2846", "TR-2323b", "TR-9961", "TR-2809", "TR-5238b", "TR-7349b"]}
+{"cycle": "warm", "case": 240, "status": "returned", "category": "inline", "complete": true, "ms": 1221.155, "evidence": ["TR-8805", "TR-9567", "TR-9985", "log-7456", "TR-9067", "TR-1973"]}
+{"cycle": "warm", "case": 241, "status": "returned", "category": "current", "complete": true, "ms": 1204.142, "evidence": ["TR-7141", "TR-5078", "log-2057", "log-9506", "TR-7491", "log-9406"]}
+{"cycle": "warm", "case": 242, "status": "returned", "category": "alias", "complete": true, "ms": 1192.781, "evidence": ["TR-7477", "TR-5547", "TR-9870", "TR-3174", "TR-1087b", "TR-1062"]}
+{"cycle": "warm", "case": 243, "status": "returned", "category": "absent", "complete": false, "ms": 1167.913, "evidence": ["TR-2323b", "TR-1002", "TR-5238b", "TR-6364b", "log-8084", "log-5896"]}
+{"cycle": "warm", "case": 244, "status": "returned", "category": "alias", "complete": true, "ms": 1177.901, "evidence": ["TR-8461", "TR-8746b", "TR-5342", "TR-4451", "TR-1087b", "TR-3115"]}
+{"cycle": "warm", "case": 245, "status": "returned", "category": "current", "complete": true, "ms": 1338.331, "evidence": ["TR-7491", "log-4803", "log-636", "log-8304", "log-595", "log-8856"]}
+{"cycle": "warm", "case": 246, "status": "returned", "category": "current", "complete": true, "ms": 1198.374, "evidence": ["TR-7220", "TR-5567", "log-3910", "log-1326", "log-5934", "log-2575"]}
+{"cycle": "warm", "case": 247, "status": "returned", "category": "code", "complete": true, "ms": 1233.716, "evidence": ["TR-6365", "TR-4207", "TR-2557", "TR-6958", "TR-6671", "TR-6505"]}
+{"cycle": "warm", "case": 248, "status": "returned", "category": "multi", "complete": true, "ms": 1293.947, "evidence": ["TR-8746b", "TR-8746", "TR-3115", "TR-1062", "log-1003", "TR-8461"]}
+{"cycle": "warm", "case": 249, "status": "error", "category": "absent", "complete": false, "ms": 1462.022, "evidence": []}
+{"cycle": "warm", "case": 250, "status": "returned", "category": "code", "complete": true, "ms": 1481.086, "evidence": ["TR-9612", "TR-9304", "TR-9760", "TR-6439", "TR-9823", "TR-4012"]}
+{"cycle": "warm", "case": 251, "status": "returned", "category": "current", "complete": true, "ms": 1241.432, "evidence": ["TR-4451", "TR-8461", "log-7794", "TR-5342", "log-4242", "TR-9870"]}
+{"cycle": "warm", "case": 252, "status": "returned", "category": "alias", "complete": true, "ms": 1242.639, "evidence": ["TR-9304", "TR-9760", "TR-4079", "TR-6439", "TR-4012", "TR-3731"]}
+{"cycle": "warm", "case": 253, "status": "returned", "category": "absent", "complete": false, "ms": 1365.582, "evidence": ["TR-1002", "TR-7349b", "TR-8695b", "TR-6400b", "TR-6223b", "TR-5201"]}
+{"cycle": "warm", "case": 254, "status": "returned", "category": "absent", "complete": false, "ms": 1223.061, "evidence": ["TR-4207", "TR-1002b", "TR-2557", "TR-6671", "TR-6505", "TR-2908"]}
+{"cycle": "warm", "case": 255, "status": "returned", "category": "private", "complete": false, "ms": 1399.581, "evidence": ["TR-6505", "TR-5412", "TR-2557", "TR-6365", "TR-4207", "TR-2908"]}
+{"cycle": "warm", "case": 256, "status": "returned", "category": "inline", "complete": true, "ms": 1237.499, "evidence": ["TR-1442", "TR-7504", "TR-8244", "TR-8398", "TR-2546", "TR-5962b"]}
+{"cycle": "warm", "case": 257, "status": "returned", "category": "code", "complete": true, "ms": 1254.495, "evidence": ["TR-2323b", "TR-6364b", "TR-9961", "TR-2846", "TR-5238b", "TR-6058"]}
+{"cycle": "warm", "case": 258, "status": "returned", "category": "alias", "complete": true, "ms": 1272.848, "evidence": ["TR-9520", "TR-1973", "TR-4895", "TR-5810", "TR-8398b", "TR-1633"]}
+{"cycle": "warm", "case": 259, "status": "returned", "category": "code", "complete": true, "ms": 1244.049, "evidence": ["TR-6671", "TR-6505", "TR-4207", "TR-4158", "TR-2557", "TR-5412"]}
+{"cycle": "warm", "case": 260, "status": "returned", "category": "inline", "complete": true, "ms": 1258.982, "evidence": ["TR-5532", "TR-3930", "TR-5131", "log-5794", "log-5627", "log-3012"]}
+{"cycle": "warm", "case": 261, "status": "returned", "category": "alias", "complete": true, "ms": 1247.61, "evidence": ["TR-3074", "log-2320", "TR-9567", "TR-2546b", "log-4301", "log-2456"]}
+{"cycle": "warm", "case": 262, "status": "returned", "category": "inline", "complete": true, "ms": 1237.078, "evidence": ["TR-4207", "TR-2557", "TR-6671", "TR-6958", "log-3371", "log-6255"]}
+{"cycle": "warm", "case": 263, "status": "returned", "category": "multi", "complete": false, "ms": 1247.751, "evidence": ["log-6151", "log-4849", "log-9353", "log-777", "log-5519", "TR-6364b"]}
+{"cycle": "warm", "case": 264, "status": "returned", "category": "inline", "complete": true, "ms": 1209.951, "evidence": ["TR-2301", "log-3472", "log-5197", "log-4197", "log-6661", "log-461"]}
+{"cycle": "warm", "case": 265, "status": "returned", "category": "current", "complete": true, "ms": 1215.616, "evidence": ["TR-2589", "TR-7638b", "TR-6596", "TR-4538", "TR-7876", "TR-7349"]}
+{"cycle": "warm", "case": 266, "status": "returned", "category": "inline", "complete": true, "ms": 1243.794, "evidence": ["TR-4683", "TR-1566", "TR-6699", "TR-3281", "TR-2210", "TR-9732"]}
+{"cycle": "warm", "case": 267, "status": "returned", "category": "code", "complete": true, "ms": 1245.839, "evidence": ["TR-3281", "TR-2546", "TR-8244", "TR-5031", "TR-8398", "TR-3381"]}
+{"cycle": "warm", "case": 268, "status": "returned", "category": "current", "complete": true, "ms": 1318.719, "evidence": ["TR-1633", "TR-7977", "TR-8398b", "TR-9520", "TR-5810", "TR-8893"]}
+{"cycle": "warm", "case": 269, "status": "returned", "category": "alias", "complete": true, "ms": 1238.04, "evidence": ["TR-5367", "TR-8050", "TR-5148", "log-7869", "TR-5532", "log-1131"]}
+{"cycle": "warm", "case": 270, "status": "returned", "category": "alias", "complete": true, "ms": 1256.625, "evidence": ["TR-8893", "TR-4895", "TR-1633", "TR-9520", "TR-8398b", "TR-7977"]}
+{"cycle": "warm", "case": 271, "status": "returned", "category": "inline", "complete": true, "ms": 1311.035, "evidence": ["TR-8586", "TR-4012", "TR-3310", "log-3", "TR-3731", "log-6537"]}
+{"cycle": "warm", "case": 272, "status": "returned", "category": "multi", "complete": true, "ms": 1419.978, "evidence": ["TR-8998", "TR-8398", "TR-8998b", "log-6051", "TR-8140", "TR-5031"]}
+{"cycle": "warm", "case": 273, "status": "returned", "category": "alias", "complete": true, "ms": 1170.234, "evidence": ["TR-8140b", "TR-7522", "TR-4460", "TR-5031", "TR-8398", "TR-8244"]}
+{"cycle": "warm", "case": 274, "status": "returned", "category": "multi", "complete": true, "ms": 1328.19, "evidence": ["TR-1087b", "TR-1087", "TR-2301", "TR-3174", "TR-6914", "log-8723"]}
+{"cycle": "warm", "case": 275, "status": "returned", "category": "code", "complete": true, "ms": 1265.747, "evidence": ["TR-3074b", "TR-3068", "TR-8139", "TR-6400", "TR-5238", "TR-4629"]}
+{"cycle": "warm", "case": 276, "status": "returned", "category": "absent", "complete": false, "ms": 1269.768, "evidence": ["TR-8100", "TR-2496", "TR-9816", "TR-7256", "TR-1626", "TR-1014"]}
+{"cycle": "warm", "case": 277, "status": "returned", "category": "alias", "complete": true, "ms": 1278.509, "evidence": ["TR-8050", "TR-2301", "TR-8503", "TR-3930", "TR-1087", "log-4909"]}
+{"cycle": "warm", "case": 278, "status": "returned", "category": "alias", "complete": true, "ms": 1274.747, "evidence": ["TR-8041", "TR-6223", "TR-2323", "TR-3665", "TR-3199", "TR-4426"]}
+{"cycle": "warm", "case": 279, "status": "returned", "category": "current", "complete": true, "ms": 1225.884, "evidence": ["TR-2420", "TR-8140", "TR-8998", "TR-8932", "log-9652", "TR-3346"]}
+{"cycle": "warm", "case": 280, "status": "returned", "category": "expired", "complete": false, "ms": 1228.392, "evidence": ["TR-3074", "TR-2546b", "TR-8398b", "TR-1922", "TR-7524", "TR-9520"]}
+{"cycle": "warm", "case": 281, "status": "returned", "category": "alias", "complete": false, "ms": 1235.593, "evidence": ["TR-3074b", "TR-1454", "TR-3068", "TR-6663", "TR-4637", "TR-8795"]}
+{"cycle": "warm", "case": 282, "status": "returned", "category": "alias", "complete": true, "ms": 1251.409, "evidence": ["TR-8398", "TR-5031", "TR-1587", "TR-8244", "TR-8140b", "TR-8998b"]}
+{"cycle": "warm", "case": 283, "status": "returned", "category": "multi", "complete": true, "ms": 1263.994, "evidence": ["TR-3567", "log-1269", "log-7330", "TR-3567b", "log-5573", "log-1584"]}
+{"cycle": "warm", "case": 284, "status": "returned", "category": "current", "complete": true, "ms": 1245.079, "evidence": ["TR-5031", "TR-9061", "TR-8398", "TR-8998b", "TR-8140b", "TR-8244"]}
+{"cycle": "warm", "case": 285, "status": "returned", "category": "expired", "complete": false, "ms": 1313.482, "evidence": ["TR-2841", "TR-5367", "TR-1062", "log-3323", "TR-7889", "TR-1791"]}
+{"cycle": "warm", "case": 286, "status": "returned", "category": "alias", "complete": true, "ms": 1279.59, "evidence": ["TR-2496", "TR-8100", "TR-9816", "TR-8035", "TR-7256", "TR-5751"]}
+{"cycle": "warm", "case": 287, "status": "returned", "category": "alias", "complete": true, "ms": 1375.085, "evidence": ["TR-9520", "TR-5810", "TR-2546b", "log-6449", "TR-8893", "TR-7977"]}
+{"cycle": "warm", "case": 288, "status": "returned", "category": "code", "complete": true, "ms": 1243.584, "evidence": ["TR-5480", "TR-2546", "TR-4460", "TR-5814", "TR-7504", "TR-1587"]}
+{"cycle": "warm", "case": 289, "status": "returned", "category": "expired", "complete": false, "ms": 1285.391, "evidence": ["log-9271", "TR-8687", "log-2712", "log-2677", "TR-7491", "TR-9058"]}
+{"cycle": "warm", "case": 290, "status": "returned", "category": "multi", "complete": false, "ms": 1322.944, "evidence": ["log-5481", "log-2924", "log-1640", "log-6609", "log-6163", "TR-5238b"]}
+{"cycle": "warm", "case": 291, "status": "returned", "category": "multi", "complete": false, "ms": 1285.9, "evidence": ["TR-6746", "TR-4683b", "TR-3074", "TR-3720", "TR-8893", "log-9028"]}
+{"cycle": "warm", "case": 292, "status": "returned", "category": "expired", "complete": false, "ms": 1235.283, "evidence": ["TR-3930", "log-1197", "log-5253", "log-953", "log-105", "log-1397"]}
+{"cycle": "warm", "case": 293, "status": "error", "category": "absent", "complete": false, "ms": 1434.781, "evidence": []}
+{"cycle": "warm", "case": 294, "status": "returned", "category": "alias", "complete": true, "ms": 1232.546, "evidence": ["TR-1913", "TR-5814", "TR-5480", "TR-7522", "TR-5031", "TR-3281"]}
+{"cycle": "warm", "case": 295, "status": "returned", "category": "alias", "complete": true, "ms": 1198.249, "evidence": ["TR-6663", "TR-3068", "TR-7349", "TR-3074b", "TR-8366", "TR-9976"]}
+{"cycle": "warm", "case": 296, "status": "returned", "category": "inline", "complete": true, "ms": 1229.742, "evidence": ["TR-6958", "log-4807", "log-4721", "log-8133", "log-1932", "log-5189"]}
+{"cycle": "warm", "case": 297, "status": "returned", "category": "absent", "complete": false, "ms": 1251.053, "evidence": ["TR-3742", "TR-2301", "TR-8050", "TR-4800", "TR-7491", "TR-5532"]}
+{"cycle": "warm", "case": 298, "status": "returned", "category": "private", "complete": false, "ms": 1241.4, "evidence": ["TR-1925", "TR-1442", "TR-6558", "TR-2546", "TR-5031", "TR-8244"]}
+{"cycle": "warm", "case": 299, "status": "returned", "category": "inline", "complete": true, "ms": 1224.536, "evidence": ["TR-3068", "log-6675", "TR-3074b", "log-3193", "log-7768", "log-9236"]}
