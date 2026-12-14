@@ -1,0 +1,600 @@
+{"cycle": "initial", "case": 0, "status": "error", "category": "alias", "complete": false, "ms": 1491.436, "evidence": []}
+{"cycle": "initial", "case": 1, "status": "error", "category": "alias", "complete": false, "ms": 1465.524, "evidence": []}
+{"cycle": "initial", "case": 2, "status": "error", "category": "alias", "complete": false, "ms": 1470.955, "evidence": []}
+{"cycle": "initial", "case": 3, "status": "empty", "category": "absent", "complete": true, "ms": 807.501, "evidence": []}
+{"cycle": "initial", "case": 4, "status": "empty", "category": "inline", "complete": false, "ms": 814.196, "evidence": []}
+{"cycle": "initial", "case": 5, "status": "returned", "category": "inline", "complete": true, "ms": 833.889, "evidence": ["TR-2846"]}
+{"cycle": "initial", "case": 6, "status": "empty", "category": "expired", "complete": true, "ms": 828.112, "evidence": []}
+{"cycle": "initial", "case": 7, "status": "returned", "category": "inline", "complete": true, "ms": 828.93, "evidence": ["TR-4895"]}
+{"cycle": "initial", "case": 8, "status": "returned", "category": "code", "complete": true, "ms": 768.452, "evidence": ["TR-4426"]}
+{"cycle": "initial", "case": 9, "status": "returned", "category": "multi", "complete": true, "ms": 867.496, "evidence": ["TR-9815", "TR-9815b"]}
+{"cycle": "initial", "case": 10, "status": "empty", "category": "absent", "complete": true, "ms": 865.586, "evidence": []}
+{"cycle": "initial", "case": 11, "status": "returned", "category": "code", "complete": true, "ms": 803.223, "evidence": ["TR-3149"]}
+{"cycle": "initial", "case": 12, "status": "returned", "category": "current", "complete": true, "ms": 829.903, "evidence": ["TR-1062"]}
+{"cycle": "initial", "case": 13, "status": "empty", "category": "private", "complete": true, "ms": 766.425, "evidence": []}
+{"cycle": "initial", "case": 14, "status": "returned", "category": "current", "complete": true, "ms": 814.659, "evidence": ["TR-1454"]}
+{"cycle": "initial", "case": 15, "status": "empty", "category": "expired", "complete": true, "ms": 837.879, "evidence": []}
+{"cycle": "initial", "case": 16, "status": "empty", "category": "expired", "complete": true, "ms": 791.156, "evidence": []}
+{"cycle": "initial", "case": 17, "status": "returned", "category": "current", "complete": true, "ms": 866.734, "evidence": ["TR-9870"]}
+{"cycle": "initial", "case": 18, "status": "empty", "category": "expired", "complete": true, "ms": 815.499, "evidence": []}
+{"cycle": "initial", "case": 19, "status": "empty", "category": "private", "complete": true, "ms": 832.93, "evidence": []}
+{"cycle": "initial", "case": 20, "status": "returned", "category": "inline", "complete": true, "ms": 795.923, "evidence": ["TR-1925"]}
+{"cycle": "initial", "case": 21, "status": "returned", "category": "inline", "complete": true, "ms": 831.539, "evidence": ["TR-3665"]}
+{"cycle": "initial", "case": 22, "status": "returned", "category": "private", "complete": false, "ms": 1017.859, "evidence": ["log-6536"]}
+{"cycle": "initial", "case": 23, "status": "empty", "category": "absent", "complete": true, "ms": 829.946, "evidence": []}
+{"cycle": "initial", "case": 24, "status": "empty", "category": "absent", "complete": true, "ms": 851.278, "evidence": []}
+{"cycle": "initial", "case": 25, "status": "returned", "category": "alias", "complete": true, "ms": 856.538, "evidence": ["TR-5303"]}
+{"cycle": "initial", "case": 26, "status": "returned", "category": "code", "complete": true, "ms": 818.916, "evidence": ["TR-6822"]}
+{"cycle": "initial", "case": 27, "status": "returned", "category": "alias", "complete": true, "ms": 808.354, "evidence": ["TR-7477"]}
+{"cycle": "initial", "case": 28, "status": "returned", "category": "current", "complete": true, "ms": 782.027, "evidence": ["TR-9058"]}
+{"cycle": "initial", "case": 29, "status": "returned", "category": "code", "complete": true, "ms": 779.802, "evidence": ["TR-1143"]}
+{"cycle": "initial", "case": 30, "status": "returned", "category": "multi", "complete": true, "ms": 869.306, "evidence": ["TR-7504", "TR-7504b"]}
+{"cycle": "initial", "case": 31, "status": "returned", "category": "current", "complete": true, "ms": 861.345, "evidence": ["TR-7354"]}
+{"cycle": "initial", "case": 32, "status": "empty", "category": "expired", "complete": true, "ms": 790.813, "evidence": []}
+{"cycle": "initial", "case": 33, "status": "empty", "category": "private", "complete": true, "ms": 745.925, "evidence": []}
+{"cycle": "initial", "case": 34, "status": "empty", "category": "absent", "complete": true, "ms": 822.463, "evidence": []}
+{"cycle": "initial", "case": 35, "status": "returned", "category": "alias", "complete": true, "ms": 777.237, "evidence": ["TR-6505"]}
+{"cycle": "initial", "case": 36, "status": "empty", "category": "private", "complete": true, "ms": 783.588, "evidence": []}
+{"cycle": "initial", "case": 37, "status": "returned", "category": "multi", "complete": true, "ms": 843.984, "evidence": ["TR-6400", "TR-6400b"]}
+{"cycle": "initial", "case": 38, "status": "returned", "category": "inline", "complete": true, "ms": 806.18, "evidence": ["TR-3268"]}
+{"cycle": "initial", "case": 39, "status": "returned", "category": "current", "complete": true, "ms": 818.91, "evidence": ["TR-5463"]}
+{"cycle": "initial", "case": 40, "status": "empty", "category": "absent", "complete": true, "ms": 785.461, "evidence": []}
+{"cycle": "initial", "case": 41, "status": "returned", "category": "alias", "complete": true, "ms": 815.231, "evidence": ["TR-4637"]}
+{"cycle": "initial", "case": 42, "status": "empty", "category": "absent", "complete": true, "ms": 811.582, "evidence": []}
+{"cycle": "initial", "case": 43, "status": "returned", "category": "multi", "complete": true, "ms": 861.75, "evidence": ["TR-8695", "TR-8695b"]}
+{"cycle": "initial", "case": 44, "status": "returned", "category": "code", "complete": true, "ms": 826.961, "evidence": ["TR-9732"]}
+{"cycle": "initial", "case": 45, "status": "returned", "category": "alias", "complete": true, "ms": 772.108, "evidence": ["TR-8039"]}
+{"cycle": "initial", "case": 46, "status": "empty", "category": "absent", "complete": true, "ms": 832.271, "evidence": []}
+{"cycle": "initial", "case": 47, "status": "returned", "category": "current", "complete": true, "ms": 777.225, "evidence": ["TR-8976"]}
+{"cycle": "initial", "case": 48, "status": "returned", "category": "current", "complete": true, "ms": 858.52, "evidence": ["TR-6894"]}
+{"cycle": "initial", "case": 49, "status": "empty", "category": "expired", "complete": true, "ms": 751.494, "evidence": []}
+{"cycle": "initial", "case": 50, "status": "empty", "category": "private", "complete": true, "ms": 771.667, "evidence": []}
+{"cycle": "initial", "case": 51, "status": "returned", "category": "multi", "complete": true, "ms": 861.72, "evidence": ["TR-1002", "TR-1002b"]}
+{"cycle": "initial", "case": 52, "status": "returned", "category": "multi", "complete": true, "ms": 867.371, "evidence": ["TR-3720", "TR-3720b"]}
+{"cycle": "initial", "case": 53, "status": "returned", "category": "current", "complete": true, "ms": 781.914, "evidence": ["TR-1005"]}
+{"cycle": "initial", "case": 54, "status": "empty", "category": "private", "complete": true, "ms": 778.709, "evidence": []}
+{"cycle": "initial", "case": 55, "status": "empty", "category": "code", "complete": false, "ms": 820.785, "evidence": []}
+{"cycle": "initial", "case": 56, "status": "empty", "category": "private", "complete": true, "ms": 803.902, "evidence": []}
+{"cycle": "initial", "case": 57, "status": "empty", "category": "expired", "complete": true, "ms": 772.804, "evidence": []}
+{"cycle": "initial", "case": 58, "status": "returned", "category": "multi", "complete": false, "ms": 893.164, "evidence": ["TR-3742b"]}
+{"cycle": "initial", "case": 59, "status": "returned", "category": "current", "complete": true, "ms": 835.964, "evidence": ["TR-1973"]}
+{"cycle": "initial", "case": 60, "status": "returned", "category": "code", "complete": true, "ms": 796.288, "evidence": ["TR-7786"]}
+{"cycle": "initial", "case": 61, "status": "returned", "category": "current", "complete": true, "ms": 833.31, "evidence": ["TR-9067"]}
+{"cycle": "initial", "case": 62, "status": "returned", "category": "current", "complete": true, "ms": 784.631, "evidence": ["TR-5342"]}
+{"cycle": "initial", "case": 63, "status": "returned", "category": "code", "complete": true, "ms": 813.561, "evidence": ["TR-1071"]}
+{"cycle": "initial", "case": 64, "status": "returned", "category": "current", "complete": true, "ms": 873.04, "evidence": ["TR-5751"]}
+{"cycle": "initial", "case": 65, "status": "empty", "category": "private", "complete": true, "ms": 807.699, "evidence": []}
+{"cycle": "initial", "case": 66, "status": "empty", "category": "absent", "complete": true, "ms": 859.898, "evidence": []}
+{"cycle": "initial", "case": 67, "status": "empty", "category": "current", "complete": false, "ms": 783.935, "evidence": []}
+{"cycle": "initial", "case": 68, "status": "returned", "category": "inline", "complete": true, "ms": 779.695, "evidence": ["TR-2557"]}
+{"cycle": "initial", "case": 69, "status": "empty", "category": "expired", "complete": true, "ms": 819.451, "evidence": []}
+{"cycle": "initial", "case": 70, "status": "empty", "category": "private", "complete": true, "ms": 984.781, "evidence": []}
+{"cycle": "initial", "case": 71, "status": "empty", "category": "absent", "complete": true, "ms": 832.881, "evidence": []}
+{"cycle": "initial", "case": 72, "status": "empty", "category": "absent", "complete": true, "ms": 808.105, "evidence": []}
+{"cycle": "initial", "case": 73, "status": "empty", "category": "absent", "complete": true, "ms": 862.477, "evidence": []}
+{"cycle": "initial", "case": 74, "status": "returned", "category": "code", "complete": true, "ms": 853.381, "evidence": ["TR-6529"]}
+{"cycle": "initial", "case": 75, "status": "returned", "category": "current", "complete": true, "ms": 812.211, "evidence": ["TR-8795"]}
+{"cycle": "initial", "case": 76, "status": "returned", "category": "current", "complete": true, "ms": 879.647, "evidence": ["TR-3464"]}
+{"cycle": "initial", "case": 77, "status": "empty", "category": "absent", "complete": true, "ms": 781.946, "evidence": []}
+{"cycle": "initial", "case": 78, "status": "returned", "category": "inline", "complete": true, "ms": 806.246, "evidence": ["TR-3381"]}
+{"cycle": "initial", "case": 79, "status": "empty", "category": "private", "complete": true, "ms": 750.749, "evidence": []}
+{"cycle": "initial", "case": 80, "status": "returned", "category": "multi", "complete": true, "ms": 875.703, "evidence": ["TR-7349", "TR-7349b"]}
+{"cycle": "initial", "case": 81, "status": "empty", "category": "absent", "complete": true, "ms": 765.821, "evidence": []}
+{"cycle": "initial", "case": 82, "status": "returned", "category": "multi", "complete": true, "ms": 822.867, "evidence": ["TR-9816", "TR-9816b"]}
+{"cycle": "initial", "case": 83, "status": "empty", "category": "absent", "complete": true, "ms": 783.581, "evidence": []}
+{"cycle": "initial", "case": 84, "status": "returned", "category": "current", "complete": true, "ms": 813.288, "evidence": ["TR-2841"]}
+{"cycle": "initial", "case": 85, "status": "empty", "category": "expired", "complete": true, "ms": 788.273, "evidence": []}
+{"cycle": "initial", "case": 86, "status": "returned", "category": "inline", "complete": true, "ms": 813.25, "evidence": ["TR-6558"]}
+{"cycle": "initial", "case": 87, "status": "returned", "category": "multi", "complete": true, "ms": 823.613, "evidence": ["TR-2323", "TR-2323b"]}
+{"cycle": "initial", "case": 88, "status": "returned", "category": "multi", "complete": true, "ms": 831.776, "evidence": ["TR-8398", "TR-8398b"]}
+{"cycle": "initial", "case": 89, "status": "returned", "category": "code", "complete": true, "ms": 819.556, "evidence": ["TR-1014"]}
+{"cycle": "initial", "case": 90, "status": "returned", "category": "current", "complete": true, "ms": 798.736, "evidence": ["TR-7554"]}
+{"cycle": "initial", "case": 91, "status": "returned", "category": "code", "complete": true, "ms": 791.279, "evidence": ["TR-1687"]}
+{"cycle": "initial", "case": 92, "status": "returned", "category": "alias", "complete": true, "ms": 798.269, "evidence": ["TR-9976"]}
+{"cycle": "initial", "case": 93, "status": "empty", "category": "private", "complete": true, "ms": 781.033, "evidence": []}
+{"cycle": "initial", "case": 94, "status": "empty", "category": "absent", "complete": true, "ms": 845.35, "evidence": []}
+{"cycle": "initial", "case": 95, "status": "returned", "category": "current", "complete": true, "ms": 785.114, "evidence": ["TR-8544"]}
+{"cycle": "initial", "case": 96, "status": "empty", "category": "absent", "complete": true, "ms": 759.067, "evidence": []}
+{"cycle": "initial", "case": 97, "status": "empty", "category": "private", "complete": true, "ms": 841.297, "evidence": []}
+{"cycle": "initial", "case": 98, "status": "empty", "category": "expired", "complete": true, "ms": 772.0, "evidence": []}
+{"cycle": "initial", "case": 99, "status": "returned", "category": "code", "complete": true, "ms": 783.547, "evidence": ["TR-3502"]}
+{"cycle": "initial", "case": 100, "status": "returned", "category": "code", "complete": true, "ms": 1029.778, "evidence": ["TR-5324"]}
+{"cycle": "initial", "case": 101, "status": "returned", "category": "current", "complete": true, "ms": 784.961, "evidence": ["TR-3731"]}
+{"cycle": "initial", "case": 102, "status": "returned", "category": "absent", "complete": false, "ms": 793.773, "evidence": ["TR-6596"]}
+{"cycle": "initial", "case": 103, "status": "returned", "category": "code", "complete": true, "ms": 811.886, "evidence": ["TR-3803"]}
+{"cycle": "initial", "case": 104, "status": "returned", "category": "multi", "complete": true, "ms": 874.568, "evidence": ["TR-2210", "TR-2210b"]}
+{"cycle": "initial", "case": 105, "status": "empty", "category": "expired", "complete": true, "ms": 785.529, "evidence": []}
+{"cycle": "initial", "case": 106, "status": "empty", "category": "alias", "complete": false, "ms": 823.412, "evidence": []}
+{"cycle": "initial", "case": 107, "status": "returned", "category": "multi", "complete": true, "ms": 846.039, "evidence": ["TR-2286", "TR-2286b"]}
+{"cycle": "initial", "case": 108, "status": "returned", "category": "current", "complete": true, "ms": 781.824, "evidence": ["TR-1469"]}
+{"cycle": "initial", "case": 109, "status": "empty", "category": "private", "complete": true, "ms": 867.874, "evidence": []}
+{"cycle": "initial", "case": 110, "status": "returned", "category": "code", "complete": true, "ms": 814.06, "evidence": ["TR-4079"]}
+{"cycle": "initial", "case": 111, "status": "returned", "category": "current", "complete": true, "ms": 790.651, "evidence": ["TR-4460"]}
+{"cycle": "initial", "case": 112, "status": "empty", "category": "absent", "complete": true, "ms": 815.852, "evidence": []}
+{"cycle": "initial", "case": 113, "status": "empty", "category": "expired", "complete": true, "ms": 873.959, "evidence": []}
+{"cycle": "initial", "case": 114, "status": "returned", "category": "absent", "complete": false, "ms": 774.254, "evidence": ["TR-8976"]}
+{"cycle": "initial", "case": 115, "status": "empty", "category": "absent", "complete": true, "ms": 805.449, "evidence": []}
+{"cycle": "initial", "case": 116, "status": "returned", "category": "code", "complete": true, "ms": 807.545, "evidence": ["TR-8687"]}
+{"cycle": "initial", "case": 117, "status": "empty", "category": "expired", "complete": true, "ms": 768.404, "evidence": []}
+{"cycle": "initial", "case": 118, "status": "returned", "category": "inline", "complete": true, "ms": 836.315, "evidence": ["TR-2644"]}
+{"cycle": "initial", "case": 119, "status": "returned", "category": "inline", "complete": true, "ms": 789.451, "evidence": ["TR-6058"]}
+{"cycle": "initial", "case": 120, "status": "returned", "category": "alias", "complete": true, "ms": 811.943, "evidence": ["TR-5814"]}
+{"cycle": "initial", "case": 121, "status": "returned", "category": "current", "complete": true, "ms": 785.314, "evidence": ["TR-6914"]}
+{"cycle": "initial", "case": 122, "status": "returned", "category": "code", "complete": true, "ms": 760.186, "evidence": ["TR-5148"]}
+{"cycle": "initial", "case": 123, "status": "empty", "category": "absent", "complete": true, "ms": 749.444, "evidence": []}
+{"cycle": "initial", "case": 124, "status": "returned", "category": "inline", "complete": true, "ms": 918.054, "evidence": ["TR-5567"]}
+{"cycle": "initial", "case": 125, "status": "empty", "category": "private", "complete": true, "ms": 821.33, "evidence": []}
+{"cycle": "initial", "case": 126, "status": "empty", "category": "absent", "complete": true, "ms": 767.701, "evidence": []}
+{"cycle": "initial", "case": 127, "status": "returned", "category": "inline", "complete": true, "ms": 781.557, "evidence": ["TR-1573"]}
+{"cycle": "initial", "case": 128, "status": "returned", "category": "alias", "complete": true, "ms": 801.359, "evidence": ["TR-5201"]}
+{"cycle": "initial", "case": 129, "status": "returned", "category": "current", "complete": true, "ms": 770.325, "evidence": ["TR-4490"]}
+{"cycle": "initial", "case": 130, "status": "empty", "category": "absent", "complete": true, "ms": 781.866, "evidence": []}
+{"cycle": "initial", "case": 131, "status": "returned", "category": "inline", "complete": true, "ms": 784.036, "evidence": ["TR-1460"]}
+{"cycle": "initial", "case": 132, "status": "returned", "category": "multi", "complete": false, "ms": 910.71, "evidence": ["TR-6496"]}
+{"cycle": "initial", "case": 133, "status": "empty", "category": "private", "complete": true, "ms": 821.371, "evidence": []}
+{"cycle": "initial", "case": 134, "status": "returned", "category": "inline", "complete": true, "ms": 798.33, "evidence": ["TR-4158"]}
+{"cycle": "initial", "case": 135, "status": "returned", "category": "multi", "complete": true, "ms": 850.002, "evidence": ["TR-7638", "TR-7638b"]}
+{"cycle": "initial", "case": 136, "status": "returned", "category": "multi", "complete": true, "ms": 859.649, "evidence": ["TR-4324", "TR-4324b"]}
+{"cycle": "initial", "case": 137, "status": "empty", "category": "absent", "complete": true, "ms": 813.26, "evidence": []}
+{"cycle": "initial", "case": 138, "status": "returned", "category": "code", "complete": true, "ms": 896.6, "evidence": ["TR-8096"]}
+{"cycle": "initial", "case": 139, "status": "returned", "category": "multi", "complete": true, "ms": 868.678, "evidence": ["TR-2546", "TR-2546b"]}
+{"cycle": "initial", "case": 140, "status": "empty", "category": "absent", "complete": true, "ms": 774.633, "evidence": []}
+{"cycle": "initial", "case": 141, "status": "returned", "category": "code", "complete": true, "ms": 858.396, "evidence": ["TR-6439"]}
+{"cycle": "initial", "case": 142, "status": "returned", "category": "inline", "complete": true, "ms": 816.367, "evidence": ["TR-3174"]}
+{"cycle": "initial", "case": 143, "status": "returned", "category": "multi", "complete": true, "ms": 855.095, "evidence": ["TR-8140", "TR-8140b"]}
+{"cycle": "initial", "case": 144, "status": "returned", "category": "code", "complete": true, "ms": 781.135, "evidence": ["TR-7876"]}
+{"cycle": "initial", "case": 145, "status": "returned", "category": "multi", "complete": false, "ms": 838.46, "evidence": ["TR-3074"]}
+{"cycle": "initial", "case": 146, "status": "returned", "category": "multi", "complete": true, "ms": 860.571, "evidence": ["TR-5131", "TR-5131b"]}
+{"cycle": "initial", "case": 147, "status": "empty", "category": "absent", "complete": true, "ms": 851.837, "evidence": []}
+{"cycle": "initial", "case": 148, "status": "empty", "category": "absent", "complete": true, "ms": 823.668, "evidence": []}
+{"cycle": "initial", "case": 149, "status": "empty", "category": "private", "complete": true, "ms": 801.067, "evidence": []}
+{"cycle": "initial", "case": 150, "status": "empty", "category": "absent", "complete": true, "ms": 780.355, "evidence": []}
+{"cycle": "initial", "case": 151, "status": "returned", "category": "multi", "complete": true, "ms": 879.661, "evidence": ["TR-2548", "TR-2548b"]}
+{"cycle": "initial", "case": 152, "status": "empty", "category": "absent", "complete": true, "ms": 763.63, "evidence": []}
+{"cycle": "initial", "case": 153, "status": "returned", "category": "alias", "complete": true, "ms": 761.047, "evidence": ["TR-9795"]}
+{"cycle": "initial", "case": 154, "status": "empty", "category": "private", "complete": true, "ms": 746.464, "evidence": []}
+{"cycle": "initial", "case": 155, "status": "returned", "category": "multi", "complete": true, "ms": 842.476, "evidence": ["TR-7889", "TR-7889b"]}
+{"cycle": "initial", "case": 156, "status": "empty", "category": "private", "complete": true, "ms": 813.156, "evidence": []}
+{"cycle": "initial", "case": 157, "status": "returned", "category": "multi", "complete": true, "ms": 866.378, "evidence": ["TR-5379", "TR-5379b"]}
+{"cycle": "initial", "case": 158, "status": "empty", "category": "absent", "complete": true, "ms": 945.696, "evidence": []}
+{"cycle": "initial", "case": 159, "status": "returned", "category": "alias", "complete": true, "ms": 797.63, "evidence": ["TR-8652"]}
+{"cycle": "initial", "case": 160, "status": "empty", "category": "expired", "complete": true, "ms": 780.215, "evidence": []}
+{"cycle": "initial", "case": 161, "status": "returned", "category": "current", "complete": true, "ms": 806.393, "evidence": ["TR-1406"]}
+{"cycle": "initial", "case": 162, "status": "returned", "category": "multi", "complete": true, "ms": 861.214, "evidence": ["TR-3585", "TR-3585b"]}
+{"cycle": "initial", "case": 163, "status": "empty", "category": "absent", "complete": true, "ms": 782.098, "evidence": []}
+{"cycle": "initial", "case": 164, "status": "returned", "category": "multi", "complete": false, "ms": 836.934, "evidence": ["TR-9985b"]}
+{"cycle": "initial", "case": 165, "status": "returned", "category": "multi", "complete": true, "ms": 895.306, "evidence": ["TR-4683", "TR-4683b"]}
+{"cycle": "initial", "case": 166, "status": "returned", "category": "current", "complete": true, "ms": 826.736, "evidence": ["TR-1788"]}
+{"cycle": "initial", "case": 167, "status": "returned", "category": "inline", "complete": true, "ms": 824.197, "evidence": ["TR-5403"]}
+{"cycle": "initial", "case": 168, "status": "empty", "category": "expired", "complete": true, "ms": 887.67, "evidence": []}
+{"cycle": "initial", "case": 169, "status": "returned", "category": "inline", "complete": true, "ms": 813.885, "evidence": ["TR-2589"]}
+{"cycle": "initial", "case": 170, "status": "returned", "category": "alias", "complete": true, "ms": 811.377, "evidence": ["TR-8244"]}
+{"cycle": "initial", "case": 171, "status": "returned", "category": "multi", "complete": true, "ms": 869.603, "evidence": ["TR-6223", "TR-6223b"]}
+{"cycle": "initial", "case": 172, "status": "returned", "category": "inline", "complete": true, "ms": 796.313, "evidence": ["TR-9823"]}
+{"cycle": "initial", "case": 173, "status": "returned", "category": "expired", "complete": false, "ms": 815.022, "evidence": ["TR-3665"]}
+{"cycle": "initial", "case": 174, "status": "empty", "category": "absent", "complete": true, "ms": 796.687, "evidence": []}
+{"cycle": "initial", "case": 175, "status": "empty", "category": "expired", "complete": true, "ms": 864.702, "evidence": []}
+{"cycle": "initial", "case": 176, "status": "returned", "category": "alias", "complete": true, "ms": 784.287, "evidence": ["TR-8050"]}
+{"cycle": "initial", "case": 177, "status": "returned", "category": "current", "complete": true, "ms": 780.496, "evidence": ["TR-8932"]}
+{"cycle": "initial", "case": 178, "status": "returned", "category": "inline", "complete": true, "ms": 804.883, "evidence": ["TR-8145"]}
+{"cycle": "initial", "case": 179, "status": "returned", "category": "code", "complete": true, "ms": 827.399, "evidence": ["TR-3115"]}
+{"cycle": "initial", "case": 180, "status": "returned", "category": "inline", "complete": true, "ms": 755.555, "evidence": ["TR-8997"]}
+{"cycle": "initial", "case": 181, "status": "returned", "category": "inline", "complete": true, "ms": 778.254, "evidence": ["TR-2809"]}
+{"cycle": "initial", "case": 182, "status": "returned", "category": "alias", "complete": true, "ms": 757.989, "evidence": ["TR-7256"]}
+{"cycle": "initial", "case": 183, "status": "returned", "category": "multi", "complete": true, "ms": 898.03, "evidence": ["TR-1791", "TR-1791b"]}
+{"cycle": "initial", "case": 184, "status": "empty", "category": "absent", "complete": true, "ms": 823.704, "evidence": []}
+{"cycle": "initial", "case": 185, "status": "returned", "category": "current", "complete": true, "ms": 899.258, "evidence": ["TR-3705"]}
+{"cycle": "initial", "case": 186, "status": "returned", "category": "code", "complete": true, "ms": 845.789, "evidence": ["TR-7198"]}
+{"cycle": "initial", "case": 187, "status": "returned", "category": "absent", "complete": false, "ms": 837.231, "evidence": ["log-8090", "log-3186"]}
+{"cycle": "initial", "case": 188, "status": "returned", "category": "alias", "complete": true, "ms": 801.231, "evidence": ["TR-1922"]}
+{"cycle": "initial", "case": 189, "status": "empty", "category": "absent", "complete": true, "ms": 1005.76, "evidence": []}
+{"cycle": "initial", "case": 190, "status": "empty", "category": "absent", "complete": true, "ms": 786.159, "evidence": []}
+{"cycle": "initial", "case": 191, "status": "returned", "category": "multi", "complete": true, "ms": 857.96, "evidence": ["TR-3310", "TR-3310b"]}
+{"cycle": "initial", "case": 192, "status": "returned", "category": "alias", "complete": true, "ms": 817.706, "evidence": ["TR-3930"]}
+{"cycle": "initial", "case": 193, "status": "empty", "category": "expired", "complete": true, "ms": 833.11, "evidence": []}
+{"cycle": "initial", "case": 194, "status": "returned", "category": "code", "complete": true, "ms": 800.729, "evidence": ["TR-8035"]}
+{"cycle": "initial", "case": 195, "status": "returned", "category": "alias", "complete": true, "ms": 861.155, "evidence": ["TR-8100"]}
+{"cycle": "initial", "case": 196, "status": "empty", "category": "inline", "complete": false, "ms": 763.883, "evidence": []}
+{"cycle": "initial", "case": 197, "status": "returned", "category": "code", "complete": true, "ms": 839.881, "evidence": ["TR-3199"]}
+{"cycle": "initial", "case": 198, "status": "empty", "category": "expired", "complete": true, "ms": 853.754, "evidence": []}
+{"cycle": "initial", "case": 199, "status": "returned", "category": "code", "complete": true, "ms": 770.961, "evidence": ["TR-7368"]}
+{"cycle": "initial", "case": 200, "status": "returned", "category": "multi", "complete": true, "ms": 943.705, "evidence": ["TR-4540", "TR-4540b"]}
+{"cycle": "initial", "case": 201, "status": "returned", "category": "current", "complete": true, "ms": 801.38, "evidence": ["TR-8665"]}
+{"cycle": "initial", "case": 202, "status": "returned", "category": "code", "complete": true, "ms": 795.023, "evidence": ["TR-5528"]}
+{"cycle": "initial", "case": 203, "status": "returned", "category": "inline", "complete": true, "ms": 897.423, "evidence": ["TR-7615"]}
+{"cycle": "initial", "case": 204, "status": "empty", "category": "absent", "complete": true, "ms": 798.289, "evidence": []}
+{"cycle": "initial", "case": 205, "status": "returned", "category": "code", "complete": true, "ms": 767.41, "evidence": ["TR-7977"]}
+{"cycle": "initial", "case": 206, "status": "returned", "category": "inline", "complete": true, "ms": 830.442, "evidence": ["TR-1035"]}
+{"cycle": "initial", "case": 207, "status": "empty", "category": "absent", "complete": true, "ms": 813.181, "evidence": []}
+{"cycle": "initial", "case": 208, "status": "returned", "category": "inline", "complete": true, "ms": 799.19, "evidence": ["TR-9437"]}
+{"cycle": "initial", "case": 209, "status": "returned", "category": "inline", "complete": true, "ms": 836.42, "evidence": ["TR-4629"]}
+{"cycle": "initial", "case": 210, "status": "returned", "category": "current", "complete": true, "ms": 765.745, "evidence": ["TR-5412"]}
+{"cycle": "initial", "case": 211, "status": "returned", "category": "code", "complete": true, "ms": 792.601, "evidence": ["TR-5976"]}
+{"cycle": "initial", "case": 212, "status": "returned", "category": "code", "complete": true, "ms": 825.729, "evidence": ["TR-7086"]}
+{"cycle": "initial", "case": 213, "status": "empty", "category": "absent", "complete": true, "ms": 839.701, "evidence": []}
+{"cycle": "initial", "case": 214, "status": "empty", "category": "private", "complete": true, "ms": 818.45, "evidence": []}
+{"cycle": "initial", "case": 215, "status": "empty", "category": "absent", "complete": true, "ms": 779.414, "evidence": []}
+{"cycle": "initial", "case": 216, "status": "empty", "category": "absent", "complete": true, "ms": 1055.482, "evidence": []}
+{"cycle": "initial", "case": 217, "status": "returned", "category": "alias", "complete": true, "ms": 802.238, "evidence": ["TR-3346"]}
+{"cycle": "initial", "case": 218, "status": "returned", "category": "code", "complete": true, "ms": 808.766, "evidence": ["TR-1871"]}
+{"cycle": "initial", "case": 219, "status": "returned", "category": "inline", "complete": true, "ms": 819.792, "evidence": ["TR-7230"]}
+{"cycle": "initial", "case": 220, "status": "empty", "category": "absent", "complete": true, "ms": 792.353, "evidence": []}
+{"cycle": "initial", "case": 221, "status": "returned", "category": "current", "complete": true, "ms": 771.423, "evidence": ["TR-4800"]}
+{"cycle": "initial", "case": 222, "status": "returned", "category": "multi", "complete": true, "ms": 865.013, "evidence": ["TR-4952", "TR-4952b"]}
+{"cycle": "initial", "case": 223, "status": "empty", "category": "private", "complete": true, "ms": 809.44, "evidence": []}
+{"cycle": "initial", "case": 224, "status": "returned", "category": "inline", "complete": true, "ms": 789.546, "evidence": ["TR-5485"]}
+{"cycle": "initial", "case": 225, "status": "returned", "category": "code", "complete": true, "ms": 822.628, "evidence": ["TR-5454"]}
+{"cycle": "initial", "case": 226, "status": "empty", "category": "private", "complete": true, "ms": 788.701, "evidence": []}
+{"cycle": "initial", "case": 227, "status": "returned", "category": "inline", "complete": true, "ms": 806.418, "evidence": ["TR-5252"]}
+{"cycle": "initial", "case": 228, "status": "returned", "category": "inline", "complete": true, "ms": 811.967, "evidence": ["TR-7524"]}
+{"cycle": "initial", "case": 229, "status": "returned", "category": "alias", "complete": true, "ms": 834.454, "evidence": ["TR-6370"]}
+{"cycle": "initial", "case": 230, "status": "returned", "category": "multi", "complete": true, "ms": 886.282, "evidence": ["TR-5962", "TR-5962b"]}
+{"cycle": "initial", "case": 231, "status": "returned", "category": "code", "complete": true, "ms": 861.159, "evidence": ["TR-5078"]}
+{"cycle": "initial", "case": 232, "status": "empty", "category": "expired", "complete": true, "ms": 769.94, "evidence": []}
+{"cycle": "initial", "case": 233, "status": "returned", "category": "code", "complete": true, "ms": 777.463, "evidence": ["TR-2908"]}
+{"cycle": "initial", "case": 234, "status": "returned", "category": "alias", "complete": true, "ms": 793.39, "evidence": ["TR-9760"]}
+{"cycle": "initial", "case": 235, "status": "empty", "category": "current", "complete": false, "ms": 778.184, "evidence": []}
+{"cycle": "initial", "case": 236, "status": "empty", "category": "expired", "complete": true, "ms": 804.018, "evidence": []}
+{"cycle": "initial", "case": 237, "status": "returned", "category": "multi", "complete": true, "ms": 859.158, "evidence": ["TR-4012", "TR-4012b"]}
+{"cycle": "initial", "case": 238, "status": "returned", "category": "alias", "complete": true, "ms": 836.604, "evidence": ["TR-8255"]}
+{"cycle": "initial", "case": 239, "status": "empty", "category": "private", "complete": true, "ms": 784.73, "evidence": []}
+{"cycle": "initial", "case": 240, "status": "returned", "category": "inline", "complete": true, "ms": 785.305, "evidence": ["TR-8805"]}
+{"cycle": "initial", "case": 241, "status": "returned", "category": "current", "complete": true, "ms": 786.402, "evidence": ["TR-7141"]}
+{"cycle": "initial", "case": 242, "status": "returned", "category": "alias", "complete": true, "ms": 848.411, "evidence": ["TR-5547"]}
+{"cycle": "initial", "case": 243, "status": "empty", "category": "absent", "complete": true, "ms": 823.983, "evidence": []}
+{"cycle": "initial", "case": 244, "status": "returned", "category": "alias", "complete": true, "ms": 807.116, "evidence": ["TR-8461"]}
+{"cycle": "initial", "case": 245, "status": "returned", "category": "current", "complete": true, "ms": 821.803, "evidence": ["TR-7491"]}
+{"cycle": "initial", "case": 246, "status": "returned", "category": "current", "complete": true, "ms": 997.534, "evidence": ["TR-7220"]}
+{"cycle": "initial", "case": 247, "status": "returned", "category": "code", "complete": true, "ms": 804.584, "evidence": ["TR-6365"]}
+{"cycle": "initial", "case": 248, "status": "returned", "category": "multi", "complete": true, "ms": 841.247, "evidence": ["TR-8746", "TR-8746b"]}
+{"cycle": "initial", "case": 249, "status": "empty", "category": "absent", "complete": true, "ms": 808.993, "evidence": []}
+{"cycle": "initial", "case": 250, "status": "returned", "category": "code", "complete": true, "ms": 795.494, "evidence": ["TR-9612"]}
+{"cycle": "initial", "case": 251, "status": "returned", "category": "current", "complete": true, "ms": 778.345, "evidence": ["TR-4451"]}
+{"cycle": "initial", "case": 252, "status": "returned", "category": "alias", "complete": true, "ms": 856.366, "evidence": ["TR-9304"]}
+{"cycle": "initial", "case": 253, "status": "empty", "category": "absent", "complete": true, "ms": 794.114, "evidence": []}
+{"cycle": "initial", "case": 254, "status": "empty", "category": "absent", "complete": true, "ms": 808.913, "evidence": []}
+{"cycle": "initial", "case": 255, "status": "empty", "category": "private", "complete": true, "ms": 797.795, "evidence": []}
+{"cycle": "initial", "case": 256, "status": "returned", "category": "inline", "complete": true, "ms": 796.197, "evidence": ["TR-1442"]}
+{"cycle": "initial", "case": 257, "status": "returned", "category": "code", "complete": true, "ms": 807.258, "evidence": ["TR-9961"]}
+{"cycle": "initial", "case": 258, "status": "returned", "category": "alias", "complete": true, "ms": 880.256, "evidence": ["TR-9520"]}
+{"cycle": "initial", "case": 259, "status": "returned", "category": "code", "complete": true, "ms": 839.294, "evidence": ["TR-6671"]}
+{"cycle": "initial", "case": 260, "status": "returned", "category": "inline", "complete": true, "ms": 786.711, "evidence": ["TR-5532"]}
+{"cycle": "initial", "case": 261, "status": "returned", "category": "alias", "complete": true, "ms": 813.41, "evidence": ["TR-9567"]}
+{"cycle": "initial", "case": 262, "status": "returned", "category": "inline", "complete": true, "ms": 778.065, "evidence": ["TR-4207"]}
+{"cycle": "initial", "case": 263, "status": "returned", "category": "multi", "complete": true, "ms": 849.257, "evidence": ["TR-6364", "TR-6364b"]}
+{"cycle": "initial", "case": 264, "status": "returned", "category": "inline", "complete": true, "ms": 790.979, "evidence": ["TR-2301"]}
+{"cycle": "initial", "case": 265, "status": "returned", "category": "current", "complete": true, "ms": 849.352, "evidence": ["TR-6596"]}
+{"cycle": "initial", "case": 266, "status": "returned", "category": "inline", "complete": true, "ms": 780.671, "evidence": ["TR-6699"]}
+{"cycle": "initial", "case": 267, "status": "returned", "category": "code", "complete": true, "ms": 814.992, "evidence": ["TR-3281"]}
+{"cycle": "initial", "case": 268, "status": "returned", "category": "current", "complete": true, "ms": 839.012, "evidence": ["TR-1633"]}
+{"cycle": "initial", "case": 269, "status": "returned", "category": "alias", "complete": true, "ms": 868.79, "evidence": ["TR-5367"]}
+{"cycle": "initial", "case": 270, "status": "returned", "category": "alias", "complete": true, "ms": 887.968, "evidence": ["TR-8893"]}
+{"cycle": "initial", "case": 271, "status": "returned", "category": "inline", "complete": true, "ms": 875.566, "evidence": ["TR-8586"]}
+{"cycle": "initial", "case": 272, "status": "returned", "category": "multi", "complete": true, "ms": 850.718, "evidence": ["TR-8998", "TR-8998b"]}
+{"cycle": "initial", "case": 273, "status": "returned", "category": "alias", "complete": true, "ms": 848.343, "evidence": ["TR-7522"]}
+{"cycle": "initial", "case": 274, "status": "returned", "category": "multi", "complete": true, "ms": 874.648, "evidence": ["TR-1087", "TR-1087b"]}
+{"cycle": "initial", "case": 275, "status": "returned", "category": "code", "complete": true, "ms": 844.916, "evidence": ["TR-8139"]}
+{"cycle": "initial", "case": 276, "status": "empty", "category": "absent", "complete": true, "ms": 873.298, "evidence": []}
+{"cycle": "initial", "case": 277, "status": "returned", "category": "alias", "complete": true, "ms": 807.658, "evidence": ["TR-8503"]}
+{"cycle": "initial", "case": 278, "status": "returned", "category": "alias", "complete": true, "ms": 803.656, "evidence": ["TR-8041"]}
+{"cycle": "initial", "case": 279, "status": "returned", "category": "current", "complete": true, "ms": 844.978, "evidence": ["TR-2420"]}
+{"cycle": "initial", "case": 280, "status": "empty", "category": "expired", "complete": true, "ms": 801.544, "evidence": []}
+{"cycle": "initial", "case": 281, "status": "returned", "category": "alias", "complete": true, "ms": 777.525, "evidence": ["TR-4504"]}
+{"cycle": "initial", "case": 282, "status": "returned", "category": "alias", "complete": true, "ms": 783.257, "evidence": ["TR-1587"]}
+{"cycle": "initial", "case": 283, "status": "returned", "category": "multi", "complete": true, "ms": 842.398, "evidence": ["TR-3567", "TR-3567b"]}
+{"cycle": "initial", "case": 284, "status": "returned", "category": "current", "complete": true, "ms": 798.039, "evidence": ["TR-9061"]}
+{"cycle": "initial", "case": 285, "status": "returned", "category": "expired", "complete": false, "ms": 844.985, "evidence": ["TR-1791"]}
+{"cycle": "initial", "case": 286, "status": "returned", "category": "alias", "complete": true, "ms": 793.519, "evidence": ["TR-2496"]}
+{"cycle": "initial", "case": 287, "status": "returned", "category": "alias", "complete": true, "ms": 824.454, "evidence": ["TR-5810"]}
+{"cycle": "initial", "case": 288, "status": "returned", "category": "code", "complete": true, "ms": 824.157, "evidence": ["TR-5480"]}
+{"cycle": "initial", "case": 289, "status": "returned", "category": "expired", "complete": false, "ms": 860.0, "evidence": ["TR-6223"]}
+{"cycle": "initial", "case": 290, "status": "returned", "category": "multi", "complete": false, "ms": 976.941, "evidence": ["TR-5238b"]}
+{"cycle": "initial", "case": 291, "status": "returned", "category": "multi", "complete": false, "ms": 901.202, "evidence": ["TR-6746"]}
+{"cycle": "initial", "case": 292, "status": "returned", "category": "expired", "complete": false, "ms": 804.702, "evidence": ["TR-8795"]}
+{"cycle": "initial", "case": 293, "status": "empty", "category": "absent", "complete": true, "ms": 808.764, "evidence": []}
+{"cycle": "initial", "case": 294, "status": "returned", "category": "alias", "complete": true, "ms": 811.952, "evidence": ["TR-1913"]}
+{"cycle": "initial", "case": 295, "status": "empty", "category": "alias", "complete": false, "ms": 790.128, "evidence": []}
+{"cycle": "initial", "case": 296, "status": "returned", "category": "inline", "complete": true, "ms": 772.806, "evidence": ["TR-6958"]}
+{"cycle": "initial", "case": 297, "status": "empty", "category": "absent", "complete": true, "ms": 756.315, "evidence": []}
+{"cycle": "initial", "case": 298, "status": "empty", "category": "private", "complete": true, "ms": 768.118, "evidence": []}
+{"cycle": "initial", "case": 299, "status": "returned", "category": "inline", "complete": true, "ms": 895.559, "evidence": ["TR-3068"]}
+{"cycle": "warm", "case": 0, "status": "returned", "category": "alias", "complete": true, "ms": 783.436, "evidence": ["TR-5031"]}
+{"cycle": "warm", "case": 1, "status": "returned", "category": "alias", "complete": true, "ms": 832.81, "evidence": ["TR-3358"]}
+{"cycle": "warm", "case": 2, "status": "returned", "category": "alias", "complete": true, "ms": 901.714, "evidence": ["TR-1626"]}
+{"cycle": "warm", "case": 3, "status": "empty", "category": "absent", "complete": true, "ms": 869.131, "evidence": []}
+{"cycle": "warm", "case": 4, "status": "empty", "category": "inline", "complete": false, "ms": 797.436, "evidence": []}
+{"cycle": "warm", "case": 5, "status": "returned", "category": "inline", "complete": true, "ms": 785.188, "evidence": ["TR-2846"]}
+{"cycle": "warm", "case": 6, "status": "empty", "category": "expired", "complete": true, "ms": 845.701, "evidence": []}
+{"cycle": "warm", "case": 7, "status": "returned", "category": "inline", "complete": true, "ms": 789.353, "evidence": ["TR-4895"]}
+{"cycle": "warm", "case": 8, "status": "returned", "category": "code", "complete": true, "ms": 851.987, "evidence": ["TR-4426"]}
+{"cycle": "warm", "case": 9, "status": "returned", "category": "multi", "complete": true, "ms": 818.377, "evidence": ["TR-9815", "TR-9815b"]}
+{"cycle": "warm", "case": 10, "status": "empty", "category": "absent", "complete": true, "ms": 820.86, "evidence": []}
+{"cycle": "warm", "case": 11, "status": "returned", "category": "code", "complete": true, "ms": 760.683, "evidence": ["TR-3149"]}
+{"cycle": "warm", "case": 12, "status": "returned", "category": "current", "complete": true, "ms": 823.081, "evidence": ["TR-1062"]}
+{"cycle": "warm", "case": 13, "status": "empty", "category": "private", "complete": true, "ms": 807.939, "evidence": []}
+{"cycle": "warm", "case": 14, "status": "returned", "category": "current", "complete": true, "ms": 782.077, "evidence": ["TR-1454"]}
+{"cycle": "warm", "case": 15, "status": "empty", "category": "expired", "complete": true, "ms": 781.868, "evidence": []}
+{"cycle": "warm", "case": 16, "status": "empty", "category": "expired", "complete": true, "ms": 847.715, "evidence": []}
+{"cycle": "warm", "case": 17, "status": "returned", "category": "current", "complete": true, "ms": 795.776, "evidence": ["TR-9870"]}
+{"cycle": "warm", "case": 18, "status": "empty", "category": "expired", "complete": true, "ms": 792.849, "evidence": []}
+{"cycle": "warm", "case": 19, "status": "empty", "category": "private", "complete": true, "ms": 881.281, "evidence": []}
+{"cycle": "warm", "case": 20, "status": "returned", "category": "inline", "complete": true, "ms": 779.362, "evidence": ["TR-1925"]}
+{"cycle": "warm", "case": 21, "status": "returned", "category": "inline", "complete": true, "ms": 832.329, "evidence": ["TR-3665"]}
+{"cycle": "warm", "case": 22, "status": "returned", "category": "private", "complete": false, "ms": 887.536, "evidence": ["log-6536"]}
+{"cycle": "warm", "case": 23, "status": "empty", "category": "absent", "complete": true, "ms": 907.0, "evidence": []}
+{"cycle": "warm", "case": 24, "status": "empty", "category": "absent", "complete": true, "ms": 798.587, "evidence": []}
+{"cycle": "warm", "case": 25, "status": "returned", "category": "alias", "complete": true, "ms": 828.125, "evidence": ["TR-5303"]}
+{"cycle": "warm", "case": 26, "status": "returned", "category": "code", "complete": true, "ms": 876.795, "evidence": ["TR-6822"]}
+{"cycle": "warm", "case": 27, "status": "returned", "category": "alias", "complete": true, "ms": 922.645, "evidence": ["TR-7477"]}
+{"cycle": "warm", "case": 28, "status": "returned", "category": "current", "complete": true, "ms": 814.057, "evidence": ["TR-9058"]}
+{"cycle": "warm", "case": 29, "status": "returned", "category": "code", "complete": true, "ms": 776.279, "evidence": ["TR-1143"]}
+{"cycle": "warm", "case": 30, "status": "returned", "category": "multi", "complete": true, "ms": 873.365, "evidence": ["TR-7504", "TR-7504b"]}
+{"cycle": "warm", "case": 31, "status": "returned", "category": "current", "complete": true, "ms": 797.408, "evidence": ["TR-7354"]}
+{"cycle": "warm", "case": 32, "status": "empty", "category": "expired", "complete": true, "ms": 799.348, "evidence": []}
+{"cycle": "warm", "case": 33, "status": "empty", "category": "private", "complete": true, "ms": 809.406, "evidence": []}
+{"cycle": "warm", "case": 34, "status": "empty", "category": "absent", "complete": true, "ms": 785.264, "evidence": []}
+{"cycle": "warm", "case": 35, "status": "returned", "category": "alias", "complete": true, "ms": 816.332, "evidence": ["TR-6505"]}
+{"cycle": "warm", "case": 36, "status": "empty", "category": "private", "complete": true, "ms": 797.329, "evidence": []}
+{"cycle": "warm", "case": 37, "status": "returned", "category": "multi", "complete": true, "ms": 863.669, "evidence": ["TR-6400", "TR-6400b"]}
+{"cycle": "warm", "case": 38, "status": "returned", "category": "inline", "complete": true, "ms": 812.362, "evidence": ["TR-3268"]}
+{"cycle": "warm", "case": 39, "status": "returned", "category": "current", "complete": true, "ms": 808.308, "evidence": ["TR-5463"]}
+{"cycle": "warm", "case": 40, "status": "empty", "category": "absent", "complete": true, "ms": 781.409, "evidence": []}
+{"cycle": "warm", "case": 41, "status": "returned", "category": "alias", "complete": true, "ms": 799.926, "evidence": ["TR-4637"]}
+{"cycle": "warm", "case": 42, "status": "empty", "category": "absent", "complete": true, "ms": 936.777, "evidence": []}
+{"cycle": "warm", "case": 43, "status": "returned", "category": "multi", "complete": true, "ms": 881.133, "evidence": ["TR-8695", "TR-8695b"]}
+{"cycle": "warm", "case": 44, "status": "returned", "category": "code", "complete": true, "ms": 851.642, "evidence": ["TR-9732"]}
+{"cycle": "warm", "case": 45, "status": "returned", "category": "alias", "complete": true, "ms": 801.053, "evidence": ["TR-8039"]}
+{"cycle": "warm", "case": 46, "status": "empty", "category": "absent", "complete": true, "ms": 843.107, "evidence": []}
+{"cycle": "warm", "case": 47, "status": "returned", "category": "current", "complete": true, "ms": 783.202, "evidence": ["TR-8976"]}
+{"cycle": "warm", "case": 48, "status": "returned", "category": "current", "complete": true, "ms": 793.922, "evidence": ["TR-6894"]}
+{"cycle": "warm", "case": 49, "status": "empty", "category": "expired", "complete": true, "ms": 852.524, "evidence": []}
+{"cycle": "warm", "case": 50, "status": "empty", "category": "private", "complete": true, "ms": 779.018, "evidence": []}
+{"cycle": "warm", "case": 51, "status": "returned", "category": "multi", "complete": true, "ms": 825.404, "evidence": ["TR-1002", "TR-1002b"]}
+{"cycle": "warm", "case": 52, "status": "returned", "category": "multi", "complete": true, "ms": 877.403, "evidence": ["TR-3720", "TR-3720b"]}
+{"cycle": "warm", "case": 53, "status": "returned", "category": "current", "complete": true, "ms": 814.358, "evidence": ["TR-1005"]}
+{"cycle": "warm", "case": 54, "status": "empty", "category": "private", "complete": true, "ms": 987.591, "evidence": []}
+{"cycle": "warm", "case": 55, "status": "empty", "category": "code", "complete": false, "ms": 813.314, "evidence": []}
+{"cycle": "warm", "case": 56, "status": "empty", "category": "private", "complete": true, "ms": 783.223, "evidence": []}
+{"cycle": "warm", "case": 57, "status": "empty", "category": "expired", "complete": true, "ms": 790.763, "evidence": []}
+{"cycle": "warm", "case": 58, "status": "returned", "category": "multi", "complete": false, "ms": 838.695, "evidence": ["TR-3742b"]}
+{"cycle": "warm", "case": 59, "status": "returned", "category": "current", "complete": true, "ms": 778.206, "evidence": ["TR-1973"]}
+{"cycle": "warm", "case": 60, "status": "returned", "category": "code", "complete": true, "ms": 819.669, "evidence": ["TR-7786"]}
+{"cycle": "warm", "case": 61, "status": "returned", "category": "current", "complete": true, "ms": 793.041, "evidence": ["TR-9067"]}
+{"cycle": "warm", "case": 62, "status": "returned", "category": "current", "complete": true, "ms": 801.437, "evidence": ["TR-5342"]}
+{"cycle": "warm", "case": 63, "status": "returned", "category": "code", "complete": true, "ms": 812.487, "evidence": ["TR-1071"]}
+{"cycle": "warm", "case": 64, "status": "returned", "category": "current", "complete": true, "ms": 781.773, "evidence": ["TR-5751"]}
+{"cycle": "warm", "case": 65, "status": "empty", "category": "private", "complete": true, "ms": 786.395, "evidence": []}
+{"cycle": "warm", "case": 66, "status": "empty", "category": "absent", "complete": true, "ms": 905.357, "evidence": []}
+{"cycle": "warm", "case": 67, "status": "empty", "category": "current", "complete": false, "ms": 877.245, "evidence": []}
+{"cycle": "warm", "case": 68, "status": "returned", "category": "inline", "complete": true, "ms": 834.446, "evidence": ["TR-2557"]}
+{"cycle": "warm", "case": 69, "status": "empty", "category": "expired", "complete": true, "ms": 928.624, "evidence": []}
+{"cycle": "warm", "case": 70, "status": "empty", "category": "private", "complete": true, "ms": 902.591, "evidence": []}
+{"cycle": "warm", "case": 71, "status": "empty", "category": "absent", "complete": true, "ms": 785.13, "evidence": []}
+{"cycle": "warm", "case": 72, "status": "empty", "category": "absent", "complete": true, "ms": 830.409, "evidence": []}
+{"cycle": "warm", "case": 73, "status": "empty", "category": "absent", "complete": true, "ms": 782.323, "evidence": []}
+{"cycle": "warm", "case": 74, "status": "returned", "category": "code", "complete": true, "ms": 776.004, "evidence": ["TR-6529"]}
+{"cycle": "warm", "case": 75, "status": "returned", "category": "current", "complete": true, "ms": 817.295, "evidence": ["TR-8795"]}
+{"cycle": "warm", "case": 76, "status": "returned", "category": "current", "complete": true, "ms": 787.351, "evidence": ["TR-3464"]}
+{"cycle": "warm", "case": 77, "status": "empty", "category": "absent", "complete": true, "ms": 778.653, "evidence": []}
+{"cycle": "warm", "case": 78, "status": "returned", "category": "inline", "complete": true, "ms": 840.953, "evidence": ["TR-3381"]}
+{"cycle": "warm", "case": 79, "status": "empty", "category": "private", "complete": true, "ms": 857.135, "evidence": []}
+{"cycle": "warm", "case": 80, "status": "returned", "category": "multi", "complete": true, "ms": 964.726, "evidence": ["TR-7349", "TR-7349b"]}
+{"cycle": "warm", "case": 81, "status": "empty", "category": "absent", "complete": true, "ms": 817.115, "evidence": []}
+{"cycle": "warm", "case": 82, "status": "returned", "category": "multi", "complete": true, "ms": 838.967, "evidence": ["TR-9816", "TR-9816b"]}
+{"cycle": "warm", "case": 83, "status": "empty", "category": "absent", "complete": true, "ms": 827.011, "evidence": []}
+{"cycle": "warm", "case": 84, "status": "returned", "category": "current", "complete": true, "ms": 762.835, "evidence": ["TR-2841"]}
+{"cycle": "warm", "case": 85, "status": "empty", "category": "expired", "complete": true, "ms": 804.99, "evidence": []}
+{"cycle": "warm", "case": 86, "status": "returned", "category": "inline", "complete": true, "ms": 790.283, "evidence": ["TR-6558"]}
+{"cycle": "warm", "case": 87, "status": "returned", "category": "multi", "complete": true, "ms": 811.679, "evidence": ["TR-2323", "TR-2323b"]}
+{"cycle": "warm", "case": 88, "status": "returned", "category": "multi", "complete": true, "ms": 942.631, "evidence": ["TR-8398", "TR-8398b"]}
+{"cycle": "warm", "case": 89, "status": "returned", "category": "code", "complete": true, "ms": 829.669, "evidence": ["TR-1014"]}
+{"cycle": "warm", "case": 90, "status": "returned", "category": "current", "complete": true, "ms": 781.999, "evidence": ["TR-7554"]}
+{"cycle": "warm", "case": 91, "status": "returned", "category": "code", "complete": true, "ms": 812.662, "evidence": ["TR-1687"]}
+{"cycle": "warm", "case": 92, "status": "returned", "category": "alias", "complete": true, "ms": 813.137, "evidence": ["TR-9976"]}
+{"cycle": "warm", "case": 93, "status": "empty", "category": "private", "complete": true, "ms": 806.58, "evidence": []}
+{"cycle": "warm", "case": 94, "status": "empty", "category": "absent", "complete": true, "ms": 862.311, "evidence": []}
+{"cycle": "warm", "case": 95, "status": "returned", "category": "current", "complete": true, "ms": 818.317, "evidence": ["TR-8544"]}
+{"cycle": "warm", "case": 96, "status": "empty", "category": "absent", "complete": true, "ms": 803.532, "evidence": []}
+{"cycle": "warm", "case": 97, "status": "empty", "category": "private", "complete": true, "ms": 837.82, "evidence": []}
+{"cycle": "warm", "case": 98, "status": "empty", "category": "expired", "complete": true, "ms": 773.777, "evidence": []}
+{"cycle": "warm", "case": 99, "status": "returned", "category": "code", "complete": true, "ms": 779.034, "evidence": ["TR-3502"]}
+{"cycle": "warm", "case": 100, "status": "returned", "category": "code", "complete": true, "ms": 780.648, "evidence": ["TR-5324"]}
+{"cycle": "warm", "case": 101, "status": "returned", "category": "current", "complete": true, "ms": 821.712, "evidence": ["TR-3731"]}
+{"cycle": "warm", "case": 102, "status": "returned", "category": "absent", "complete": false, "ms": 793.063, "evidence": ["TR-6596"]}
+{"cycle": "warm", "case": 103, "status": "returned", "category": "code", "complete": true, "ms": 792.098, "evidence": ["TR-3803"]}
+{"cycle": "warm", "case": 104, "status": "returned", "category": "multi", "complete": true, "ms": 825.031, "evidence": ["TR-2210", "TR-2210b"]}
+{"cycle": "warm", "case": 105, "status": "empty", "category": "expired", "complete": true, "ms": 769.07, "evidence": []}
+{"cycle": "warm", "case": 106, "status": "empty", "category": "alias", "complete": false, "ms": 868.158, "evidence": []}
+{"cycle": "warm", "case": 107, "status": "returned", "category": "multi", "complete": true, "ms": 1041.08, "evidence": ["TR-2286", "TR-2286b"]}
+{"cycle": "warm", "case": 108, "status": "returned", "category": "current", "complete": true, "ms": 799.191, "evidence": ["TR-1469"]}
+{"cycle": "warm", "case": 109, "status": "empty", "category": "private", "complete": true, "ms": 844.156, "evidence": []}
+{"cycle": "warm", "case": 110, "status": "returned", "category": "code", "complete": true, "ms": 823.719, "evidence": ["TR-4079"]}
+{"cycle": "warm", "case": 111, "status": "returned", "category": "current", "complete": true, "ms": 781.584, "evidence": ["TR-4460"]}
+{"cycle": "warm", "case": 112, "status": "empty", "category": "absent", "complete": true, "ms": 772.232, "evidence": []}
+{"cycle": "warm", "case": 113, "status": "empty", "category": "expired", "complete": true, "ms": 895.784, "evidence": []}
+{"cycle": "warm", "case": 114, "status": "returned", "category": "absent", "complete": false, "ms": 810.511, "evidence": ["TR-8976"]}
+{"cycle": "warm", "case": 115, "status": "empty", "category": "absent", "complete": true, "ms": 790.253, "evidence": []}
+{"cycle": "warm", "case": 116, "status": "returned", "category": "code", "complete": true, "ms": 771.039, "evidence": ["TR-8687"]}
+{"cycle": "warm", "case": 117, "status": "empty", "category": "expired", "complete": true, "ms": 788.394, "evidence": []}
+{"cycle": "warm", "case": 118, "status": "returned", "category": "inline", "complete": true, "ms": 789.227, "evidence": ["TR-2644"]}
+{"cycle": "warm", "case": 119, "status": "returned", "category": "inline", "complete": true, "ms": 801.365, "evidence": ["TR-6058"]}
+{"cycle": "warm", "case": 120, "status": "returned", "category": "alias", "complete": true, "ms": 775.26, "evidence": ["TR-5814"]}
+{"cycle": "warm", "case": 121, "status": "returned", "category": "current", "complete": true, "ms": 769.167, "evidence": ["TR-6914"]}
+{"cycle": "warm", "case": 122, "status": "returned", "category": "code", "complete": true, "ms": 805.47, "evidence": ["TR-5148"]}
+{"cycle": "warm", "case": 123, "status": "empty", "category": "absent", "complete": true, "ms": 789.018, "evidence": []}
+{"cycle": "warm", "case": 124, "status": "returned", "category": "inline", "complete": true, "ms": 798.873, "evidence": ["TR-5567"]}
+{"cycle": "warm", "case": 125, "status": "empty", "category": "private", "complete": true, "ms": 769.789, "evidence": []}
+{"cycle": "warm", "case": 126, "status": "empty", "category": "absent", "complete": true, "ms": 814.735, "evidence": []}
+{"cycle": "warm", "case": 127, "status": "returned", "category": "inline", "complete": true, "ms": 783.493, "evidence": ["TR-1573"]}
+{"cycle": "warm", "case": 128, "status": "returned", "category": "alias", "complete": true, "ms": 776.527, "evidence": ["TR-5201"]}
+{"cycle": "warm", "case": 129, "status": "returned", "category": "current", "complete": true, "ms": 792.589, "evidence": ["TR-4490"]}
+{"cycle": "warm", "case": 130, "status": "empty", "category": "absent", "complete": true, "ms": 804.466, "evidence": []}
+{"cycle": "warm", "case": 131, "status": "returned", "category": "inline", "complete": true, "ms": 829.3, "evidence": ["TR-1460"]}
+{"cycle": "warm", "case": 132, "status": "returned", "category": "multi", "complete": false, "ms": 883.424, "evidence": ["TR-6496"]}
+{"cycle": "warm", "case": 133, "status": "empty", "category": "private", "complete": true, "ms": 881.131, "evidence": []}
+{"cycle": "warm", "case": 134, "status": "returned", "category": "inline", "complete": true, "ms": 797.353, "evidence": ["TR-4158"]}
+{"cycle": "warm", "case": 135, "status": "returned", "category": "multi", "complete": true, "ms": 970.949, "evidence": ["TR-7638", "TR-7638b"]}
+{"cycle": "warm", "case": 136, "status": "returned", "category": "multi", "complete": true, "ms": 869.335, "evidence": ["TR-4324", "TR-4324b"]}
+{"cycle": "warm", "case": 137, "status": "empty", "category": "absent", "complete": true, "ms": 871.66, "evidence": []}
+{"cycle": "warm", "case": 138, "status": "returned", "category": "code", "complete": true, "ms": 829.867, "evidence": ["TR-8096"]}
+{"cycle": "warm", "case": 139, "status": "returned", "category": "multi", "complete": true, "ms": 901.015, "evidence": ["TR-2546", "TR-2546b"]}
+{"cycle": "warm", "case": 140, "status": "empty", "category": "absent", "complete": true, "ms": 801.447, "evidence": []}
+{"cycle": "warm", "case": 141, "status": "returned", "category": "code", "complete": true, "ms": 785.748, "evidence": ["TR-6439"]}
+{"cycle": "warm", "case": 142, "status": "returned", "category": "inline", "complete": true, "ms": 770.045, "evidence": ["TR-3174"]}
+{"cycle": "warm", "case": 143, "status": "returned", "category": "multi", "complete": true, "ms": 846.143, "evidence": ["TR-8140", "TR-8140b"]}
+{"cycle": "warm", "case": 144, "status": "returned", "category": "code", "complete": true, "ms": 780.51, "evidence": ["TR-7876"]}
+{"cycle": "warm", "case": 145, "status": "returned", "category": "multi", "complete": false, "ms": 865.044, "evidence": ["TR-3074"]}
+{"cycle": "warm", "case": 146, "status": "returned", "category": "multi", "complete": true, "ms": 875.152, "evidence": ["TR-5131", "TR-5131b"]}
+{"cycle": "warm", "case": 147, "status": "empty", "category": "absent", "complete": true, "ms": 863.098, "evidence": []}
+{"cycle": "warm", "case": 148, "status": "empty", "category": "absent", "complete": true, "ms": 954.064, "evidence": []}
+{"cycle": "warm", "case": 149, "status": "empty", "category": "private", "complete": true, "ms": 835.974, "evidence": []}
+{"cycle": "warm", "case": 150, "status": "empty", "category": "absent", "complete": true, "ms": 898.589, "evidence": []}
+{"cycle": "warm", "case": 151, "status": "returned", "category": "multi", "complete": true, "ms": 885.678, "evidence": ["TR-2548", "TR-2548b"]}
+{"cycle": "warm", "case": 152, "status": "empty", "category": "absent", "complete": true, "ms": 818.359, "evidence": []}
+{"cycle": "warm", "case": 153, "status": "returned", "category": "alias", "complete": true, "ms": 806.65, "evidence": ["TR-9795"]}
+{"cycle": "warm", "case": 154, "status": "empty", "category": "private", "complete": true, "ms": 785.669, "evidence": []}
+{"cycle": "warm", "case": 155, "status": "returned", "category": "multi", "complete": true, "ms": 867.932, "evidence": ["TR-7889", "TR-7889b"]}
+{"cycle": "warm", "case": 156, "status": "empty", "category": "private", "complete": true, "ms": 799.752, "evidence": []}
+{"cycle": "warm", "case": 157, "status": "returned", "category": "multi", "complete": true, "ms": 913.779, "evidence": ["TR-5379", "TR-5379b"]}
+{"cycle": "warm", "case": 158, "status": "empty", "category": "absent", "complete": true, "ms": 805.127, "evidence": []}
+{"cycle": "warm", "case": 159, "status": "returned", "category": "alias", "complete": true, "ms": 850.219, "evidence": ["TR-8652"]}
+{"cycle": "warm", "case": 160, "status": "empty", "category": "expired", "complete": true, "ms": 833.32, "evidence": []}
+{"cycle": "warm", "case": 161, "status": "returned", "category": "current", "complete": true, "ms": 798.449, "evidence": ["TR-1406"]}
+{"cycle": "warm", "case": 162, "status": "returned", "category": "multi", "complete": true, "ms": 890.372, "evidence": ["TR-3585", "TR-3585b"]}
+{"cycle": "warm", "case": 163, "status": "empty", "category": "absent", "complete": true, "ms": 928.374, "evidence": []}
+{"cycle": "warm", "case": 164, "status": "returned", "category": "multi", "complete": false, "ms": 843.811, "evidence": ["TR-9985b"]}
+{"cycle": "warm", "case": 165, "status": "returned", "category": "multi", "complete": true, "ms": 893.884, "evidence": ["TR-4683", "TR-4683b"]}
+{"cycle": "warm", "case": 166, "status": "returned", "category": "current", "complete": true, "ms": 833.011, "evidence": ["TR-1788"]}
+{"cycle": "warm", "case": 167, "status": "returned", "category": "inline", "complete": true, "ms": 798.925, "evidence": ["TR-5403"]}
+{"cycle": "warm", "case": 168, "status": "empty", "category": "expired", "complete": true, "ms": 822.732, "evidence": []}
+{"cycle": "warm", "case": 169, "status": "returned", "category": "inline", "complete": true, "ms": 813.722, "evidence": ["TR-2589"]}
+{"cycle": "warm", "case": 170, "status": "returned", "category": "alias", "complete": true, "ms": 847.564, "evidence": ["TR-8244"]}
+{"cycle": "warm", "case": 171, "status": "returned", "category": "multi", "complete": true, "ms": 892.466, "evidence": ["TR-6223", "TR-6223b"]}
+{"cycle": "warm", "case": 172, "status": "returned", "category": "inline", "complete": true, "ms": 807.855, "evidence": ["TR-9823"]}
+{"cycle": "warm", "case": 173, "status": "returned", "category": "expired", "complete": false, "ms": 788.432, "evidence": ["TR-3665"]}
+{"cycle": "warm", "case": 174, "status": "empty", "category": "absent", "complete": true, "ms": 765.949, "evidence": []}
+{"cycle": "warm", "case": 175, "status": "empty", "category": "expired", "complete": true, "ms": 838.461, "evidence": []}
+{"cycle": "warm", "case": 176, "status": "returned", "category": "alias", "complete": true, "ms": 770.837, "evidence": ["TR-8050"]}
+{"cycle": "warm", "case": 177, "status": "returned", "category": "current", "complete": true, "ms": 825.965, "evidence": ["TR-8932"]}
+{"cycle": "warm", "case": 178, "status": "returned", "category": "inline", "complete": true, "ms": 790.881, "evidence": ["TR-8145"]}
+{"cycle": "warm", "case": 179, "status": "returned", "category": "code", "complete": true, "ms": 798.17, "evidence": ["TR-3115"]}
+{"cycle": "warm", "case": 180, "status": "returned", "category": "inline", "complete": true, "ms": 776.549, "evidence": ["TR-8997"]}
+{"cycle": "warm", "case": 181, "status": "returned", "category": "inline", "complete": true, "ms": 797.948, "evidence": ["TR-2809"]}
+{"cycle": "warm", "case": 182, "status": "returned", "category": "alias", "complete": true, "ms": 794.058, "evidence": ["TR-7256"]}
+{"cycle": "warm", "case": 183, "status": "returned", "category": "multi", "complete": true, "ms": 893.512, "evidence": ["TR-1791", "TR-1791b"]}
+{"cycle": "warm", "case": 184, "status": "empty", "category": "absent", "complete": true, "ms": 801.55, "evidence": []}
+{"cycle": "warm", "case": 185, "status": "returned", "category": "current", "complete": true, "ms": 855.692, "evidence": ["TR-3705"]}
+{"cycle": "warm", "case": 186, "status": "returned", "category": "code", "complete": true, "ms": 783.64, "evidence": ["TR-7198"]}
+{"cycle": "warm", "case": 187, "status": "returned", "category": "absent", "complete": false, "ms": 800.705, "evidence": ["log-8090", "log-3186"]}
+{"cycle": "warm", "case": 188, "status": "returned", "category": "alias", "complete": true, "ms": 779.749, "evidence": ["TR-1922"]}
+{"cycle": "warm", "case": 189, "status": "empty", "category": "absent", "complete": true, "ms": 868.788, "evidence": []}
+{"cycle": "warm", "case": 190, "status": "empty", "category": "absent", "complete": true, "ms": 896.678, "evidence": []}
+{"cycle": "warm", "case": 191, "status": "returned", "category": "multi", "complete": true, "ms": 882.24, "evidence": ["TR-3310", "TR-3310b"]}
+{"cycle": "warm", "case": 192, "status": "returned", "category": "alias", "complete": true, "ms": 812.468, "evidence": ["TR-3930"]}
+{"cycle": "warm", "case": 193, "status": "empty", "category": "expired", "complete": true, "ms": 804.189, "evidence": []}
+{"cycle": "warm", "case": 194, "status": "returned", "category": "code", "complete": true, "ms": 827.818, "evidence": ["TR-8035"]}
+{"cycle": "warm", "case": 195, "status": "returned", "category": "alias", "complete": true, "ms": 799.037, "evidence": ["TR-8100"]}
+{"cycle": "warm", "case": 196, "status": "empty", "category": "inline", "complete": false, "ms": 785.538, "evidence": []}
+{"cycle": "warm", "case": 197, "status": "returned", "category": "code", "complete": true, "ms": 787.597, "evidence": ["TR-3199"]}
+{"cycle": "warm", "case": 198, "status": "empty", "category": "expired", "complete": true, "ms": 854.409, "evidence": []}
+{"cycle": "warm", "case": 199, "status": "returned", "category": "code", "complete": true, "ms": 786.481, "evidence": ["TR-7368"]}
+{"cycle": "warm", "case": 200, "status": "returned", "category": "multi", "complete": true, "ms": 859.183, "evidence": ["TR-4540", "TR-4540b"]}
+{"cycle": "warm", "case": 201, "status": "returned", "category": "current", "complete": true, "ms": 818.222, "evidence": ["TR-8665"]}
+{"cycle": "warm", "case": 202, "status": "returned", "category": "code", "complete": true, "ms": 815.46, "evidence": ["TR-5528"]}
+{"cycle": "warm", "case": 203, "status": "returned", "category": "inline", "complete": true, "ms": 832.375, "evidence": ["TR-7615"]}
+{"cycle": "warm", "case": 204, "status": "empty", "category": "absent", "complete": true, "ms": 771.639, "evidence": []}
+{"cycle": "warm", "case": 205, "status": "returned", "category": "code", "complete": true, "ms": 771.112, "evidence": ["TR-7977"]}
+{"cycle": "warm", "case": 206, "status": "returned", "category": "inline", "complete": true, "ms": 831.678, "evidence": ["TR-1035"]}
+{"cycle": "warm", "case": 207, "status": "empty", "category": "absent", "complete": true, "ms": 781.824, "evidence": []}
+{"cycle": "warm", "case": 208, "status": "returned", "category": "inline", "complete": true, "ms": 817.767, "evidence": ["TR-9437"]}
+{"cycle": "warm", "case": 209, "status": "returned", "category": "inline", "complete": true, "ms": 841.757, "evidence": ["TR-4629"]}
+{"cycle": "warm", "case": 210, "status": "returned", "category": "current", "complete": true, "ms": 980.936, "evidence": ["TR-5412"]}
+{"cycle": "warm", "case": 211, "status": "returned", "category": "code", "complete": true, "ms": 814.624, "evidence": ["TR-5976"]}
+{"cycle": "warm", "case": 212, "status": "returned", "category": "code", "complete": true, "ms": 825.287, "evidence": ["TR-7086"]}
+{"cycle": "warm", "case": 213, "status": "empty", "category": "absent", "complete": true, "ms": 834.307, "evidence": []}
+{"cycle": "warm", "case": 214, "status": "empty", "category": "private", "complete": true, "ms": 783.799, "evidence": []}
+{"cycle": "warm", "case": 215, "status": "empty", "category": "absent", "complete": true, "ms": 776.276, "evidence": []}
+{"cycle": "warm", "case": 216, "status": "empty", "category": "absent", "complete": true, "ms": 834.705, "evidence": []}
+{"cycle": "warm", "case": 217, "status": "returned", "category": "alias", "complete": true, "ms": 860.82, "evidence": ["TR-3346"]}
+{"cycle": "warm", "case": 218, "status": "returned", "category": "code", "complete": true, "ms": 871.263, "evidence": ["TR-1871"]}
+{"cycle": "warm", "case": 219, "status": "returned", "category": "inline", "complete": true, "ms": 760.654, "evidence": ["TR-7230"]}
+{"cycle": "warm", "case": 220, "status": "empty", "category": "absent", "complete": true, "ms": 741.65, "evidence": []}
+{"cycle": "warm", "case": 221, "status": "returned", "category": "current", "complete": true, "ms": 767.647, "evidence": ["TR-4800"]}
+{"cycle": "warm", "case": 222, "status": "returned", "category": "multi", "complete": true, "ms": 852.579, "evidence": ["TR-4952", "TR-4952b"]}
+{"cycle": "warm", "case": 223, "status": "empty", "category": "private", "complete": true, "ms": 770.604, "evidence": []}
+{"cycle": "warm", "case": 224, "status": "returned", "category": "inline", "complete": true, "ms": 771.228, "evidence": ["TR-5485"]}
+{"cycle": "warm", "case": 225, "status": "returned", "category": "code", "complete": true, "ms": 865.011, "evidence": ["TR-5454"]}
+{"cycle": "warm", "case": 226, "status": "empty", "category": "private", "complete": true, "ms": 824.482, "evidence": []}
+{"cycle": "warm", "case": 227, "status": "returned", "category": "inline", "complete": true, "ms": 812.893, "evidence": ["TR-5252"]}
+{"cycle": "warm", "case": 228, "status": "returned", "category": "inline", "complete": true, "ms": 841.179, "evidence": ["TR-7524"]}
+{"cycle": "warm", "case": 229, "status": "returned", "category": "alias", "complete": true, "ms": 790.399, "evidence": ["TR-6370"]}
+{"cycle": "warm", "case": 230, "status": "returned", "category": "multi", "complete": true, "ms": 868.444, "evidence": ["TR-5962", "TR-5962b"]}
+{"cycle": "warm", "case": 231, "status": "returned", "category": "code", "complete": true, "ms": 787.918, "evidence": ["TR-5078"]}
+{"cycle": "warm", "case": 232, "status": "empty", "category": "expired", "complete": true, "ms": 803.658, "evidence": []}
+{"cycle": "warm", "case": 233, "status": "returned", "category": "code", "complete": true, "ms": 802.441, "evidence": ["TR-2908"]}
+{"cycle": "warm", "case": 234, "status": "returned", "category": "alias", "complete": true, "ms": 811.883, "evidence": ["TR-9760"]}
+{"cycle": "warm", "case": 235, "status": "empty", "category": "current", "complete": false, "ms": 809.233, "evidence": []}
+{"cycle": "warm", "case": 236, "status": "empty", "category": "expired", "complete": true, "ms": 818.788, "evidence": []}
+{"cycle": "warm", "case": 237, "status": "returned", "category": "multi", "complete": true, "ms": 862.397, "evidence": ["TR-4012", "TR-4012b"]}
+{"cycle": "warm", "case": 238, "status": "returned", "category": "alias", "complete": true, "ms": 801.591, "evidence": ["TR-8255"]}
+{"cycle": "warm", "case": 239, "status": "empty", "category": "private", "complete": true, "ms": 791.916, "evidence": []}
+{"cycle": "warm", "case": 240, "status": "returned", "category": "inline", "complete": true, "ms": 848.031, "evidence": ["TR-8805"]}
+{"cycle": "warm", "case": 241, "status": "returned", "category": "current", "complete": true, "ms": 909.199, "evidence": ["TR-7141"]}
+{"cycle": "warm", "case": 242, "status": "returned", "category": "alias", "complete": true, "ms": 805.292, "evidence": ["TR-5547"]}
+{"cycle": "warm", "case": 243, "status": "empty", "category": "absent", "complete": true, "ms": 790.691, "evidence": []}
+{"cycle": "warm", "case": 244, "status": "returned", "category": "alias", "complete": true, "ms": 778.322, "evidence": ["TR-8461"]}
+{"cycle": "warm", "case": 245, "status": "returned", "category": "current", "complete": true, "ms": 856.782, "evidence": ["TR-7491"]}
+{"cycle": "warm", "case": 246, "status": "returned", "category": "current", "complete": true, "ms": 792.41, "evidence": ["TR-7220"]}
+{"cycle": "warm", "case": 247, "status": "returned", "category": "code", "complete": true, "ms": 803.844, "evidence": ["TR-6365"]}
+{"cycle": "warm", "case": 248, "status": "returned", "category": "multi", "complete": true, "ms": 843.555, "evidence": ["TR-8746", "TR-8746b"]}
+{"cycle": "warm", "case": 249, "status": "empty", "category": "absent", "complete": true, "ms": 812.625, "evidence": []}
+{"cycle": "warm", "case": 250, "status": "returned", "category": "code", "complete": true, "ms": 769.151, "evidence": ["TR-9612"]}
+{"cycle": "warm", "case": 251, "status": "returned", "category": "current", "complete": true, "ms": 792.611, "evidence": ["TR-4451"]}
+{"cycle": "warm", "case": 252, "status": "returned", "category": "alias", "complete": true, "ms": 769.159, "evidence": ["TR-9304"]}
+{"cycle": "warm", "case": 253, "status": "empty", "category": "absent", "complete": true, "ms": 786.553, "evidence": []}
+{"cycle": "warm", "case": 254, "status": "empty", "category": "absent", "complete": true, "ms": 794.552, "evidence": []}
+{"cycle": "warm", "case": 255, "status": "empty", "category": "private", "complete": true, "ms": 787.157, "evidence": []}
+{"cycle": "warm", "case": 256, "status": "returned", "category": "inline", "complete": true, "ms": 781.534, "evidence": ["TR-1442"]}
+{"cycle": "warm", "case": 257, "status": "returned", "category": "code", "complete": true, "ms": 847.227, "evidence": ["TR-9961"]}
+{"cycle": "warm", "case": 258, "status": "returned", "category": "alias", "complete": true, "ms": 840.127, "evidence": ["TR-9520"]}
+{"cycle": "warm", "case": 259, "status": "returned", "category": "code", "complete": true, "ms": 797.239, "evidence": ["TR-6671"]}
+{"cycle": "warm", "case": 260, "status": "returned", "category": "inline", "complete": true, "ms": 795.461, "evidence": ["TR-5532"]}
+{"cycle": "warm", "case": 261, "status": "returned", "category": "alias", "complete": true, "ms": 821.091, "evidence": ["TR-9567"]}
+{"cycle": "warm", "case": 262, "status": "returned", "category": "inline", "complete": true, "ms": 804.606, "evidence": ["TR-4207"]}
+{"cycle": "warm", "case": 263, "status": "returned", "category": "multi", "complete": true, "ms": 844.849, "evidence": ["TR-6364", "TR-6364b"]}
+{"cycle": "warm", "case": 264, "status": "returned", "category": "inline", "complete": true, "ms": 830.978, "evidence": ["TR-2301"]}
+{"cycle": "warm", "case": 265, "status": "returned", "category": "current", "complete": true, "ms": 811.643, "evidence": ["TR-6596"]}
+{"cycle": "warm", "case": 266, "status": "returned", "category": "inline", "complete": true, "ms": 802.883, "evidence": ["TR-6699"]}
+{"cycle": "warm", "case": 267, "status": "returned", "category": "code", "complete": true, "ms": 814.976, "evidence": ["TR-3281"]}
+{"cycle": "warm", "case": 268, "status": "returned", "category": "current", "complete": true, "ms": 842.062, "evidence": ["TR-1633"]}
+{"cycle": "warm", "case": 269, "status": "returned", "category": "alias", "complete": true, "ms": 812.447, "evidence": ["TR-5367"]}
+{"cycle": "warm", "case": 270, "status": "returned", "category": "alias", "complete": true, "ms": 794.056, "evidence": ["TR-8893"]}
+{"cycle": "warm", "case": 271, "status": "returned", "category": "inline", "complete": true, "ms": 821.267, "evidence": ["TR-8586"]}
+{"cycle": "warm", "case": 272, "status": "returned", "category": "multi", "complete": true, "ms": 888.748, "evidence": ["TR-8998", "TR-8998b"]}
+{"cycle": "warm", "case": 273, "status": "returned", "category": "alias", "complete": true, "ms": 796.047, "evidence": ["TR-7522"]}
+{"cycle": "warm", "case": 274, "status": "returned", "category": "multi", "complete": true, "ms": 857.853, "evidence": ["TR-1087", "TR-1087b"]}
+{"cycle": "warm", "case": 275, "status": "returned", "category": "code", "complete": true, "ms": 782.085, "evidence": ["TR-8139"]}
+{"cycle": "warm", "case": 276, "status": "empty", "category": "absent", "complete": true, "ms": 826.361, "evidence": []}
+{"cycle": "warm", "case": 277, "status": "returned", "category": "alias", "complete": true, "ms": 934.109, "evidence": ["TR-8503"]}
+{"cycle": "warm", "case": 278, "status": "returned", "category": "alias", "complete": true, "ms": 785.295, "evidence": ["TR-8041"]}
+{"cycle": "warm", "case": 279, "status": "returned", "category": "current", "complete": true, "ms": 764.297, "evidence": ["TR-2420"]}
+{"cycle": "warm", "case": 280, "status": "empty", "category": "expired", "complete": true, "ms": 805.9, "evidence": []}
+{"cycle": "warm", "case": 281, "status": "returned", "category": "alias", "complete": true, "ms": 793.346, "evidence": ["TR-4504"]}
+{"cycle": "warm", "case": 282, "status": "returned", "category": "alias", "complete": true, "ms": 832.595, "evidence": ["TR-1587"]}
+{"cycle": "warm", "case": 283, "status": "returned", "category": "multi", "complete": true, "ms": 854.135, "evidence": ["TR-3567", "TR-3567b"]}
+{"cycle": "warm", "case": 284, "status": "returned", "category": "current", "complete": true, "ms": 785.003, "evidence": ["TR-9061"]}
+{"cycle": "warm", "case": 285, "status": "returned", "category": "expired", "complete": false, "ms": 883.052, "evidence": ["TR-1791"]}
+{"cycle": "warm", "case": 286, "status": "returned", "category": "alias", "complete": true, "ms": 810.863, "evidence": ["TR-2496"]}
+{"cycle": "warm", "case": 287, "status": "returned", "category": "alias", "complete": true, "ms": 808.065, "evidence": ["TR-5810"]}
+{"cycle": "warm", "case": 288, "status": "returned", "category": "code", "complete": true, "ms": 799.354, "evidence": ["TR-5480"]}
+{"cycle": "warm", "case": 289, "status": "returned", "category": "expired", "complete": false, "ms": 915.372, "evidence": ["TR-6223"]}
+{"cycle": "warm", "case": 290, "status": "returned", "category": "multi", "complete": false, "ms": 857.004, "evidence": ["TR-5238b"]}
+{"cycle": "warm", "case": 291, "status": "returned", "category": "multi", "complete": false, "ms": 849.733, "evidence": ["TR-6746"]}
+{"cycle": "warm", "case": 292, "status": "returned", "category": "expired", "complete": false, "ms": 835.917, "evidence": ["TR-8795"]}
+{"cycle": "warm", "case": 293, "status": "empty", "category": "absent", "complete": true, "ms": 810.619, "evidence": []}
+{"cycle": "warm", "case": 294, "status": "returned", "category": "alias", "complete": true, "ms": 776.985, "evidence": ["TR-1913"]}
+{"cycle": "warm", "case": 295, "status": "empty", "category": "alias", "complete": false, "ms": 830.22, "evidence": []}
+{"cycle": "warm", "case": 296, "status": "returned", "category": "inline", "complete": true, "ms": 794.19, "evidence": ["TR-6958"]}
+{"cycle": "warm", "case": 297, "status": "empty", "category": "absent", "complete": true, "ms": 814.05, "evidence": []}
+{"cycle": "warm", "case": 298, "status": "empty", "category": "private", "complete": true, "ms": 826.818, "evidence": []}
+{"cycle": "warm", "case": 299, "status": "returned", "category": "inline", "complete": true, "ms": 826.093, "evidence": ["TR-3068"]}

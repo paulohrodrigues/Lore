@@ -422,3 +422,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C11 — External retrieval comparison
 
 [The commerce replay](../benchmarks/peers.md) compared ai-memory, QMD and Lore on 9,910 eligible notes. QMD vector search delivered all evidence for 195/200 positives with 100/100 negative returns. Combining its clause search with Lore's subject check at depth 30 yielded 187/200 and 6/100. Independent review verified the rankings, source mapping, scoring and separate 45-question comparison. These are development results without hook deadlines. Keep v1 and test the combination on a new project under the existing hook criteria. Local checks passed with 165 tests, the isolated offline test, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/35/checks).
+
+### C12 — EmbeddingGemma hook comparison
+
+[Complete evidence on a new travel project](../benchmarks/gemma.md) reached 127/200 for the primary policy, below the required 181. The exploratory parser reached 184/200 and 92/100 valid abstentions with eight negative returns. The 95% Wilson interval for positive coverage was 87.4–95.0%. Warm p95 was 907 ms. Keep v1 and confirm the exploratory parser on a fresh project with independent phrasing before any promotion. Independent review verified the labels, frozen installations, all 2,400 observations, costs and limitations. Local checks passed with 171 tests, the isolated offline test, Ruff, Pyright and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/36/checks).
