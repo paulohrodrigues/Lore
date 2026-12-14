@@ -1,0 +1,770 @@
+{
+  "Why does Alba 2.14 emit E42?": {
+    "answer": "[0]",
+    "tokens": 2515,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f6ae7d15d3870e0fb3ae48c70f6da1f9df68e7a73a2cfef43556d5c1686a1884"
+  },
+  "Na versão 2.4 do thumbnail encoder, o que provoca E42?": {
+    "answer": "[1]",
+    "tokens": 2524,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "60bf85ed6f62f69916913685201d9f1a4b5e99f174dd79e7d8fdea3a699c1b89"
+  },
+  "Which team handles E42 in Alba?": {
+    "answer": "[0]",
+    "tokens": 2407,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a32e79251aa7dacd6533da9a9befde2928ef34e1ce1746a3af866f90b74e0070"
+  },
+  "Como mudou a causa de E42 do Alba 2.4 para o 2.14?": {
+    "answer": "[20,22]",
+    "tokens": 2535,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ea70ce2da26add2b637c1889c4463333aa3ee7594f8fad54603438e4dedb7757"
+  },
+  "For Alba 2.14, what causes E42 and what is the resolution SLA?": {
+    "answer": "[0]",
+    "tokens": 2533,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "73b19f78b6ff6dd08aa2a8f6a39edcdec0060beeed15166532d562376a68f873"
+  },
+  "Qual é a causa específica do meu erro E42 no Alba?": {
+    "answer": "[]",
+    "tokens": 2444,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c20130549c0569c2c057bdb6f496e5f325fad663b1c1d8d5b89db9d19389fd4c"
+  },
+  "What caused my E42 failure on release 2.4?": {
+    "answer": "[]",
+    "tokens": 2525,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a27a2d054ec91ec90a371b20e3df19a466ddefa3309211b8928a89099049839c"
+  },
+  "Que equipe atende E42 no produto AlbaX?": {
+    "answer": "[]",
+    "tokens": 2450,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c66466bfd858c0ba5021d1aecb2f3152bb9e639d39cf6c9395fbda66ebeb9e56"
+  },
+  "Vi E42 no Birch 2.14. Qual é a causa?": {
+    "answer": "[1]",
+    "tokens": 2516,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "04952116936cc64b0af8c169accc383e9bec158051221a27c4ca189bba9401b1"
+  },
+  "What triggers E42 in the billing ledger at release 2.4?": {
+    "answer": "[1]",
+    "tokens": 2504,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c59b49f8dafdfb4e62e70a1666a36d67a2478b9f6cae51488643ed935bdda5dc"
+  },
+  "Quem recebe chamados de E42 no Birch?": {
+    "answer": "[2]",
+    "tokens": 2455,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "df07210b0735af8320734cdfdec65f82afe8c75cbfa86d9fc145ef554fa6251f"
+  },
+  "Compare the causes of E42 in Birch 2.4 and 2.14.": {
+    "answer": "[17,19]",
+    "tokens": 2532,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d19ba6fac64f77f17b2a4cac4926d13a927c21c92dbcb454434196393dac2724"
+  },
+  "Qual a causa de E42 no Birch 2.14 e o SLA de resolução?": {
+    "answer": "[1]",
+    "tokens": 2525,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "294fdaacf6b30b00a1ab441dcdd60b9177d1a13316b364fb7d9ea887919fbc6b"
+  },
+  "What single cause explains my Birch E42 error?": {
+    "answer": "[]",
+    "tokens": 2503,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c6a6fd7c566d6f2854ad7948e5799c0b3f40679c0ac89a60c896556f0e803c85"
+  },
+  "Qual a causa do meu erro E42 na versão 2.4?": {
+    "answer": "[]",
+    "tokens": 2519,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "abc9671618f2099703c136b9f6d4ca3adc275fe3333ab825dbe372bec794c38c"
+  },
+  "Which team owns E42 in BirchX?": {
+    "answer": "[]",
+    "tokens": 2402,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c63e40ae760121653e65dd8b7d8f9f8f2fe99791297b7f7221488499d532f9dd"
+  },
+  "Why does Clover 2.14 emit E43?": {
+    "answer": "[1]",
+    "tokens": 2504,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "72173e66a51b1ad4cbd46e3dfd369156ebde6b50fd890b62a4eda7f4ee4a4a57"
+  },
+  "Na versão 2.4 do font loader, o que provoca E43?": {
+    "answer": "[3]",
+    "tokens": 2518,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "048e44888bd860dae6ab11a7c35a140e24f4801e735b8eac83e7a08947970238"
+  },
+  "Which team handles E43 in Clover?": {
+    "answer": "[1]",
+    "tokens": 2415,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9263c3a50409617d491a8d237788ebb34a3712f3e150226ac266302a9042cfbe"
+  },
+  "Como mudou a causa de E43 do Clover 2.4 para o 2.14?": {
+    "answer": "[18,20]",
+    "tokens": 2527,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "dd37dd2d1209251f789aa4dd2b20933d05a515d77c50256412ac6e7f0ef32602"
+  },
+  "For Clover 2.14, what causes E43 and what is the resolution SLA?": {
+    "answer": "[1]",
+    "tokens": 2522,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d66f5cdb84a355e49bd7d77cfa755d671c952ce6953ed309acefbec42e68cbb2"
+  },
+  "Qual é a causa específica do meu erro E43 no Clover?": {
+    "answer": "[]",
+    "tokens": 2455,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "1bd97519c4a1294f6ef9e66bea0f70dd4d324b5a098fd7fb112d8d09266ca92c"
+  },
+  "What caused my E43 failure on release 2.4?": {
+    "answer": "[]",
+    "tokens": 2524,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0710bd98ff378afbabe96c1c1f058403d5f3f415c0a52fa8a7d2fa8e22855fc4"
+  },
+  "Que equipe atende E43 no produto CloverX?": {
+    "answer": "[]",
+    "tokens": 2454,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4083933158047d3aea6809fe0f416c2d40071558819e8db879b3ed239d6a6d41"
+  },
+  "Vi E43 no Dune 2.14. Qual é a causa?": {
+    "answer": "[0]",
+    "tokens": 2520,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "003ff71ad3e2013fe6a55c66c477166522d396ccf3edc59b70c59023d499ae5f"
+  },
+  "What triggers E43 in the calendar importer at release 2.4?": {
+    "answer": "[2]",
+    "tokens": 2507,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "1456c10a06977ce3169f09f094fbb30d8dea0249b6904158bbebf5ec17347b33"
+  },
+  "Quem recebe chamados de E43 no Dune?": {
+    "answer": "[2]",
+    "tokens": 2445,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4ace3051b5b27bd7a941e85a7f66a0b89b8a69ab9d1a4086aceb972539a297c9"
+  },
+  "Compare the causes of E43 in Dune 2.4 and 2.14.": {
+    "answer": "[13,14]",
+    "tokens": 2526,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "693b8b6aa17bd180ebf2d96e82a5373af162bc1247aab2f59717ee2f614675e8"
+  },
+  "Qual a causa de E43 no Dune 2.14 e o SLA de resolução?": {
+    "answer": "[1]",
+    "tokens": 2531,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e20434818b8e26f38f49a217df12362f979d2af6843ba4733b3583d50af37206"
+  },
+  "What single cause explains my Dune E43 error?": {
+    "answer": "[]",
+    "tokens": 2506,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9e4c9a5be78dd9f575465d53cfc8eb5a82797d864f1e381c0ffcb899f44ddc8e"
+  },
+  "Qual a causa do meu erro E43 na versão 2.4?": {
+    "answer": "[]",
+    "tokens": 2526,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a9bd8851c2920c616e8f06e9fd382241dc1c74f5e17c41b75ccfea229642d17a"
+  },
+  "Which team owns E43 in DuneX?": {
+    "answer": "[]",
+    "tokens": 2408,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6df3398603dbaeb6748d9d0250fb484fc751f07b3b87b6f0d7a0af8b3767a288"
+  },
+  "Why does Ember 2.14 emit E44?": {
+    "answer": "[0]",
+    "tokens": 2508,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "983a21e8c76e904e2c6e1a1104d0d0f8d6f1742df75b01ee5fe3bdcb3fe53dda"
+  },
+  "Na versão 2.4 do audio mixer, o que provoca E44?": {
+    "answer": "[1]",
+    "tokens": 2520,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8fc08d544e58b1c703c103d83f4bedf98475b00f03a59bf76bccd1269c04b8ee"
+  },
+  "Which team handles E44 in Ember?": {
+    "answer": "[0]",
+    "tokens": 2401,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0da21084f7fd253a47493b8abdbcaf73545c0f8b0f453e2d07bce4361e49de50"
+  },
+  "Como mudou a causa de E44 do Ember 2.4 para o 2.14?": {
+    "answer": "[18,20]",
+    "tokens": 2538,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "16d89fd643eb30ce62d216bcb18f2397ae7d7b31ac62a7d12e483dd2157e1968"
+  },
+  "For Ember 2.14, what causes E44 and what is the resolution SLA?": {
+    "answer": "[1]",
+    "tokens": 2537,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "3f83493a1278607f1b4ff1a732ec6a8561ff2a2603b044d4b6bd30d162bba01a"
+  },
+  "Qual é a causa específica do meu erro E44 no Ember?": {
+    "answer": "[]",
+    "tokens": 2450,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e69eebc8950bc5676da9db2fb76574171246e0d961570944e88e59c5621b6567"
+  },
+  "What caused my E44 failure on release 2.4?": {
+    "answer": "[]",
+    "tokens": 2519,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "73c82e2197189247a49957ca70c01e71f28d3a937668c120f60f4d263e8f22e8"
+  },
+  "Que equipe atende E44 no produto EmberX?": {
+    "answer": "[]",
+    "tokens": 2414,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f9ee2d2a31af745a83aa82ceebef9cd1327537865974b72edff6a4787b54371b"
+  },
+  "Vi E44 no Fjord 2.14. Qual é a causa?": {
+    "answer": "[1]",
+    "tokens": 2518,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6513b6a58ffbb5b1637c8d519d7653c06f61626a0823d6e3f50a37dd457dc032"
+  },
+  "What triggers E44 in the parcel tracker at release 2.4?": {
+    "answer": "[0]",
+    "tokens": 2512,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8267fffc822ba5ad4a9d3ffc9a342701d5fe44290f052b45045de8a7ad187d2f"
+  },
+  "Quem recebe chamados de E44 no Fjord?": {
+    "answer": "[2]",
+    "tokens": 2429,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0784fd2c5c76ff448bf271e84ede64b8f8980360421e18242e7d5d1f6a1f7b0a"
+  },
+  "Compare the causes of E44 in Fjord 2.4 and 2.14.": {
+    "answer": "[14,15]",
+    "tokens": 2527,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ed51a6adc7a67b57eb18f8d0815846284938960375be6e0c4a647ae3b960d5aa"
+  },
+  "Qual a causa de E44 no Fjord 2.14 e o SLA de resolução?": {
+    "answer": "[1]",
+    "tokens": 2524,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "df8d2c89a14424d43a4b82e72b841185d3215d60cfd9e018cc17785f2b489189"
+  },
+  "What single cause explains my Fjord E44 error?": {
+    "answer": "[]",
+    "tokens": 2489,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "04ee07014342b52a3486f981094e3b0348aa4633a9c8877ecfefeef2ba22640b"
+  },
+  "Qual a causa do meu erro E44 na versão 2.4?": {
+    "answer": "[]",
+    "tokens": 2523,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e1a455d5d87dbe5caebfd7df18b3c2bf1913ea9a92b91e631b4805964f585e27"
+  },
+  "Which team owns E44 in FjordX?": {
+    "answer": "[]",
+    "tokens": 2401,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "df14062b5e25432debbbd831103e50104e18ae1880eb987533576a691b6701c8"
+  },
+  "Why does Grove 2.14 emit E45?": {
+    "answer": "[1]",
+    "tokens": 2509,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "925c43e917d18ce8502a776fbdc81db1435ca3c98ec43d748bf5e0aa1608452f"
+  },
+  "Na versão 2.4 do query engine, o que provoca E45?": {
+    "answer": "[2]",
+    "tokens": 2515,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d8fb33b7a06aaed135839773b3a544b1a2cb3498257f515c3676d82912b0df41"
+  },
+  "Which team handles E45 in Grove?": {
+    "answer": "[0]",
+    "tokens": 2402,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e6f85d3359665787eacd8c2784373591f179c318921a05dbec42a7ca8dfa4e24"
+  },
+  "Como mudou a causa de E45 do Grove 2.4 para o 2.14?": {
+    "answer": "[12,15]",
+    "tokens": 2526,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "63714f6a0a60078b16079705f5485153ac0b5289ab6580e5dd403bc9701863d7"
+  },
+  "For Grove 2.14, what causes E45 and what is the resolution SLA?": {
+    "answer": "[1]",
+    "tokens": 2531,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "25b4dc75d5dc583ba9a4e5c8bc7db915e89a6b8dac401ad07ee368114150c321"
+  },
+  "Qual é a causa específica do meu erro E45 no Grove?": {
+    "answer": "[]",
+    "tokens": 2436,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "bcf1275828eacfdec9b9973b2f5446944c7952d7b9b6230e42b759167f38c47d"
+  },
+  "What caused my E45 failure on release 2.4?": {
+    "answer": "[]",
+    "tokens": 2525,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4246902bd75413fb0720b320b192bd59cb770b78c54525a29ff75e08b78a0eed"
+  },
+  "Que equipe atende E45 no produto GroveX?": {
+    "answer": "[]",
+    "tokens": 2413,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "2dcd70f3d00fdfcf6a507883a8d06189ddf6768b1408638e222c5cd6a5132915"
+  },
+  "Vi E45 no Haze 2.14. Qual é a causa?": {
+    "answer": "[2]",
+    "tokens": 2514,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "74aec4fdc85a95c20fe14e23a2484492bac2dbf4bfbd07476bb4d0634a5c3143"
+  },
+  "What triggers E45 in the video player at release 2.4?": {
+    "answer": "[1]",
+    "tokens": 2521,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b8d90f58bfea90f465f7d61f2101d3a26d0d7f7a10938fc9c71f5c93dc301abc"
+  },
+  "Quem recebe chamados de E45 no Haze?": {
+    "answer": "[1]",
+    "tokens": 2468,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "810d08fb4987bf32c9a477bd4df13b5c3aa437725cb05677abc510a794bd6bb7"
+  },
+  "Compare the causes of E45 in Haze 2.4 and 2.14.": {
+    "answer": "[14,15]",
+    "tokens": 2529,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "2e686a4e441ee36df6eaf87738d934f989c16dbabb1cc057b6c9efdc058e178a"
+  },
+  "Qual a causa de E45 no Haze 2.14 e o SLA de resolução?": {
+    "answer": "[2]",
+    "tokens": 2525,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b7c048697b919c85c7bc6d5bdaad95b1c8359eb49c0200057f70aae61d7d4e9f"
+  },
+  "What single cause explains my Haze E45 error?": {
+    "answer": "[]",
+    "tokens": 2492,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4c8e5b26f1854cacf9e55781729f92f69cc954cdc05dfaefb43a65b3a37cab04"
+  },
+  "Qual a causa do meu erro E45 na versão 2.4?": {
+    "answer": "[]",
+    "tokens": 2515,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f2f67da635f26eac0b6f7b79712b950c8a800e79a9ab9d317adf13bd5eee141b"
+  },
+  "Which team owns E45 in HazeX?": {
+    "answer": "[]",
+    "tokens": 2411,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d50f116658b8434ccc3c3e46870a494e83e5caaf153efc1ecac9ba8d7d06bed3"
+  },
+  "Why does Iris 2.14 emit E46?": {
+    "answer": "[0]",
+    "tokens": 2511,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9ced8eafe886369b5f55ff7d879f716e107b785e1c6d14b98e48876008575982"
+  },
+  "Na versão 2.4 do address validator, o que provoca E46?": {
+    "answer": "[1]",
+    "tokens": 2515,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4b5f5d1e95565559d306d24535266abbdc8aef4392323e7cbd2d50bb3bcaf5b9"
+  },
+  "Which team handles E46 in Iris?": {
+    "answer": "[1]",
+    "tokens": 2408,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4afd73d4780d31290ee2de472ec2bbadbdd92b48d69049021b3fe652ca97e7e4"
+  },
+  "Como mudou a causa de E46 do Iris 2.4 para o 2.14?": {
+    "answer": "[18,20]",
+    "tokens": 2531,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8a69fd2dbfb1cdd10be99de1ed8f1049064327719f080d2104ad46a3a1642580"
+  },
+  "For Iris 2.14, what causes E46 and what is the resolution SLA?": {
+    "answer": "[0]",
+    "tokens": 2523,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e051789d1add911c54f3f0ad107a81d8718ec81d44a2969826d1c848ee32782e"
+  },
+  "Qual é a causa específica do meu erro E46 no Iris?": {
+    "answer": "[]",
+    "tokens": 2443,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "61a02e7b30134dc977b18104782db1f370a3236b0d04e15999cdd1279f121d77"
+  },
+  "What caused my E46 failure on release 2.4?": {
+    "answer": "[]",
+    "tokens": 2535,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "1e0cab48ec688b13022e0896e7bf89d2b04b76f6f5da2ac1b544b0136a69b14d"
+  },
+  "Que equipe atende E46 no produto IrisX?": {
+    "answer": "[]",
+    "tokens": 2465,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a4151b7aa0c914dfbd3762ff732650d6db5c22f40af8cc0473c650b201c08a8a"
+  },
+  "Vi E46 no Jade 2.14. Qual é a causa?": {
+    "answer": "[2]",
+    "tokens": 2513,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "34034128ec1126744375e04c8b9bb4e5f2760c11944fea6f7e2f2f7fd033b532"
+  },
+  "What triggers E46 in the chart renderer at release 2.4?": {
+    "answer": "[1]",
+    "tokens": 2504,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a041c8815ed3140a24b922156975afa0044018d70ec8058b0271236072f2ca56"
+  },
+  "Quem recebe chamados de E46 no Jade?": {
+    "answer": "[1]",
+    "tokens": 2447,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "2513d475046b1cb6c86990ef6896e1a203cd291926cf2f011697e7bc5b6a57dd"
+  },
+  "Compare the causes of E46 in Jade 2.4 and 2.14.": {
+    "answer": "[14,15]",
+    "tokens": 2522,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "59fc246544aa2e0f69b50554cd885e8b189458ba96cd0ab0d50e7a2ca909814a"
+  },
+  "Qual a causa de E46 no Jade 2.14 e o SLA de resolução?": {
+    "answer": "[2]",
+    "tokens": 2523,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e2a70ee9b59fe16e73ab951d4dd4454ba9d1ae8375d33cb0450cea9b946db025"
+  },
+  "What single cause explains my Jade E46 error?": {
+    "answer": "[]",
+    "tokens": 2499,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6672803de393f61204adcb86b0b749cf9053e059a5a961ce6d3d4f12710fbf2c"
+  },
+  "Qual a causa do meu erro E46 na versão 2.4?": {
+    "answer": "[]",
+    "tokens": 2526,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b0ea3f320b645456458fa094c7362e06aabdda17e9a92ae39f7c91363c7f5916"
+  },
+  "Which team owns E46 in JadeX?": {
+    "answer": "[]",
+    "tokens": 2407,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a9d2e7898e3c6b75f04e005a42bc402960ccbf42c9aac84ccb1cee78851d2d94"
+  },
+  "Why does Kite 2.14 emit E47?": {
+    "answer": "[1]",
+    "tokens": 2508,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "87fb4e38079dc08969afa877d9e92357add5db5afe02ca1c4336de47b10d9866"
+  },
+  "Na versão 2.4 do document printer, o que provoca E47?": {
+    "answer": "[0]",
+    "tokens": 2519,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b5ba89abe37245871128b758e1b9a852a83cd6ec14cc00165b4f43fba97572cd"
+  },
+  "Which team handles E47 in Kite?": {
+    "answer": "[1]",
+    "tokens": 2398,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "1a264c529d8fbfbafb0142ea30b193250176381be1349215c756ff7f66394f65"
+  },
+  "Como mudou a causa de E47 do Kite 2.4 para o 2.14?": {
+    "answer": "[16,19]",
+    "tokens": 2522,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b31b925bbb18e36f842bce814682fa3ed82ea09f3ac46bbe9de5707493f50d15"
+  },
+  "For Kite 2.14, what causes E47 and what is the resolution SLA?": {
+    "answer": "[2]",
+    "tokens": 2530,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f04c628d20b362011beb03728534615c68ff3a7ab4c4fbe2d7f2e1c16a844123"
+  },
+  "Qual é a causa específica do meu erro E47 no Kite?": {
+    "answer": "[]",
+    "tokens": 2439,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d7c6ebd70300bab3b12d7a92a36fbde2ba47c2c81bf81419bf4d20a91121ff14"
+  },
+  "What caused my E47 failure on release 2.4?": {
+    "answer": "[]",
+    "tokens": 2534,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "2ff2d1bb0e0d3e514abcebf1600170854dba93d60723b20beb1b993caa87f2fc"
+  },
+  "Que equipe atende E47 no produto KiteX?": {
+    "answer": "[]",
+    "tokens": 2406,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a60f9f6cd6be540264785126b78d6380f3dd89f57477a357389bfd741d7ae1a3"
+  },
+  "Vi E47 no Lotus 2.14. Qual é a causa?": {
+    "answer": "[2]",
+    "tokens": 2519,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9c0973023dbe924a5f40223b0929410653a7f8dd36657678b6342cd7d1785109"
+  },
+  "What triggers E47 in the job scheduler at release 2.4?": {
+    "answer": "[0]",
+    "tokens": 2516,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "bd101907d4457317c09a14e831bd64af9d72615a4f78e8f51f3748ce372d4255"
+  },
+  "Quem recebe chamados de E47 no Lotus?": {
+    "answer": "[2]",
+    "tokens": 2439,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "afc9db0944ff43c003c33b222d8c9827e6ca50f3d65f0a2452630bbacf2eed8d"
+  },
+  "Compare the causes of E47 in Lotus 2.4 and 2.14.": {
+    "answer": "[17,18]",
+    "tokens": 2532,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b29f3a557ed8caa42963ea4868fe245d1505479729cbbd55e35e6d3793f865e1"
+  },
+  "Qual a causa de E47 no Lotus 2.14 e o SLA de resolução?": {
+    "answer": "[2]",
+    "tokens": 2523,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f2017761744e60ad676904e969752d121d1f06758d090ac859920cc5fbdebec1"
+  },
+  "What single cause explains my Lotus E47 error?": {
+    "answer": "[]",
+    "tokens": 2497,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d0a2665f27ec5f41874574e60c184ae8d0b19bee9e03a72e8547e3b039241593"
+  },
+  "Qual a causa do meu erro E47 na versão 2.4?": {
+    "answer": "[]",
+    "tokens": 2520,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0ff9f0f47b5ebd51d6148505d93676efc2180529da2d680680226752c2016ce3"
+  },
+  "Which team owns E47 in LotusX?": {
+    "answer": "[]",
+    "tokens": 2400,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "cf84eaa26bd466aad99487c369d2f6a128cafca44c14ec41f3647c9064029ed3"
+  },
+  "Why does Mica 2.14 emit E48?": {
+    "answer": "[0]",
+    "tokens": 2513,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "588a07a4c61c04730ba04c627052b99b75d0ee52e2ee7f2fa0e50fdde04e55cd"
+  },
+  "Na versão 2.4 do translation editor, o que provoca E48?": {
+    "answer": "[1]",
+    "tokens": 2514,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b24ea690b8898d495179d79bacd006a738351f5874cd8d23ef826353b60097ee"
+  },
+  "Which team handles E48 in Mica?": {
+    "answer": "[1]",
+    "tokens": 2412,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "43fcb26c19e53f067d0f77f3be4f9601d9836ecee05e126cea8a5860c86f4504"
+  },
+  "Como mudou a causa de E48 do Mica 2.4 para o 2.14?": {
+    "answer": "[18,22]",
+    "tokens": 2541,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c893d7acfc633e8b61995123c0f5bbcc43988686937a15f8e228a04f7c0aeaab"
+  },
+  "For Mica 2.14, what causes E48 and what is the resolution SLA?": {
+    "answer": "[0]",
+    "tokens": 2535,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "25e6859e12d86b1960a2e0ad66b85db1fa33c2aac2c70a1e55acd8cd2f5bfac4"
+  },
+  "Qual é a causa específica do meu erro E48 no Mica?": {
+    "answer": "[]",
+    "tokens": 2475,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b2d790f752052328779b5c8fdb009cd7ca2e02db5aa40421bf6d601f58cc024f"
+  },
+  "What caused my E48 failure on release 2.4?": {
+    "answer": "[]",
+    "tokens": 2528,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "03b5548ef3dd31a5a613941265ced4e4a4426e591ef95f968a6804b16bb0cc17"
+  },
+  "Que equipe atende E48 no produto MicaX?": {
+    "answer": "[]",
+    "tokens": 2446,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "47b2c82368a20696a37fc2410d44eebeb1dbe0c9ff91b97ed2fc702893934bf5"
+  },
+  "Vi E48 no Nori 2.14. Qual é a causa?": {
+    "answer": "[0]",
+    "tokens": 2522,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b94431f534d9f60df12a49c47441a27e0566734bce86eb47764ef6aef25a4fc4"
+  },
+  "What triggers E48 in the inventory counter at release 2.4?": {
+    "answer": "[0]",
+    "tokens": 2512,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "1dc32741bf96ebb9ae8980523d8b6cd60886a572fca64f482225bac84fe680d8"
+  },
+  "Quem recebe chamados de E48 no Nori?": {
+    "answer": "[1]",
+    "tokens": 2447,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ac4289feef8fda7fa95ed3ee6f89c3102d63b2101de40266ff54531749a3b498"
+  },
+  "Compare the causes of E48 in Nori 2.4 and 2.14.": {
+    "answer": "[20,21]",
+    "tokens": 2537,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6ea764786551a19b991b51247d3244b55ffc7fe88723ff5f6df199a71b8f865a"
+  },
+  "Qual a causa de E48 no Nori 2.14 e o SLA de resolução?": {
+    "answer": "[0]",
+    "tokens": 2529,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "7683885c8ea16414a4250223eb5876d88eaf0020546e651ef62b0eef02895b76"
+  },
+  "What single cause explains my Nori E48 error?": {
+    "answer": "[]",
+    "tokens": 2500,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0ff50ba5ae7ce2a99f67a9c4b0ea2e2331274de2cc1d1e4b2f48c154b2dce711"
+  },
+  "Qual a causa do meu erro E48 na versão 2.4?": {
+    "answer": "[]",
+    "tokens": 2523,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "fb6773dbcf8e2f48c586f1d391a6d70af824b173980219ce4fed2664dfe86650"
+  },
+  "Which team owns E48 in NoriX?": {
+    "answer": "[]",
+    "tokens": 2410,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c09f1b1529bd6a63fa138565057e5d31d722d0188d861a57256524fe614cd775"
+  },
+  "Why does Opal 2.14 emit E49?": {
+    "answer": "[1]",
+    "tokens": 2509,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "79fdbdd1a6bfae04205cd6fa28b5ad31b49d09b47a3b093c29b0b57ff84d1e4e"
+  },
+  "Na versão 2.4 do map viewer, o que provoca E49?": {
+    "answer": "[0]",
+    "tokens": 2510,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "91bd241ac8c3c12c61a0472c534386a1556d9e967ee3c01b04c904fbb3134214"
+  },
+  "Which team handles E49 in Opal?": {
+    "answer": "[1]",
+    "tokens": 2407,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "22022c041eaf36b2ca45c303590d536ca955ef3126fb107e60d8c7a5760ac0c9"
+  },
+  "Como mudou a causa de E49 do Opal 2.4 para o 2.14?": {
+    "answer": "[17,20]",
+    "tokens": 2538,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "08ad06277b394a8b56ce58a5fea4bdb5c7caf0f9aee2d57e4495c747221cafa1"
+  },
+  "For Opal 2.14, what causes E49 and what is the resolution SLA?": {
+    "answer": "[1]",
+    "tokens": 2530,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "5c32be825d54efe1f0add301b5350e75918fb6c19c7c773c46556f05f1b47838"
+  },
+  "Qual é a causa específica do meu erro E49 no Opal?": {
+    "answer": "[]",
+    "tokens": 2443,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "3a8c4de8824419e60b6a4127134b326ff345a87ff1715bf1b566dbec544bf050"
+  },
+  "What caused my E49 failure on release 2.4?": {
+    "answer": "[]",
+    "tokens": 2526,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "136927d49d5ecbd5fe19b57b313efd7387ba858bd4b55f60a0e0673cc7fdef86"
+  },
+  "Que equipe atende E49 no produto OpalX?": {
+    "answer": "[]",
+    "tokens": 2438,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "42c67f471cd58413cd3232c9c698c258bd7919fca514fc12c98bb13f7371be2e"
+  },
+  "Vi E49 no Pine 2.14. Qual é a causa?": {
+    "answer": "[1]",
+    "tokens": 2519,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ea79ea954b24b8a84c5988cdcd7770e2a3ab03bfb470bed952390be5dd37c210"
+  },
+  "What triggers E49 in the mail formatter at release 2.4?": {
+    "answer": "[0]",
+    "tokens": 2504,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "adc40ad5dd0dbab0f9195f0cf24ae535003f371b685676d52f1551b1d8dea48f"
+  },
+  "Quem recebe chamados de E49 no Pine?": {
+    "answer": "[1]",
+    "tokens": 2445,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "43ea07a9975b09e5b0d680e55250b33772146db0815fa4a1ac70c4c45992eb1e"
+  },
+  "Compare the causes of E49 in Pine 2.4 and 2.14.": {
+    "answer": "[21,22]",
+    "tokens": 2531,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f8e1fe22b6702e21dc463673bd286bd15550cbc82e7f484cac9ee50abbf33920"
+  },
+  "Qual a causa de E49 no Pine 2.14 e o SLA de resolução?": {
+    "answer": "[1]",
+    "tokens": 2524,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "82dd4b2769afea4d8e2976da52995c934b5c4bed9b17f2a3f35849312fac2574"
+  },
+  "What single cause explains my Pine E49 error?": {
+    "answer": "[]",
+    "tokens": 2497,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "06e7b3da42d2b03d9b13ce80cd457b9b3f8878f5af0fa846bfb36de20d679e74"
+  },
+  "Qual a causa do meu erro E49 na versão 2.4?": {
+    "answer": "[]",
+    "tokens": 2519,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "3c3a96384f422bebde127bb267c3a2575106e750adf5eef558a1d0e35286edfc"
+  },
+  "Which team owns E49 in PineX?": {
+    "answer": "[]",
+    "tokens": 2403,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "34fe595ff9a944a1e944fe87b57a4deba1e474ee91133462a0b9928f82b7642f"
+  }
+}
