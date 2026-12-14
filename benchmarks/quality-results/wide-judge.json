@@ -1,0 +1,122 @@
+{
+  "How long do we keep build artifacts?": {
+    "answer": "[6,16]",
+    "tokens": 2300,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d744eb460120f61cc0f424ccf9d9dafba87d9c985eb6c9c785553f7285b8eadf"
+  },
+  "How long is the rollback window?": {
+    "answer": "[1,5]",
+    "tokens": 2271,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "224e9b6a7eb2f6d2d31de6981bfac1963ad60cae72ab65037540ab8e970537b7"
+  },
+  "How many builds can run in parallel per runner?": {
+    "answer": "[0,3]",
+    "tokens": 2301,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d9e4668c01b979f8d7633b656f8e86bb1f0b3d75b1606786f2b970a8a1a581fa"
+  },
+  "How many reviewers must approve a merge?": {
+    "answer": "[0,3]",
+    "tokens": 2270,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c81fd0ef064512f645ed4aa4b164a87e90dd04b534e5c30e140c8962fc217b3e"
+  },
+  "How much time can a deployment take before timing out?": {
+    "answer": "[3,4]",
+    "tokens": 2288,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ff812b0318e73a2ee374b6849438a21df4f8330b79a620cd32895e9105624d6c"
+  },
+  "How quickly must we acknowledge an incident?": {
+    "answer": "[2,4]",
+    "tokens": 2279,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f8ad1c1cfff8508c66778b7aa67ed4394ae00eec91a1b017d43db449ece4b08a"
+  },
+  "Por quanto tempo podemos reverter o deploy?": {
+    "answer": "[1,9]",
+    "tokens": 2318,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "5ee1702372cfbae2d9ba46871408d192b258a69d81f4b2264b7be587c44db7b8"
+  },
+  "Qual o limite de tempo de uma implantação?": {
+    "answer": "[4,6]",
+    "tokens": 2318,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "160ca5ae462da03d3c5838163d60e9333f7de6f6f79e0aa1d41e853a46060a64"
+  },
+  "Qual o percentual mínimo de cobertura de testes?": {
+    "answer": "[10,13]",
+    "tokens": 2330,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "321bd805e3f8f7967be698a358f2c75fccc637b6eb6b005c9bad80a0ebc52dec"
+  },
+  "Qual o prazo para confirmar o recebimento de um incidente?": {
+    "answer": "[6,12]",
+    "tokens": 2317,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8d56fd231899b392e403954f5711c9cf4a651673a48415de478ba886a303e3e1"
+  },
+  "Qual o tamanho máximo da imagem de contêiner?": {
+    "answer": "[8,14]",
+    "tokens": 2328,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "09b5320396b2a5586f910e3afa947c2355fad7706da49363a36a3ed9dfe5f153"
+  },
+  "Quando removemos branches inativas?": {
+    "answer": "[1,19]",
+    "tokens": 2312,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "174cae6a99343b4bc36d5b8711609013cb5a41c9721790232684110f00a2eaaa"
+  },
+  "Quantas aprovações liberam o merge?": {
+    "answer": "[0,8]",
+    "tokens": 2324,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "1db9f3ce8684a0261384be770dab772d6e6f91a9da04e4e924cbca1d288e136b"
+  },
+  "Quanto tempo guardamos os artefatos de build?": {
+    "answer": "[10,20]",
+    "tokens": 2307,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f657a0a3b8c47f7652beaffe7ca36a5e3d1f996bfe08416ef5103c1c4130c565"
+  },
+  "Quantos builds simultâneos são permitidos por executor?": {
+    "answer": "[1,8]",
+    "tokens": 2344,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "1189b4344c27ff8780005fa264dea3c1ef18bf17948c3872d9f59164e8a8a9c9"
+  },
+  "Que porcentagem de usuários recebe a versão em cada etapa?": {
+    "answer": "[5,6]",
+    "tokens": 2344,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8c3beda35f1d47f65f064c4a11482a1ef5c54231b60b48ffe2c32c6ada7a616b"
+  },
+  "What percentage of test coverage is required?": {
+    "answer": "[6,8]",
+    "tokens": 2327,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f2220c45e573c6136cf1d60faab93d1b6b9aa3e0c4766b48f6ee90a002037420"
+  },
+  "What share of users gets the release per rollout?": {
+    "answer": "[3,4]",
+    "tokens": 2294,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ed33da36e375ad199fc44df07c89216634510eb4993a6c9c525f7024faf207f8"
+  },
+  "What size limit applies to container images?": {
+    "answer": "[6,10]",
+    "tokens": 2282,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "cb04b3515aa2b63409abb5ebe26bf9f4a4e9b82589676fa0ac7bf4604c05f886"
+  },
+  "When do we remove inactive branches?": {
+    "answer": "[1,13]",
+    "tokens": 2267,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "edb5cc0cf7b030d16cfb1a515fd21b2066d5f47afb9ae0e72076f855209d5e48"
+  }
+}
