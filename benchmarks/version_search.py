@@ -39,7 +39,7 @@ def corpus() -> dict[str, str]:
 
 
 def lexical(
-    texts: dict[str, str], questions: list[str] | None = None
+    texts: dict[str, str], questions: list[str] | None = None, *, depth: int = 32
 ) -> dict[str, list[str]]:
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE VIRTUAL TABLE docs USING fts5(id UNINDEXED, body)")
@@ -48,8 +48,8 @@ def lexical(
             q: [
                 key
                 for (key,) in db.execute(
-                    "SELECT id FROM docs WHERE docs MATCH ? ORDER BY rank,id LIMIT 32",
-                    (" OR ".join(f'"{word}"' for word in re.findall(r"\w+", q)),),
+                    "SELECT id FROM docs WHERE docs MATCH ? ORDER BY rank,id LIMIT ?",
+                    (" OR ".join(f'"{word}"' for word in re.findall(r"\w+", q)), depth),
                 )
             ]
             for q in (
@@ -77,6 +77,8 @@ def rank_dense(
     texts: dict[str, str],
     additional: list[str],
     questions: list[str],
+    *,
+    depth: int = 32,
 ) -> dict[str, list[str]]:
     np = import_module("numpy")
     (path,) = folder.glob("data/lore/projects/*/snapshots/*/*/index.sqlite")
@@ -114,17 +116,19 @@ def rank_dense(
     if not np.isfinite(scores).all():
         raise ValueError("Invalid embeddings")
     return {
-        q: [ids[i] for i in np.argsort(-row, kind="stable")[:32]]
+        q: [ids[i] for i in np.argsort(-row, kind="stable")[:depth]]
         for q, row in zip(questions, scores, strict=True)
     }
 
 
-def fuse(a: list[str], b: list[str], *, constant: int = 60) -> list[str]:
+def fuse(
+    a: list[str], b: list[str], *, constant: int = 60, depth: int = 32
+) -> list[str]:
     scores: dict[str, float] = {}
     for ranking in (a, b):
         for position, key in enumerate(ranking, 1):
             scores[key] = scores.get(key, 0) + 1 / (constant + position)
-    return sorted(scores, key=lambda k: (-scores[k], k))[:32]
+    return sorted(scores, key=lambda k: (-scores[k], k))[:depth]
 
 
 def validated(path: Path, stress: bool) -> dict[str, dict[str, list[str]]]:

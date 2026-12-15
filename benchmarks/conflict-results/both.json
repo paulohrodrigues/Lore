@@ -1,0 +1,74 @@
+{
+  "What single avatar upload limit should I configure in Velar?": {
+    "answer": "[]",
+    "tokens": 2563,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9d9c35873c6c8ab5ddc39d703b72453c344b4f599f51437faa7887be3ce13b3b"
+  },
+  "Por quanto tempo o Senda guarda os meus recibos? Preciso de um prazo único.": {
+    "answer": "[0,1]",
+    "tokens": 2549,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "84e19b2a0efd02c209cef38e15f7a710daa1bf0b43dc660827ad8616f7db5794"
+  },
+  "I need one CSV delimiter for my Beryl export. Which is it?": {
+    "answer": "[0,1]",
+    "tokens": 2425,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9b3086432d28bc1ee1bb12d73dc1b6da8741576c270c25baa0cead6bba586a78"
+  },
+  "Qual intervalo de sincronização devo esperar no meu Orla?": {
+    "answer": "[0,1]",
+    "tokens": 2436,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e55e9d7904b93a93c36c57eb208198562fc847a1bd524c7696b90df6793692e6"
+  },
+  "Where exactly is my Plover cache directory?": {
+    "answer": "[0,1]",
+    "tokens": 2520,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "5f85845664b7cb30bce2883c9b876baf979a5decb10cd94f52a070608ffb7535"
+  },
+  "Quantas conexões o meu Tupi suporta simultaneamente?": {
+    "answer": "[0,1]",
+    "tokens": 2443,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6ce69ce219163fd374ec9aae339fef418c56771d6856adc739b72e37e9784347"
+  },
+  "What sample rate should I expect from my Cadence render?": {
+    "answer": "[0,1]",
+    "tokens": 2413,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f0d22d8c787404720932864e3bf04e478cbf0ca96653ae1354989e9d1ef053bf"
+  },
+  "Qual código de saída meu Junco CLI devolve se o arquivo não existir?": {
+    "answer": "[0,1]",
+    "tokens": 2537,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b0cccaa28d0e61816cd2060205174d113e244ef9a524ead26a1e26eafa7e4d84"
+  },
+  "Which unit applies to my Sable timestamp?": {
+    "answer": "[0,1]",
+    "tokens": 5966,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a29507f1b24103a1dbbf77542b13b14131d133beb783215c1974410b515f4eb6"
+  },
+  "Em qual formato vem o meu backup do Lago?": {
+    "answer": "[0,1]",
+    "tokens": 2535,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "5bd6db81fbc1836bb7fd1920eb3981f5eb0bb65385ead51ca60da3329ae48a1c"
+  },
+  "How many results are on one page of my Wren API response?": {
+    "answer": "[0,1]",
+    "tokens": 2538,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "98aff48129d6f3f459295fb030b531bb0646e924c27c9495d04acdba98ec0c4b"
+  },
+  "Qual é a validade do meu link de convite do Brisa?": {
+    "answer": "[0,1]",
+    "tokens": 2496,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9a04fc9f60990b426fa2cdf3e1b890e9f7b1839967dff76299d026663780f8c2"
+  }
+}
