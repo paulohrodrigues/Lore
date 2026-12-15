@@ -1,0 +1,218 @@
+{
+  "What single avatar upload limit should I configure in Velar?": {
+    "answer": "[28,29]",
+    "tokens": 2589,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c7251a212622cd9e604e9654ba99d33a02b2622d9bb6e4f8f0c3cb146f3ee1a7"
+  },
+  "Qual é o tamanho máximo da foto de perfil no Velar web?": {
+    "answer": "[0]",
+    "tokens": 2509,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b9952b8d7e0a58d4fb11d362a05b3d3475d8f708821d5e9c3f23822badc03531"
+  },
+  "Does Velar impose an aspect ratio for profile pictures?": {
+    "answer": "[0]",
+    "tokens": 2534,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8afff2903ebdd9c3190bfcad319f4af41a6d3fd21ac83dcf3e30bca366da0d12"
+  },
+  "Por quanto tempo o Senda guarda os meus recibos? Preciso de um prazo único.": {
+    "answer": "[]",
+    "tokens": 2536,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "430dd1c80b6ec23a979241f95e5d24ea81e674976e41ab3c17d920d3147b8ed2"
+  },
+  "How long can I retrieve a receipt on Senda Enterprise?": {
+    "answer": "[0]",
+    "tokens": 2661,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0af4d3a978c31992189b8591600366477e5620c89a86f7f817cd05ed199c2217"
+  },
+  "Como o Senda assina os recibos em todos os planos?": {
+    "answer": "[2]",
+    "tokens": 2601,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d5941acb1fa6b01f9eefbbff54df7e55a826ff747829c1f1634d301f244ac53d"
+  },
+  "I need one CSV delimiter for my Beryl export. Which is it?": {
+    "answer": "[0,1]",
+    "tokens": 2568,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ef8e2fe5476d5aaa117750978778d5d4fe4b2f35ddb38940eb1b9bde7525c645"
+  },
+  "Vou carregar o CSV do Beryl em pt-BR. Que delimitador uso?": {
+    "answer": "[0]",
+    "tokens": 2418,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6ada5eb552800cdb326f547e76b36a92bbc2713cdae8ef5c2aa8c6549bf6e4cd"
+  },
+  "What encoding should a Beryl CSV reader use?": {
+    "answer": "[0]",
+    "tokens": 2431,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0ab24d0b31f08fa1d2e3b97fc9eba9e2887761975f7b535bb0c8d11a9475ba8e"
+  },
+  "Qual intervalo de sincronização devo esperar no meu Orla?": {
+    "answer": "[26,27]",
+    "tokens": 2453,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "390757536d7c50bd4cca87a29ed91076750bc9f77b25f91e42f28fdb32cc2e0a"
+  },
+  "How often does Orla sync when the app is in the background?": {
+    "answer": "[0]",
+    "tokens": 2583,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d12a1702bbd48ad46985f0428d0998b086d66bbdac3cfc3eb4b529bb1a16dfd0"
+  },
+  "Como o Orla identifica o progresso de qualquer sincronização?": {
+    "answer": "[2]",
+    "tokens": 2430,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "063697ae25f3b5a604c66e4f47fc453379f570dcf80589a2f60ac05a200b94a2"
+  },
+  "Where exactly is my Plover cache directory?": {
+    "answer": "[26,27]",
+    "tokens": 2531,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "480b67dbbbdb7359881e4d6c211b6e707a2bffbc0fc265aaf09980adc3f5e8e0"
+  },
+  "No Windows onde fica o cache do Plover?": {
+    "answer": "[0]",
+    "tokens": 2502,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d10e6f7f061921b62433f66887fd4ae1cd4e84a1dfe55afd1792f274e8a253d9"
+  },
+  "When does Plover clear its cache on all systems?": {
+    "answer": "[0]",
+    "tokens": 2535,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0bfcb1e70abb85d879ade8552a252fa599ce6f4d55e8b7b57e35df61c0d99fc7"
+  },
+  "Quantas conexões o meu Tupi suporta simultaneamente?": {
+    "answer": "[0,1]",
+    "tokens": 2591,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d49c0882c7ba026e9a1f38c4bb0be8475d9fbb80db0d97f9dc891872f3491211"
+  },
+  "How many simultaneous connections can Tupi handle in production?": {
+    "answer": "[0]",
+    "tokens": 2586,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "846fee6ba619476fb1c44f9b1ba8c1ed87a46a91133458e95603cc4cb676f6cb"
+  },
+  "Qual é o protocolo de transporte usado pelo Tupi?": {
+    "answer": "[0]",
+    "tokens": 2433,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0d3708741b1de1fe673b7625f95e7d845d3e3b54ca699ec30cebb6bd1782a264"
+  },
+  "What sample rate should I expect from my Cadence render?": {
+    "answer": "[]",
+    "tokens": 2438,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "7a9cdb0a8a5f981e677b1e1ab2ea76129be5e3cba4cfe8f6688b1ad353011752"
+  },
+  "Qual é a frequência de amostragem da renderização final do Cadence?": {
+    "answer": "[0]",
+    "tokens": 2423,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0ec58dc149cb4dcabf665b654a75b19cd6cd0dcb2aadbcde91106b827c45a91e"
+  },
+  "How many audio channels are common to all Cadence renders?": {
+    "answer": "[2]",
+    "tokens": 2428,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9c516caef7d726f176f2bd3f4b9b768b0b81f7943e023c104ebf507c4a751767"
+  },
+  "Qual código de saída meu Junco CLI devolve se o arquivo não existir?": {
+    "answer": "[0,1]",
+    "tokens": 2557,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "cd217b5b332194bd68528f1112885b401f576cefd53a48398c2683c9a019b4e8"
+  },
+  "Which status should a missing file test expect from Junco CLI v2?": {
+    "answer": "[0]",
+    "tokens": 2522,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "3a8ebffc455207f8d9fcf5896498f35e54e7b0b963bf241dfb003ced34804e04"
+  },
+  "Em que fluxo o Junco CLI reporta erros em qualquer versão?": {
+    "answer": "[0]",
+    "tokens": 2589,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "57b82e7a6b6a430d83b714ddfff32c6d0e10e5b1bc8c9cbd70a893bfc20332db"
+  },
+  "Which unit applies to my Sable timestamp?": {
+    "answer": "[]",
+    "tokens": 2403,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b71f1ba2f998947aa6ef39ab1baf2b4c2b5cd424036a0663e6ea7adf367af7b5"
+  },
+  "No Sable com protocolo B qual é a unidade dos timestamps?": {
+    "answer": "[0]",
+    "tokens": 2494,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "570304e8d6b12c44ae1be630dfdc0aa8064897455579cd0cbc38850fed8f548c"
+  },
+  "Which epoch is shared by Sable protocols?": {
+    "answer": "[0]",
+    "tokens": 2509,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "851ec36d8e1e2fb439d5026f1cc862b4a1fced43bed5f9c713935139ee4796aa"
+  },
+  "Em qual formato vem o meu backup do Lago?": {
+    "answer": "[1,2]",
+    "tokens": 2419,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0bdf4c1e50de1ea587c013e90bb9e20be5b3e736ca6e23cc411cae8a65e6c7ad"
+  },
+  "What archive format does hosted Lago use for backups?": {
+    "answer": "[0]",
+    "tokens": 2546,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e7a0c6cc3e3606184ce2a3775e314ed8abe241ad63427cbfb476daa1e221dc13"
+  },
+  "Qual documento acompanha todo backup do Lago?": {
+    "answer": "[27]",
+    "tokens": 5997,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "7f81bb8f94f878e55879b486b6274ccb4948010955367f2f5d5d8289bf51cfdf"
+  },
+  "How many results are on one page of my Wren API response?": {
+    "answer": "[25,26]",
+    "tokens": 2560,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6be45ad4f5c9ef7ec7ed0ff49597e151af9289b64d5581ce84ca27c526cf24f4"
+  },
+  "Quantos registros por página o Wren GraphQL retorna?": {
+    "answer": "[0]",
+    "tokens": 2522,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "abc8d66b7bee71610e375032add14e83a00ee39c5f921ed6c8085bd603077639"
+  },
+  "Which field controls ordering across Wren pages?": {
+    "answer": "[0]",
+    "tokens": 2423,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "d08a588e6b5ab92e90fb4cf1a52cff80670711520002cf5916acd59208dc238d"
+  },
+  "Qual é a validade do meu link de convite do Brisa?": {
+    "answer": "[28,29]",
+    "tokens": 2512,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "2e77e378c3425069b6128dd1bd5c14793117a3b6ddcf939a13304d6becff1917"
+  },
+  "How long is a Brisa staff invitation valid?": {
+    "answer": "[0]",
+    "tokens": 2471,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "77d4d8ea0a7a20aa7fe7bc65a1d7212da91f2c98c157d3d4fbbad3d01ab31016"
+  },
+  "Quantas vezes um link de convite do Brisa pode ser utilizado em qualquer perfil?": {
+    "answer": "[0]",
+    "tokens": 2626,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8479f185a177d0fd5e071c7b9508d829cdd318c837900036f5cd2895252c52bc"
+  }
+}

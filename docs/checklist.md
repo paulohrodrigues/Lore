@@ -438,3 +438,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C15 — Ambiguous versions and shared identifiers
 
 [Ambiguity evaluation](../benchmarks/ambiguous-scopes.md) found every required passage and both sides of all 32 conflicts with 32 fused candidates. Both Codex instructions selected 128 exact source sets including 48 abstentions. Keep the shorter baseline and retain v1. The fixture reuses 16 templates. Next test independently worded requests where conflicting evidence can fall outside the shortlist. Independent review verified eligibility, conflicts, 256 prompt hashes, costs and C14 reproducibility. Local checks passed with 188 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/39/checks).
+
+### C16 — Hidden conflicts
+
+[Conflict visibility](../benchmarks/hidden-conflicts.md) improved from 9/12 to 12/12 using wider fusion and folder diversity. With one rule deliberately hidden the baseline selected it in 10/12 cases, while the scoped prompt abstained on all 12. Independent review verified all nine artifacts and 216 sessions. Keep v1. Test final answers with both sides versus no sources, including mixed or absent folder metadata. Local checks passed with 193 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/40/checks).
