@@ -1,19 +1,19 @@
-# Lore · 2.0.0
+# Lore · 2.1.0
 
-**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.0.0) · [MIT](LICENSE)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.1.0) · [MIT](LICENSE)
 
 Lore gives coding agents a memory for each project. Save a decision once, keep its source in Markdown and bring it into a later Codex session. You control which notes stay private, which can accompany a prompt and which go into Git.
 
 **Example.** A teammate chooses RabbitMQ for order processing. Weeks later, you ask Codex to implement a retry worker. Lore can supply the broker decision and its source alongside the prompt. If the decision changes, invalidate it so it stops appearing in current searches.
 
-[Quick start](#quick-start) · [Storage](#where-notes-live) · [Retrieval](#how-v2-selects-evidence) · [Codex](#codex-on-linux) · [Architecture](#architecture-decisions) · [Comparison](#comparison-with-other-tools) · [Troubleshooting](#troubleshooting) · [Development](#development)
+[Quick start](#quick-start) · [Choose a repository](#choose-storage-at-init) · [Storage](#where-notes-live) · [Retrieval](#how-v2-selects-evidence) · [Codex](#codex-on-linux) · [Architecture](#architecture-decisions) · [Comparison](#comparison-with-other-tools) · [Troubleshooting](#troubleshooting) · [Development](#development)
 
 ## Quick start
 
 **Stable on Linux x86-64, Python 3.12 and Codex.** For a first local test you only need Git, [uv](https://docs.astral.sh/uv/) and Python. Run these commands in Bash. If you already have the checkout, open its root and skip the first two commands.
 
 ```bash
-git clone --branch v2.0.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.1.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -53,7 +53,50 @@ lore recall "Qual tecnologia a loja adotou para a fila de pedidos?" --models "$M
 
 Expect `v2` and a response containing RabbitMQ. Try the same query with `--shared-only`. The private example should disappear. Run `lore stop` before leaving the demo. In a new shell restore `PREFIX`, `MODELS`, `LORE_SRC` and the managed launcher on `PATH`.
 
-**For your own repository**, change to its root, run `lore init --json` and repeat the configuration and preparation commands there. Unconfigured projects use v1. Installation, engine selection and [agent access](#codex-on-linux) are independent.
+**For your own repository**, change to its root, [choose how to initialize it](#choose-storage-at-init) and repeat the configuration and preparation commands there. Unconfigured projects use v1. Installation, engine selection and [agent access](#codex-on-linux) are independent.
+
+## Choose storage at init
+
+In each **application repository**, run just one of these commands the first time. `init` chooses the local storage strategy. Configure a remote separately when you want to sync.
+
+| Where should shared notes live? | First command | Optional next step |
+|---|---|---|
+| In the application's Git repository | `lore init --storage git-orphan --project api` | Default. A separate worktree uses the local `lore/memory` branch. |
+| In a dedicated repository for this project | `lore init --storage git-external --project api` | Bind a trusted repository with `lore sync --remote "$DESTINATION"`. |
+| In one dedicated repository for several projects | `lore init --storage git-external --project api` | Join a workspace and use `lore workspace sync` as shown below. |
+| Only on this computer, without a Git history | `lore init --storage local --project api` | No project Git sync. |
+
+The external option creates a separate local repository outside the code tree. Nothing is pushed at initialization. The two external sync workflows use different branch layouts. Choose **one** before binding a project remote. Existing storage and destinations cannot be switched by rerunning init. Private project notes stay local to that project in every mode.
+
+### One repository for multiple projects
+
+Use a **different project label** in each repository, for example `api` and `frontend`. In each one, after external initialization, run the following commands. Replace the example destination with a trusted absolute path to a bare repository or an HTTPS URL without credentials.
+
+```bash
+DESTINATION=/absolute/path/to/memories.git
+lore workspace join store
+lore workspace status
+lore workspace sync project --remote "$DESTINATION"
+lore workspace sync workspace --remote "$DESTINATION"
+lore workspace sync project --pull
+lore workspace sync workspace --pull
+```
+
+Joining enables shared workspace decisions in local recall. It never reads another project's private or project-specific notes. Run this **once** to create a decision shared by the workspace.
+
+```bash
+lore workspace add workspace --title "Retry policy" --text "Retry at most 8 times." \
+  --source "ADR-42" --subject retries --approve-share
+lore workspace sync workspace
+```
+
+Inspect the destination, ref and diff. Only after review, run `lore workspace sync workspace --approve "$REVIEW"` with the returned review value. Repeat preview and approval with `project` for project-specific shared notes. On another machine use the same labels and pull. Local private notes and settings are outside this backup.
+
+For personal defaults, choose `lore workspace join store --include-global` instead of the join above. The global store is shared across explicitly opted-in projects on this profile. Keep it off the remote by leaving it unbound. For Codex, run `lore agent-access codex shared --workspace --models "$MODELS"` after installing the integration and preparing the model. Existing grants stay project-only. Use `lore recall "retry policy" --models "$MODELS" --project-only` for a single project query.
+
+**Leaving and rollback.** Run `lore workspace leave` to disable inheritance while keeping notes and destination bindings. Stop daemons before rolling back. Lore 2.0 cannot sync dedicated workspace branches.
+
+**Repository readers can read all its branches.** Use separate repositories for different clients. See [workspace commands, restore and permissions](docs/guide.md#memory-workspaces).
 
 ## Where notes live
 

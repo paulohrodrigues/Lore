@@ -13,10 +13,10 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Current status
 
-- **Release** — [Lore 2.0.0](notas-versao.md) for Linux x86-64 and Codex. [Install both engines](guide.md#managed-installation) and select v2 in each project. Unconfigured projects retain v1.
-- **Current item** — C25 covers the release decision. See the [evaluation and limitations](../benchmarks/deployment.md).
-- **Local validation** — 237 tests plus the isolated offline check, Ruff, Pyright, CLI and Linux installation passed.
-- **Next step** — Investigate long prose retrieval using new development data. Preserve the frozen trial. Claude remains deferred and no schema migration applies to Markdown v1.
+- **Release** — [Lore 2.1.0](notas-versao.md) for Linux x86-64 and Codex. [Choose storage](../README.md#choose-storage-at-init) during initialization. Configure remote publication separately.
+- **Current item** — C27 adds [Memory Workspaces](guide.md#memory-workspaces) under the [reviewed plan](memory-workspaces.md).
+- **Local validation** — 251 tests, the isolated offline scenario, Ruff, Pyright, managed installation, upgrade, restore and rollback passed.
+- **Next step** — Track cold starts and long prose retrieval with fresh development cases. Preserve the earlier holdout. HTTPS publication and Claude remain unverified.
 
 ## Índice
 
@@ -489,3 +489,12 @@ Scope is Linux x86-64 with explicit v2 selection and rollback to v1. The second 
 The [English](../README.md) and [Brazilian Portuguese](../README.pt-BR.md) guides cover setup, storage, permissions, architecture decisions and recovery. The comparison separates historical peer results from the Alpha 2 deployment trial and stable documentation check. Independent AI review approved both guides and the three repaired benchmark links.
 
 All six Mermaid diagrams rendered locally in Chromium. Local checks covered 86 internal links and anchors, the private RabbitMQ example, shared-only exclusion and an isolated Codex profile. The trial used a local clone of the release tag and cached model files. A less specific query produced no result, so the instructions use a tested question and explain how to diagnose empty results. Ruff, Pyright, 237 tests, one isolated offline test and the installer passed locally. Hosted CI is tracked on the documentation PR. Future benchmark updates should preserve the tested version and workload beside each result.
+
+### C27 — Memory Workspaces
+
+- [x] W1. Explicit membership and shared note lifecycle. Independent review caught private references in invalidation reasons. Both scopes now reject them before writing.
+- [x] W2. Dedicated branches and restore. Review reproduced two repositories claiming the same local label. The owner registry now prevents a second binding and preserves restoration on another profile.
+- [x] W3. Project-first recall and additional Codex consent. Review found that a shorter global rule could replace an oversized workspace rule. Both engines now preserve conflict precedence even if the earlier passage cannot fit.
+- [x] W4. Bilingual documentation and release validation. Independent AI review approved all revisions. The reviewer exercised all three storage modes and a bare Git restore. The [small installed test](memory-workspaces.md#w3--installed-adapter-smoke-test) observed complete warm evidence on 4/4 with inherited decisions, up from 1/4 without them. Both arms missed the first cold request.
+
+Local workflow checks passed, including 251 tests, one isolated offline test and the managed Linux lifecycle. Downgrade to 2.0 preserved a private note and refused dedicated sync. Remote CI runs separately on the PR, main and tag. No live third-party repository was used. The release keeps project storage and dedicated binding choices explicit. It does not transfer a local project label or migrate existing sync history.
