@@ -12,7 +12,7 @@ Earlier drafts exposed answerability through punctuation, question templates and
 
 ## Running the development benchmark
 
-Provision the [native environment and model](../README.md#experimental-hybrid-retrieval) on Linux. Run from the repository root. Use a fresh output path for each run. Expect substantial CPU time for 10,000 embeddings and 600 sequential hook invocations.
+Provision the [native environment and model](../README.md#v1-fallback-and-local-benchmark) on Linux. Run from the repository root. Use a fresh output path for each run. Expect substantial CPU time for 10,000 embeddings and 600 sequential hook invocations.
 
 ```sh
 uv sync --locked --group native --no-editable --reinstall-package lore

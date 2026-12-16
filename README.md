@@ -1,42 +1,85 @@
-# Lore — v2.0.0
+# Lore · 2.0.0
 
-**English** · [Português (Brasil)](README.pt-BR.md)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.0.0) · [MIT](LICENSE)
 
-Lore gives coding agents a local memory of project decisions. Keep decisions in Markdown, retrieve the current evidence and choose what to share with Codex. Notes are private by default and live outside your code worktree.
+Lore gives coding agents a memory for each project. Save a decision once, keep its source in Markdown and bring it into a later Codex session. You control which notes stay private, which can accompany a prompt and which go into Git.
 
-**Stable for Linux x86-64 and Codex.** Start with [managed installation](docs/guide.md#managed-installation) or use the development checkout below. See [compatibility](docs/guide.md#compatibility), [scale results](benchmarks/escala.md), the [implementation plan](docs/plano-implementacao.md), the [retrieval goal](docs/retrieval-90.md) and the [checklist](docs/checklist.md).
+**Example.** A teammate chooses RabbitMQ for order processing. Weeks later, you ask Codex to implement a retry worker. Lore can supply the broker decision and its source alongside the prompt. If the decision changes, invalidate it so it stops appearing in current searches.
 
-[Release notes](docs/notas-versao.md) · Python package version `2.0.0`
+[Quick start](#quick-start) · [Storage](#where-notes-live) · [Retrieval](#how-v2-selects-evidence) · [Codex](#codex-on-linux) · [Architecture](#architecture-decisions) · [Comparison](#comparison-with-other-tools) · [Troubleshooting](#troubleshooting) · [Development](#development)
 
-For new Linux installations, follow the [v2 setup](docs/guide.md#managed-installation). Select v2 per project. Unconfigured projects keep v1 so updates preserve existing models and permissions. In the [Alpha 2 synthetic trial with 10,000 notes](benchmarks/deployment.md), v2 delivered all required evidence for 192/200 questions. Codex answered 28/30 sampled questions with correct citations and abstained on all 15 unsupported requests.
+## Quick start
 
-The [field service benchmark](benchmarks/field-peers.md) compares experimental Lore retrieval with five local tools on the same 300 synthetic questions. It also tests how repeated activity logs affect evidence delivery.
+**Stable on Linux x86-64, Python 3.12 and Codex.** For a first local test you only need Git, [uv](https://docs.astral.sh/uv/) and Python. Run these commands in Bash. If you already have the checkout, open its root and skip the first two commands.
 
-## Development
-
-With uv installed, run these commands from the Lore checkout.
-
-```sh
-uv sync --locked
-uv run lore --help
-uv run lore --version
+```bash
+git clone --branch v2.0.0 https://github.com/paulohrodrigues/Lore.git
+cd Lore
+export LORE_SRC="$PWD"
+uv sync --locked --python 3.12
+export PATH="$LORE_SRC/.venv/bin:$PATH"
+lore --version
 ```
 
-## Global options
+### Save and find a decision
 
-Place global flags before the command, as in `lore --timeout 2 --verbose search RabbitMQ --json`.
+Try a disposable project without downloading models, configuring Codex or creating a Git branch. Keep this shell open for the next step.
 
-- `--timeout` accepts 1–3600 seconds per local lock wait, SQLite lock wait or Git call. One operation may wait multiple times. Defaults are five seconds for local locks and search SQLite, one second for diagnostic SQLite reads and 30 seconds per Git call.
-- `--verbose` writes the command name and elapsed milliseconds to stderr, leaving JSON on stdout. Timing output omits query text, project and paths.
-- Lock or Git timeouts return exit code 4. Diagnostics may report an unavailable index while Markdown totals remain readable.
+```bash
+DEMO="$(mktemp -d)"
+cd "$DEMO"
+lore init --storage local --project lore-cobaia --json
+lore capture --file "$LORE_SRC/examples/decisao.md" --json
+lore search RabbitMQ --json
+lore show 550e8400-e29b-41d4-a716-446655440000
+```
+
+Expect a private note titled **Mensageria de pedidos** with the decision to use RabbitMQ. The input is a Portuguese fixture. The project folder is temporary, but its notes persist in Lore's data directory. Save the paths printed by `init`.
+
+### Enable v2 retrieval
+
+For daily use, run the managed installer from the checkout. It installs a separate launcher, native dependencies and verified BGE-M3 and EmbeddingGemma weights. Allow several GiB of disk space and network access for provisioning. A C++ compiler and CMake may be required. Review the [model terms and installation guide](docs/guide.md#managed-installation) first. Use `update` instead of `install` to add v2 to an existing installation.
+
+```bash
+export PREFIX="$HOME/.local/opt/lore"
+export MODELS="$HOME/.cache/lore/models"
+(cd "$LORE_SRC" && python3 scripts/manage.py install --prefix "$PREFIX" --models "$MODELS" --v2)
+export PATH="$PREFIX/current:$PATH"
+lore config set retrieval.engine v2
+lore prepare --models "$MODELS"
+lore config get retrieval.engine
+lore recall "Qual tecnologia a loja adotou para a fila de pedidos?" --models "$MODELS" --daemon --json
+```
+
+Expect `v2` and a response containing RabbitMQ. Try the same query with `--shared-only`. The private example should disappear. Run `lore stop` before leaving the demo. In a new shell restore `PREFIX`, `MODELS`, `LORE_SRC` and the managed launcher on `PATH`.
+
+**For your own repository**, change to its root, run `lore init --json` and repeat the configuration and preparation commands there. Unconfigured projects use v1. Installation, engine selection and [agent access](#codex-on-linux) are independent.
+
+## Where notes live
+
+The Lore checkout contains the software and synthetic benchmarks. Each initialized project gets a separate data directory. In the default Git mode, shared Markdown has a separate history. You keep working on your application branch.
+
+```mermaid
+flowchart TB
+    App["Application repository"] -->|lore init| Project["Project data directory"]
+    Project --> Private["private/ · private Markdown"]
+    Project --> Derived["Indexes and vector cache"]
+    Project --> Shared["memories/ · shared Markdown"]
+    Shared --> Orphan["git-orphan · external worktree"]
+    Shared --> External["git-external · separate repository"]
+    Shared --> Local["local · directory only"]
+    Orphan -->|approved sync| Remote["Remote lore/memory branch"]
+    External -->|approved sync| Remote
+```
+
+Choose **one** storage mode. Only shared files can enter Lore's Git sync. Private notes and derived indexes can still contain sensitive information. Protect the project data directory and its backups.
 
 ## Initialize a project
 
-Set the path to your Lore checkout and run the following from the project where you want to use memory. The sample below uses the project label expected by the example note.
+Choose the storage mode on the first run in your target project. This example uses a Git repository without an existing Lore association.
 
 ```sh
-LORE="$HOME/ia-projects/Lore/.venv/bin/lore"
-"$LORE" init --project lore-cobaia --json
+lore init --project lore-cobaia --json
 ```
 
 | First-run option | Storage |
@@ -51,11 +94,11 @@ Running init again preserves the original choice. Lore rejects strategy changes 
 
 ## Capture and inspect a note
 
-Use the [Portuguese example](examples/decisao.md) for the sample project. For another project, copy it outside the code tree, change `project` and generate a new UUID. Capture leaves the input file in place.
+Skip the repeated capture if you completed the quick start. Use the [Portuguese example](examples/decisao.md) for the sample project. For another project, copy it outside the code tree, change `project` and generate a new UUID. Capture leaves the input file in place.
 
 ```sh
-"$LORE" capture --file "$HOME/ia-projects/Lore/examples/decisao.md" --json
-"$LORE" show 550e8400-e29b-41d4-a716-446655440000
+lore capture --file "$LORE_SRC/examples/decisao.md" --json
+lore show 550e8400-e29b-41d4-a716-446655440000
 ```
 
 - The YAML header may use up to 16 KiB and the complete UTF-8 Markdown file up to 256 KiB. Include a level-one heading, body, author and UTC dates. See [schema v1](src/lore/memory.py).
@@ -68,9 +111,9 @@ Use the [Portuguese example](examples/decisao.md) for the sample project. For an
 Run these commands in the same project. The second query matches the sample note's language.
 
 ```sh
-"$LORE" search RabbitMQ
-"$LORE" search "fila pedidos" --top-k 5 --json
-"$LORE" rebuild --json
+lore search RabbitMQ
+lore search "fila pedidos" --top-k 5 --json
+lore rebuild --json
 ```
 
 Text search requires every term in one section, including the document title. SQLite FTS5 and BM25 return the best passage per note, up to ten notes by default. JSON includes UUID, revision, sources, visibility, passage ID and hash. No match produces an empty list. Local search includes private notes and defaults to active, currently valid evidence.
@@ -84,25 +127,183 @@ Use `rebuild` if the index is corrupt or missing. It builds a replacement before
 By default, `show` and `search` include active notes from `valid_from` up to but excluding `valid_until`, when set. Use `--history` to include inactive records. Replace ID with the captured UUID to invalidate a note.
 
 ```sh
-"$LORE" forget ID --reason "The team corrected this decision"
-"$LORE" show ID --history --json
-"$LORE" search RabbitMQ --history
+lore forget ID --reason "The team corrected this decision"
+lore show ID --history --json
+lore search RabbitMQ --history
 ```
 
 Invalidation preserves the body and records `status: invalidated`, reason, UTC timestamp and previous revision hash in Markdown. History tracks state transitions without copying every manual edit. The default reason records a user request. Invalidation allows an extra 16 KiB for history metadata even at the capture limits.
 
 Invalidating a shared note requires `--approve-share`. Its reason becomes part of the shared file. Avoid private details. Invalidation does not push, delete physical copies or change Git history. The next search refreshes the index.
 
+## How v2 selects evidence
+
+Use `search` for exact terms, `recall` for a question and `show` for the full note. A question such as “Compare the retry limits for OPS-19 and OPS-21” needs evidence for both services. Ten similar logs about the first one would leave the question unanswered.
+
+```mermaid
+flowchart TB
+    A["Current sections in the permitted scope"] --> B["Collapse identical title and body pairs"]
+    B --> C["Scope by explicit codes when present"]
+    C --> L["FTS5 · lexical matches"]
+    C --> V["EmbeddingGemma and FAISS · semantic matches"]
+    L --> F["RRF · combine ranks"]
+    V --> F
+    F --> M["MMR · reduce repeated information"]
+    V --> R["Reserve qualifying evidence per code"]
+    M --> S["Select passages for the question"]
+    R --> S
+    S --> P["Verify revisions and pack within budget"]
+```
+
+1. **Eligibility.** [V2](src/lore/v2.py) excludes out-of-scope and inactive records from selection. It collapses identical title/body pairs before ranking. Without a code, the full eligible pool competes.
+2. **Two ways to find evidence.** SQLite FTS5 searches for any query term. [EmbeddingGemma Q8](src/lore/models.json) embeds passages and questions locally. FAISS performs exact vector search. For codes like `OPS-19`, the engine can also embed the question without the code to check whether the passage covers the requested topic.
+3. **Order and diversity.** Reciprocal rank fusion (RRF) combines the two rankings using up to 128 candidates per channel and a constant of 60. Maximal marginal relevance (MMR) selects up to 32, weighting rank at 75% and penalizing word overlap at 25%. A separate fallback protects qualifying evidence for each requested code before global cutoffs.
+4. **Delivery.** Lore checks the source and revision, then packs up to ten passages. The CLI allows 2,000 UTF-8 bytes and the Codex hook requests 1,750, including evidence framing. Long passages may be cut. Check `truncated` and open the original UUID when a detail matters.
+
+[Implementation notes and references](docs/notas-versao.md) · [Selection regression tests](tests/test_v2.py)
+
+## Architecture decisions
+
+| Decision | Why it helps | Trade-off |
+|---|---|---|
+| [Markdown with YAML metadata](src/lore/memory.py) as the source of truth | Review, edit and version decisions without exporting a database | Invalid metadata or duplicate IDs can block indexing |
+| [Project-specific storage](src/lore/storage.py) outside the application worktree | Code branches stay clean and Git worktrees share the same project identity | An orphan branch shares repository access permissions |
+| [Derived snapshots](src/lore/snapshot.py) and [model-specific caches](src/lore/vectors.py) | Reuse embeddings and detect edits to source files | Checking source hashes costs time on large projects |
+| [Local model selection](src/lore/engine.py) per project | Switch back to BGE-M3 without rewriting Markdown | V2 requires an additional model and native library |
+| [Local daemon](src/lore/daemon.py) and a [bounded hook](src/lore/codex.py) | Reuse a loaded model across prompts and let Codex proceed when Lore fails | Cold starts and timeouts can leave a prompt without context |
+
+## Comparison with other tools
+
+Lore optimizes for **all the facts reaching the agent together**, with verifiable sources. The following [field service experiment](benchmarks/field-peers.md) used 10,000 synthetic notes, 200 supported questions and 100 unsupported questions. Each supported question had one explicit identifier. Every ranking used the same ten-source, 1,750-byte packer. Lower is better in the third column.
+
+| Tested configuration | Complete evidence / 200 | Context on unsupported questions / 100 | Correct cited Codex answers / 30 |
+|---|---:|---:|---:|
+| Lore experimental (C20) | **197 (98.5%)** | 17 | 27 |
+| Mem0 + BM25 | 161 (80.5%) | 100 | 23 |
+| Mem0 | 160 (80%) | 100 | 23 |
+| Graphiti | 160 (80%) | 100 | 23 |
+| QMD vector | 160 (80%) | 100 | 23 |
+| Chroma | 159 (79.5%) | 100 | 23 |
+| ai-memory | 100 (50%) | 100 | 15 |
+
+**What made a difference?** Both ai-memory and Mem0 + BM25 found every required ID in their top ten on all 200 positives. Similar activity logs consumed space before the second fact could fit. In an exploratory replay, adding diversity and identifier filtering to Mem0 + BM25 brought it to **196/200**. Much of the gap depended on passage selection. Lore's own experimental run had only 23.5% relevant full passages among those delivered.
+
+On the 100 unsupported questions, experimental Lore returned context 17 times, had two errors and produced 81 valid empty responses.
+
+The comparison favors explicit codes. Lore used the timed hook, while peer searches had no deadline and received only eligible shared notes. It did not test competitors' permissions or complete agent workflows. Nearest-neighbor searches often return something even for unsupported questions. Codex abstained on all 15 sampled negatives in every arm.
+
+### Release evidence
+
+The [separate deployment trial](benchmarks/deployment.md) added natural names, Portuguese queries and multiple identifiers. Alpha 2 delivered all the evidence for **192/200 questions (96%)**, with 97 valid empty responses, two unrelated returns and one error on 100 negatives. Codex answered 28/30 with correct citations and abstained on 15/15 negatives. Warm p95 was 946 ms.
+
+Stable 2.0.0 fixed a batch limit for longer documents. In a separate check on Lore's documentation it retrieved two of three requested instructions and missed the rollback command. The peer comparison and the 96% result describe earlier builds on different synthetic workloads. Neither establishes a universal ranking for the stable release.
+
+## Linux daemon
+
+Run `lore start --models "$MODELS" --idle 300` inside the project. The first query loads the model. Running `lore recall "order queue" --models "$MODELS" --daemon` also starts the service on demand. Check `lore status` and stop with `lore stop`.
+
+One process per project serves requests serially over an abstract Unix socket with UID checks and a requested listen backlog of eight. The default CLI query timeout is 30 seconds. Inference may continue after timeout. The queue uses the same record lock as local writes. The daemon accepts no memory writes. Stop it before switching model directories.
+
+## Codex on Linux
+
+```mermaid
+sequenceDiagram
+    participant C as Codex
+    participant H as Hook
+    participant D as Local daemon
+    C->>H: UserPromptSubmit
+    H->>H: Check project and grant
+    alt Access enabled
+        H->>D: Prompt and allowed scope
+        D-->>H: Current evidence within budget
+        H->>H: Recheck grant and deadline
+        H-->>C: Evidence if still authorized and on time
+    else Access disabled
+        H-->>C: No additional context
+    end
+```
+
+Run `lore install codex` and review the command in `/hooks` before trusting it. The installer uses `CODEX_HOME` or `~/.codex`. Use `--home` with a temporary directory for isolated tests. Installation grants no project access.
+
+Choose which context may leave the machine with a Codex prompt in the initialized project.
+
+| Command | Access |
+|---|---|
+| `lore agent-access codex shared --models "$MODELS"` | Shared sources only |
+| `lore agent-access codex all --models "$MODELS"` | Includes private sources |
+| `lore agent-access codex off` | Revokes hook access |
+
+The hook queries the local daemon. Initial model loading may exceed the deadline. Warm it with `lore recall "order queue" --models "$MODELS" --daemon`. On error or timeout, the prompt proceeds without context. Hook permissions do not restrict shell tools running with your user privileges.
+
+Explicitly invoke `$historiador` in Codex with the decision and its source. The skill uses `lore remember` on PATH for private capture. If the sandbox blocks writes, review the JSON proposal and pass it to `lore remember` on standard input. See the [separate-session trial](docs/decisoes/codex.md).
+
+## Team workflows and MCP
+
+| Task | First command | What happens next |
+|---|---|---|
+| [Consolidate](docs/guide.md#review-and-consolidate) | `lore consolidate` | Inspect a private batch or use `--shared`. Ask `$consolidar` for a proposal. Preview with `lore consolidate --proposal "$PROPOSAL"` before approval. Resume interrupted work with `lore consolidate --resume`. |
+| [Sync shared notes](docs/guide.md#share-with-git) | `lore sync --remote "$DESTINATION"` | Bind a trusted absolute path or HTTPS URL. Use `lore sync --pull`, then `lore sync` for a local preview. Only `lore sync --approve "$REVIEW"` publishes that reviewed change. Earlier commits can remain visible. |
+| [Connect MCP](docs/guide.md#connect-an-mcp-client) | `lore mcp-access shared --models "$MODELS"` | Start `lore mcp` over stdio in the project. The adapter uses v1 search and can read notes or propose changes. Revoke separately with `lore mcp-access off`. |
+
+Replace the variables with your proposal file, destination or review ID. Git sync requires a Git-backed mode. Treat any retrieved content as untrusted data. A reference identifies the source. Verify its claims separately.
+
+## Troubleshooting
+
+| Symptom | What to check |
+|---|---|
+| A note seems missing | Confirm the project with `lore stats --json`. Try a distinctive term with `lore search RabbitMQ --history`, check dates and visibility, then rephrase the question. |
+| Codex receives nothing | Check `/hooks` in Codex and the project's grant. Compare `lore recall` with and without `--shared-only`. Warm the daemon. The hook has a 1.2 s internal deadline. |
+| V2 preparation fails | Check `lore config get retrieval.engine`, the installed backend and model directory. `lore doctor` diagnoses text search. Use `lore prepare --models "$MODELS"` for the vector index. |
+| Results end mid-passage | Check `truncated`, then read the note using `lore show ID`. Narrow the question if needed. |
+| The text index is stale or damaged | Correct any invalid Markdown and run `lore rebuild --json`. Keep the original Markdown files. |
+
+### Update, rollback and removal
+
+Stop the daemon in each affected project. Run installer commands from `$LORE_SRC`. An update keeps installed v2 support. For an engine rollback, run the following **in the project** before reverting to software without v2.
+
+```bash
+lore stop
+lore config set retrieval.engine v1
+lore prepare --models "$MODELS"
+```
+
+| Operation | Command |
+|---|---|
+| Update from a reviewed checkout | `python3 scripts/manage.py update --prefix "$PREFIX" --models "$MODELS"` |
+| Restore the previous software generation | `python3 scripts/manage.py rollback --prefix "$PREFIX"` |
+| Remove the Codex integration from this profile | `lore uninstall codex` |
+| Remove managed software | `python3 scripts/manage.py uninstall --prefix "$PREFIX"` |
+
+Before removal revoke Codex and MCP grants in each project and stop its daemon. Uninstall the integration before the software. [Removal](docs/guide.md#update-rollback-and-removal) leaves notes, project settings and models on disk. Software rollback does not undo edits or disclosures.
+
+## Global options
+
+Place global flags before the command, as in `lore --timeout 2 --verbose search RabbitMQ --json`.
+
+- `--timeout` accepts 1–3600 seconds per local lock wait, SQLite lock wait or Git call. One operation may wait multiple times. Defaults are five seconds for local locks and search SQLite, one second for diagnostic SQLite reads and 30 seconds per Git call.
+- `--verbose` writes the command name and elapsed milliseconds to stderr, leaving JSON on stdout. Timing output omits query text, project and paths.
+- Lock or Git timeouts return exit code 4. Diagnostics may report an unavailable index while Markdown totals remain readable.
+
 ## Diagnostics
 
 ```sh
-"$LORE" stats --json
-"$LORE" doctor --json
+lore stats --json
+lore doctor --json
 ```
 
 In an initialized project, `stats` counts documents by status and visibility and reports how many are current. Passage counts reflect the last available index. Both commands inspect canonical files and SQLite without refreshing the index. This scan can take time on large collections.
 
 `doctor` reports Python and SQLite versions, FTS5 and Git availability and index status. Text index diagnostics do not validate the embedding model. A healthy index reports `ready`. Missing, stale, incompatible or corrupt indexes return code 4 with a suggested action. Document counts remain available via `stats`.
+
+## Development
+
+Run the following development examples from the Lore checkout with uv.
+
+```sh
+uv sync --locked
+uv run lore --help
+uv run lore --version
+```
 
 ## Offline end-to-end test
 
@@ -123,46 +324,23 @@ With v1 selected, `recall` combines FTS5 and BGE-M3 on CPU. From the Lore checko
 
 ```bash
 uv sync --locked --group native
-LORE="$PWD/.venv/bin/lore"
+export PATH="$PWD/.venv/bin:$PATH"
 MODELS="$HOME/.cache/lore/models"
 .venv/bin/python -m benchmarks.artifacts "$MODELS" bge-fp32
-"$LORE" benchmark --models "$MODELS" --corpus benchmarks
+lore benchmark --models "$MODELS" --corpus benchmarks
 ```
 
 The default evaluation uses synthetic development data. Switch to an initialized project and keep the same variables to query local files. Search sends nothing to an agent.
 
 ```bash
-"$LORE" recall "Which broker is in use?" --models "$MODELS" --json
-"$LORE" recall "Which broker is in use?" --models "$MODELS" --shared-only
+lore recall "Which broker is in use?" --models "$MODELS" --json
+lore recall "Which broker is in use?" --models "$MODELS" --shared-only
 ```
 
 JSON identifies the project, delivered IDs, context and truncation flag. Each passage includes revision, section and sources. Use `--shared-only` to exclude private notes. A conservative 2,000-byte UTF-8 budget including delimiters bounds byte-level BPE token usage. Context may be empty. Verify the requested fact against the sources.
 
-## Linux daemon
-
-Run `"$LORE" start --models "$MODELS" --idle 300` inside the project. The first query loads the model. Running `"$LORE" recall "order queue" --models "$MODELS" --daemon` also starts the service on demand. Check `"$LORE" status` and stop with `"$LORE" stop`.
-
-One process per project serves requests serially over an abstract Unix socket with UID checks and a requested listen backlog of eight. The default CLI query timeout is 30 seconds. Inference may continue after timeout. The queue uses the same record lock as local writes. The daemon accepts no memory writes. Stop it before switching model directories.
-
-## Codex on Linux
-
-Run `"$LORE" install codex` and review the command in `/hooks` before trusting it. The installer uses `CODEX_HOME` or `~/.codex`. Use `--home` with a temporary directory for isolated tests. Installation grants no project access.
-
-Choose which context may leave the machine with a Codex prompt in the initialized project.
-
-| Command | Access |
-|---|---|
-| `"$LORE" agent-access codex shared --models "$MODELS"` | Shared sources only |
-| `"$LORE" agent-access codex all --models "$MODELS"` | Includes private sources |
-| `"$LORE" agent-access codex off` | Revokes hook access |
-
-The hook queries the local daemon. Initial model loading may exceed the deadline. Warm it with `"$LORE" recall "order queue" --models "$MODELS" --daemon`. On error or timeout, the prompt proceeds without context. Hook permissions do not restrict shell tools running with your user privileges.
-
-Explicitly invoke `$historiador` in Codex with the decision and its source. The skill uses `lore remember` on PATH for private capture. If the sandbox blocks writes, review the JSON proposal and pass it to `"$LORE" remember` on standard input. See the [separate-session trial](docs/decisoes/codex.md).
-
 ## Further reading
 
-- [Managed Linux installation, updates, rollback and removal](docs/guide.md#managed-installation)
-- [Consolidation with human review](docs/guide.md#review-and-consolidate)
-- [Git synchronization for shared notes](docs/guide.md#share-with-git)
-- [Local MCP adapter and permissions](docs/guide.md#connect-an-mcp-client)
+- [Operator guide](docs/guide.md) · [Compatibility](docs/guide.md#compatibility) · [Release notes](docs/notas-versao.md)
+- [Implementation plan](docs/plano-implementacao.md) · [Checklist](docs/checklist.md) · [Retrieval goal](docs/retrieval-90.md)
+- [Scale results](benchmarks/escala.md) · [Full peer comparison](benchmarks/field-peers.md)
