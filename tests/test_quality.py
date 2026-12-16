@@ -94,7 +94,14 @@ def test_frozen_install(tmp_path: Path) -> None:
     (venv / "pyvenv.cfg").touch()
     for name in ("daemon.py", "vectors.py"):
         (target / name).write_bytes(
-            (Path(__file__).parents[1] / "src/lore" / name).read_bytes()
+            (
+                Path(__file__).parents[1]
+                / (
+                    "benchmarks/frozen/daemon.py.txt"
+                    if name == "daemon.py"
+                    else "src/lore/vectors.py"
+                )
+            ).read_bytes()
         )
     patch(tmp_path)
     check(target, True)

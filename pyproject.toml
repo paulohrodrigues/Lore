@@ -1,6 +1,6 @@
 [project]
 name = "lore"
-version = "2.0.0a1"
+version = "2.0.0a2"
 description = "Local, versioned memory for coding agents"
 requires-python = ">=3.12"
 license = "MIT"
@@ -35,6 +35,9 @@ native = [
     "onnx>=1.17",
     "onnxruntime>=1.20",
     "mcp>=1.12,<2",
+]
+v2 = [
+    "llama-cpp-python==0.3.38",
 ]
 
 [tool.pyright]

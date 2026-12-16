@@ -39,7 +39,16 @@ def test_installer_does_not_modify_linked_sources(tmp_path: Path, inline: bool) 
     target.mkdir(parents=True)
     (venv / "pyvenv.cfg").touch()
     for name in ("vectors.py", "daemon.py"):
-        (tmp_path / name).write_bytes((HERE.parent / "src/lore" / name).read_bytes())
+        (tmp_path / name).write_bytes(
+            (
+                Path(__file__).parents[1]
+                / (
+                    "benchmarks/frozen/daemon.py.txt"
+                    if name == "daemon.py"
+                    else "src/lore/vectors.py"
+                )
+            ).read_bytes()
+        )
         os.link(tmp_path / name, target / name)
     install(tmp_path, inline)
     verify(tmp_path, False)

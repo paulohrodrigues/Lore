@@ -13,11 +13,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Current status
 
-- **Release** — [Lore v2 Alpha 1](notas-versao.md), package `2.0.0a1`. The installed CLI and Codex hook use v1 retrieval and Markdown v1.
-- **Current item** — [C21](#c21--field-service-peer-comparison-and-repeated-logs) is the experimental reference. Preserve the C20 candidate and recorded results for comparisons.
-- **Next step** — [Integrate opt-in retrieval](plano-implementacao.md#v2-alpha) with rollback and isolated indexes. The original M03 holdout is consumed and excluded from tuning. Claude remains deferred.
-- **Local validation** — 225 tests, isolated offline scenario, Ruff, Pyright, CLI, Linux installation, wheel and candidate hash checks passed.
-- **Known limits** — Explicit identifiers and single-section notes in the experimental trial. Unrelated returns, repeated logs and warm latency remain open.
+- **Release** — [Lore v2 Alpha 2](notas-versao.md), package `2.0.0a2`. V1 remains the default. The CLI and Codex hook support [opt-in v2](guide.md#enable-v2).
+- **Current item** — C24 integrates the new runtime. C20 and C21 remain historical experiments.
+- **Next step** — Measure complete initial hook delivery, cost and paired Codex answers against v1 on the frozen deployment project. Claude remains deferred.
+- **Local validation** — 233 tests, isolated offline scenario, Ruff, Pyright, CLI and Linux installation passed.
+- **Known limits** — The optional native v2 backend was exercised on Linux. Fresh large-scale quality and latency remain unconfirmed.
 
 ## Índice
 
@@ -470,3 +470,9 @@ The [release notes](notas-versao.md) identify the approved C21 source commit and
 ### C23 — Independent label review and original reserved benchmark
 
 Independent AI review approved all 48 labels before retrieval. The [M03 recording](../benchmarks/portal-v1.md) shows 19/19 hybrid candidate hits and 18/19 delivered IDs with 3/5 unsupported returns. This small ID-level evaluation cannot confirm complete passages. The split is consumed. Independent review verified the report, frozen inputs and model hashes. Local Ruff, Pyright, 225 tests, one offline test, CLI and installation passed. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/47/checks).
+
+### C24 — Opt-in v2 retrieval
+
+The [Alpha 2 integration](notas-versao.md) supports per-project rollback, verified model loading, early deduplication, multiple sections and code-free questions. Independent AI and architecture review rejected the first implementation after 128 distinct passages crowded out the second requested code. The regression failed on the prior runtime and passed after reserving qualifying candidates before global cuts. Review then approved integration after 34 focused checks and a separate FAISS reproduction.
+
+Local CI commands passed, including 233 tests and one offline check with only Unix sockets. A separate Linux installation exercised offline v2 install, update, rollback and removal with cached dependencies. Two synthetic Git application scenarios checked hook delivery, revocation and v1 fallback. Codex supplied all six rule parameters. These are development examples. Remote CI and the independent [deployment evaluation](retrieval-90.md) remain separate checks.

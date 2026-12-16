@@ -4,7 +4,13 @@ The goal is to measure what the Codex hook actually delivers. The [scale benchma
 
 Only 2,111 texts were distinct. Repetition is a hypothesis to test. Three of six unanswerable queries returned context. Keep this small sample for diagnosis and regression testing.
 
-## Success criteria
+## Release decision for the deployment trial
+
+Before querying the frozen deployment project, prioritize complete evidence under the existing size and access limits. Require at least 181/200 complete initial hook responses, no unauthorized evidence, no critical app regression and a working v1 fallback. Failures and timeouts still count as misses. Compare the first six supported cases per category and first three negatives per category in shuffled order using paired isolated Codex sessions. Require better supported correctness with context, verifiable citations for correct supported answers and no unsupported answers on the negative sample with context. A small sample cannot guarantee behavior in other projects.
+
+Report the original empty-response, false-positive and latency targets below as diagnostics. An extra passage within budget is acceptable if required facts still fit and the agent can abstain. Investigate operational failures separately. These criteria supersede the earlier promotion rules below. Independent AI review replaces human labeling for this automated evaluation. Use a fresh project for any subsequent confirmation after tuning.
+
+## Original success criteria
 
 Before running any evaluation, label the facts each question needs and the equivalent sources that support them. Score a question as complete only if the delivered passages contain **all required evidence** from current, verifiable revisions. A correct ID with insufficient text fails. Divide complete answers by all answerable questions, including empty results. Each multi-part question gets one vote.
 

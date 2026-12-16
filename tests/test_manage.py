@@ -15,7 +15,9 @@ def test_install_cycle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     memory = tmp_path / "project.md"
     memory.write_bytes(b"private")
 
-    def stage(folder: Path, offline: bool, models: Path | None) -> None:
+    def stage(
+        folder: Path, offline: bool, models: Path | None, *, v2: bool = False
+    ) -> None:
         (folder / ".managed").write_text(folder.name)
         if models:
             raise ValueError("migration failed")

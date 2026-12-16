@@ -14,10 +14,10 @@ from typing import Any, Literal
 from filelock import FileLock
 from pydantic import BaseModel, ConfigDict, Field
 
-from lore.recall import recall
+from lore import engine
+from lore.recall import recall as recall  # noqa: PLC0414
 from lore.records import Records
 from lore.runtime import wait_seconds
-from lore.vectors import Provider, local
 
 MAX_BYTES = 16384
 QUEUE = 8
@@ -128,7 +128,7 @@ def ensure(
 
 def serve(records: Records, models: Path, idle: int) -> None:
     models = models.resolve()
-    provider: Provider | None = None
+    provider: engine.Runtime | None = None
     with socket.socket(socket.AF_UNIX) as server:
         server.bind(address(records))
         server.listen(QUEUE)
@@ -150,17 +150,17 @@ def serve(records: Records, models: Path, idle: int) -> None:
                     if req.action == "recall":
                         if not req.query.strip():
                             raise ValueError
-                        if provider is None:
-                            provider = local(models)
+                        choice = engine.selected(records)
+                        if provider is None or provider.engine != choice:
+                            provider = engine.load(choice, models)
                         if req.deadline <= monotonic():
                             continue
                         token = wait_seconds.set(
                             max(0, min(5, int(req.deadline - monotonic())))
                         )
                         try:
-                            output = recall(
+                            output = provider.search(
                                 records,
-                                provider,
                                 req.query,
                                 shared_only=req.shared_only,
                                 budget=req.budget,
@@ -176,6 +176,7 @@ def serve(records: Records, models: Path, idle: int) -> None:
                         result = {
                             "pid": os.getpid(),
                             "loaded": provider is not None,
+                            "loaded_engine": provider.engine if provider else None,
                             "running": True,
                             "model_root": hashlib.sha256(
                                 os.fsencode(models)

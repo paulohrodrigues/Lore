@@ -61,7 +61,11 @@ def verify(folder: Path) -> None:
     subprocess.run([folder / "bin/lore", "--version"], check=True)
 
 
-def prepare_models(python: Path, models: Path | None, offline: bool) -> None:
+def prepare_models(
+    python: Path, models: Path | None, offline: bool, v2: bool = False
+) -> None:
+    if v2:
+        subprocess.run([python, "-I", "-c", "import llama_cpp"], check=True)
     if models:
         operation = "verify_variant" if offline else "provision"
         subprocess.run(
@@ -69,14 +73,18 @@ def prepare_models(python: Path, models: Path | None, offline: bool) -> None:
                 python,
                 "-I",
                 "-c",
-                f"from lore.artifacts import {operation};from pathlib import Path;import sys;{operation}(Path(sys.argv[1]),'bge-fp32')",
+                f"from lore.artifacts import {operation};from pathlib import Path;import sys;[{operation}(Path(sys.argv[1]),name) for name in sys.argv[2:]]",
                 models,
+                "bge-fp32",
+                *(["gemma-q8"] if v2 else []),
             ],
             check=True,
         )
 
 
-def stage(folder: Path, offline: bool, models: Path | None) -> None:
+def stage(
+    folder: Path, offline: bool, models: Path | None, *, v2: bool = False
+) -> None:
     env = dict(os.environ, UV_PROJECT_ENVIRONMENT=str(folder), UV_MANAGED_PYTHON="1")
     args = [
         "uv",
@@ -91,6 +99,9 @@ def stage(folder: Path, offline: bool, models: Path | None) -> None:
         "--python",
         "3.12",
     ]
+    if v2:
+        args.extend(["--group", "v2"])
+        env.setdefault("CMAKE_BUILD_PARALLEL_LEVEL", "4")
     if offline:
         args.append("--offline")
     subprocess.run(args, cwd=ROOT, env=env, check=True)
@@ -105,8 +116,13 @@ def stage(folder: Path, offline: bool, models: Path | None) -> None:
             != original.read_bytes()
         ):
             raise ValueError("Pacote divergente do checkout")
-    subprocess.run([python, "-I", ROOT / "scripts/native_check.py"], check=True)
-    prepare_models(python, models, offline)
+    env["UV_PYTHON_INSTALL_DIR"] = subprocess.check_output(
+        ["uv", "python", "dir"], cwd=ROOT, env=env, text=True
+    ).strip()
+    subprocess.run(
+        [python, "-I", ROOT / "scripts/native_check.py"], check=True, env=env
+    )
+    prepare_models(python, models, offline, v2)
     launcher = folder / "lore"
     interpreter = shlex.quote(str(folder.parent / "current/bin/python"))
     launcher.write_text(f"""#!/bin/sh
@@ -139,6 +155,7 @@ exec {interpreter} -I -c 'from lore.cli import app; app(prog_name="lore")' "$@"
         json.dumps(
             {
                 "schema": 1,
+                "v2": v2,
                 "packages": packages,
                 "lock": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest(),
                 "files": files,
@@ -150,7 +167,12 @@ exec {interpreter} -I -c 'from lore.cli import app; app(prog_name="lore")' "$@"
 
 
 def manage(
-    prefix: Path, action: str, offline: bool = False, models: Path | None = None
+    prefix: Path,
+    action: str,
+    offline: bool = False,
+    models: Path | None = None,
+    *,
+    v2: bool = False,
 ) -> None:
     if (
         sys.platform != "linux"
@@ -185,9 +207,16 @@ def manage(
                 if link:
                     shutil.rmtree(prefix / link)
             return
+        if (
+            action in ("install", "update")
+            and active
+            and (prefix / active / "release.json").is_file()
+        ):
+            metadata = json.loads((prefix / active / "release.json").read_text())
+            v2 = v2 or metadata.get("v2", False) is True
         if action == "install" and active:
             verify(prefix / active)
-            prepare_models(prefix / active / "bin/python", models, offline)
+            prepare_models(prefix / active / "bin/python", models, offline, v2)
             return
         if not active and action != "install":
             raise ValueError("Instalação ausente")
@@ -205,7 +234,7 @@ def manage(
         folder = prefix / release
         folder.mkdir(mode=0o700)
         try:
-            stage(folder, offline, models)
+            stage(folder, offline, models, v2=v2)
             if active:
                 point(prefix, "backup", active)
             point(prefix, "current", release)
@@ -226,5 +255,10 @@ if __name__ == "__main__":
     parser.add_argument("--prefix", type=Path, default=Path.home() / ".local/opt/lore")
     parser.add_argument("--models", type=Path)
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument(
+        "--v2",
+        action="store_true",
+        help="Include the optional local EmbeddingGemma backend alongside v1.",
+    )
     args = parser.parse_args()
-    manage(args.prefix, args.action, args.offline, args.models)
+    manage(args.prefix, args.action, args.offline, args.models, v2=args.v2)
