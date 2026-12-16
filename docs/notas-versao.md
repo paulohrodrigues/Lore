@@ -1,31 +1,53 @@
-# Lore 0.1.0.dev0 — notas de desenvolvimento
+# Lore v2.0.0-alpha.1
 
-Distribuição local experimental a partir do checkout. A versão permanece de desenvolvimento e o comando é `lore`. Não há publicação no PyPI.
+**V2 Alpha 1** establishes the starting point for the next retrieval engine. The Git tag is `v2.0.0-alpha.1`. Python package metadata and `lore --version` use `2.0.0a1`. Use the [reviewed checkout and Linux installer](guide.md#managed-installation). This project does not distribute Lore through PyPI.
 
-## O que pode ser experimentado
+## What runs today
 
-- Captura privada explícita, busca textual e histórico em Markdown. A [instalação Linux](instalacao.md) usa Python gerenciado, dependências fixadas e gerações com rollback. Não há migração de esquema nesta versão.
-- Busca híbrida com BGE-M3 e FAISS exato. A [avaliação de escala](../benchmarks/escala.md) separa cobertura de candidatos, cobertura no contexto e custo de consulta. O agente ainda precisa conferir o conteúdo das fontes.
-- [Integração Codex](decisoes/codex.md) por skill e hook. O agente pode produzir uma proposta para o chamador gravar localmente. [MCP](mcp.md) por stdio com autorização separada e sem aplicação automática das propostas.
-- [Consolidação](consolidacao.md) com aprovação humana e auditoria. [Git](sincronizacao.md) com publicação explícita de revisões compartilhadas. A remoção de uma memória não desfaz divulgação anterior.
+The installed CLI, daemon and Codex hook keep the v1 retrieval policy with BGE-M3 and exact FAISS search. Markdown stays at schema version 1. This release changes the package version and records the research baseline. It requires no memory migration, changes no permissions and introduces no new model download. The experimental engine is available in the repository's isolated benchmark environment only. There is no runtime switch yet.
 
-## Compatibilidade e limites
+- Capture private notes explicitly, search text and inspect Markdown history. The managed installer uses pinned dependencies and supports rollback.
+- [Codex](decisoes/codex.md) can retrieve authorized context and propose a local write. [MCP](mcp.md) uses separate authorization over stdio.
+- [Consolidation](consolidacao.md) requires review and keeps an audit trail. [Git sync](sincronizacao.md) publishes selected shared revisions explicitly. Removing a note cannot retract a previous disclosure.
 
-| Componente | Linux x86-64 | macOS 15 e Windows |
+Stop project daemons before [updating or rolling back](guide.md#update-rollback-and-removal). Rollback changes installed software only. It leaves project memories and the shared branch intact.
+
+## Frozen retrieval baseline
+
+[PR #45](https://github.com/paulohrodrigues/Lore/pull/45) at `b521a2beccd3d38daec5791c7520d5b9ad4a58a4` is the reference for Alpha 1. Preserve the [candidate hashes](../benchmarks/field-manifest.json), fixture digest and recorded outputs when testing later candidates.
+
+The [installed synthetic trial](../benchmarks/field-service.md) combined local EmbeddingGemma, BM25, reciprocal rank fusion, diversity selection and a single identifier check. It delivered complete evidence on 197/200 supported initial requests. Only 81/100 unsupported requests received a valid empty response. Another 17 received unrelated evidence and two failed. Warm p95 was 936 ms. The fixture uses one neutral section per note and one explicit identifier per question.
+
+The [peer and scale comparison](../benchmarks/field-peers.md) found that repeated logs reduced coverage to 101/200 on 100,000 records containing 10,000 distinct texts. The exploratory duplicate filter recovered 30 questions. The [earlier 77% result](../benchmarks/confirmation.md) applies to a different candidate and corpus.
+
+From the checkout, replay the baseline offline after installing the native dependencies.
+
+```sh
+uv sync --locked --no-editable --group native
+.venv/bin/lore --version
+.venv/bin/python -m benchmarks.field_report
+.venv/bin/python -m benchmarks.field_answers
+.venv/bin/python -m benchmarks.field_peers
+.venv/bin/python -m benchmarks.field_peers --scale
+```
+
+## Compatibility and limits
+
+| Component | Linux x86-64 | macOS 15 and Windows |
 |---|---|---|
-| Instalação nativa em CI, FTS5, ONNX e FAISS | Verificada | Verificada nos runners |
-| Instalador gerenciado, rollback e remoção | Ensaio local | Sem suporte validado |
-| CLI e ensaio offline completo | Verificados | Sem ensaio completo |
-| Daemon, hook e Codex | Ensaios sintéticos | IPC ainda específico de Linux |
-| Git e MCP | Git com remoto local e MCP por stdio | Sem validação ponta a ponta |
+| Native installation, FTS5, ONNX and FAISS | CI | CI |
+| Managed installer, rollback and removal | Local trial | Unverified |
+| CLI and full offline scenario | Tested | Unverified |
+| Daemon, hook and Codex | Synthetic trials | Linux-specific IPC |
+| Git and MCP | Local Git remote and stdio | End-to-end validation pending |
 
-A CLI aceita Markdown v1. O rollback troca o software instalado. Não restaura alterações nas memórias ou na branch compartilhada. A atualização deve ocorrer com os daemons parados. Antes de adotar uma versão estável, concluir a revisão dos rótulos do teste reservado, validar o segundo agente e reavaliar os limites de qualidade e tempo em acervos reais autorizados. Não há evidência de resistência geral a instruções maliciosas nas notas, nem ensaio de publicação por HTTPS.
+Before a stable release, confirm quality and cost on authorized real projects and complete human label review for the reserved corpus. General resistance to malicious instructions in notes and publication over HTTPS remain unverified. See the [implementation plan](plano-implementacao.md#v2-alpha) for the integration sequence.
 
-## Contrato proposto para o segundo agente
+## Proposed second agent contract
 
-Claude Code é o próximo candidato. A validação permanece adiada a pedido do usuário. O desenho segue os [hooks](https://code.claude.com/docs/en/hooks) e as [skills](https://code.claude.com/docs/en/skills) documentados pelo fornecedor.
+Claude Code testing remains deferred. The proposal follows its [hooks](https://code.claude.com/docs/en/hooks) and [skills](https://code.claude.com/docs/en/skills).
 
-- Dar ao adaptador uma permissão própria por projeto, inicialmente desligada. Não herdar permissão de Codex ou MCP.
-- Instalar `/historiador` e `/consolidar` com `disable-model-invocation: true` e preservar configurações existentes. Reutilizar as propostas JSON e a revisão explícita da CLI.
-- Em `UserPromptSubmit`, validar o diretório do evento. Consultar a mesma recuperação autorizada, tratar notas como dados não confiáveis e devolver somente contexto adicional delimitado. Prosseguir em até dois segundos mesmo com erro, atraso ou serviço ausente. Não registrar prompts.
-- Em ambiente temporário, repetir as sessões A e B de C2 com o hook desligado, autorizado e revogado. Comparar fonte, validade da decisão e consumo, incluindo instrução indevida e projeto homônimo. Testar reinstalação e remoção seletiva.
+- Require separate per-project permission, disabled by default and independent of Codex and MCP.
+- Preserve existing settings. Install `/historiador` and `/consolidar` with `disable-model-invocation: true`. Reuse JSON proposals and explicit CLI review.
+- On `UserPromptSubmit`, verify the event directory and use authorized retrieval. Treat notes as untrusted data. Return only delimited additional context. Continue within two seconds even on failure. Never log prompts.
+- Repeat the C2 session pair in a temporary environment with access disabled, granted and revoked. Compare citations, decision validity and cost. Include hostile instructions and same-name projects. Check reinstallation and selective removal.

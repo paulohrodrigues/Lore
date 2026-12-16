@@ -2,9 +2,13 @@
 
 Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositório já contém README e licença MIT. A ferramenta se chama Lore e o comando da CLI é `lore`. Os comandos abaixo descrevem funcionalidades futuras.
 
-## Acompanhamento
+## V2 Alpha
 
-**Next step** — [Independent confirmation](../benchmarks/confirmation.md) rejected the [phase 6 candidate](retrieval-90.md). Separate startup improvements from relevance filters and use fresh confirmation data for any future policy. The [v1 policy](../benchmarks/politica.md) remains frozen. Human review of [P03](checklist.md#p03) is pending before running the M03 holdout. See the [experimental release notes](notas-versao.md) for Codex support and the [checklist](checklist.md) for outstanding work. Claude remains deferred.
+Start from the [Alpha 1 baseline](notas-versao.md) and preserve its [peer comparison](../benchmarks/field-peers.md). Track acceptance in the [checklist](checklist.md#current-status).
+
+1. **Integration** — Add explicit v1 and experimental selection with v1 rollback. Isolate model caches, rebuild derived indexes safely and preserve Markdown, project authorization and evidence provenance. Verify installation and offline operation before exposing the candidate to real projects.
+2. **Coverage** — Support multi-section Markdown, questions without codes and multiple identifiers. Test early duplicate handling and attribute agreement on fresh development projects. Record both missing evidence and unrelated returns. Prioritize quality before latency.
+3. **Promotion** — Compare the frozen release candidate with v1 on new independent data under the [retrieval criteria](retrieval-90.md). Verify access revocation, startup, cost, paired Codex answers and rollback before changing defaults. The original M03 holdout still requires human [P03](checklist.md#p03) review. Claude remains deferred.
 
 ## O que vamos demonstrar
 

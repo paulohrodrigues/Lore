@@ -13,11 +13,11 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Current status
 
-- **Release** — Experimental Linux pilot with Codex. [Operator guide](guide.md).
-- **Current item** — [R05](#phase-6) evaluation complete. Retain v1. Claude Code testing is deferred.
-- **Next step** — compare other retrieval engines on development data. Confirm human label review before running the original M03 holdout.
-- **Local validation** — 161 tests, isolated offline scenario, Ruff, Pyright and Linux installation checks.
-- **Known limits** — The structured candidate delivered 77% complete evidence in independent confirmation. Warm p95 exceeds 500 ms.
+- **Release** — [Lore v2 Alpha 1](notas-versao.md), package `2.0.0a1`. The installed CLI and Codex hook use v1 retrieval and Markdown v1.
+- **Current item** — [C21](#c21--field-service-peer-comparison-and-repeated-logs) is the experimental reference. Preserve the C20 candidate and recorded results for comparisons.
+- **Next step** — [Integrate opt-in retrieval](plano-implementacao.md#v2-alpha) with rollback and isolated indexes. The original M03 holdout awaits P03 human review. Claude remains deferred.
+- **Local validation** — 225 tests, isolated offline scenario, Ruff, Pyright, CLI, Linux installation, wheel and candidate hash checks passed.
+- **Known limits** — Explicit identifiers and single-section notes in the experimental trial. Unrelated returns, repeated logs and warm latency remain open.
 
 ## Índice
 
@@ -462,3 +462,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C21 — Field service peer comparison and repeated logs
 
 [Peer benchmark](../benchmarks/field-peers.md) compared six configurations across five local tools and recorded 270 new Codex sessions. Experimental Lore delivered complete evidence on 197/200 initial requests with 17 unsupported returns. Mem0 with BM25 reached 161/200 directly and 196/200 with Lore selection. On 100,000 notes with 10,000 unique texts, experimental ranking fell to 101/200. Collapsing duplicates after fusion recovered 30 questions. Keep v1 and evaluate earlier duplicate handling and attribute matching on fresh data. Letta had no comparable local ranked interface in the inspected CLI. Independent review approved the experiment and verified the exports, rankings, sessions and scale records. Local Ruff, Pyright, 225 tests, the isolated offline test, CLI and installation passed. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/45/checks).
+
+### C22 — V2 Alpha 1 baseline
+
+The [release notes](notas-versao.md) identify the approved C21 source commit and separate package and retrieval versions. Independent review verified the unchanged runtime, wheel metadata, installed CLI, documentation links and nine C20 hashes. A disposable wheel installation reproduced the frozen candidate. No new inference or reserved evaluation was performed. Keep v1 as the installed default while adding opt-in integration. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/46/checks).
