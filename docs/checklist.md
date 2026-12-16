@@ -442,3 +442,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C16 — Hidden conflicts
 
 [Conflict visibility](../benchmarks/hidden-conflicts.md) improved from 9/12 to 12/12 using wider fusion and folder diversity. With one rule deliberately hidden the baseline selected it in 10/12 cases, while the scoped prompt abstained on all 12. Independent review verified all nine artifacts and 216 sessions. Keep v1. Test final answers with both sides versus no sources, including mixed or absent folder metadata. Local checks passed with 193 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/40/checks).
+
+### C17 — Final answers and folder sensitivity
+
+[Clarification experiment](../benchmarks/clarification.md) found that guided Codex answers explained both rules and requested the missing condition in 12/12 cases. Mixed folders hid every conflict. Exploratory content diversification recovered 12/12. Keep v1 and test similar exceptions on fresh data. Independent review verified 72 responses, judgments, isolation and rankings. Local checks passed with 197 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/41/checks).
