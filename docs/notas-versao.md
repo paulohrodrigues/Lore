@@ -1,8 +1,18 @@
+# Lore v2 Alpha 2
+
+Package `2.0.0a2` adds [per-project engine selection](guide.md#enable-v2) for recall and Codex. The default remains v1. No memory migration is required. The installer now detects the managed Python directory outside CI.
+
+The hypothesis is that scoping exact identifiers and collapsing identical eligible sections before ranking preserves room for complementary facts. V2 combines [QMD-style model prompts](https://github.com/tobi/qmd/blob/v2.9.0/src/llm.ts), [duplicate handling](https://github.com/facebookresearch/faiss/wiki/FAQ), [reciprocal rank fusion](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion) and [maximal marginal relevance](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf). The local Python backend, similarity thresholds and lexical overlap heuristic differ from the research prototype. Exact identifiers can exclude related notes without the code. Long sections can exceed embedding or delivery limits. Natural queries scan eligible sections and build a temporary text index.
+
+Alpha 1 measurements do not establish installed v2 quality. Run historical daemon patch experiments from the Alpha 1 tag. The archived daemon fixture preserves source verification for those experiments.
+
+---
+
 # Lore v2.0.0-alpha.1
 
 **V2 Alpha 1** establishes the starting point for the next retrieval engine. The Git tag is `v2.0.0-alpha.1`. Python package metadata and `lore --version` use `2.0.0a1`. Use the [reviewed checkout and Linux installer](guide.md#managed-installation). This project does not distribute Lore through PyPI.
 
-## What runs today
+## What shipped in Alpha 1
 
 The installed CLI, daemon and Codex hook keep the v1 retrieval policy with BGE-M3 and exact FAISS search. Markdown stays at schema version 1. This release changes the package version and records the research baseline. It requires no memory migration, changes no permissions and introduces no new model download. The experimental engine is available in the repository's isolated benchmark environment only. There is no runtime switch yet.
 

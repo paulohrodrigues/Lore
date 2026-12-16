@@ -18,6 +18,20 @@ lore --version
 
 Keep `current/lore` as the stable launcher across updates. Repeating installation verifies the active version. A changed checkout needs an update. [Authorize Codex separately](../README.md#codex-on-linux) in each project.
 
+### Enable v2
+
+For a fresh Linux installation add `--v2` to the install command above. For an existing installation stop project daemons and run `python3 scripts/manage.py update --prefix "$PREFIX" --models "$MODELS" --v2`. The optional native backend can require CMake and a C++ compiler. With `--models`, this also provisions the pinned EmbeddingGemma Q8 GGUF alongside BGE-M3. Review the [model terms](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) before downloading. Offline installation requires the cached build and both verified models. Subsequent updates retain backend support.
+
+In each initialized project using that model directory, run the following commands before a Codex session.
+
+```bash
+lore config set retrieval.engine v2
+lore prepare --models "$MODELS"
+lore config get retrieval.engine
+```
+
+Index preparation may take minutes for large projects. Model or index errors can leave the hook empty. To revert, set `retrieval.engine` to `v1` and repeat preparation, including before rolling back to a generation without v2 support. Neither setting grants agent access. Existing Codex grants must point at the prepared model directory. The separate lexical search command is unchanged.
+
 ### Update, rollback and removal
 
 Stop the daemon in each project with `lore stop`. Run the update from the new reviewed checkout. Offline operation requires managed Python, the uv dependency cache and previously downloaded models.

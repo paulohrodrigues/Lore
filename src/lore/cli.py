@@ -15,11 +15,10 @@ from uuid import UUID
 import typer
 from filelock import Timeout
 
-from lore import codex, daemon, diagnostics, evolution, index, mcp_server
+from lore import codex, daemon, diagnostics, engine, evolution, index, mcp_server
 from lore import sync as sharing
 from lore.evaluation import benchmark
 from lore.memory import Memory
-from lore.recall import recall
 from lore.records import Records, read_bytes
 from lore.runtime import wait_seconds
 from lore.storage import Conflict, Storage, initialize
@@ -277,6 +276,46 @@ def load_provider(models: Path) -> Provider:
         raise typer.Exit(3) from exc
 
 
+config_app = typer.Typer(help="Configure retrieval for this project.")
+app.add_typer(config_app, name="config")
+
+
+@config_app.command("set")
+def set_engine(key: str, value: engine.Engine) -> None:
+    """Select the engine for local recall and authorized Codex requests."""
+    if key != "retrieval.engine":
+        raise typer.BadParameter("Expected retrieval.engine")
+    with indexed_project(None) as records:
+        engine.configure(records, value)
+        typer.echo(value.value)
+
+
+@config_app.command("get")
+def get_engine(key: str) -> None:
+    """Show the project's configured retrieval engine."""
+    if key != "retrieval.engine":
+        raise typer.BadParameter("Expected retrieval.engine")
+    with indexed_project(None) as records:
+        typer.echo(engine.selected(records).value)
+
+
+@app.command()
+def prepare(models: Annotated[Path, typer.Option("--models")]) -> None:
+    """Build or validate this project's vector index without exposing passages."""
+    from lore.snapshot import snapshot
+
+    with indexed_project(None) as records:
+        choice = engine.selected(records)
+        provider = (
+            load_provider(models)
+            if choice == engine.Engine.V1
+            else engine.load(choice, models).documents
+        )
+        with snapshot(records, provider) as view:
+            count = view.index.ntotal
+        typer.echo(json.dumps({"engine": choice, "sections": count}))
+
+
 @app.command("recall")
 def recall_command(
     query: str,
@@ -310,9 +349,14 @@ def recall_command(
             ids = response["ids"]
             truncated = response["truncated"]
         else:
-            result = recall(
+            choice = engine.selected(records)
+            if choice == engine.Engine.V1:
+                v1 = load_provider(models)
+                runtime = engine.Runtime(choice, v1, v1)
+            else:
+                runtime = engine.load(choice, models)
+            result = runtime.search(
                 records,
-                load_provider(models),
                 query,
                 budget=budget,
                 shared_only=shared_only,

@@ -25,7 +25,15 @@ def install(folder: Path, inline: bool = False) -> None:
         raise ValueError("Use a disposable installation")
     (target,) = (folder / ".venv/lib").glob("python*/site-packages/lore")
     if not target.resolve().is_relative_to(folder.resolve()) or any(
-        (target / name).read_bytes() != (HERE.parent / "src/lore" / name).read_bytes()
+        (target / name).read_bytes()
+        != (
+            HERE
+            / (
+                "frozen/daemon.py.txt"
+                if name == "daemon.py"
+                else "../src/lore/vectors.py"
+            )
+        ).read_bytes()
         for name in ("daemon.py", "vectors.py")
     ):
         raise ValueError("Unexpected runtime")

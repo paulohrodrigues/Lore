@@ -26,6 +26,7 @@ MANIFEST = {
 }
 # Each experiment loads either the ONNX graph or Sentence Transformers weights.
 VARIANTS = {
+    "gemma-q8": ("embeddinggemma", "embeddinggemma-300M-Q8_0.gguf"),
     "bge-rank": ("rank", "model.safetensors"),
     "e5-fp32": ("e5", "onnx/model.onnx"),
     "e5-int8": ("e5", "onnx/model_qint8_avx512_vnni.onnx"),
@@ -43,7 +44,7 @@ def inputs(variant: str) -> dict[str, str]:
     files = MANIFEST[name].files
     if weights.endswith(".safetensors"):
         return {f: h for f, h in files.items() if not f.startswith("onnx/")}
-    if name == "bge-full":
+    if name in ("bge-full", "embeddinggemma"):
         return files
     return {f: files[f] for f in [weights, "tokenizer.json"]}
 

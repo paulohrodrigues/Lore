@@ -1,4 +1,4 @@
-# Lore — v2 Alpha 1
+# Lore — v2 Alpha 2
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
@@ -6,9 +6,9 @@ Lore gives coding agents a local memory of project decisions. Keep decisions in 
 
 **Experimental Linux release.** Start with [managed installation](docs/guide.md#managed-installation) or use the development checkout below. See [compatibility](docs/guide.md#compatibility), [scale results](benchmarks/escala.md), the [implementation plan](docs/plano-implementacao.md), the [retrieval goal](docs/retrieval-90.md) and the [checklist](docs/checklist.md).
 
-[Release notes](docs/notas-versao.md) · Git tag `v2.0.0-alpha.1` · Python package version `2.0.0a1`
+[Release notes](docs/notas-versao.md) · Python package version `2.0.0a2`
 
-This alpha freezes the [experimental retrieval baseline](benchmarks/field-service.md). The installed CLI and Codex hook still use v1 retrieval. Markdown and permissions are unchanged.
+The CLI, daemon and Codex hook now support [opt-in v2 retrieval](docs/guide.md#enable-v2). Projects start on v1. Switching engines preserves Markdown and permissions. The [experimental results](benchmarks/field-service.md) describe Alpha 1 research.
 
 The [field service benchmark](benchmarks/field-peers.md) compares experimental Lore retrieval with five local tools on the same 300 synthetic questions. It also tests how repeated activity logs affect evidence delivery.
 

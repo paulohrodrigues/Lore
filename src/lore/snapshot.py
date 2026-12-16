@@ -39,20 +39,23 @@ def linux_entries(records: Records) -> list[tuple[str, str]]:
                 if not name.lower().endswith(".md"):
                     continue
                 flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
-                with os.fdopen(os.open(name, flags, dir_fd=descriptor), "rb") as stream:
-                    info = os.fstat(stream.fileno())
+                fd = os.open(name, flags, dir_fd=descriptor)
+                try:
+                    info = os.fstat(fd)
                     if info.st_nlink == 2:
                         recover_publish(root / name)
-                        info = os.fstat(stream.fileno())
+                        info = os.fstat(fd)
                     if (
                         info.st_nlink != 1
                         or not stat.S_ISREG(info.st_mode)
                         or info.st_size > MAX_STORED_BYTES
                     ):
                         raise ValueError("Arquivo inválido.")
-                    raw = stream.read(MAX_STORED_BYTES + 1)
+                    raw = os.read(fd, info.st_size + 1)
                     if len(raw) != info.st_size:
                         raise Conflict("Edição durante leitura.")
+                finally:
+                    os.close(fd)
                 entries.append((relative + "/" + name, hashlib.sha256(raw).hexdigest()))
         finally:
             os.close(descriptor)
@@ -219,7 +222,9 @@ def cleanup(folder: Path, current: str) -> None:
 
 
 @contextmanager
-def snapshot(records: Records, provider: Provider) -> Generator[Snapshot]:
+def snapshot(
+    records: Records, provider: Provider, *, read_only_hit: bool = False
+) -> Generator[Snapshot]:
     with FileLock(
         str(records.private.parent / "records.lock"), timeout=wait_seconds.get(5)
     ):
@@ -232,6 +237,13 @@ def snapshot(records: Records, provider: Provider) -> Generator[Snapshot]:
             result = load(folder, source, provider)
         except (UnicodeError, ValueError, KeyError, TypeError):
             result = None
+        if result is not None and read_only_hit:
+            # A verified generation needs no cleanup during a bounded hook read.
+            # Hold the records lock and verify all sources again before returning.
+            yield result
+            if fingerprint(records) != source:
+                raise Conflict("Source changed during retrieval.")
+            return
         if result is None:
             result = publish(folder, records, provider, source)
         cleanup(folder, result.generation)
