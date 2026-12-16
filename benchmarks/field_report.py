@@ -100,9 +100,9 @@ def ranking(project: Project, rows: list[Observation]) -> tuple[float, float, fl
     return coverage / total, reciprocal / total, ndcg / total
 
 
-def report(path: Path) -> None:
-    project = generate()
-    if project.digest() != DIGEST:
+def report(path: Path, *, project: Project | None = None, digest: str = DIGEST) -> None:
+    project = project or generate()
+    if project.digest() != digest:
         raise ValueError("Fixture changed")
     data: list[Observation] = [
         json.loads(line) for line in path.read_text().splitlines()

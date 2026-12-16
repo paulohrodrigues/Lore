@@ -1,14 +1,14 @@
-# Lore — v2 Alpha 2
+# Lore — v2.0.0
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
 Lore gives coding agents a local memory of project decisions. Keep decisions in Markdown, retrieve the current evidence and choose what to share with Codex. Notes are private by default and live outside your code worktree.
 
-**Experimental Linux release.** Start with [managed installation](docs/guide.md#managed-installation) or use the development checkout below. See [compatibility](docs/guide.md#compatibility), [scale results](benchmarks/escala.md), the [implementation plan](docs/plano-implementacao.md), the [retrieval goal](docs/retrieval-90.md) and the [checklist](docs/checklist.md).
+**Stable for Linux x86-64 and Codex.** Start with [managed installation](docs/guide.md#managed-installation) or use the development checkout below. See [compatibility](docs/guide.md#compatibility), [scale results](benchmarks/escala.md), the [implementation plan](docs/plano-implementacao.md), the [retrieval goal](docs/retrieval-90.md) and the [checklist](docs/checklist.md).
 
-[Release notes](docs/notas-versao.md) · Python package version `2.0.0a2`
+[Release notes](docs/notas-versao.md) · Python package version `2.0.0`
 
-The CLI, daemon and Codex hook now support [opt-in v2 retrieval](docs/guide.md#enable-v2). Projects start on v1. Switching engines preserves Markdown and permissions. The [experimental results](benchmarks/field-service.md) describe Alpha 1 research.
+For new Linux installations, follow the [v2 setup](docs/guide.md#managed-installation). Select v2 per project. Unconfigured projects keep v1 so updates preserve existing models and permissions. In the [Alpha 2 synthetic trial with 10,000 notes](benchmarks/deployment.md), v2 delivered all required evidence for 192/200 questions. Codex answered 28/30 sampled questions with correct citations and abstained on all 15 unsupported requests.
 
 The [field service benchmark](benchmarks/field-peers.md) compares experimental Lore retrieval with five local tools on the same 300 synthetic questions. It also tests how repeated activity logs affect evidence delivery.
 
@@ -117,9 +117,9 @@ systemd-run --user --pipe --wait --quiet --working-directory="$PWD" \
 
 Two temporary repositories share a name and UUID. The test interrupts a write, retries capture and compares searches, sources and hashes after dropping indexes. Linux CI uses an isolated network namespace. Running pytest alone does not impose OS network isolation.
 
-## Experimental hybrid retrieval
+## V1 fallback and local benchmark
 
-`recall` combines FTS5 and BGE-M3 on CPU. From the Lore checkout, install dependencies and explicitly download the verified model (about 2.2 GiB).
+With v1 selected, `recall` combines FTS5 and BGE-M3 on CPU. From the Lore checkout, install dependencies and explicitly download the verified model (about 2.2 GiB).
 
 ```bash
 uv sync --locked --group native
@@ -138,7 +138,7 @@ The default evaluation uses synthetic development data. Switch to an initialized
 
 JSON identifies the project, delivered IDs, context and truncation flag. Each passage includes revision, section and sources. Use `--shared-only` to exclude private notes. A conservative 2,000-byte UTF-8 budget including delimiters bounds byte-level BPE token usage. Context may be empty. Verify the requested fact against the sources.
 
-## Experimental Linux daemon
+## Linux daemon
 
 Run `"$LORE" start --models "$MODELS" --idle 300` inside the project. The first query loads the model. Running `"$LORE" recall "order queue" --models "$MODELS" --daemon` also starts the service on demand. Check `"$LORE" status` and stop with `"$LORE" stop`.
 

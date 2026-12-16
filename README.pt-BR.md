@@ -1,8 +1,8 @@
-# Lore — v2 Alpha 2
+# Lore — v2.0.0
 
 [English](README.md) · **Português (Brasil)** · [Guia operacional em inglês](docs/guide.md)
 
-Lore é uma ferramenta experimental de memória local para agentes de programação. Salve decisões em Markdown, recupere as fontes vigentes e escolha o que compartilhar com o Codex.
+Lore é uma ferramenta de memória local para agentes de programação. Salve decisões em Markdown, recupere as fontes vigentes e escolha o que compartilhar com o Codex.
 
 [Plano de implementação do Lore](docs/plano-implementacao.md) · [Meta de recuperação](docs/retrieval-90.md)
 
@@ -10,9 +10,9 @@ Lore é uma ferramenta experimental de memória local para agentes de programaç
 
 [Resultados de escala](benchmarks/escala.md)
 
-[Notas da versão](docs/notas-versao.md) · Versão do pacote Python `2.0.0a2`
+[Notas da versão](docs/notas-versao.md) · Versão do pacote Python `2.0.0`
 
-A CLI, o daemon e o hook do Codex agora permitem [ativar a busca v2](docs/guide.md#enable-v2). Projetos começam na v1. A troca preserva o Markdown e as permissões. Os [resultados experimentais](benchmarks/field-service.md) são da pesquisa da Alpha 1.
+**Versão estável para Linux x86-64 e Codex.** Siga o [guia de instalação da v2](docs/guide.md#managed-installation) e ative a busca v2 por projeto. Projetos sem configuração continuam na v1 para preservar os modelos e permissões existentes. No [teste sintético da Alpha 2 com 10 mil notas](benchmarks/deployment.md), a v2 entregou todas as evidências em 192 de 200 perguntas. O Codex acertou 28 das 30 perguntas da amostra com as fontes corretas e se absteve nas 15 sem resposta.
 
 A [comparação de busca](benchmarks/field-peers.md) avalia o Lore experimental e cinco ferramentas locais com as mesmas 300 perguntas sintéticas. O estudo também mede o efeito de registros de atividade repetidos na entrega das evidências.
 
@@ -124,9 +124,9 @@ systemd-run --user --pipe --wait --quiet --working-directory="$PWD" \
 
 O teste usa dois repositórios temporários com o mesmo nome e UUID. Ele interrompe uma gravação, repete a captura e compara buscas, fontes e hashes após descartar os índices. A CI usa um namespace de rede isolado no Linux. Executar apenas `pytest` exercita o roteiro sem impor isolamento de rede ao sistema operacional.
 
-## Recuperação híbrida experimental
+## Busca v1 e benchmark local
 
-O comando `recall` combina FTS5 e BGE-M3 em CPU. Para instalar as dependências e baixar explicitamente o modelo verificado (cerca de 2,2 GiB), execute na raiz do Lore.
+Na v1, o comando `recall` combina FTS5 e BGE-M3 em CPU. Para instalar as dependências e baixar explicitamente o modelo verificado (cerca de 2,2 GiB), execute na raiz do Lore.
 
 ```bash
 uv sync --locked --group native
@@ -145,7 +145,7 @@ A avaliação padrão usa o ajuste sintético. Em um projeto inicializado com Lo
 
 A saída JSON identifica o projeto, os IDs entregues, o contexto e o indicador de truncamento. Cada trecho inclui revisão, seção e fontes. A opção `--shared-only` exclui memórias privadas do retorno. O limite padrão é conservador e conta até 2.000 bytes UTF-8, incluindo delimitadores, para respeitar o teto de 2.000 tokens em BPE por bytes. O contexto pode ficar vazio. Verifique nas fontes se o fato pedido está comprovado.
 
-## Daemon experimental em Linux
+## Daemon em Linux
 
 Use `"$LORE" start --models "$MODELS" --idle 300` no projeto. A primeira consulta carrega o modelo. `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon` também inicia o serviço sob demanda. Consulte `"$LORE" status` e encerre com `"$LORE" stop`.
 

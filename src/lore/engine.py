@@ -88,6 +88,8 @@ def load(engine: Engine, root: Path) -> Runtime:
             model_path=str(model),
             n_ctx=2048,
             n_batch=2048,
+            # Non-causal embedding batches must fit in a single physical batch.
+            n_ubatch=2048,
             n_threads=4,
             n_threads_batch=4,
             embedding=True,

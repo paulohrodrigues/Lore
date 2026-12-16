@@ -1,0 +1,14 @@
+{
+  "shop": {
+    "answer": "{\"base_cents\":425,\"free_km\":5,\"extra_cents\":80}",
+    "tokens": 2003,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8f6fff9e3699d02b9e0f02af3bb59ea4652f6429978f3bd42efbe8161820a5e5"
+  },
+  "worker": {
+    "answer": "{\"initial_seconds\":17,\"multiplier\":2,\"attempts\":8}",
+    "tokens": 2222,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "2683faf934c4c873d7439a605357d936d16bd32438ae89df5c4c338186ac4d03"
+  }
+}
