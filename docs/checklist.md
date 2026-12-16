@@ -450,3 +450,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C18 — Similar rules and exceptions
 
 [Candidate comparison](../benchmarks/exception-coverage.md) covered 200/200 supported requests and exposed both alternatives on 100/100 ambiguous requests at depth 32. At ten, the exploratory comparison found eight lost complete requests at MMR weight 0.5. Independent review reproduced the rankings and checked fixture binding. Keep v1. Test selection under the actual source and byte limits before promotion. The six templates cannot establish general performance. Local checks passed with 200 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/42/checks).
+
+### C19 — Evidence under the production byte budget
+
+[Production packer replay](../benchmarks/packed-evidence.md) delivered complete evidence on 186/200 supported profile requests at MMR weight 0.75. Source precision was 22.3%. Keep v1 and check the installed candidate on fresh data with genuine negatives. Independent review verified all ten rows, including partial passages, byte limits and provenance. Local checks passed with 202 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/43/checks).
