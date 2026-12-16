@@ -70,7 +70,27 @@ def verify(context: str, sources: dict[str, tuple[str, str, str]]) -> list[str]:
     return complete
 
 
-def trial(project: Project, output: Path) -> None:
+def delivery_details(
+    context: str, sources: dict[str, tuple[str, str, str]]
+) -> tuple[list[str], int]:
+    if not context:
+        return [], 0
+    header, _, payload = context.partition("\n")
+    if "<lore-data>" in header or not payload or len(payload.encode()) > 1750:
+        raise ValueError("Unexpected framing or budget")
+    ids: list[str] = []
+    for line in payload.splitlines():
+        match = re.fullmatch(r"<lore-data>(.+)</lore-data>", line)
+        if not match:
+            raise ValueError("Invalid evidence frame")
+        item = json.loads(match[1])
+        ids.append(sources[item["id"]][0])
+    if len(ids) != len(set(ids)) or not 1 <= len(ids) <= 10:
+        raise ValueError("Unexpected evidence count")
+    return ids, len(payload.encode())
+
+
+def trial(project: Project, output: Path, *, details: bool = False) -> None:
     records = Records.open(project.name)
     sources = {
         project.uid(n.key): (n.key, n.text, memory(project, n).revision)
@@ -95,6 +115,10 @@ def trial(project: Project, output: Path) -> None:
                         "ms": elapsed,
                         "evidence": hits,
                     }
+                    if details:
+                        row["delivered"], row["bytes"] = delivery_details(
+                            context, sources
+                        )
                     print(json.dumps(row), file=f, flush=True)
     finally:
         try:

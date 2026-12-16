@@ -1,13 +1,13 @@
 """Offline C17 answer prompts and candidate visibility under degraded metadata."""
 
 import json
-import re
 from pathlib import Path
 
 from benchmarks.conflict_report import coverage
 from benchmarks.conflict_search import RESULTS as C16
 from benchmarks.conflict_search import diversify, inputs
 from benchmarks.conflict_tasks import PRODUCTS
+from benchmarks.rank_tools import mmr
 from benchmarks.scope_search import key
 from benchmarks.version_search import fuse, lexical
 
@@ -48,27 +48,6 @@ def prompt(arm: str, q: str) -> str:
             {"notes": dict(enumerate(items, 1)), "question": q}, ensure_ascii=False
         )
     )
-
-
-def mmr(seeds: list[str], texts: dict[str, str], *, weight: float = 0.5) -> list[str]:
-    """Blend linear rank relevance with maximum word-set Jaccard redundancy."""
-    if not 0 <= weight <= 1 or len(set(seeds)) != len(seeds):
-        raise ValueError("Invalid MMR parameters")
-    words = {k: set(re.findall(r"\w+", texts[k].casefold())) for k in seeds}
-    relevance = {k: 1 - i / len(seeds) for i, k in enumerate(seeds)}
-    overlap = dict.fromkeys(seeds, 0.0)
-    result: list[str] = []
-    while overlap and len(result) < 32:
-        chosen = max(
-            overlap, key=lambda k: weight * relevance[k] - (1 - weight) * overlap[k]
-        )
-        result.append(chosen)
-        del overlap[chosen]
-        a = words[chosen]
-        for k in overlap:
-            b = words[k]
-            overlap[k] = max(overlap[k], len(a & b) / max(1, len(a | b)))
-    return result
 
 
 def visibility() -> dict[str, dict[str, int]]:
