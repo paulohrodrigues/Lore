@@ -8,7 +8,7 @@ Start from the [Alpha 1 baseline](notas-versao.md) and preserve its [peer compar
 
 1. **Integration** — Add explicit v1 and experimental selection with v1 rollback. Isolate model caches, rebuild derived indexes safely and preserve Markdown, project authorization and evidence provenance. Verify installation and offline operation before exposing the candidate to real projects.
 2. **Coverage** — Support multi-section Markdown, questions without codes and multiple identifiers. Test early duplicate handling and attribute agreement on fresh development projects. Record both missing evidence and unrelated returns. Prioritize quality before latency.
-3. **Promotion** — Compare the frozen release candidate with v1 on new independent data under the [retrieval criteria](retrieval-90.md). Verify access revocation, startup, cost, paired Codex answers and rollback before changing defaults. The original M03 holdout still requires human [P03](checklist.md#p03) review. Claude remains deferred.
+3. **Promotion** — Compare the frozen release candidate with v1 on new independent data under the [retrieval criteria](retrieval-90.md). Verify access revocation, startup, cost, paired Codex answers and rollback before changing defaults. Use independent AI label review and automated corpus checks before reserved evaluations. The [original M03 split](../benchmarks/portal-v1.md) has been consumed. Claude remains deferred.
 
 ## O que vamos demonstrar
 

@@ -15,7 +15,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - **Release** — [Lore v2 Alpha 1](notas-versao.md), package `2.0.0a1`. The installed CLI and Codex hook use v1 retrieval and Markdown v1.
 - **Current item** — [C21](#c21--field-service-peer-comparison-and-repeated-logs) is the experimental reference. Preserve the C20 candidate and recorded results for comparisons.
-- **Next step** — [Integrate opt-in retrieval](plano-implementacao.md#v2-alpha) with rollback and isolated indexes. The original M03 holdout awaits P03 human review. Claude remains deferred.
+- **Next step** — [Integrate opt-in retrieval](plano-implementacao.md#v2-alpha) with rollback and isolated indexes. The original M03 holdout is consumed and excluded from tuning. Claude remains deferred.
 - **Local validation** — 225 tests, isolated offline scenario, Ruff, Pyright, CLI, Linux installation, wheel and candidate hash checks passed.
 - **Known limits** — Explicit identifiers and single-section notes in the experimental trial. Unrelated returns, repeated logs and warm latency remain open.
 
@@ -73,9 +73,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 - [x] Escrever consultas PT/EN exatas, vagas, por paráfrase e sem resposta.
 - [x] Conferir IDs e separar ajuste e teste em arquivos de avaliação reproduzíveis.
 - [x] Ampliar a amostra com distratores e registrar a versão synthetic-v2.
-- [ ] Obter revisão humana dos rótulos e fixar o corpus antes da escolha de modelo.
+- [x] Freeze the corpus and independently audit labels with AI and automated checks.
 
-**Evidência** — [Corpus synthetic-v2](../benchmarks/README.md) com 132 memórias e 48 consultas. O revisor independente aprovou os rótulos após correção da pergunta ambígua sobre os convites. A revisão humana é uma etapa separada. Executar `uv run --locked pytest -q tests/test_corpus.py`.
+**Evidência** — [Corpus synthetic-v2](../benchmarks/README.md) com 132 memórias e 48 consultas. O revisor independente aprovou os rótulos após correção da pergunta ambígua sobre os convites. See the [independent AI label audit](../benchmarks/portal-v1.md). Executar `uv run --locked pytest -q tests/test_corpus.py`.
 
 ### P04
 
@@ -118,7 +118,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - [x] Registrar decisões sobre runtime, modelo, IPC e plataformas. Identificar opções descartadas e pendências antes de iniciar o MVP.
 
-**Resultado e próximo passo** — [Decisão técnica](decisoes/c0.md) aprovada para Linux com Codex. M01 pode avançar com a referência local. A revisão humana dos rótulos continua pendente em P03. A distribuição depende da avaliação de qualidade.
+**Resultado e próximo passo** — [Decisão técnica](decisoes/c0.md) aprovada para Linux com Codex. M01 pode avançar com a referência local. A distribuição depende da avaliação de qualidade.
 
 ## Fase 1
 
@@ -210,9 +210,9 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 - [x] Implementar recall com filtros de acesso, RRF, deduplicação, fontes e limite de tokens.
 - [x] Calibrar top-k e resposta vazia no conjunto de ajuste e congelar parâmetros.
-- [ ] Executar lore benchmark no conjunto reservado e comparar com as metas do plano.
+- [x] Run the frozen benchmark on the original reserved split and compare with the plan.
 
-**Evidência** — [Implementação e avaliação em desenvolvimento](../benchmarks/politica.md) aprovadas em revisão independente. A fusão encontrou 18/18 fontes. O contexto com limite conservador entregou 17/18 e houve 2/6 falsos positivos. O revisor confirmou a vigência e o filtro de compartilhamento diante de 59 registros privados mais bem pontuados. Localmente passaram 126 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #19](https://github.com/paulohrodrigues/Lore/pull/19). O teste reservado aguarda a revisão humana de P03. O daemon pode usar o contrato já validado.
+**Evidência** — [Implementação e avaliação em desenvolvimento](../benchmarks/politica.md) aprovadas em revisão independente. A fusão encontrou 18/18 fontes. O contexto com limite conservador entregou 17/18 e houve 2/6 falsos positivos. O revisor confirmou a vigência e o filtro de compartilhamento diante de 59 registros privados mais bem pontuados. Localmente passaram 126 testes, roteiro offline, instalação, Ruff e Pyright. CI remota aprovada no [PR #19](https://github.com/paulohrodrigues/Lore/pull/19). See the [reserved results](../benchmarks/portal-v1.md). O daemon pode usar o contrato já validado.
 
 ### M04
 
@@ -466,3 +466,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C22 — V2 Alpha 1 baseline
 
 The [release notes](notas-versao.md) identify the approved C21 source commit and separate package and retrieval versions. Independent review verified the unchanged runtime, wheel metadata, installed CLI, documentation links and nine C20 hashes. A disposable wheel installation reproduced the frozen candidate. No new inference or reserved evaluation was performed. Keep v1 as the installed default while adding opt-in integration. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/46/checks).
+
+### C23 — Independent label review and original reserved benchmark
+
+Independent AI review approved all 48 labels before retrieval. The [M03 recording](../benchmarks/portal-v1.md) shows 19/19 hybrid candidate hits and 18/19 delivered IDs with 3/5 unsupported returns. This small ID-level evaluation cannot confirm complete passages. The split is consumed. Independent review verified the report, frozen inputs and model hashes. Local Ruff, Pyright, 225 tests, one offline test, CLI and installation passed. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/47/checks).

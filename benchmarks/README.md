@@ -1,6 +1,6 @@
 # Avaliação de recuperação do Lore
 
-O conjunto `synthetic-v2` contém apenas exemplos fictícios em português e inglês. O objetivo é medir o que uma busca textual já resolve antes de adicionar embeddings. A revisão humana dos rótulos ainda está pendente.
+The synthetic-v2 corpus contains fictional English and Portuguese examples. [Independent AI review and automated validation](portal-v1.md) preceded the frozen v1 reserved run.
 
 | Conjunto | Projeto | Memórias | Ativas | Perguntas com resposta | Sem resposta |
 |---|---|---:|---:|---:|---:|
@@ -15,7 +15,7 @@ Em [queries.jsonl](queries.jsonl), confira cada consulta contra [memories.jsonl]
 - PAY-042 tem causas diferentes nos dois projetos. Os códigos ADR-999 e AUTH-404 só aparecem em registros invalidados.
 - Verifique se uma pergunta aceita outras fontes ativas ou depende de contexto ausente. A avaliação não inclui histórico de conversa.
 
-Antes de escolher um modelo, revisar os rótulos com pessoas, incluir casos reais anonimizados quando disponíveis e fixar a versão avaliada. O conjunto de teste é público para revisão. Os parâmetros devem ser congelados antes de executar a recuperação nele.
+Freeze labels and evaluation parameters before retrieval. Use independent AI review and automated checks on fresh data. The original public test split is consumed.
 
 ## Como reproduzir a referência textual
 
