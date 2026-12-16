@@ -446,3 +446,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C17 — Final answers and folder sensitivity
 
 [Clarification experiment](../benchmarks/clarification.md) found that guided Codex answers explained both rules and requested the missing condition in 12/12 cases. Mixed folders hid every conflict. Exploratory content diversification recovered 12/12. Keep v1 and test similar exceptions on fresh data. Independent review verified 72 responses, judgments, isolation and rankings. Local checks passed with 197 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/41/checks).
+
+### C18 — Similar rules and exceptions
+
+[Candidate comparison](../benchmarks/exception-coverage.md) covered 200/200 supported requests and exposed both alternatives on 100/100 ambiguous requests at depth 32. At ten, the exploratory comparison found eight lost complete requests at MMR weight 0.5. Independent review reproduced the rankings and checked fixture binding. Keep v1. Test selection under the actual source and byte limits before promotion. The six templates cannot establish general performance. Local checks passed with 200 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/42/checks).
