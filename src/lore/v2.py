@@ -182,6 +182,7 @@ def deliver(
 ) -> Ranking:
     hybrid: list[str] = []
     delivered: list[str] = []
+    paths: list[Path] = []
     context = ""
     truncated = False
     for i in order:
@@ -216,10 +217,12 @@ def deliver(
         context += item.context
         budget -= len(item.context.encode())
         delivered.extend(item.delivered)
+        if item.delivered:
+            paths.append(path)
         truncated |= item.truncated
         if item.truncated:
             break
-    return Ranking([], [], hybrid, delivered, context, truncated)
+    return Ranking([], [], hybrid, delivered, context, truncated, tuple(paths))
 
 
 def retrieve(

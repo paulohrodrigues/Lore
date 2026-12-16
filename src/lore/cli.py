@@ -323,7 +323,21 @@ def prepare(models: Annotated[Path, typer.Option("--models")]) -> None:
         )
         with snapshot(records, provider) as view:
             count = view.index.ntotal
-        typer.echo(json.dumps({"engine": choice, "sections": count}))
+        counts: dict[str, int] = {}
+        member = ws.membership(records)
+        if member:
+            for level in member.levels():
+                with snapshot(ws.store(records, member, level), provider) as view:
+                    counts[level] = view.index.ntotal
+        typer.echo(
+            json.dumps(
+                {
+                    "engine": choice,
+                    "sections": count,
+                    **({"inherited": counts} if member else {}),
+                }
+            )
+        )
 
 
 @app.command("recall")
@@ -332,6 +346,7 @@ def recall_command(
     models: Annotated[
         Path, typer.Option("--models", help="Diretório local com bge-full.")
     ],
+    project_only: Annotated[bool, typer.Option("--project-only")] = False,
     service: Annotated[
         bool, typer.Option("--daemon", help="Inicia ou reutiliza o daemon local.")
     ] = False,
@@ -342,6 +357,7 @@ def recall_command(
 ) -> None:
     """Recupera contexto local com FTS5 e vetores, sem chamar um agente."""
     with indexed_project(project) as records:
+        membership = None if project_only else ws.token(records)
         if service:
             deadline = monotonic() + wait_seconds.get(30)
             daemon.ensure(records, models, 300, deadline)
@@ -349,6 +365,7 @@ def recall_command(
                 records,
                 daemon.Request(
                     action="recall",
+                    membership=membership,
                     query=query,
                     shared_only=shared_only,
                     deadline=deadline,
@@ -365,15 +382,18 @@ def recall_command(
                 runtime = engine.Runtime(choice, v1, v1)
             else:
                 runtime = engine.load(choice, models)
-            result = runtime.search(
+            result = runtime.scoped(
                 records,
                 query,
+                membership=membership,
                 budget=budget,
                 shared_only=shared_only,
             )
             context = result.context
             ids = result.delivered
             truncated = result.truncated
+        if membership and membership != ws.token(records):
+            raise Conflict("Workspace changed during retrieval.")
         if as_json:
             typer.echo(
                 json.dumps(
@@ -491,11 +511,12 @@ def install(
 def agent_access(
     agent: Agent,
     scope: Scope,
+    workspace: Annotated[bool, typer.Option("--workspace")] = False,
     models: Annotated[Path | None, typer.Option("--models")] = None,
 ) -> None:
     """Permite ao Codex receber contexto deste projeto ou revoga a permissão."""
     with indexed_project(None) as records:
-        codex.authorize(records, scope.value, models)
+        codex.authorize(records, scope.value, models, workspace=workspace)
         typer.echo(scope.value)
 
 

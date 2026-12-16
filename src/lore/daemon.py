@@ -29,6 +29,7 @@ class Request(BaseModel):
     action: Literal["status", "stop", "recall"]
     query: str = Field(default="", max_length=2048)
     shared_only: bool = True
+    membership: str | None = Field(default=None, pattern="^[0-9a-f]{64}$")
     budget: int = Field(default=2000, ge=1, le=2000)
     deadline: float
 
@@ -63,7 +64,7 @@ def receive(conn: socket.socket, deadline: float) -> bytes:
 
 
 def call(records: Records, req: Request) -> dict[str, Any]:
-    payload = req.model_dump_json().encode()
+    payload = req.model_dump_json(exclude_none=True).encode()
     if len(payload) > MAX_BYTES or req.deadline <= monotonic():
         raise ValueError("Requisição inválida.")
     with socket.socket(socket.AF_UNIX) as conn:
@@ -159,9 +160,10 @@ def serve(records: Records, models: Path, idle: int) -> None:
                             max(0, min(5, int(req.deadline - monotonic())))
                         )
                         try:
-                            output = provider.search(
-                                records,
-                                req.query,
+                            output = provider.scoped(
+                                membership=req.membership,
+                                records=records,
+                                query=req.query,
                                 shared_only=req.shared_only,
                                 budget=req.budget,
                             )

@@ -56,6 +56,32 @@ class Runtime:
     def search(
         self, records: Records, query: str, *, shared_only: bool, budget: int
     ) -> recall.Ranking:
+        return self.scoped(
+            records, query, shared_only=shared_only, budget=budget, membership=None
+        )
+
+    def scoped(
+        self,
+        records: Records,
+        query: str,
+        *,
+        shared_only: bool,
+        budget: int,
+        membership: str | None,
+    ) -> recall.Ranking:
+        if membership is not None:
+            from lore.inheritance import retrieve
+
+            result = retrieve(self, records, query, shared_only, budget, membership)
+        else:
+            result = self.single(records, query, shared_only, budget)
+        if selected(records) != self.engine:
+            raise Conflict("Retrieval engine changed during search. Retry.")
+        return result
+
+    def single(
+        self, records: Records, query: str, shared_only: bool, budget: int
+    ) -> recall.Ranking:
         if self.engine == Engine.V1:
             result = recall.recall(
                 records, self.documents, query, shared_only=shared_only, budget=budget
@@ -71,8 +97,6 @@ class Runtime:
                 shared_only=shared_only,
                 budget=budget,
             )
-        if selected(records) != self.engine:
-            raise Conflict("Retrieval engine changed during search. Retry.")
         return result
 
 

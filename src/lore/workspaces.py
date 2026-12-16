@@ -1,5 +1,6 @@
 """Local consent and isolated stores for explicitly joined projects."""
 
+import hashlib
 from enum import StrEnum
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -155,3 +156,12 @@ def private_ids(records: Records) -> set[UUID]:
             for _, m in records.validated_files()
             if m.metadata.visibility == "private"
         }
+
+
+def token(records: Records) -> str | None:
+    member = membership(records)
+    return (
+        hashlib.sha256(member.model_dump_json().encode()).hexdigest()
+        if member
+        else None
+    )
