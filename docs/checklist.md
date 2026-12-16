@@ -483,3 +483,9 @@ Local CI commands passed, including 233 tests and one offline check with only Un
 A subsequent local clone exposed a physical batch limit that prevented longer documents from being indexed. Independent review approved 2.0.0 after testing the correction with real weights and checking all 22 installed Python sources. Two of three documentation checks succeeded on cold and warm runs. The rollback instruction was missed. Both synthetic application checks reproduced the earlier context byte for byte. Managed offline install, update, rollback and removal passed, as did 237 local tests, one socket-restricted test and the remaining workflow commands. Remote release CI is tracked separately on the PR and tag.
 
 Scope is Linux x86-64 with explicit v2 selection and rollback to v1. The second agent check in S04 remains deferred by request. Migration testing is conditional on a future schema change. No private third-party repository was used.
+
+### C26 — Bilingual README handbook
+
+The [English](../README.md) and [Brazilian Portuguese](../README.pt-BR.md) guides cover setup, storage, permissions, architecture decisions and recovery. The comparison separates historical peer results from the Alpha 2 deployment trial and stable documentation check. Independent AI review approved both guides and the three repaired benchmark links.
+
+All six Mermaid diagrams rendered locally in Chromium. Local checks covered 86 internal links and anchors, the private RabbitMQ example, shared-only exclusion and an isolated Codex profile. The trial used a local clone of the release tag and cached model files. A less specific query produced no result, so the instructions use a tested question and explain how to diagnose empty results. Ruff, Pyright, 237 tests, one isolated offline test and the installer passed locally. Hosted CI is tracked on the documentation PR. Future benchmark updates should preserve the tested version and workload beside each result.

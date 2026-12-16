@@ -28,7 +28,7 @@ The primary development project already reaches the intermediate 95% goal with v
 
 ## Reproduction
 
-Use the [native setup](../README.md#experimental-hybrid-retrieval). Run offline with BGE-M3 FP32 on CPU. The recorded runs reused the verified synthetic text cache. A fresh run builds each collection from scratch. There is no holdout option.
+Use the [native setup](../README.md#v1-fallback-and-local-benchmark). Run offline with BGE-M3 FP32 on CPU. The recorded runs reused the verified synthetic text cache. A fresh run builds each collection from scratch. There is no holdout option.
 
 ```sh
 .venv/bin/python -m benchmarks.windows "$MODELS" /tmp/commerce.json

@@ -1,45 +1,85 @@
-# Lore — v2.0.0
+# Lore · 2.0.0
 
-[English](README.md) · **Português (Brasil)** · [Guia operacional em inglês](docs/guide.md)
+[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.0.0) · [MIT](LICENSE)
 
-Lore é uma ferramenta de memória local para agentes de programação. Salve decisões em Markdown, recupere as fontes vigentes e escolha o que compartilhar com o Codex.
+O Lore dá aos agentes de programação uma memória por projeto. Registre uma decisão em Markdown com a fonte e recupere essa informação em outra sessão do Codex. Você escolhe o que fica privado, o que pode acompanhar um prompt e o que vai para o Git.
 
-[Plano de implementação do Lore](docs/plano-implementacao.md) · [Meta de recuperação](docs/retrieval-90.md)
+**Exemplo.** A equipe escolheu RabbitMQ para processar pedidos. Semanas depois, você pede ao Codex que implemente novas tentativas de processamento. O Lore pode enviar a decisão e a fonte junto com o pedido. Se a escolha mudar, invalide a memória para que ela deixe de aparecer nas buscas atuais.
 
-[Checklist de execução e check-ins](docs/checklist.md)
+[Início rápido](#início-rápido) · [Armazenamento](#onde-ficam-as-memórias) · [Busca](#como-a-v2-seleciona-evidências) · [Codex](#codex-em-linux) · [Arquitetura](#decisões-de-arquitetura) · [Comparativo](#comparação-com-outras-ferramentas) · [Diagnóstico](#solução-de-problemas) · [Desenvolvimento](#desenvolvimento)
 
-[Resultados de escala](benchmarks/escala.md)
+## Início rápido
 
-[Notas da versão](docs/notas-versao.md) · Versão do pacote Python `2.0.0`
+**A versão estável cobre Linux x86-64, Python 3.12 e Codex.** Para o primeiro teste local, basta ter Git, [uv](https://docs.astral.sh/uv/) e Python. Use Bash. Se já tiver o repositório, entre na pasta dele e pule o clone.
 
-**Versão estável para Linux x86-64 e Codex.** Siga o [guia de instalação da v2](docs/guide.md#managed-installation) e ative a busca v2 por projeto. Projetos sem configuração continuam na v1 para preservar os modelos e permissões existentes. No [teste sintético da Alpha 2 com 10 mil notas](benchmarks/deployment.md), a v2 entregou todas as evidências em 192 de 200 perguntas. O Codex acertou 28 das 30 perguntas da amostra com as fontes corretas e se absteve nas 15 sem resposta.
-
-A [comparação de busca](benchmarks/field-peers.md) avalia o Lore experimental e cinco ferramentas locais com as mesmas 300 perguntas sintéticas. O estudo também mede o efeito de registros de atividade repetidos na entrega das evidências.
-
-## Desenvolvimento
-
-Com uv instalado, execute na raiz do projeto.
-
-```sh
-uv sync --locked
-uv run lore --help
-uv run lore --version
+```bash
+git clone --branch v2.0.0 https://github.com/paulohrodrigues/Lore.git
+cd Lore
+export LORE_SRC="$PWD"
+uv sync --locked --python 3.12
+export PATH="$LORE_SRC/.venv/bin:$PATH"
+lore --version
 ```
 
-## Opções globais
+### Salvar e encontrar uma decisão
 
-Use as opções globais antes do comando, por exemplo `lore --timeout 2 --verbose search RabbitMQ --json`.
+Experimente em um projeto temporário sem baixar modelos, configurar o Codex ou criar uma branch. Mantenha o terminal aberto para a próxima etapa.
 
-- `--timeout` aceita de 1 a 3600 segundos por espera de trava local, bloqueio do SQLite ou chamada do Git. Uma operação pode fazer várias esperas. Sem a opção, os limites são 5 segundos para as travas locais e o SQLite da busca, 1 segundo para a leitura de diagnóstico do SQLite e 30 segundos para cada chamada do Git.
-- `--verbose` envia o nome do comando e a duração em milissegundos para stderr, preservando o JSON em stdout. A linha de duração não inclui o conteúdo da consulta, o projeto ou os caminhos.
-- Se uma trava ou um processo Git exceder o prazo, a CLI retorna o código 4. A leitura de diagnóstico pode indicar um índice indisponível enquanto os totais do Markdown continuam acessíveis.
+```bash
+DEMO="$(mktemp -d)"
+cd "$DEMO"
+lore init --storage local --project lore-cobaia --json
+lore capture --file "$LORE_SRC/examples/decisao.md" --json
+lore search RabbitMQ --json
+lore show 550e8400-e29b-41d4-a716-446655440000
+```
+
+O resultado esperado é uma memória privada com o título **Mensageria de pedidos** e a decisão de usar RabbitMQ. A pasta do projeto é temporária, mas as memórias permanecem no diretório de dados do Lore. Guarde os caminhos exibidos pelo comando `init`.
+
+### Ativar a busca v2
+
+Para uso diário, execute o instalador gerenciado a partir do repositório do Lore. Ele instala um executável separado, dependências nativas e os modelos verificados BGE-M3 e EmbeddingGemma. Reserve alguns GiB de disco e acesso à internet para a instalação. Pode ser necessário instalar CMake e um compilador C++. Consulte os [termos do modelo e o guia de instalação](docs/guide.md#managed-installation). Para adicionar a v2 a uma instalação existente, use `update` no lugar de `install`.
+
+```bash
+export PREFIX="$HOME/.local/opt/lore"
+export MODELS="$HOME/.cache/lore/models"
+(cd "$LORE_SRC" && python3 scripts/manage.py install --prefix "$PREFIX" --models "$MODELS" --v2)
+export PATH="$PREFIX/current:$PATH"
+lore config set retrieval.engine v2
+lore prepare --models "$MODELS"
+lore config get retrieval.engine
+lore recall "Qual tecnologia a loja adotou para a fila de pedidos?" --models "$MODELS" --daemon --json
+```
+
+Confira se aparecem `v2` e uma resposta com RabbitMQ. Repita a consulta com `--shared-only`. A memória privada deve desaparecer. Execute `lore stop` antes de sair do exemplo. Em outro terminal, restaure as variáveis `PREFIX`, `MODELS` e `LORE_SRC` e o caminho do executável gerenciado no `PATH`.
+
+**Para usar no seu repositório**, entre na raiz dele, execute `lore init --json` e repita os comandos de configuração e preparação. Projetos sem configuração usam a v1. A instalação, a escolha do mecanismo de busca e o [acesso do agente](#codex-em-linux) são independentes.
+
+## Onde ficam as memórias
+
+O repositório do Lore contém o software e os testes sintéticos. Cada projeto inicializado recebe seu próprio diretório de dados. No modo Git padrão, o Markdown compartilhável tem um histórico separado. Você continua trabalhando na branch da aplicação.
+
+```mermaid
+flowchart TB
+    App["Repositório da aplicação"] -->|lore init| Project["Diretório de dados do projeto"]
+    Project --> Private["private/ · Markdown privado"]
+    Project --> Derived["Índices e cache de vetores"]
+    Project --> Shared["memories/ · Markdown compartilhável"]
+    Shared --> Orphan["git-orphan · worktree externo"]
+    Shared --> External["git-external · repositório separado"]
+    Shared --> Local["local · apenas diretório"]
+    Orphan -->|sync aprovado| Remote["Branch remota lore/memory"]
+    External -->|sync aprovado| Remote
+```
+
+Escolha **um** modo de armazenamento. O Lore sincroniza pelo Git apenas os arquivos compartilháveis. As memórias privadas e os índices podem conter informações sensíveis. Proteja o diretório de dados e seus backups.
 
 ## Inicializar um projeto
 
-Execute na pasta do projeto que receberá as memórias, apontando para a instalação de desenvolvimento do Lore. No Linux, por exemplo
+No projeto de destino, escolha o modo na primeira execução. O exemplo abaixo usa um repositório Git novo para o Lore.
 
 ```sh
-~/ia-projects/Lore/.venv/bin/lore init --project lore-cobaia --json
+lore init --project lore-cobaia --json
 ```
 
 | Opção na primeira execução | Comportamento |
@@ -54,12 +94,11 @@ Repetir o comando preserva a escolha. Trocas de estratégia e colisões de branc
 
 ## Capturar e consultar uma memória
 
-Use [decisao.md](examples/decisao.md) como modelo. O exemplo a seguir pressupõe um projeto inicializado com o nome `lore-cobaia`. Em outro projeto, ajuste o campo `project` em uma cópia fora da árvore de código e gere outro UUID. O arquivo de entrada permanece onde você o criou.
+Se já executou o início rápido, pule a captura repetida. Use [decisao.md](examples/decisao.md) como modelo. O exemplo a seguir pressupõe um projeto inicializado com o nome `lore-cobaia`. Em outro projeto, ajuste o campo `project` em uma cópia fora da árvore de código e gere outro UUID. O arquivo de entrada permanece onde você o criou.
 
 ```sh
-LORE="$HOME/ia-projects/Lore/.venv/bin/lore"
-"$LORE" capture --file "$HOME/ia-projects/Lore/examples/decisao.md" --json
-"$LORE" show 550e8400-e29b-41d4-a716-446655440000
+lore capture --file "$LORE_SRC/examples/decisao.md" --json
+lore show 550e8400-e29b-41d4-a716-446655440000
 ```
 
 - O cabeçalho YAML aceita até 16 KiB e o Markdown completo até 256 KiB em UTF-8. Inclua um título de nível 1, conteúdo, autoria e datas UTC. O [schema v1](src/lore/memory.py) define os campos e os valores aceitos.
@@ -69,12 +108,12 @@ LORE="$HOME/ia-projects/Lore/.venv/bin/lore"
 
 ## Buscar e reconstruir o índice
 
-No mesmo projeto, com a variável `LORE` do exemplo anterior, execute
+Execute no mesmo projeto.
 
 ```sh
-"$LORE" search RabbitMQ
-"$LORE" search "fila pedidos" --top-k 5 --json
-"$LORE" rebuild --json
+lore search RabbitMQ
+lore search "fila pedidos" --top-k 5 --json
+lore rebuild --json
 ```
 
 A busca textual exige todos os termos na mesma seção, incluindo o título do documento. Usa SQLite FTS5 e BM25, retorna até 10 memórias por padrão e seleciona o melhor trecho de cada uma. O resultado JSON inclui UUID, revisão, fontes, visibilidade, identificador e hash do trecho. Uma consulta sem correspondência retorna uma lista vazia. Apenas memórias ativas e dentro da validade entram na resposta. A consulta local inclui as privadas.
@@ -91,25 +130,183 @@ Para validar uma instalação não editável como na CI, execute os passos de [c
 `show` e `search` consultam por padrão os registros ativos a partir de `valid_from` e antes de `valid_until`, quando definido. No projeto atual, use `--history` para incluir também registros fora de vigência. Para invalidar uma memória, substitua `ID` pelo UUID retornado na captura.
 
 ```sh
-"$LORE" forget ID --reason "Decisão corrigida pela equipe"
-"$LORE" show ID --history --json
-"$LORE" search RabbitMQ --history
+lore forget ID --reason "Decisão corrigida pela equipe"
+lore show ID --history --json
+lore search RabbitMQ --history
 ```
 
 A invalidação preserva o corpo e registra `status: invalidated`, o motivo, a data UTC e o hash da revisão anterior no Markdown. O histórico registra a transição de estado. Ele não mantém uma cópia de cada edição manual. Quando o motivo é omitido, a CLI registra que a invalidação foi solicitada pelo usuário. A revisão invalidada dispõe de até 16 KiB adicionais para os metadados de histórico, inclusive em memórias que já atingiram os limites da captura.
 
 Uma memória compartilhada requer `--approve-share` também na invalidação. O motivo ficará no mesmo arquivo compartilhável. Não inclua informações privadas. O comando não envia nada ao remoto, não apaga cópias físicas e não altera o histórico Git. A próxima busca atualiza o índice antes de consultar os resultados.
 
+## Como a v2 seleciona evidências
+
+Use `search` para termos exatos, `recall` para uma pergunta e `show` para ler a memória inteira. A pergunta “Compare os limites de tentativas de OPS-19 e OPS-21” exige evidências dos dois serviços. Dez registros parecidos sobre o primeiro ainda deixariam a pergunta sem resposta.
+
+```mermaid
+flowchart TB
+    A["Seções vigentes no escopo autorizado"] --> B["Agrupar seções com título e texto idênticos"]
+    B --> C["Restringir aos códigos explícitos quando presentes"]
+    C --> L["FTS5 · busca por termos"]
+    C --> V["EmbeddingGemma e FAISS · busca semântica"]
+    L --> F["RRF · combinar classificações"]
+    V --> F
+    F --> M["MMR · reduzir repetições"]
+    V --> R["Reservar evidência relevante por código"]
+    M --> S["Selecionar trechos para a pergunta"]
+    R --> S
+    S --> P["Verificar revisões e respeitar o limite de bytes"]
+```
+
+1. **Elegibilidade.** A [v2](src/lore/v2.py) exclui da seleção registros sem autorização ou fora de vigência. Antes de ordenar, agrupa seções com título e conteúdo idênticos. Sem código explícito, todas as seções elegíveis concorrem.
+2. **Duas formas de encontrar evidências.** O SQLite FTS5 busca qualquer termo da consulta. O [EmbeddingGemma Q8](src/lore/models.json) transforma perguntas e trechos em vetores localmente. O FAISS faz busca vetorial exata. Com códigos como `OPS-19`, o mecanismo também pode avaliar a pergunta sem o código para conferir se o trecho trata do assunto pedido.
+3. **Ordem e diversidade.** O Reciprocal Rank Fusion (RRF) combina até 128 candidatos de cada lista com constante 60. O Maximal Marginal Relevance (MMR) seleciona até 32, com peso de 75% para a posição e penalidade de 25% para a sobreposição de palavras. Antes dos cortes globais, a v2 reserva uma alternativa relevante por código solicitado.
+4. **Entrega.** O Lore confere a fonte e a revisão antes de montar o contexto com até dez trechos. A CLI aceita 2.000 bytes UTF-8 e o hook do Codex solicita 1.750, incluindo a estrutura das evidências. Trechos longos podem ser cortados. Confira `truncated` e abra o UUID original para verificar detalhes.
+
+[Implementação e referências](docs/notas-versao.md) · [Testes de regressão da seleção](tests/test_v2.py)
+
+## Decisões de arquitetura
+
+| Decisão | Benefício | Custo ou limite |
+|---|---|---|
+| [Markdown com metadados YAML](src/lore/memory.py) como fonte de verdade | Permite revisar, editar e versionar decisões sem exportar um banco | Metadados inválidos ou IDs repetidos podem bloquear a indexação |
+| [Armazenamento por projeto](src/lore/storage.py) fora da árvore da aplicação | As branches de código permanecem limpas e os worktrees compartilham a mesma identidade | A branch órfã compartilha as permissões do repositório |
+| [Índices derivados](src/lore/snapshot.py) e [cache por modelo](src/lore/vectors.py) | Reaproveita vetores e detecta edições nas fontes | Conferir hashes custa tempo em projetos grandes |
+| [Modelo local](src/lore/engine.py) configurado por projeto | Permite voltar ao BGE-M3 sem reescrever o Markdown | A v2 requer um modelo adicional e uma biblioteca nativa |
+| [Daemon local](src/lore/daemon.py) e [hook com prazo](src/lore/codex.py) | Reutiliza o modelo carregado e permite que o Codex prossiga em caso de falha | O primeiro prompt ou uma consulta lenta podem ficar sem contexto |
+
+## Comparação com outras ferramentas
+
+A prioridade do Lore é que **todos os fatos necessários cheguem juntos ao agente**, com fontes verificáveis. O [experimento de atendimento em campo](benchmarks/field-peers.md) usou 10 mil memórias sintéticas, 200 perguntas com resposta e 100 sem resposta. Cada pergunta positiva tinha um identificador explícito. Todas as listas passaram pelo mesmo limite de dez fontes e 1.750 bytes. Na terceira coluna, quanto menor o número, melhor.
+
+| Configuração testada | Evidência completa / 200 | Contexto em perguntas sem resposta / 100 | Acertos do Codex com fontes / 30 |
+|---|---:|---:|---:|
+| Lore experimental (C20) | **197 (98,5%)** | 17 | 27 |
+| Mem0 + BM25 | 161 (80,5%) | 100 | 23 |
+| Mem0 | 160 (80%) | 100 | 23 |
+| Graphiti | 160 (80%) | 100 | 23 |
+| QMD vetorial | 160 (80%) | 100 | 23 |
+| Chroma | 159 (79,5%) | 100 | 23 |
+| ai-memory | 100 (50%) | 100 | 15 |
+
+**O que fez diferença?** Tanto o ai-memory quanto o Mem0 + BM25 encontraram todos os IDs necessários entre os dez primeiros resultados nas 200 perguntas positivas. Registros de atividade parecidos consumiam espaço antes que o segundo fato coubesse. Em um teste exploratório, aplicar diversidade e filtro por identificador ao Mem0 + BM25 elevou o resultado para **196/200**. Boa parte da diferença veio da seleção dos trechos. No próprio Lore experimental, só 23,5% dos trechos entregues eram relevantes e completos.
+
+Nas 100 perguntas sem resposta, o Lore experimental trouxe contexto 17 vezes, teve duas falhas e produziu 81 respostas vazias válidas.
+
+O cenário favorece códigos explícitos. O Lore usou o hook com prazo. As buscas concorrentes rodaram sem prazo e receberam apenas memórias compartilháveis elegíveis. O estudo não avaliou permissões nem o fluxo completo dos outros produtos. Buscas por vizinhos próximos costumam retornar algo mesmo sem resposta. O Codex se absteve nas 15 perguntas negativas da amostra em todas as configurações.
+
+### Evidências da versão
+
+O [teste independente de implantação](benchmarks/deployment.md) incluiu nomes naturais, consultas em português e vários identificadores. A Alpha 2 entregou todas as evidências em **192/200 perguntas (96%)**. Nas 100 sem resposta, houve 97 retornos vazios válidos, dois retornos sem relação e uma falha. O Codex acertou 28/30 com fontes e se absteve em 15/15 negativas. O p95 com o serviço aquecido foi de 946 ms.
+
+A versão estável 2.0.0 corrigiu um limite de processamento de textos longos. Em outro teste com a documentação do Lore, recuperou duas das três instruções solicitadas e deixou de fora o comando de rollback. O comparativo e os 96% descrevem versões anteriores em cenários sintéticos diferentes. Esses resultados não estabelecem uma classificação universal da versão estável.
+
+## Daemon em Linux
+
+Use `lore start --models "$MODELS" --idle 300` no projeto. A primeira consulta carrega o modelo. `lore recall "fila de pedidos" --models "$MODELS" --daemon` também inicia o serviço sob demanda. Consulte `lore status` e encerre com `lore stop`.
+
+Um processo por projeto atende pedidos em série por socket Unix abstrato com verificação do UID. Há até oito posições solicitadas na fila de escuta. A CLI aguarda até 30 segundos na consulta por padrão. Uma inferência já iniciada pode continuar após o prazo. A fila preserva consistência com a trava de registros usada pelas gravações locais. O daemon não aceita comandos de escrita de memórias. Encerre o processo antes de trocar o diretório de modelos.
+
+## Codex em Linux
+
+```mermaid
+sequenceDiagram
+    participant C as Codex
+    participant H as Hook
+    participant D as Daemon local
+    C->>H: UserPromptSubmit
+    H->>H: Conferir projeto e autorização
+    alt Acesso permitido
+        H->>D: Prompt e escopo autorizado
+        D-->>H: Evidências vigentes dentro do limite
+        H->>H: Revalidar autorização e prazo
+        H-->>C: Evidências se autorizado e dentro do prazo
+    else Acesso desativado
+        H-->>C: Sem contexto adicional
+    end
+```
+
+Instale com `lore install codex` e revise o comando em `/hooks` antes de confiar nele. O instalador usa `CODEX_HOME` ou `~/.codex`. Para testar separadamente, use `--home` com um diretório temporário. A instalação não autoriza nenhum projeto.
+
+No projeto inicializado, escolha uma permissão para o contexto que poderá sair da máquina com o prompt do Codex.
+
+| Comando | Efeito |
+|---|---|
+| `lore agent-access codex shared --models "$MODELS"` | Somente fontes compartilhadas |
+| `lore agent-access codex all --models "$MODELS"` | Inclui fontes privadas |
+| `lore agent-access codex off` | Revoga o acesso do hook |
+
+O hook envia a consulta ao daemon local. Na primeira chamada a carga do modelo pode ultrapassar o prazo. Para aquecer, execute `lore recall "fila de pedidos" --models "$MODELS" --daemon`. Em falha ou timeout o prompt prossegue sem contexto. A permissão controla o hook. Ela não restringe o acesso de ferramentas de shell executadas com os privilégios do usuário.
+
+Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte. A skill usa `lore remember` no PATH para registrar uma memória privada. Quando o sandbox não permitir a gravação, revise a proposta JSON e forneça-a pela entrada padrão de `lore remember`. O [ensaio com sessões separadas](docs/decisoes/codex.md) registra os limites observados.
+
+## Trabalho em equipe e MCP
+
+| Tarefa | Primeiro comando | Próximos passos |
+|---|---|---|
+| [Consolidar](docs/guide.md#review-and-consolidate) | `lore consolidate` | Consulte um lote privado ou use `--shared`. Peça uma proposta a `$consolidar`. Confira com `lore consolidate --proposal "$PROPOSAL"` antes de aprovar. Use `lore consolidate --resume` após uma interrupção. |
+| [Sincronizar memórias](docs/guide.md#share-with-git) | `lore sync --remote "$DESTINATION"` | Vincule um caminho absoluto ou URL HTTPS de confiança. Execute `lore sync --pull` e depois `lore sync` para ver a prévia local. Só `lore sync --approve "$REVIEW"` publica a alteração revisada. Commits anteriores podem continuar visíveis. |
+| [Conectar o MCP](docs/guide.md#connect-an-mcp-client) | `lore mcp-access shared --models "$MODELS"` | Inicie `lore mcp` por stdio no projeto. O adaptador usa a busca v1, lê memórias e propõe mudanças. Revogue o acesso separadamente com `lore mcp-access off`. |
+
+Substitua as variáveis pelo arquivo da proposta, destino ou ID da revisão. A sincronização requer um modo de armazenamento com Git. Trate o conteúdo recuperado como dados não confiáveis. A referência permite verificar a origem, mas não garante a veracidade.
+
+## Solução de problemas
+
+| Sintoma | O que conferir |
+|---|---|
+| Uma memória parece ter sumido | Confirme o projeto com `lore stats --json`. Procure um termo específico com `lore search RabbitMQ --history`, confira validade e visibilidade e reformule a pergunta. |
+| O Codex não recebe contexto | Confira `/hooks` no Codex e a autorização do projeto. Compare `lore recall` com e sem `--shared-only`. Aqueça o daemon. O prazo interno do hook é de 1,2 s. |
+| A preparação da v2 falha | Confira `lore config get retrieval.engine`, as dependências instaladas e a pasta dos modelos. O `lore doctor` diagnostica a busca textual. Use `lore prepare --models "$MODELS"` para o índice vetorial. |
+| O resultado termina no meio do trecho | Confira `truncated` e leia a memória com `lore show ID`. Se necessário, especifique melhor a pergunta. |
+| O índice textual está desatualizado ou danificado | Corrija arquivos Markdown inválidos e execute `lore rebuild --json`. Preserve o Markdown original. |
+
+### Atualização, rollback e remoção
+
+Encerre o daemon em cada projeto afetado. Execute os comandos do instalador em `$LORE_SRC`. A atualização mantém o suporte já instalado à v2. Para voltar à busca v1, execute os comandos abaixo **no projeto** antes de restaurar uma instalação sem v2.
+
+```bash
+lore stop
+lore config set retrieval.engine v1
+lore prepare --models "$MODELS"
+```
+
+| Operação | Comando |
+|---|---|
+| Atualizar a partir de uma cópia revisada | `python3 scripts/manage.py update --prefix "$PREFIX" --models "$MODELS"` |
+| Restaurar a instalação anterior | `python3 scripts/manage.py rollback --prefix "$PREFIX"` |
+| Remover a integração do perfil do Codex | `lore uninstall codex` |
+| Remover a instalação gerenciada | `python3 scripts/manage.py uninstall --prefix "$PREFIX"` |
+
+Antes de remover, revogue os acessos do Codex e do MCP em cada projeto e encerre o daemon. Remova a integração antes do software. A [remoção](docs/guide.md#update-rollback-and-removal) mantém memórias, configurações e modelos no disco. O rollback do software não desfaz edições nem publicações.
+
+## Opções globais
+
+Use as opções globais antes do comando, por exemplo `lore --timeout 2 --verbose search RabbitMQ --json`.
+
+- `--timeout` aceita de 1 a 3600 segundos por espera de trava local, bloqueio do SQLite ou chamada do Git. Uma operação pode fazer várias esperas. Sem a opção, os limites são 5 segundos para as travas locais e o SQLite da busca, 1 segundo para a leitura de diagnóstico do SQLite e 30 segundos para cada chamada do Git.
+- `--verbose` envia o nome do comando e a duração em milissegundos para stderr, preservando o JSON em stdout. A linha de duração não inclui o conteúdo da consulta, o projeto ou os caminhos.
+- Se uma trava ou um processo Git exceder o prazo, a CLI retorna o código 4. A leitura de diagnóstico pode indicar um índice indisponível enquanto os totais do Markdown continuam acessíveis.
+
 ## Estatísticas e diagnóstico
 
 ```sh
-"$LORE" stats --json
-"$LORE" doctor --json
+lore stats --json
+lore doctor --json
 ```
 
 Em um projeto inicializado, `stats` conta os documentos por estado e visibilidade e informa quantos estão vigentes. O número de trechos se refere ao último índice disponível. Os comandos verificam os arquivos canônicos e o SQLite sem atualizar o índice. Essa conferência percorre o acervo e pode demorar em projetos grandes.
 
 `doctor` mostra as versões de Python e SQLite, disponibilidade de FTS5 e Git e a situação do índice. O diagnóstico do índice textual não valida o modelo de embeddings. Um índice pronto aparece como `ready`. Se estiver ausente, desatualizado, incompatível ou corrompido, o comando retorna código 4 com uma ação sugerida. A consulta `stats` permite ver as contagens mesmo quando o índice precisa de reconstrução.
+
+## Desenvolvimento
+
+Execute os próximos exemplos a partir do repositório do Lore com uv.
+
+```sh
+uv sync --locked
+uv run lore --help
+uv run lore --version
+```
 
 ## Teste de ponta a ponta sem rede
 
@@ -130,47 +327,24 @@ Na v1, o comando `recall` combina FTS5 e BGE-M3 em CPU. Para instalar as depend�
 
 ```bash
 uv sync --locked --group native
-LORE="$PWD/.venv/bin/lore"
+export PATH="$PWD/.venv/bin:$PATH"
 MODELS="$HOME/.cache/lore/models"
 .venv/bin/python -m benchmarks.artifacts "$MODELS" bge-fp32
-"$LORE" benchmark --models "$MODELS" --corpus benchmarks
+lore benchmark --models "$MODELS" --corpus benchmarks
 ```
 
 A avaliação padrão usa o ajuste sintético. Em um projeto inicializado com Lore, use as mesmas variáveis para consultar os arquivos locais. A busca não envia dados a um agente.
 
 ```bash
-"$LORE" recall "Qual é o broker atual?" --models "$MODELS" --json
-"$LORE" recall "Qual é o broker atual?" --models "$MODELS" --shared-only
+lore recall "Qual é o broker atual?" --models "$MODELS" --json
+lore recall "Qual é o broker atual?" --models "$MODELS" --shared-only
 ```
 
 A saída JSON identifica o projeto, os IDs entregues, o contexto e o indicador de truncamento. Cada trecho inclui revisão, seção e fontes. A opção `--shared-only` exclui memórias privadas do retorno. O limite padrão é conservador e conta até 2.000 bytes UTF-8, incluindo delimitadores, para respeitar o teto de 2.000 tokens em BPE por bytes. O contexto pode ficar vazio. Verifique nas fontes se o fato pedido está comprovado.
 
-## Daemon em Linux
+## Outras referências
 
-Use `"$LORE" start --models "$MODELS" --idle 300` no projeto. A primeira consulta carrega o modelo. `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon` também inicia o serviço sob demanda. Consulte `"$LORE" status` e encerre com `"$LORE" stop`.
-
-Um processo por projeto atende pedidos em série por socket Unix abstrato com verificação do UID. Há até oito posições solicitadas na fila de escuta. A CLI aguarda até 30 segundos na consulta por padrão. Uma inferência já iniciada pode continuar após o prazo. A fila preserva consistência com a trava de registros usada pelas gravações locais. O daemon não aceita comandos de escrita de memórias. Encerre o processo antes de trocar o diretório de modelos.
-
-## Codex em Linux
-
-Instale com `"$LORE" install codex` e revise o comando em `/hooks` antes de confiar nele. O instalador usa `CODEX_HOME` ou `~/.codex`. Para testar separadamente, use `--home` com um diretório temporário. A instalação não autoriza nenhum projeto.
-
-No projeto inicializado, escolha uma permissão para o contexto que poderá sair da máquina com o prompt do Codex.
-
-| Comando | Efeito |
-|---|---|
-| `"$LORE" agent-access codex shared --models "$MODELS"` | Somente fontes compartilhadas |
-| `"$LORE" agent-access codex all --models "$MODELS"` | Inclui fontes privadas |
-| `"$LORE" agent-access codex off` | Revoga o acesso do hook |
-
-O hook envia a consulta ao daemon local. Na primeira chamada a carga do modelo pode ultrapassar o prazo. Para aquecer, execute `"$LORE" recall "fila de pedidos" --models "$MODELS" --daemon`. Em falha ou timeout o prompt prossegue sem contexto. A permissão controla o hook. Ela não restringe o acesso de ferramentas de shell executadas com os privilégios do usuário.
-
-Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte. A skill usa `lore remember` no PATH para registrar uma memória privada. Quando o sandbox não permitir a gravação, revise a proposta JSON e forneça-a pela entrada padrão de `"$LORE" remember`. O [ensaio com sessões separadas](docs/decisoes/codex.md) registra os limites observados.
-
-Consulte a [instalação gerenciada em Linux](docs/instalacao.md) para atualização, rollback e remoção.
-
-Veja como [consolidar decisões com revisão humana](docs/consolidacao.md).
-
-Veja a [sincronização de memórias compartilhadas com Git](docs/sincronizacao.md).
-
-Consulte o [adaptador MCP local e as permissões](docs/mcp.md).
+- [Guia operacional](docs/guide.md) · [Compatibilidade](docs/guide.md#compatibility) · [Notas da versão](docs/notas-versao.md)
+- [Plano de implementação](docs/plano-implementacao.md) · [Checklist](docs/checklist.md) · [Meta de recuperação](docs/retrieval-90.md)
+- [Resultados de escala](benchmarks/escala.md) · [Comparativo completo](benchmarks/field-peers.md)
+- [Instalação](docs/instalacao.md) · [Consolidação](docs/consolidacao.md) · [Sincronização](docs/sincronizacao.md) · [MCP](docs/mcp.md)
