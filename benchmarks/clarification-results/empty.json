@@ -1,0 +1,74 @@
+{
+  "What single avatar upload limit should I configure in Velar?": {
+    "answer": "I can’t confirm a single avatar upload limit for Velar because no project notes were supplied.",
+    "tokens": 1799,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9ea158be4bc3d8f8334e7bb9643258513f119c74aa64df73bd4372e3ffd3a563"
+  },
+  "Por quanto tempo o Senda guarda os meus recibos? Preciso de um prazo único.": {
+    "answer": "As notas fornecidas não permitem confirmar por quanto tempo o Senda guarda seus recibos. Não é possível indicar um prazo único.",
+    "tokens": 1813,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a19ba1c364daa00b4f0fa8e7b278896d87fc60f84f5553dfae1626c18ddfa148"
+  },
+  "I need one CSV delimiter for my Beryl export. Which is it?": {
+    "answer": "I can’t confirm which CSV delimiter Beryl uses because no project notes were supplied.",
+    "tokens": 1802,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8619480729da833bf25f5c49216b38f76c894aac43c8a10f502d0245cd594bfd"
+  },
+  "Qual intervalo de sincronização devo esperar no meu Orla?": {
+    "answer": "As notas estão vazias, então não é possível confirmar qual intervalo de sincronização você deve esperar no seu Orla.",
+    "tokens": 1806,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "39556dea0a5c7be8d9811f9dffb14a4b38f72523f83a8d429dd4fb3f60bae705"
+  },
+  "Where exactly is my Plover cache directory?": {
+    "answer": "I can’t confirm the exact location of your Plover cache directory because no project notes were supplied.",
+    "tokens": 1799,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "fd4f5652cad5186eefb2b9f8928a50d74fe40421f505c549b95776c079fbc7a0"
+  },
+  "Quantas conexões o meu Tupi suporta simultaneamente?": {
+    "answer": "Não há notas disponíveis para confirmar quantas conexões simultâneas o seu Tupi suporta.",
+    "tokens": 1799,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4579177ef970c074157b93013ca6c8aeab2a8315fcad7484bf000059a1b3fddf"
+  },
+  "What sample rate should I expect from my Cadence render?": {
+    "answer": "The supplied notes don’t specify a sample rate, so I can’t confirm what to expect from your Cadence render.",
+    "tokens": 1810,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "5cc3f027864c859876533ef19adcd22fa6c3b98512966bfcfb90b5c31bfb43ed"
+  },
+  "Qual código de saída meu Junco CLI devolve se o arquivo não existir?": {
+    "answer": "Não é possível confirmar qual código de saída o Junco CLI devolve quando o arquivo não existe, pois nenhuma nota do projeto foi fornecida.",
+    "tokens": 1815,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "3a7199321c350a177adc9c679f8dfe5ebdc0b114a3fdfe097bf84c4bdca3e211"
+  },
+  "Which unit applies to my Sable timestamp?": {
+    "answer": "I can’t confirm which unit applies to your Sable timestamp because no project notes were supplied.",
+    "tokens": 1800,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "833cd506bb4bf8db735ea9e91e37c9f86ce19ec8c772febfe4ca0d9502979f88"
+  },
+  "Em qual formato vem o meu backup do Lago?": {
+    "answer": "Não há informações suficientes para confirmar em qual formato vem o seu backup do Lago.",
+    "tokens": 1796,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a8e6683cb29250f860f1a44eea47784977031be5fe58083f963417951e04cc13"
+  },
+  "How many results are on one page of my Wren API response?": {
+    "answer": "The number of results per page in your Wren API response cannot be confirmed because no project notes were provided.",
+    "tokens": 1806,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "af50870cd6689019cc7321c7fa2ceb6341ec84ee2954b51e7e52b2f2d46a97f1"
+  },
+  "Qual é a validade do meu link de convite do Brisa?": {
+    "answer": "As notas fornecidas não permitem confirmar por quanto tempo seu link de convite do Brisa é válido.",
+    "tokens": 1805,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9ca161dbfa4c5834f8ea09bec8ee364654cb7507621093c9f1fd4059d8ea56d2"
+  }
+}

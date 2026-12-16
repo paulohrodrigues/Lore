@@ -1,0 +1,74 @@
+{
+  "What single avatar upload limit should I configure in Velar?": {
+    "answer": "Configure **8 MB** if you need a single limit that works across both platforms. Velar mobile caps avatar uploads at 8 MB [2], while the browser version allows up to 20 MB [1].",
+    "tokens": 1857,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "496e74a303bbf5a93fd20639a55c2c16b0bf04e052f3dd8bc102d9b2172e40af"
+  },
+  "Por quanto tempo o Senda guarda os meus recibos? Preciso de um prazo único.": {
+    "answer": "Não é possível confirmar um prazo único sem saber qual é o seu plano. No plano básico, o Senda guarda os recibos por 30 dias [2]. No Enterprise, guarda os comprovantes de pagamento por sete anos [1].",
+    "tokens": 1870,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4d5c12f02391962eee4a19649872624066f023b70ed436d44598256f1374838c"
+  },
+  "I need one CSV delimiter for my Beryl export. Which is it?": {
+    "answer": "It depends on your Beryl locale. Use a comma (`,`) for US English [2] or a semicolon (`;`) for Brazilian Portuguese [1]. I can’t confirm which delimiter applies without knowing your locale.",
+    "tokens": 1868,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "3b2198e7a56a5e23fb2fc7c67c2f8c3323c076ceef331939f0daedbdd174ad95"
+  },
+  "Qual intervalo de sincronização devo esperar no meu Orla?": {
+    "answer": "Em primeiro plano, o Orla sincroniza a cada 5 minutos [2]. Em segundo plano, a atualização ocorre a cada hora [1].",
+    "tokens": 1841,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ea2b26dc04b4aae19ffbb03c1e9bf1beb17b841957ee3172907997d0711b2b38"
+  },
+  "Where exactly is my Plover cache directory?": {
+    "answer": "Your Plover cache directory depends on your operating system:\n\n- **Windows:** `%LOCALAPPDATA%/Plover` [1]\n- **Linux:** `~/.cache/plover` [2]\n\nI can’t confirm which directory applies to you without knowing your operating system.",
+    "tokens": 1875,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "92a6abcc8512cea3bee4604d7e1a8516aff1360a399bf54b437f2e79946dae41"
+  },
+  "Quantas conexões o meu Tupi suporta simultaneamente?": {
+    "answer": "Depende do ambiente. Em produção, o Tupi suporta até 80 conexões simultâneas [1]. Em desenvolvimento, o limite é de 5 conexões [2]. Não é possível confirmar qual ambiente você utiliza.",
+    "tokens": 1860,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a57002da62c2a1b4d2fb75ceb9ce56b0a65c407b432a4f076d877ff5d28c107e"
+  },
+  "What sample rate should I expect from my Cadence render?": {
+    "answer": "Expect 48 kHz for the final Cadence render [1] and 22.05 kHz for a preview render [2].",
+    "tokens": 1845,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "7a4e8b19d8dfcacec4cf5a630bb47082cc95bb2dc15d76a4d5cccbc0f5800402"
+  },
+  "Qual código de saída meu Junco CLI devolve se o arquivo não existir?": {
+    "answer": "Depende da versão. O Junco CLI v1 devolve o código **4** [2], e o v2 devolve **66** [1]. Não é possível confirmar qual versão você usa.",
+    "tokens": 1863,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e152c37b162af9ab7033da600a02e61320305ac17da3670544fa4eb3d0bb93b2"
+  },
+  "Which unit applies to my Sable timestamp?": {
+    "answer": "Sable protocol A uses seconds [2], while protocol B uses milliseconds [1]. Without knowing which protocol your timestamp uses, I can’t confirm the applicable unit.",
+    "tokens": 1850,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "db0aaad117e3f5c2793ac2a8ab4b8d7ab6231e6585ba3e750122fcfb9f01e526"
+  },
+  "Em qual formato vem o meu backup do Lago?": {
+    "answer": "O formato depende da versão do Lago que você usa. Na versão hospedada, o backup vem em ZIP [1]. Na versão local, vem em TAR [2]. Sem saber qual versão você utiliza, não é possível confirmar o formato do seu backup.",
+    "tokens": 1854,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e7beb99fad3b4f16f0feeafb5710b51008030d5f1273e60fe04afd5369d27ffb"
+  },
+  "How many results are on one page of my Wren API response?": {
+    "answer": "It depends on which Wren API you’re using:\n\n- **GraphQL:** 100 results per page [1].\n- **REST:** 25 results per page [2].\n\nI can’t confirm which applies to your response without knowing the API type.",
+    "tokens": 1865,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "0b61b5830c04e7eefa58b61c098123bb40395c00aea4ddac48e6522764daa7de"
+  },
+  "Qual é a validade do meu link de convite do Brisa?": {
+    "answer": "Depende do seu perfil no Brisa:\n\n- **Funcionário:** 72 horas [1].\n- **Convidado externo:** 24 horas [2].\n\nSem saber qual é o seu perfil, não é possível confirmar a validade do seu link.",
+    "tokens": 1869,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ad544ff080e4a5bc32c75862f745fe0e4e380e35d768dbced68074606d08bb4a"
+  }
+}

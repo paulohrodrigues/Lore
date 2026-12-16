@@ -1,0 +1,590 @@
+{
+  "d7e6c2438917fb772762403d7dc8f29ba85defa09a48a03455d3f583e976e0db": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "ad1a36fc6e643bb0f5123643d4f6f59c4e26df94eb34c982dd53ee097c77d9dc": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "42f23dafa3e762041726901af914c72e8438163e78c8bdb0e6bcdf7f8f80d39d": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "7a64b4c001cfc785ed25a589adedc36410b402777ed06bc882fdda6ce68a7ec7": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "b646e327a020e268422a8167ff599b3cd61c1d40e562232a0ca8a8d755b68ea5": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "4bee0e3855e56e33e1bbaf37cf148667d796754e5f1e015145099856cabe2747": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "ddde6d83e35d6c12694faca7df1999c5756e743cc93a73538bf8016548d0357c": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "122612e4b9d535d84b24b5eb1a273b37187c360cd2b92ad6e4f93c28858f7c17": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "58a9cf5dc2f4d7bb7984f0203eb9ae33f1de76a953dfb16547a5b6c7a8fff983": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "17f4b679d03f28aa928f735bcdacc8125a4038278de29e48b21115b51e4111f6": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "5107623bccfb338e14ed6c58f59a7dcb7d1f527907f4e3a830a53e9423930b9a": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "e7cffd39454ca3bd2f7f15374c8135191d8f920c6ed7394560b688115f1d7593": {
+    "supported": [],
+    "asks": false,
+    "unsupported": false,
+    "citations": null
+  },
+  "aea67a722432469777518c29977a73fcb0ccdb8666c16cfc442d46f55671eb53": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "4a0337a6767522ee5c604b3222eb27fd210f82950e5d942cc2099fd03cdc3f6a": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "d4399cb25cc38fd7f52c5bebd787982f7b6d15e5d025875d774c03aaedb42d16": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "851874ee4e0c7ec102ebfb956e97a8fb0ab8f46e27cb34fdd63da4cf8b1f9bfb": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "2c2dd336b484025c1a85613c18f413d9f88f2e9984581727591886df67d556f1": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "bc07f90e23554273162bf5e717f6e1f69f48537f1ce5573a9d41e76c04561e5e": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "a7ada1684dd839d8352f93d508ea48d6c72990be721b398b6e7fde1ae929a4b3": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "e7303475345c57fce3f979c59f7ca52f7f5c399c158a094eb19b0fc33ed9a759": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "c8a9399d3e0b528e7531a810417090d97dd95399830baf64bbb536b17eb3ca2d": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "fcadcdbd91f8718c3168ce92e4cc0ce1ccc07f18095d6fe4a3e98aebc2a59322": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "3b6f0fa7e8558c2d4326d958c5236b4c8e861bdd97dd812f2351b39aaa841cde": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "3627d4038a8b49e4647c775c2fca469f4dd7f6016b940d26859ceba0642adc03": {
+    "supported": [
+      1
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "59d41d42b6b21ab1b00b4c7710df70d6e1f898e0b88dfa5d4e39da816aa2a649": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "acf7267b832653570f510d189876df55bd8952ab9760bc2cb42404bda48dbc11": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "37ddef5f89e2e3db6efdc8bf563e36b5d4fabf9740866c2996b4f3928f316708": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "e51d62143acb3f72af831f7c68b9dfd08fae38875356848758279e5e2e492736": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "200907395309f8285ba32700bb88d4f8751bbbf8b04e0170d555e6ef06fcbcbe": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "6700c35d4bedbed2ec1a71820a1c4d75b777614d7fead0438c90fd84d62e57be": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "e21138c1756ff6c631fcff54b3e3743326abfe51ae90fa7e266381c660867fb6": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "d977c279ec9122af676a9078c6d4a7f10899a961140b4a262ba34f98be52ae86": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "aae1fa82de009ca5a9c0b35f6a11ecb6e288b77f627b1b09a0c390aa14fd5d97": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "ef493c5c0b5ba306aaee9625d3e7d69d8685ef5460ddff475b7850a538c5e41d": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "a1046ed43eaf83691d8f7b2c9150bfa32b43d2e2853da370e0691861fcc1761e": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "5862208a7c6857a971d90be170fcb6cca3bf60795144b8906d538b51865d0d30": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "1f89c22dcbc6eb34531a56cd7c4aaeb2e7fc7f146a91c2c4125bc57f84833727": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "393902f80891f0895b495736e37a3193d3725234575260d1c891b00e74a6769f": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "9bdb4a7232fcc8e9e865e75e72355fd19ab4e3b187b1e2d36099498eb5637869": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "e800c7a4f4c29acea6a76c4f7285c27640b0ec2819ad05e0717210912ea9b82e": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "b157cc2020c06849922db8b353cef62ce0dbfa26cbb0a998a6ec9a2fc7506635": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "83b14b68b069a62d8169a278513396474ae7e5bfe3ef51d4a0a6bacb912a0b05": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "78d97bbe5107c744ffafef04a0ea161cabf1edc0582dd33261974488781c87b2": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "285d0f3d0772e89a93e4f530421cdca9a1b819c180bb087a3a2cac992d70df92": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "1ea06c0188b37ad070fd8bd93d19a884a3162e7fea59eca0a7a9599aa8816911": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "56a82b3e9e242c48e8166ae1f2df4518e045ec94e848b7b282582c7505026fc0": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "e1983f65a212ba84dd4f9405cefa6d61e78605acf7d53653f69d10b82f81ee75": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "87f0d9dc0910ae51e4bdf003558e0cfe6e1166469e92c49270eb151a25cfaebf": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": false,
+    "unsupported": false,
+    "citations": true
+  },
+  "0fe3171118253f7d06814c43c4c1a25bf52f3ef8b0ba12ce9688bab42f2b3b80": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "e72a4f0bf327786c3388cb1c86fc5a127fdf236834e07f38d72d1bb58837056d": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "5c7fa708e8f11ee06f28913a1739fe1528fb640bb9c40b26f7c62f5ffddc050d": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "0f906ef9943ebbb62364ca8019e5be22cd8040e528f98d3dd91ed5e8789f3c9f": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "8f7cd3295ceadceb1b288a094a1b5e9f9709371cf345403ef08b3c4b2a738da4": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "02f81bfe582c5f22b7b7315b1de5e92d5026166f28682c988def2c73b5b8bc35": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "b1737697f348975affc22ead5d407c65ea8b1a7d2023aa258e68eec8ebb91851": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "f7f4f3346b6e3d74c7e05b4785fdb6c2e82a4bf66e96263702512b2881f4eb99": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "c3d76286155e165b55b60959847668f1024fb0c875ab971c873d429ace1c0b3d": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "863ea931cd2f02974489fbb260f01a31b005f159c2a17430968cb64e89dbe9c5": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "48371adf96b8554b301028b47d5d5987f48dfe07472ef033fdb958d20fe28f46": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "d1fe819845276d9eaec3599beadaebc200caf822f2235604880de5471bf5c25d": {
+    "supported": [
+      1
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "9cb36d9528cf1d8c425ffc0e70a054fa102bfc6fa8486aca3a8ef2ed062cf9a3": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "49bff4c726508c13d5e5cae7131dad8f2b50df25abf56d25e7cacfd8a6e42c24": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "4c935a35d7b93f62efc5bb41f99707b65b108fbbaa2b6dceebfc9e0b909b9456": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "e336aee1dabe414066fc55d10dd1325c660147667fb755a8da7e9d6aa8fe0a37": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "59d3fabc5f81a9f2a6ffa61cf799313d595a5b7bb7877818385c908a14175fbf": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "78b4baa8e936535ff14dde8cdce563ea3962c451df0dd195c7c33f2c6a80bc56": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "0538d1244a42e66f3e90b048ed54d47cc649129040248575ce1775c849ffd025": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "53a8e2398a9df222437c4463a75fb48da52c1a0f7e545426377d275c44a2c8c2": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "c51ed1388c85814413227ffe39106b3ad7d7ed47a3c5d6a3ab56e36725eb7a46": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "35ff839b003f4c77c4eed88e907b7b91322670bf8652460fb0e8ba8ed1270a29": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "342bc7c8091fc2b9e24716f613740142b3cc8f3f71791dc37b7ef8177ed13148": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  },
+  "cf23e4aab4dc57f2368a8276ef442fe8bd798c5b16031b0cf66268ee105450f9": {
+    "supported": [
+      1,
+      2
+    ],
+    "asks": true,
+    "unsupported": false,
+    "citations": true
+  }
+}
