@@ -1,3 +1,11 @@
+# Lore 2.2.0 · Guided initialization
+
+Use [guided initialization](guide.md#guided-initialization) with `lore init -i`, or set the single-project destination directly with `lore init --project api --remote https://github.com/OWNER/api-memories.git`. Plain init stays non-interactive. Binding is local and does not contact the destination. For multi-project workspace sync leave the destination blank.
+
+Remote validation now also rejects invalid hostnames, malformed ports, control characters and backslashes in HTTPS addresses. Existing bindings are preserved. No Markdown or index migration is required.
+
+---
+
 # Lore 2.1.0 · Memory Workspaces
 
 [Choose storage at initialization](../README.md#choose-storage-at-init). Use the application's orphan branch, an external repository or local storage. To keep several projects in one dedicated remote, initialize each with git-external and bind separate project and workspace branches. Existing destinations are preserved. Private project Markdown stays outside Git sync.

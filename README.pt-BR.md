@@ -1,6 +1,6 @@
-# Lore · 2.1.0
+# Lore · 2.2.0
 
-[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.1.0) · [MIT](LICENSE)
+[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.2.0) · [MIT](LICENSE)
 
 O Lore dá aos agentes de programação uma memória por projeto. Registre uma decisão em Markdown com a fonte e recupere essa informação em outra sessão do Codex. Você escolhe o que fica privado, o que pode acompanhar um prompt e o que vai para o Git.
 
@@ -13,7 +13,7 @@ O Lore dá aos agentes de programação uma memória por projeto. Registre uma d
 **A versão estável cobre Linux x86-64, Python 3.12 e Codex.** Para o primeiro teste local, basta ter Git, [uv](https://docs.astral.sh/uv/) e Python. Use Bash. Se já tiver o repositório, entre na pasta dele e pule o clone.
 
 ```bash
-git clone --branch v2.1.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.2.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -57,7 +57,19 @@ Confira se aparecem `v2` e uma resposta com RabbitMQ. Repita a consulta com `--s
 
 ## Escolha do armazenamento no init
 
-Na primeira execução, escolha **um** dos comandos abaixo dentro do **repositório da aplicação**. O `init` define o armazenamento local. Você informa o endereço remoto em outra etapa, quando quiser sincronizar.
+Na raiz da **aplicação**, execute `lore init --interactive` (ou `lore init -i`) para escolher onde salvar as memórias. A opção **2** cria um repositório dedicado. O terminal oculta a digitação do endereço remoto. Informe o endereço para um único projeto ou deixe o campo em branco para configurar um workspace depois. Sem opções, `lore init` continua sem perguntas e usa a branch separada no primeiro uso.
+
+Para um **repositório dedicado a um único projeto**, substitua a URL do exemplo e configure tudo em um comando.
+
+```bash
+lore init --storage git-external --project api --remote https://github.com/OWNER/api-memories.git
+```
+
+O parâmetro `--remote` sozinho já seleciona `git-external`. Aceita uma URL HTTPS sem credenciais ou um caminho absoluto local sem espaços. O Lore salva o destino localmente, sem criar o repositório remoto nem testar o acesso. Execute `lore sync --pull` para receber memórias. A publicação exige prévia e aprovação.
+
+**Para vários projetos no mesmo remoto**, omita `--remote` no `init` e siga o [fluxo de workspace](#um-repositório-para-vários-projetos). O vínculo de projeto único usa a branch `lore/memory` e não pode ser convertido automaticamente.
+
+Escolha uma das alternativas abaixo.
 
 | Onde guardar as memórias compartilháveis? | Comando inicial | Próximo passo opcional |
 |---|---|---|
@@ -128,7 +140,7 @@ lore init --project lore-cobaia --json
 | Opção na primeira execução | Comportamento |
 |---|---|
 | `--storage git-orphan` (padrão) | Cria a branch local `lore/memory` com um commit raiz contendo apenas `.lore-memory` e abre um worktree externo |
-| `--storage git-external` | Cria um repositório Git local independente, sem remoto configurado |
+| `--storage git-external` | Cria um repositório Git local independente. O vínculo com um remoto é opcional |
 | `--storage local` | Usa um diretório sem versionamento, inclusive fora de projetos Git |
 
 O nome opcional `--project` é um rótulo. Worktrees do mesmo repositório compartilham a associação. O comando exibe o caminho de `memories`. Com `--json` também mostra as pastas privadas e de índices, ambas fora do worktree. O diretório padrão no Linux é `~/.local/share/lore/projects/<id>/`.

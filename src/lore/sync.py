@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from difflib import unified_diff
+from ipaddress import IPv6Address
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
@@ -52,25 +53,52 @@ class Route:
         return {"label": records.project, "ref": self.ref}
 
 
+def normalize_remote(remote: str) -> str:
+    """Validate locally before creating any persistent storage or binding."""
+    if not remote or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in remote):
+        raise ValueError("Invalid remote address.")
+    if Path(remote).is_absolute():
+        resolved = str(Path(remote).resolve())
+        if any(c.isspace() for c in resolved):
+            raise ValueError("Invalid remote path.")
+        return resolved
+    url = urlsplit(remote)
+    if (
+        url.scheme != "https"
+        or not url.hostname
+        or url.username is not None
+        or url.password is not None
+        or url.query
+        or url.fragment
+        or "\\" in remote
+        or url.port == 0
+    ):
+        raise ValueError("Expected an absolute path or credential-free HTTPS URL.")
+    if url.netloc.startswith("["):
+        if not re.fullmatch(r"\[[0-9A-Fa-f:.]+\](?::[0-9]+)?", url.netloc):
+            raise ValueError("Invalid IPv6 address.")
+        IPv6Address(url.hostname)
+    else:
+        host = url.hostname.encode("idna").decode("ascii").removesuffix(".")
+        if (
+            url.netloc.endswith(":")
+            or len(host) > 253
+            or any(
+                not re.fullmatch(
+                    r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", label
+                )
+                for label in host.split(".")
+            )
+        ):
+            raise ValueError("Invalid HTTPS hostname.")
+    return remote
+
+
 def bind(records: Records, remote: str, *, route: Route | None = None) -> None:
     root = records.shared.parent
     if root.name not in (Storage.ORPHAN.value, Storage.EXTERNAL.value):
         raise Conflict("Use armazenamento Git.")
-    if Path(remote).is_absolute():
-        remote = str(Path(remote).resolve())
-    url = urlsplit(remote)
-    if not (
-        Path(remote).is_absolute()
-        or (
-            url.scheme == "https"
-            and url.hostname
-            and not url.username
-            and not url.password
-            and not url.query
-            and not url.fragment
-        )
-    ) or any(c.isspace() for c in remote):
-        raise ValueError("Use caminho absoluto ou HTTPS sem credenciais.")
+    remote = normalize_remote(remote)
     config = records.private.parent / "sync.json"
     with FileLock(
         str(records.private.parent / "records.lock"), timeout=wait_seconds.get(5)

@@ -85,9 +85,17 @@ Use `title` and `text` only for operations that create a note. The CLI checks re
 
 Audit records and previous revisions stay in the project's private directory. An interrupted operation blocks reads. Run `lore consolidate --resume`. If a source changed, preserve the files and reconcile manually before resuming. The CLI rebuilds the text index. Vector snapshots reconcile on the next query.
 
+## Guided initialization
+
+Run `lore init -i` in an application repository. Choose 1 for a separate Git branch, 2 for a dedicated Git repository or 3 for an unversioned directory. The external option accepts an optional single-project destination. Terminal input for that field is hidden. Do not include credentials in command arguments or piped input. Leave it blank to defer binding, including for dedicated workspace branches. A blank label keeps the current project name or defaults to the repository directory name. Supplied flags skip the corresponding prompts. Cancel before the last answer to exit without creating an association. Prompts go to stderr so `--json` remains machine-readable.
+
+For automation use `lore init --project api --remote https://github.com/OWNER/api-memories.git --json`. The remote implies `git-external` unless you explicitly choose `git-orphan`. Local storage rejects `--remote`. The returned JSON includes `remote` when binding a destination. Lore saves the same binding as `lore sync --remote` in local user data. It leaves application Git remotes unchanged. Repeating the same binding is safe. Changing an existing destination or storage mode is refused.
+
+Use a trusted absolute Git repository path or a credential-free HTTPS URL without query parameters, fragments or whitespace. Initialization validates the address locally. Use [single-project sync](#share-with-git) to fetch or publish separately. If a local write fails after storage initialization, retry with the same options. For a multi-project remote, skip the single-project destination and use the following workflow.
+
 ## Memory Workspaces
 
-Use [the storage selector](../README.md#choose-storage-at-init) before initializing a real repository. The default `git-orphan` keeps the memory history in your application's Git repository. `git-external` creates a separate local Git repository with no remote. `local` keeps an unversioned project directory. All three support reading workspace decisions after explicit enrollment. Only `git-external` supports the dedicated **project** backup below.
+Use [the storage selector](../README.md#choose-storage-at-init) before initializing a real repository. The default `git-orphan` keeps the memory history in your application's Git repository. `git-external` creates a separate local Git repository. Omit `--remote` for workspaces. `local` keeps an unversioned project directory. All three support reading workspace decisions after explicit enrollment. Only `git-external` supports the dedicated **project** backup below.
 
 ### Namespaces and permission boundaries
 
