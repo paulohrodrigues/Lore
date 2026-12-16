@@ -25,6 +25,7 @@ from lore import (
     evolution,
     index,
     mcp_server,
+    onboarding,
     workspace_sync,
 )
 from lore import sync as sharing
@@ -107,7 +108,13 @@ def cli_errors(message: str) -> Generator[None]:
         else:
             typer.echo("Índice indisponível. Tente lore rebuild.", err=True)
         raise typer.Exit(4) from exc
-    except (OSError, KeyError, TypeError, ValueError) as exc:
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        ValueError,
+        subprocess.CalledProcessError,
+    ) as exc:
         typer.echo(message, err=True)
         raise typer.Exit(3) from exc
 
@@ -179,6 +186,17 @@ def init(
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
     """Initialize local memory without contacting the remote."""
+    guided = None
+    if (
+        not interactive
+        and not as_json
+        and storage is project is remote is None
+        and sys.stdin.isatty()
+        and sys.stdout.isatty()
+    ):
+        with cli_errors("Invalid setup. Run lore setup."):
+            guided = onboarding.defaults()
+        interactive = guided is not None
     if remote is not None:
         if storage == Storage.LOCAL:
             raise typer.BadParameter(
@@ -208,6 +226,8 @@ def init(
         if remote is not None:
             sharing.bind(Records.open(project), remote)
             result["remote"] = remote
+    if guided is not None:
+        finish_setup(guided)
     if as_json:
         typer.echo(json.dumps(result))
     else:
@@ -216,6 +236,75 @@ def init(
             typer.echo(
                 "Remote configured locally. Run 'lore sync --pull' to fetch shared notes."
             )
+
+
+def finish_setup(default: engine.Engine) -> None:
+    with indexed_project(None) as records:
+        configured = (records.private.parent / "retrieval.json").exists()
+        choice = engine.selected(records) if configured else default
+        typer.echo(f"Preparing {choice.value} for {records.project}.")
+        index.rebuild(records)
+        build_index(records, onboarding.models(), choice)
+        if not configured:
+            engine.configure(records, choice)
+        access = setup_prompt(
+            "Codex access (shared / all including private / off to revoke / blank to keep unchanged)"
+        ).strip()
+        if access:
+            if access not in {scope.value for scope in Scope}:
+                raise typer.BadParameter("Choose shared, all or off. Access unchanged.")
+            codex.authorize(records, Scope(access).value, onboarding.models())
+            typer.echo("Review /hooks in Codex. Run lore install codex if needed.")
+
+
+@app.command()
+def setup() -> None:
+    """Choose a search model and optionally install the Codex integration."""
+    from importlib.util import find_spec
+
+    with cli_errors(
+        "Setup failed. Check the model cache, network and Codex configuration."
+    ):
+        onboarding.managed()
+        available = find_spec("llama_cpp") is not None
+        choice = engine.Engine.V1
+        if available:
+            answer = setup_prompt(
+                "Search engine [v2 recommended / v1, default v2]"
+            ).strip()
+            if answer not in ("", "v1", "v2"):
+                raise typer.BadParameter("Choose v1 or v2.")
+            choice = engine.Engine(answer or "v2")
+        else:
+            typer.echo(
+                "This installation supports v1. Use the managed --v2 update for v2."
+            )
+        if choice == engine.Engine.V2:
+            typer.echo(
+                "EmbeddingGemma (~334 MB). Review terms at https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF"
+            )
+        else:
+            typer.echo("BGE-M3 (~2.3 GB). https://huggingface.co/BAAI/bge-m3")
+        if not typer.confirm(
+            "Download or verify this model for local search?", default=False
+        ):
+            raise typer.Abort()
+        integration = typer.confirm(
+            "Install the Codex hook and skills without granting access?", default=False
+        )
+        typer.echo("Preparing the model...")
+        onboarding.configure(choice, integration)
+        if integration:
+            typer.echo("Review /hooks in Codex.")
+        typer.echo("Ready. Run lore init in your project.")
+
+
+@app.command()
+def update() -> None:
+    """Install the latest stable GitHub release in the default managed prefix."""
+    with cli_errors("Update failed. Check GitHub access and the managed installation."):
+        if not onboarding.update():
+            typer.echo("No newer stable release.")
 
 
 def handle_record(
@@ -355,10 +444,18 @@ def stats(
 
 @app.command()
 def doctor(
+    installation: Annotated[bool, typer.Option("--installation")] = False,
     project: Annotated[str | None, typer.Option()] = None,
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
-    """Verifica o ambiente e o índice local sem reconstruí-lo."""
+    """Check this project or verify the managed installation and configured model."""
+    if installation:
+        with cli_errors("Check the managed installation and rerun lore setup."):
+            status = onboarding.diagnose()
+            report(status, as_json)
+            if not status["ok"]:
+                raise typer.Exit(4)
+        return
     with indexed_project(project) as records:
         result = diagnostics.doctor(records)
         report(result, as_json)
@@ -402,32 +499,35 @@ def get_engine(key: str) -> None:
 @app.command()
 def prepare(models: Annotated[Path, typer.Option("--models")]) -> None:
     """Build or validate this project's vector index without exposing passages."""
+    with indexed_project(None) as records:
+        build_index(records, models, engine.selected(records))
+
+
+def build_index(records: Records, models: Path, choice: engine.Engine) -> None:
     from lore.snapshot import snapshot
 
-    with indexed_project(None) as records:
-        choice = engine.selected(records)
-        provider = (
-            load_provider(models)
-            if choice == engine.Engine.V1
-            else engine.load(choice, models).documents
+    provider = (
+        load_provider(models)
+        if choice == engine.Engine.V1
+        else engine.load(choice, models).documents
+    )
+    with snapshot(records, provider) as view:
+        count = view.index.ntotal
+    counts: dict[str, int] = {}
+    member = ws.membership(records)
+    if member:
+        for level in member.levels():
+            with snapshot(ws.store(records, member, level), provider) as view:
+                counts[level] = view.index.ntotal
+    typer.echo(
+        json.dumps(
+            {
+                "engine": choice,
+                "sections": count,
+                **({"inherited": counts} if member else {}),
+            }
         )
-        with snapshot(records, provider) as view:
-            count = view.index.ntotal
-        counts: dict[str, int] = {}
-        member = ws.membership(records)
-        if member:
-            for level in member.levels():
-                with snapshot(ws.store(records, member, level), provider) as view:
-                    counts[level] = view.index.ntotal
-        typer.echo(
-            json.dumps(
-                {
-                    "engine": choice,
-                    "sections": count,
-                    **({"inherited": counts} if member else {}),
-                }
-            )
-        )
+    )
 
 
 @app.command("recall")
@@ -612,9 +712,22 @@ def agent_access(
 
 @app.command()
 def uninstall(
-    agent: Agent, home: Annotated[Path | None, typer.Option("--home")] = None
+    agent: Annotated[Agent | None, typer.Argument()] = None,
+    home: Annotated[Path | None, typer.Option("--home")] = None,
 ) -> None:
-    """Retira o hook deste Python e os arquivos originais da skill."""
+    """Remove the managed installation or only the specified integration."""
+    if agent is None:
+        if home is not None:
+            raise typer.BadParameter("--home requires codex.")
+        with cli_errors("Could not remove the managed installation."):
+            onboarding.managed()
+            typer.confirm(
+                "Remove Lore and its current Codex integration? Memories, access settings and models will remain.",
+                abort=True,
+            )
+            onboarding.remove()
+            typer.echo("Lore removed.")
+        return
     with cli_errors("Confira a pasta e hooks.json."):
         codex.install(
             home or Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")),

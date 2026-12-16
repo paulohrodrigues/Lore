@@ -6,6 +6,26 @@
 
 **Do not run `pip install lore`.** The [PyPI name](https://pypi.org/project/lore/) belongs to another project. Use a reviewed Lore checkout. Inspect [the installer](../scripts/manage.py) and [lockfile](../uv.lock) first. The Linux release uses Python 3.12 and uv 0.10.9 without sudo.
 
+### Guided installation
+
+Use the [three steps in the README](../README.md#quick-start) with the default Linux paths. The [shell installer](../install.sh) trusts this repository's versioned GitHub tag over HTTPS and your Git configuration. Review the script before piping it to a shell. You can also save the script from the release, inspect it and run `sh install.sh`. Use `sh install.sh --v1` for a new installation without the v2 build. The script uses Git, curl, tar and standard GNU utilities. It checks the SHA-256 of the temporary uv binary if uv 0.10.9 is unavailable. It installs Python 3.12 through uv, stages a locked build in `~/.local/opt/lore` and links `~/.local/bin/lore` to the current launcher. It never edits your shell profile.
+
+Run `lore setup` with that launcher. Choose v2 (EmbeddingGemma Q8, about 334 MB) or v1 (BGE-M3, about 2.3 GB). Setup downloads or verifies only the chosen model in `~/.cache/lore/models`. Rerun setup to add the other model or change the default for guided initialization. Declining Codex installation leaves any existing integration in place. Setup does not grant project access.
+
+Run bare `lore init` with terminal input and output after setup. Choose storage, provide the same storage and label on repeat runs and review the access prompt. A previously configured engine takes priority. Preparation precedes new access grants. If it fails, the storage association remains and you can retry after repairing the cache. Blank access preserves any existing grants. Explicit choices replace the project grant without workspace inheritance. Explicit init flags and scripted calls retain the storage-only workflow. For those, follow the manual engine and authorization instructions below.
+
+Run `lore doctor --installation` anywhere to verify the release, launcher on PATH and selected model. Before setup, `setup_required` is true. Plain `lore doctor` checks the current project’s text index and reports the selected engine and its expected model. Guided init prepares both the text and vector indexes. A later change to notes can make the text index stale. Run `lore rebuild` to refresh it. Stop project daemons with `lore stop` before upgrading or removing Lore. Run `lore update` to check GitHub for a newer stable release and install it with the current backend support. A failed build leaves the active release in place. To upgrade from 2.2 or add v2 to a v1 build, use a reviewed 2.3.0 checkout with uv 0.10.9 and Python 3.12.
+
+```bash
+python3 scripts/manage.py update --prefix "$HOME/.local/opt/lore" --v2
+export PATH="$HOME/.local/opt/lore/current:$PATH"
+lore setup
+```
+
+Use `lore uninstall codex` to remove just the integration. Before removing Lore, revoke grants separately in each project if desired (see below). Confirm `lore uninstall` to remove the current Codex profile's integration, managed releases, setup preference and matching launcher link. Other profiles, models, memories, project permissions and uv caches remain. A future installation can reuse retained grants. Use the manual workflow below for custom prefixes.
+
+### Manual installation
+
 Choose a dedicated private prefix separate from your models and notes. The optional `--models` argument downloads and verifies BGE-M3 and, with `--v2`, EmbeddingGemma. Review the [model terms](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) first. Omit it to prepare the environment alone.
 
 ```bash

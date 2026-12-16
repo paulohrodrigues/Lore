@@ -132,6 +132,9 @@ exec {interpreter} -I -c 'from lore.cli import app; app(prog_name="lore")' "$@"
     (folder / ".managed").write_text(folder.name)
     files = {"bin/lore": hashlib.sha256((folder / "bin/lore").read_bytes()).hexdigest()}
     files["lore"] = hashlib.sha256(launcher.read_bytes()).hexdigest()
+    for script in (ROOT / "scripts/manage.py", ROOT / "install.sh"):
+        shutil.copyfile(script, folder / script.name)
+        files[script.name] = hashlib.sha256(script.read_bytes()).hexdigest()
     for path in folder.glob("lib/python*/site-packages/lore/**/*"):
         if path.is_file() and "__pycache__" not in path.parts:
             files[str(path.relative_to(folder))] = hashlib.sha256(
@@ -200,6 +203,9 @@ def manage(
             raise ValueError("Use cache externo ao prefixo")
         active = target(prefix, "current")
         previous = target(prefix, "backup")
+        if action == "verify" and active:
+            verify(prefix / active)
+            return
         if action == "uninstall":
             for name in ("current", "backup"):
                 (prefix / name).unlink(missing_ok=True)
@@ -250,7 +256,7 @@ def manage(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "action", choices=["install", "update", "rollback", "uninstall"]
+        "action", choices=["install", "update", "rollback", "uninstall", "verify"]
     )
     parser.add_argument("--prefix", type=Path, default=Path.home() / ".local/opt/lore")
     parser.add_argument("--models", type=Path)
