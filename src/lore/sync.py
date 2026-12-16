@@ -2,6 +2,7 @@
 
 import json
 import re
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from difflib import unified_diff
 from pathlib import Path
@@ -32,7 +33,26 @@ IDENTITY = ("-c", "user.name=Lore", "-c", "user.email=lore@localhost")
 Files = dict[str, str]
 
 
-def bind(records: Records, remote: str) -> None:
+@dataclass(frozen=True)
+class Route:
+    ref: str
+    generation: str
+
+    def __post_init__(self) -> None:
+        slug = r"[a-z][a-z0-9-]{0,62}"
+        if not re.fullmatch(
+            rf"refs/heads/lore/(global|workspaces/{slug}/(shared|projects/{slug}))",
+            self.ref,
+        ) or not re.fullmatch("[0-9a-f]{32}", self.generation):
+            raise Conflict("Invalid workspace destination.")
+
+    def identity(self, records: Records) -> dict[str, str]:
+        if records.shared.parent.name != Storage.EXTERNAL.value:
+            raise Conflict("Dedicated sync requires git-external project storage.")
+        return {"label": records.project, "ref": self.ref}
+
+
+def bind(records: Records, remote: str, *, route: Route | None = None) -> None:
     root = records.shared.parent
     if root.name not in (Storage.ORPHAN.value, Storage.EXTERNAL.value):
         raise Conflict("Use armazenamento Git.")
@@ -55,7 +75,12 @@ def bind(records: Records, remote: str) -> None:
     with FileLock(
         str(records.private.parent / "records.lock"), timeout=wait_seconds.get(5)
     ):
-        data = json.dumps({"project": records.project, "remote": remote}).encode()
+        data = json.dumps(
+            {
+                "project": route.identity(records) if route else records.project,
+                "remote": remote,
+            }
+        ).encode()
         if config.exists() and read_bytes(config) != data:
             raise Conflict("Remoto diferente do autorizado.")
         atomic(config, data)
@@ -92,7 +117,7 @@ def branch(root: Path) -> tuple[str, str, str]:
     return ref, head, base
 
 
-def tree(root: Path, sha: str) -> Files:
+def tree(root: Path, sha: str, marker_text: str = MARKER) -> Files:
     if not sha:
         return {}
     files: Files = {}
@@ -107,7 +132,7 @@ def tree(root: Path, sha: str) -> Files:
         text = git(root, "cat-file", "blob", blob) + "\n"
         if git(root, "hash-object", "--stdin", data=text) != blob:
             raise Conflict("Codificação inesperada.")
-        if name == ".lore-memory" and text == MARKER + "\n":
+        if name == ".lore-memory" and text == marker_text + "\n":
             marker = True
         elif re.fullmatch(r"memories/[\w.-]+\.md", name):
             files[name[9:]] = text
@@ -149,7 +174,7 @@ def validate(
                     )
 
 
-def commit(repo: Path, files: Files, parent: str) -> str:
+def commit(repo: Path, files: Files, parent: str, marker_text: str = MARKER) -> str:
     def blob(text: str) -> str:
         return git(repo, "hash-object", "-w", "--stdin", data=text)
 
@@ -160,7 +185,7 @@ def commit(repo: Path, files: Files, parent: str) -> str:
     top = git(
         repo,
         "mktree",
-        data=f"100644 blob {blob(MARKER + chr(10))}\t.lore-memory\n"
+        data=f"100644 blob {blob(marker_text + chr(10))}\t.lore-memory\n"
         + (f"040000 tree {nested}\tmemories\n" if files else ""),
     )
     return git(
@@ -181,10 +206,13 @@ def integrate(
     private: set[UUID],
     state: tuple[str, str, str],
     send: bool,
+    route: Route | None = None,
 ) -> str:
+    destination = route.ref if route else REF
+    marker = f"{MARKER} {destination}" if route else MARKER
     root = records.shared.parent
     ref, head, base = state
-    initial = tree(root, base)
+    initial = tree(root, base, marker)
     if Path(remote).is_absolute():
         check_path(Path(remote))
     with TemporaryDirectory() as tmp:
@@ -196,7 +224,13 @@ def integrate(
         if git(repo, "remote", "get-url", "--push", "--all", "authorized") != remote:
             raise Conflict("Endereço de envio reescrito.")
         listing = git(
-            repo, "-c", "http.followRedirects=false", "ls-remote", "--refs", remote, REF
+            repo,
+            "-c",
+            "http.followRedirects=false",
+            "ls-remote",
+            "--refs",
+            remote,
+            destination,
         )
         tip = listing.split()[0] if listing else ""
         if tip:
@@ -208,7 +242,7 @@ def integrate(
                 "--no-tags",
                 "--no-recurse-submodules",
                 remote,
-                REF,
+                destination,
             )
             if git(repo, "rev-parse", "FETCH_HEAD") != tip:
                 raise Conflict("Remoto alterado.")
@@ -218,10 +252,10 @@ def integrate(
                 repo, "rev-list", tip, *(["^" + base] if base else [])
             ).splitlines()
             for revision in history:
-                validate(records, tree(repo, revision), private, False)
+                validate(records, tree(repo, revision, marker), private, False)
         elif base:
             raise Conflict("Branch remota removida.")
-        incoming = tree(repo, tip)
+        incoming = tree(repo, tip, marker)
         if not initial.keys() <= local.keys() or not initial.keys() <= incoming.keys():
             raise Conflict("Exclusão física detectada. Use invalidação.")
         merged = dict(incoming)
@@ -237,8 +271,8 @@ def integrate(
             if Path(remote).is_absolute():
                 check_path(Path(remote))
             if not tip:
-                tip = commit(repo, {}, "")
-            new = commit(repo, merged, tip)
+                tip = commit(repo, {}, "", marker)
+            new = commit(repo, merged, tip, marker)
             git(
                 repo,
                 "-c",
@@ -248,7 +282,7 @@ def integrate(
                 "push",
                 "--no-verify",
                 remote,
-                f"{new}:{REF}",
+                f"{new}:{destination}",
             )
             tip = new
         if not tip:
@@ -331,14 +365,24 @@ def sync(
     approve: str | None = None,
     resume: bool = False,
     pull: bool = False,
+    route: Route | None = None,
+    origin_private: set[UUID] | None = None,
 ) -> dict[str, Any]:
     if sum((approve is not None, resume, pull)) > 1:
         raise ValueError
     folder = records.private.parent
     with FileLock(str(folder / "records.lock"), timeout=wait_seconds.get(5)):
         config = json.loads(read_bytes(folder / "sync.json"))
-        if config["project"] != records.project:
+        identity = route.identity(records) if route else records.project
+        if config["project"] != identity:
             raise Conflict("Projeto incompatível.")
+        queue = folder / "sync-approved"
+        if (
+            resume
+            and route
+            and not read_bytes(queue).decode().startswith(route.generation + ".")
+        ):
+            raise Conflict("Workspace approval expired.")
         recovered = recover_index(records)
         if recovered:
             build(database(records), records)
@@ -347,19 +391,25 @@ def sync(
             return {"commit": branch(records.shared.parent)[2], "recovered": True}
         state = branch(records.shared.parent)
         local: Files = {}
-        private: set[UUID] = set()
+        private = set(origin_private or set())
         for path, m in records.validated_files():
             if m.metadata.visibility == "private":
                 private.add(m.metadata.id)
             else:
                 local[path.name] = read_bytes(path).decode()
         validate(records, local, private, False)
-        before = tree(records.shared.parent, state[2])
+        before = tree(
+            records.shared.parent,
+            state[2],
+            f"{MARKER} {route.ref}" if route else MARKER,
+        )
         token = checksum([config, state, local])
-        queue = folder / "sync-approved"
+        if route:
+            token = route.generation + "." + token
         if not (approve or resume or pull):
             return {
                 "review": token,
+                **({"ref": route.ref} if route else {}),
                 "remote": config["remote"],
                 "diff": {
                     name: list(
@@ -379,7 +429,9 @@ def sync(
             if (read_bytes(queue).decode() if resume else approve) != token:
                 raise Conflict("Aprovação desatualizada.")
             atomic(queue, token.encode())
-        tip = integrate(records, config["remote"], local, private, state, not pull)
+        tip = integrate(
+            records, config["remote"], local, private, state, not pull, route
+        )
         if not pull:
             queue.unlink()
     rebuild(records)
