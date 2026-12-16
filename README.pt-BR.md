@@ -1,19 +1,19 @@
-# Lore · 2.0.0
+# Lore · 2.1.0
 
-[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.0.0) · [MIT](LICENSE)
+[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.1.0) · [MIT](LICENSE)
 
 O Lore dá aos agentes de programação uma memória por projeto. Registre uma decisão em Markdown com a fonte e recupere essa informação em outra sessão do Codex. Você escolhe o que fica privado, o que pode acompanhar um prompt e o que vai para o Git.
 
 **Exemplo.** A equipe escolheu RabbitMQ para processar pedidos. Semanas depois, você pede ao Codex que implemente novas tentativas de processamento. O Lore pode enviar a decisão e a fonte junto com o pedido. Se a escolha mudar, invalide a memória para que ela deixe de aparecer nas buscas atuais.
 
-[Início rápido](#início-rápido) · [Armazenamento](#onde-ficam-as-memórias) · [Busca](#como-a-v2-seleciona-evidências) · [Codex](#codex-em-linux) · [Arquitetura](#decisões-de-arquitetura) · [Comparativo](#comparação-com-outras-ferramentas) · [Diagnóstico](#solução-de-problemas) · [Desenvolvimento](#desenvolvimento)
+[Início rápido](#início-rápido) · [Escolher repositório](#escolha-do-armazenamento-no-init) · [Armazenamento](#onde-ficam-as-memórias) · [Busca](#como-a-v2-seleciona-evidências) · [Codex](#codex-em-linux) · [Arquitetura](#decisões-de-arquitetura) · [Comparativo](#comparação-com-outras-ferramentas) · [Diagnóstico](#solução-de-problemas) · [Desenvolvimento](#desenvolvimento)
 
 ## Início rápido
 
 **A versão estável cobre Linux x86-64, Python 3.12 e Codex.** Para o primeiro teste local, basta ter Git, [uv](https://docs.astral.sh/uv/) e Python. Use Bash. Se já tiver o repositório, entre na pasta dele e pule o clone.
 
 ```bash
-git clone --branch v2.0.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.1.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -53,7 +53,50 @@ lore recall "Qual tecnologia a loja adotou para a fila de pedidos?" --models "$M
 
 Confira se aparecem `v2` e uma resposta com RabbitMQ. Repita a consulta com `--shared-only`. A memória privada deve desaparecer. Execute `lore stop` antes de sair do exemplo. Em outro terminal, restaure as variáveis `PREFIX`, `MODELS` e `LORE_SRC` e o caminho do executável gerenciado no `PATH`.
 
-**Para usar no seu repositório**, entre na raiz dele, execute `lore init --json` e repita os comandos de configuração e preparação. Projetos sem configuração usam a v1. A instalação, a escolha do mecanismo de busca e o [acesso do agente](#codex-em-linux) são independentes.
+**Para usar no seu repositório**, entre na raiz dele, [escolha como inicializar](#escolha-do-armazenamento-no-init) e repita os comandos de configuração e preparação. Projetos sem configuração usam a v1. A instalação, a escolha do mecanismo de busca e o [acesso do agente](#codex-em-linux) são independentes.
+
+## Escolha do armazenamento no init
+
+Na primeira execução, escolha **um** dos comandos abaixo dentro do **repositório da aplicação**. O `init` define o armazenamento local. Você informa o endereço remoto em outra etapa, quando quiser sincronizar.
+
+| Onde guardar as memórias compartilháveis? | Comando inicial | Próximo passo opcional |
+|---|---|---|
+| No Git da própria aplicação | `lore init --storage git-orphan --project api` | Padrão. Usa a branch local `lore/memory` em um worktree separado. |
+| Em um repositório exclusivo para este projeto | `lore init --storage git-external --project api` | Vincule um destino de confiança com `lore sync --remote "$DESTINATION"`. |
+| Em um repositório dedicado a vários projetos | `lore init --storage git-external --project api` | Entre em um workspace e use `lore workspace sync` conforme o exemplo abaixo. |
+| Só neste computador, sem histórico Git | `lore init --storage local --project api` | Sem sincronização Git do projeto. |
+
+A opção externa cria um repositório local separado, fora da árvore de código. A inicialização não publica nada. Os dois fluxos externos usam estruturas de branches diferentes. Escolha **um** antes de vincular o remoto do projeto. Repetir o `init` não altera o modo nem o destino já configurado. Em todos os modos, o Git do Lore deixa de fora as memórias privadas.
+
+### Um repositório para vários projetos
+
+Use **um nome diferente para cada projeto**, como `api` e `frontend`. Em cada repositório, após inicializar com armazenamento externo, execute os comandos abaixo. Substitua o destino pelo caminho absoluto de um repositório Git bare de confiança ou por uma URL HTTPS sem credenciais.
+
+```bash
+DESTINATION=/absolute/path/to/memories.git
+lore workspace join store
+lore workspace status
+lore workspace sync project --remote "$DESTINATION"
+lore workspace sync workspace --remote "$DESTINATION"
+lore workspace sync project --pull
+lore workspace sync workspace --pull
+```
+
+A associação habilita as decisões do workspace na busca local. As notas privadas e as decisões específicas dos outros projetos ficam fora da consulta. Execute o exemplo **uma única vez** para criar uma decisão compartilhada no workspace.
+
+```bash
+lore workspace add workspace --title "Retry policy" --text "Retry at most 8 times." \
+  --source "ADR-42" --subject retries --approve-share
+lore workspace sync workspace
+```
+
+Confira o destino, a branch e o diff. Só depois da revisão, execute `lore workspace sync workspace --approve "$REVIEW"` usando o valor de revisão retornado. Repita a prévia e a aprovação com `project` para as memórias compartilháveis específicas do projeto. Para restaurar em outra máquina, use os mesmos nomes e faça o pull. As memórias privadas e configurações locais ficam fora desse backup.
+
+Para preferências pessoais, escolha `lore workspace join store --include-global` no lugar da associação acima. O escopo global atende aos projetos deste perfil que optaram por usá-lo. Para evitar a publicação, deixe esse escopo sem um remoto vinculado. Para o Codex, execute `lore agent-access codex shared --workspace --models "$MODELS"` após instalar a integração e preparar o modelo. Autorizações anteriores continuam restritas ao projeto. Use `lore recall "retry policy" --models "$MODELS" --project-only` para uma consulta sem herança.
+
+**Saída e rollback.** Execute `lore workspace leave` para desativar a herança e preservar as memórias e os vínculos com os destinos. Encerre os daemons antes de voltar à versão anterior. O Lore 2.0 não sincroniza as branches dedicadas do workspace.
+
+**Quem lê o repositório pode ler todas as branches.** Use repositórios separados para clientes diferentes. Veja [comandos, restauração e permissões](docs/guide.md#memory-workspaces).
 
 ## Onde ficam as memórias
 

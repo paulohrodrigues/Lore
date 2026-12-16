@@ -15,8 +15,18 @@ from uuid import UUID
 import typer
 from filelock import Timeout
 
-from lore import codex, daemon, diagnostics, engine, evolution, index, mcp_server
+from lore import (
+    codex,
+    daemon,
+    diagnostics,
+    engine,
+    evolution,
+    index,
+    mcp_server,
+    workspace_sync,
+)
 from lore import sync as sharing
+from lore import workspaces as ws
 from lore.evaluation import benchmark
 from lore.memory import Memory
 from lore.records import Records, read_bytes
@@ -313,7 +323,21 @@ def prepare(models: Annotated[Path, typer.Option("--models")]) -> None:
         )
         with snapshot(records, provider) as view:
             count = view.index.ntotal
-        typer.echo(json.dumps({"engine": choice, "sections": count}))
+        counts: dict[str, int] = {}
+        member = ws.membership(records)
+        if member:
+            for level in member.levels():
+                with snapshot(ws.store(records, member, level), provider) as view:
+                    counts[level] = view.index.ntotal
+        typer.echo(
+            json.dumps(
+                {
+                    "engine": choice,
+                    "sections": count,
+                    **({"inherited": counts} if member else {}),
+                }
+            )
+        )
 
 
 @app.command("recall")
@@ -322,6 +346,7 @@ def recall_command(
     models: Annotated[
         Path, typer.Option("--models", help="Diretório local com bge-full.")
     ],
+    project_only: Annotated[bool, typer.Option("--project-only")] = False,
     service: Annotated[
         bool, typer.Option("--daemon", help="Inicia ou reutiliza o daemon local.")
     ] = False,
@@ -332,6 +357,7 @@ def recall_command(
 ) -> None:
     """Recupera contexto local com FTS5 e vetores, sem chamar um agente."""
     with indexed_project(project) as records:
+        membership = None if project_only else ws.token(records)
         if service:
             deadline = monotonic() + wait_seconds.get(30)
             daemon.ensure(records, models, 300, deadline)
@@ -339,6 +365,7 @@ def recall_command(
                 records,
                 daemon.Request(
                     action="recall",
+                    membership=membership,
                     query=query,
                     shared_only=shared_only,
                     deadline=deadline,
@@ -355,15 +382,18 @@ def recall_command(
                 runtime = engine.Runtime(choice, v1, v1)
             else:
                 runtime = engine.load(choice, models)
-            result = runtime.search(
+            result = runtime.scoped(
                 records,
                 query,
+                membership=membership,
                 budget=budget,
                 shared_only=shared_only,
             )
             context = result.context
             ids = result.delivered
             truncated = result.truncated
+        if membership and membership != ws.token(records):
+            raise Conflict("Workspace changed during retrieval.")
         if as_json:
             typer.echo(
                 json.dumps(
@@ -481,11 +511,12 @@ def install(
 def agent_access(
     agent: Agent,
     scope: Scope,
+    workspace: Annotated[bool, typer.Option("--workspace")] = False,
     models: Annotated[Path | None, typer.Option("--models")] = None,
 ) -> None:
     """Permite ao Codex receber contexto deste projeto ou revoga a permissão."""
     with indexed_project(None) as records:
-        codex.authorize(records, scope.value, models)
+        codex.authorize(records, scope.value, models, workspace=workspace)
         typer.echo(scope.value)
 
 
@@ -574,3 +605,120 @@ def mcp_command() -> None:
         except ImportError as exc:
             typer.echo("Instale o grupo native para usar MCP.", err=True)
             raise typer.Exit(3) from exc
+
+
+workspace_app = typer.Typer(
+    help="Manage shared workspace decisions and optional global preferences."
+)
+app.add_typer(workspace_app, name="workspace")
+
+
+@workspace_app.command("join")
+def join_workspace(
+    name: str, include_global: Annotated[bool, typer.Option("--include-global")] = False
+) -> None:
+    """Join one named workspace. No remote is contacted."""
+    with indexed_project(None) as records:
+        member = ws.join(records, name, include_global)
+        typer.echo(member.name)
+
+
+@workspace_app.command("leave")
+def leave_workspace() -> None:
+    """Detach without deleting notes or remote bindings."""
+    with indexed_project(None) as records:
+        ws.leave(records)
+
+
+@workspace_app.command("status")
+def workspace_status() -> None:
+    """Inspect membership and shared directories."""
+    with indexed_project(None) as records, ws.lock(records):
+        member = ws.membership(records)
+        paths = (
+            {
+                level: str(ws.store(records, member, level).shared)
+                for level in member.levels()
+            }
+            if member
+            else {}
+        )
+        typer.echo(
+            json.dumps(
+                {
+                    "project": records.project,
+                    "workspace": member.name if member else None,
+                    "paths": paths,
+                }
+            )
+        )
+
+
+@workspace_app.command("add")
+def add_workspace_note(
+    level: ws.Level,
+    title: Annotated[str, typer.Option()],
+    text: Annotated[str, typer.Option()],
+    source: Annotated[str, typer.Option()],
+    subject: Annotated[str | None, typer.Option()] = None,
+    approve_share: Annotated[bool, typer.Option("--approve-share")] = False,
+) -> None:
+    """Save a reviewed shared note in the selected scope."""
+    with indexed_project(None) as records:
+        item = ws.add(
+            records,
+            level,
+            codex.Note(title=title, text=text, source=source),
+            subject,
+            approve_share,
+        )
+        typer.echo(json.dumps({"id": str(item.metadata.id), "revision": item.revision}))
+
+
+@workspace_app.command("show")
+def show_workspace_note(
+    level: ws.Level,
+    identifier: UUID,
+    history: Annotated[bool, typer.Option("--history")] = False,
+) -> None:
+    """Print a shared note with its provenance."""
+    with indexed_project(None) as records, ws.lock(records):
+        item = ws.store(records, ws.require(records), level).show(
+            identifier, history=history
+        )
+        if item.metadata.visibility != "shared":
+            raise Conflict("Expected a shared note.")
+        typer.echo(item.render().decode(), nl=False)
+
+
+@workspace_app.command("forget")
+def forget_workspace_note(
+    level: ws.Level,
+    identifier: UUID,
+    reason: Annotated[str, typer.Option()],
+    approve_share: Annotated[bool, typer.Option("--approve-share")] = False,
+) -> None:
+    """Invalidate a shared decision across projects using this scope."""
+    with indexed_project(None) as records, ws.lock(records):
+        if not approve_share:
+            raise Conflict("Use --approve-share to invalidate shared notes.")
+        item = ws.store(records, ws.require(records), level).forget(
+            identifier, reason, True, origin_private=ws.private_ids(records)
+        )
+        typer.echo(str(item.metadata.id))
+
+
+@workspace_app.command("sync")
+def sync_workspace(
+    target: workspace_sync.Target,
+    remote: Annotated[str | None, typer.Option("--remote")] = None,
+    approve: Annotated[str | None, typer.Option("--approve")] = None,
+    resume: Annotated[bool, typer.Option("--resume")] = False,
+    pull: Annotated[bool, typer.Option("--pull")] = False,
+) -> None:
+    """Preview one scope. Bind --remote first, then --pull or --approve REVIEW."""
+    with indexed_project(None) as records:
+        result = workspace_sync.synchronize(
+            records, target, remote=remote, approve=approve, resume=resume, pull=pull
+        )
+        typer.echo(json.dumps(result, ensure_ascii=False, indent=2))

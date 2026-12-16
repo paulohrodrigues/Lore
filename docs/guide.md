@@ -85,7 +85,77 @@ Use `title` and `text` only for operations that create a note. The CLI checks re
 
 Audit records and previous revisions stay in the project's private directory. An interrupted operation blocks reads. Run `lore consolidate --resume`. If a source changed, preserve the files and reconcile manually before resuming. The CLI rebuilds the text index. Vector snapshots reconcile on the next query.
 
+## Memory Workspaces
+
+Use [the storage selector](../README.md#choose-storage-at-init) before initializing a real repository. The default `git-orphan` keeps the memory history in your application's Git repository. `git-external` creates a separate local Git repository with no remote. `local` keeps an unversioned project directory. All three support reading workspace decisions after explicit enrollment. Only `git-external` supports the dedicated **project** backup below.
+
+### Namespaces and permission boundaries
+
+```mermaid
+flowchart TB
+    API["API project"] -->|join store| W["Workspace store"]
+    Web["Frontend project"] -->|join store| W
+    API -->|include-global| G["Profile preferences"]
+    API -->|project sync| A["lore/workspaces/store/projects/api"]
+    Web -->|project sync| B["lore/workspaces/store/projects/frontend"]
+    W -->|workspace sync| C["lore/workspaces/store/shared"]
+    G -->|optional global sync| D["lore/global"]
+```
+
+Arrows to branches represent separately approved sync operations. Choose one trusted remote repository for the first three branches, or different repositories if their readers differ. A repository reader can access every branch and older revision. The global branch can be bound separately to a personal remote or left local. A single unbound global store is still visible to all projects opting in under the same OS data profile. Workspace names are local to that profile. Use different names for unrelated teams, even with separate remotes. Membership assumes a trusted local user. It cannot restrict other processes with the same filesystem access.
+
+### Start and share
+
+1. From the first application checkout run `lore init --storage git-external --project api --json`, then `lore workspace join store`. In the other checkout use `frontend` instead of `api`. Use lowercase slugs starting with a letter, then letters, digits or hyphens, up to 63 characters. Each project label has one owner per workspace in the local profile once bound. A second checkout of the same Git worktree family shares its identity.
+2. For global conventions include `--include-global` when joining. To change membership run `lore workspace leave` first. `lore workspace status` reports current paths. Leaving disables inheritance and invalidates workspace consent and pending publication approvals for this membership. Notes, ownership reservations, destination bindings and the project-level Codex grant remain.
+3. Add a workspace or global rule explicitly. Both require `--approve-share` because they are shared across opted-in projects even before publication. Never include secrets. Use a short stable subject for overrides. The command returns the UUID and revision. Source text in command arguments may be visible to other local processes and shell history.
+
+```bash
+lore workspace add workspace --title "Retry policy" --text "Retry at most 8 times." \
+  --source "ADR-42" --subject retries --approve-share
+lore workspace add global --title "Report language" --text "Write reports in English." \
+  --source "Personal convention" --subject language --approve-share
+lore workspace show workspace "$ID"
+lore workspace forget workspace "$ID" --reason "Superseded by ADR-91" --approve-share
+lore workspace show workspace "$ID" --history
+```
+
+Use the UUID from the first command as ID. The last two commands demonstrate invalidation and history. Invalidation affects all users of this local store. Propagate it to remote readers with a new reviewed sync. Ordinary `capture`, `remember`, `search`, `show`, diagnostics, consolidation and MCP keep their project scope.
+
+### Dedicated backup and restore
+
+Set DESTINATION to a trusted absolute bare repository path or HTTPS URL without credentials. For a new local destination, run `git init --bare "$DESTINATION"` once. In each project, use the desired TARGET from the table. Each scope has one persistent destination. The first command binds and returns a local preview. It does not publish notes.
+
+| TARGET | Branch | Scope |
+|---|---|---|
+| `project` | `lore/workspaces/store/projects/api` | Shared project Markdown only |
+| `workspace` | `lore/workspaces/store/shared` | Decisions shared by the store workspace |
+| `global` | `lore/global` | Explicitly shared profile preferences |
+
+```bash
+TARGET=project
+lore workspace sync "$TARGET" --remote "$DESTINATION"
+lore workspace sync "$TARGET" --pull
+lore workspace sync "$TARGET"
+```
+
+Check the remote, branch and every line of the diff. Copy the latest review value into REVIEW. To publish run `lore workspace sync "$TARGET" --approve "$REVIEW"`. After connection failure use `lore workspace sync "$TARGET" --resume` under the same membership. For a stale approval preview again. For conflicting revisions preserve both copies and reconcile before another sync. Never replace a project backup with a different project's branch.
+
+**Restore on a new machine** by initializing external storage from the corresponding application checkout with exactly the same project label and workspace name. Bind and pull each previously published scope as above. Reset your local permissions explicitly. No approval or push is needed to restore. Private Markdown, membership, grants, caches and unpublished changes require separate local backups.
+
+**Compatibility.** Plain `lore sync` continues to use `lore/memory`. A project with that binding cannot also bind a dedicated project branch. It can still join and sync workspace decisions. A dedicated binding rejects plain sync, including the 2.0 client. There is no automatic migration, rebinding or transfer of a reserved project label to a different checkout in the same profile. Keep your source checkout and backups. Stop all daemons before software rollback.
+
+### Retrieval and Codex
+
+Run `lore prepare --models "$MODELS"` again after joining or pulling. Prepare each project with the engine you intend to use. `lore recall` combines project, workspace and optionally global evidence. `--project-only` skips both inherited levels. Each inherited frame includes `scope` such as `workspace.store` or `global`. Project frames retain the original format. Inspect an inherited UUID with `lore workspace show workspace "$ID"` or substitute `global`.
+
+Earlier retrieved passages take precedence for matching IDs, normalized non-placeholder titles and overlapping `subject:` tags. To override the example policy, include `tags: ["subject:retries"]` in the project note. This rule compares retrieved passages only. It cannot detect all contradictions. The combined context still has at most ten passages and the same byte cap. If a broader store is unavailable, evidence can be limited to the project or the request can fail. Check `truncated` and retry with `--project-only` for diagnosis.
+
+Use `lore agent-access codex shared --workspace --models "$MODELS"` for shared project notes plus all enabled broader scopes. Use `all` only if private project notes may accompany a prompt too. Broader scopes supply shared notes only. Without the extra flag Codex remains project-only. Repeat the grant after changing membership. To remove inheritance only, issue a new grant without `--workspace`. To revoke the hook entirely run `lore agent-access codex off`. MCP has an independent project-only grant.
+
 ## Share with Git
+
+This section covers the original single-project sync. For multiple projects use [Memory Workspaces](#memory-workspaces).
 
 Only shared memories in `git-orphan` or `git-external` storage participate. Collaborators need the same logical project identifier. The remote ref is `refs/heads/lore/memory`. External storage uses the memory repository's local main branch. Orphan storage uses a separate `lore/memory` worktree, leaving the application's worktree and index intact.
 

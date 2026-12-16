@@ -4,9 +4,10 @@ import json
 import re
 from collections.abc import Callable
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from itertools import islice
+from pathlib import Path
 from typing import Any
 
 from lore.index import sections
@@ -26,6 +27,7 @@ class Ranking:
     delivered: list[str]
     context: str
     truncated: bool
+    paths: tuple[Path, ...] = ()
 
 
 def recall(
@@ -109,7 +111,7 @@ def recall(
                 raise Conflict("Metadados divergentes.")
             return memory
 
-        return pack(
+        result = pack(
             hybrid,
             strict,
             dense,
@@ -117,6 +119,7 @@ def recall(
             verified,
             budget,
         )
+        return replace(result, paths=tuple(allowed[key] for key in result.delivered))
 
 
 def pack(

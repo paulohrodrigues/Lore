@@ -196,7 +196,13 @@ class Records:
         return *found, private_ids
 
     def forget(
-        self, key: UUID, reason: str, approve: bool, *, now: datetime | None = None
+        self,
+        key: UUID,
+        reason: str,
+        approve: bool,
+        *,
+        now: datetime | None = None,
+        origin_private: set[UUID] | None = None,
     ) -> Memory:
         with FileLock(
             str(self.private.parent / "records.lock"), timeout=wait_seconds.get(5)
@@ -223,7 +229,9 @@ class Records:
             data = updated.render()
             self.validate(data)
             if approve:
-                check_private_references(updated, private_ids)
+                check_private_references(
+                    updated, private_ids | (origin_private or set())
+                )
             with TemporaryDirectory(dir=path.parent) as folder:
                 temp = Path(folder) / "revision.tmp"
                 with temp.open("xb") as output:

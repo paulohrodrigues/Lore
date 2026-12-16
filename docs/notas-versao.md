@@ -1,3 +1,13 @@
+# Lore 2.1.0 · Memory Workspaces
+
+[Choose storage at initialization](../README.md#choose-storage-at-init). Use the application's orphan branch, an external repository or local storage. To keep several projects in one dedicated remote, initialize each with git-external and bind separate project and workspace branches. Existing destinations are preserved. Private project Markdown stays outside Git sync.
+
+[Join a workspace](guide.md#memory-workspaces) for project-first recall with optional global preferences. Codex needs a new explicit workspace grant. Existing project grants, lexical search and MCP keep their original scope. Stop daemons before upgrade or rollback. On downgrade, 2.0 cannot sync dedicated bindings. There is no automatic data migration.
+
+The [offline adapter smoke test](memory-workspaces.md#w3--installed-adapter-smoke-test) covered a small synthetic example. Cold starts can miss context and additional scopes cost time and disk. Scope precedence uses exact IDs, titles and subject tags among retrieved passages. It does not resolve arbitrary contradictions. Repository access spans all branches. Native Git tests used local bare remotes. HTTPS publication and Claude remain unverified.
+
+---
+
 # Lore 2.0.0
 
 Stable scope covers Linux x86-64, Python 3.12, local Markdown memory and the Codex hook. The [deployment evaluation](../benchmarks/deployment.md) passed the complete-evidence target with 192/200 questions and 28/30 correct cited answers in the paired sample. The figures describe Alpha 2. The stable build retains its ranking and raises the physical batch limit to support longer input. The evidence is synthetic. Two supported requests and one negative case had operational errors. Warm p95 was 946 ms.

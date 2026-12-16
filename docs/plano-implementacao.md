@@ -2,6 +2,10 @@
 
 Proposta para o repositório Lore, baseada em `HISTORIAN.md` v0.1. O repositório já contém README e licença MIT. A ferramenta se chama Lore e o comando da CLI é `lore`. Os comandos abaixo descrevem funcionalidades futuras.
 
+## Memory Workspaces
+
+Follow the [2.1 implementation and acceptance plan](memory-workspaces.md) for dedicated multi-project Git storage, workspace decisions and optional global preferences.
+
 ## V2 Alpha
 
 Start from the [Alpha 1 baseline](notas-versao.md) and preserve its [peer comparison](../benchmarks/field-peers.md). Track acceptance in the [checklist](checklist.md#current-status).
