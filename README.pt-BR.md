@@ -1,6 +1,6 @@
-# Lore · 2.2.0
+# Lore · 2.3.0
 
-[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.2.0) · [MIT](LICENSE)
+[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.3.0) · [MIT](LICENSE)
 
 O Lore dá aos agentes de programação uma memória por projeto. Registre uma decisão em Markdown com a fonte e recupere essa informação em outra sessão do Codex. Você escolhe o que fica privado, o que pode acompanhar um prompt e o que vai para o Git.
 
@@ -10,10 +10,39 @@ O Lore dá aos agentes de programação uma memória por projeto. Registre uma d
 
 ## Início rápido
 
+**1. Instale uma vez por usuário no Linux x86-64.** Você precisa de Git, curl, tar e sha256sum. A compilação da v2 pode exigir CMake e um compilador C++. Reserve alguns GB de disco. Confira o [instalador](install.sh) antes de executar. Se já usa uma versão anterior, siga o [guia de atualização](docs/guide.md#managed-installation).
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.3.0/install.sh | sh
+```
+
+O instalador prepara o Python e o uv sem sudo. Se o terminal não encontrar o comando, execute `export PATH="$HOME/.local/bin:$PATH"` e adicione a mesma linha ao seu `~/.bashrc`.
+
+**2. Configure uma vez.**
+
+```bash
+lore setup
+```
+
+Escolha v2 para usar [EmbeddingGemma](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) ou v1 para usar BGE-M3. Confira os termos e confirme o download do modelo escolhido. A instalação do hook do Codex é opcional. Revise-o em `/hooks`.
+
+**3. Abra o terminal na raiz de cada projeto e execute o comando abaixo.**
+
+```bash
+lore init
+```
+
+Escolha onde guardar as memórias. O Lore prepara o índice e pergunta quais memórias o Codex pode receber. Use `shared` para compartilhar apenas as fontes compartilhadas, `all` para incluir as privadas ou `off` para revogar o acesso. Enter mantém a permissão atual. Projetos novos começam sem acesso.
+
+Confira a instalação com `lore doctor --installation`. Para atualizar, use `lore update`. Para remover o programa, use `lore uninstall`. As memórias, os modelos e as permissões de projeto permanecem. Consulte o [guia](docs/guide.md#managed-installation) para revogar permissões antes da remoção.
+
+<details>
+<summary>Alternativa para desenvolvimento e demonstração local com RabbitMQ</summary>
+
 **A versão estável cobre Linux x86-64, Python 3.12 e Codex.** Para o primeiro teste local, basta ter Git, [uv](https://docs.astral.sh/uv/) e Python. Use Bash. Se já tiver o repositório, entre na pasta dele e pule o clone.
 
 ```bash
-git clone --branch v2.2.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.3.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -55,9 +84,11 @@ Confira se aparecem `v2` e uma resposta com RabbitMQ. Repita a consulta com `--s
 
 **Para usar no seu repositório**, entre na raiz dele, [escolha como inicializar](#escolha-do-armazenamento-no-init) e repita os comandos de configuração e preparação. Projetos sem configuração usam a v1. A instalação, a escolha do mecanismo de busca e o [acesso do agente](#codex-em-linux) são independentes.
 
+</details>
+
 ## Escolha do armazenamento no init
 
-Na raiz da **aplicação**, execute `lore init --interactive` (ou `lore init -i`) para escolher onde salvar as memórias. A opção **2** cria um repositório dedicado. O terminal oculta a digitação do endereço remoto. Informe o endereço para um único projeto ou deixe o campo em branco para configurar um workspace depois. Sem opções, `lore init` continua sem perguntas e usa a branch separada no primeiro uso.
+Na raiz da **aplicação**, execute `lore init --interactive` (ou `lore init -i`) para escolher onde salvar as memórias. A opção **2** cria um repositório dedicado. O terminal oculta a digitação do endereço remoto. Informe o endereço para um único projeto ou deixe o campo em branco para configurar um workspace depois. Após o setup, `lore init` sem opções em um terminal também prepara a busca e pergunta sobre acesso. Sem setup ou sem terminal, o comando sem opções usa uma branch separada no primeiro uso. Com opções explícitas, o init configura apenas o armazenamento.
 
 Para um **repositório dedicado a um único projeto**, substitua a URL do exemplo e configure tudo em um comando.
 

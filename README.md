@@ -1,6 +1,6 @@
-# Lore · 2.2.0
+# Lore · 2.3.0
 
-**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.2.0) · [MIT](LICENSE)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.3.0) · [MIT](LICENSE)
 
 Lore gives coding agents a memory for each project. Save a decision once, keep its source in Markdown and bring it into a later Codex session. You control which notes stay private, which can accompany a prompt and which go into Git.
 
@@ -10,10 +10,39 @@ Lore gives coding agents a memory for each project. Save a decision once, keep i
 
 ## Quick start
 
+**1. Install once per user on Linux x86-64.** You need Git, curl, tar and sha256sum. Building v2 may require CMake and a C++ compiler. Allow several GB of disk space. Review the [installer](install.sh) before running it. Upgrading an older installation? See the [upgrade guide](docs/guide.md#managed-installation).
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.3.0/install.sh | sh
+```
+
+The installer sets up Python and uv without sudo. If the command is missing, run `export PATH="$HOME/.local/bin:$PATH"` and add that line to your shell profile.
+
+**2. Configure once.**
+
+```bash
+lore setup
+```
+
+Choose v2 for [EmbeddingGemma](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) or v1 for BGE-M3. Review the terms and confirm the selected model download. The Codex hook is optional. Review it in `/hooks`.
+
+**3. Open a terminal in each project root and run the following command.**
+
+```bash
+lore init
+```
+
+Choose where to store notes. Lore prepares the index and asks which memories Codex can receive. Choose `shared` for shared sources only, `all` to include private sources or `off` to revoke access. Enter preserves current permissions. New projects start without access.
+
+Check your installation with `lore doctor --installation`. Use `lore update` to upgrade and `lore uninstall` to remove the program. Memories, models and project grants remain. See the [guide](docs/guide.md#managed-installation) to revoke access before removal.
+
+<details>
+<summary>Alternative developer setup and local RabbitMQ demo</summary>
+
 **Stable on Linux x86-64, Python 3.12 and Codex.** For a first local test you only need Git, [uv](https://docs.astral.sh/uv/) and Python. Run these commands in Bash. If you already have the checkout, open its root and skip the first two commands.
 
 ```bash
-git clone --branch v2.2.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.3.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -55,9 +84,11 @@ Expect `v2` and a response containing RabbitMQ. Try the same query with `--share
 
 **For your own repository**, change to its root, [choose how to initialize it](#choose-storage-at-init) and repeat the configuration and preparation commands there. Unconfigured projects use v1. Installation, engine selection and [agent access](#codex-on-linux) are independent.
 
+</details>
+
 ## Choose storage at init
 
-Run `lore init --interactive` (or `lore init -i`) in the **application root** to choose where to save notes. Option **2** creates a dedicated repository. Terminal input is hidden for the remote. Enter a single-project destination or leave it blank to configure a workspace later. Plain `lore init` remains non-interactive and defaults to a separate branch on first use.
+Run `lore init --interactive` (or `lore init -i`) in the **application root** to choose where to save notes. Option **2** creates a dedicated repository. Terminal input is hidden for the remote. Enter a single-project destination or leave it blank to configure a workspace later. After setup, bare `lore init` in a terminal also prepares search and prompts for access. Without setup or a terminal, bare init uses a separate branch on first use. Explicit flags keep the storage-only workflow.
 
 For a **dedicated repository for one project**, replace the example URL and configure everything in one command.
 

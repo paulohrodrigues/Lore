@@ -12,6 +12,7 @@ from typing import Any
 
 from filelock import FileLock
 
+from lore import engine
 from lore.index import chunk_hash, database, manifest, sections
 from lore.records import Records, read_bytes
 from lore.runtime import wait_seconds
@@ -120,13 +121,15 @@ def doctor(records: Records) -> dict[str, Any]:
         except sqlite3.Error:
             fts = False
     state = stats(records)["index"]
+    selected = engine.selected(records)
     return {
         "schema_version": 1,
         "python": platform.python_version(),
         "sqlite": sqlite3.sqlite_version,
         "fts5": fts,
         "git_available": shutil.which("git") is not None,
-        "model": "not_configured",
+        "engine": selected.value,
+        "model": "embeddinggemma" if selected == engine.Engine.V2 else "bge-m3",
         "index": state,
         "ok": fts and state == "ready",
         "action": "install_fts5"

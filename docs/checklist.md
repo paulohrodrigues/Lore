@@ -504,3 +504,12 @@ Local workflow checks passed, including 251 tests, one isolated offline test and
 The installed CLI accepted the same destination in direct and guided modes without network access, returned identical JSON and preserved the application repository. A second project skipped binding at init and kept its dedicated workspace destination when a conflicting single-project binding was attempted. Independent review flagged terminal echo and malformed hostnames. The revised wizard hides terminal input for the destination. Invalid hosts fail before initialization. Review approved the revised code after 36 focused checks including a real terminal, IPv6 and internationalized domains.
 
 Local CI passed 268 tests plus one isolated offline test, formatting, lint, typing and native installation. Separately tested setup with only Unix sockets and checked 94 local README links. The release does not test connectivity during init. Hosted PR, main and tag checks are separate from local validation.
+
+### C29 — Guided installation and maintenance on Linux
+
+- [x] Bootstrap managed Python and the locked release with a stable user launcher. A temporary home without uv on PATH exercised the verified uv download, v1 bootstrap and confirmed removal. Tagged local Git fixtures exercised install and update. Migrating a 2.2.0 installation to v2 and rolling back preserved the Codex hook.
+- [x] Verify model consent and project permissions. Two temporary projects used real cached EmbeddingGemma and BGE-M3 weights. Guided init prepared text and vector indexes. Private RabbitMQ evidence was present in ordinary v2 recall and absent with shared-only access. Removal preserved the private note, grants and model cache.
+- [x] Independent review rejected inherited Git repository variables. The fixed bootstrap isolated both install and update in real Git fixtures and rejected a redirected launcher directory. Review approved after 38 focused checks and 22 additional onboarding, index and diagnostic checks.
+- [x] Local validation passed formatting, lint, strict typing, 278 tests, one additional installed offline scenario with IP sockets disabled, CLI help and the native installation workflow. Checked 115 internal documentation links. No live Codex account or fresh model download was required.
+
+Hosted PR, main and release tag CI remain separate gates. Verify the public installer against the tagged source before publishing the release. The managed workflow targets Linux x86-64 and leaves shell profile changes to the user.

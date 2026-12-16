@@ -154,3 +154,10 @@ Medir 1 mil, 10 mil, 100 mil e, se viável, 1 milhão de chunks. Avaliar ANN, pa
 | RF07 consolidação e RF08 sincronização | E01 a E03, G01 a G03 |
 | RF09 diagnóstico e RF10 invalidação e privacidade | F01 a F05, M03, G01 |
 | RF11 interfaces | F01, P05, M04, S03 e S04 |
+
+### C29 — Linux onboarding (2.3.0)
+
+1. Publish a versioned GitHub installer for Linux x86-64. Use a temporary checkout, verified uv if missing, managed Python and existing locked staging. Require no root or shell profile edits. Expose a stable launcher in ~/.local/bin or print PATH instructions. Never overwrite unrelated files.
+2. Offer lore setup for explicit engine selection, verified model downloads after consent and optional Codex installation. Use the standard cache and private user defaults. Preserve existing scripts and non-interactive init. Guide bare terminal init after setup through storage, preparation and optional project authorization. Never grant access implicitly.
+3. Offer managed update from a stable release, installation diagnostics outside projects and confirmed removal. Preserve memories, models and unrelated integrations. Keep existing doctor and uninstall codex semantics.
+4. Test in temporary homes, including failure paths and repeated operations. Review independently, document both languages, verify PR, main and tag CI and smoke test the published entry point. No changes to the developer's profile.
