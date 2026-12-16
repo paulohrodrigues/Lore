@@ -1,3 +1,11 @@
+# Lore 2.0.0
+
+Stable scope covers Linux x86-64, Python 3.12, local Markdown memory and the Codex hook. The [deployment evaluation](../benchmarks/deployment.md) passed the complete-evidence target with 192/200 questions and 28/30 correct cited answers in the paired sample. The figures describe Alpha 2. The stable build retains its ranking and raises the physical batch limit to support longer input. The evidence is synthetic. Two supported requests and one negative case had operational errors. Warm p95 was 946 ms.
+
+[Install both engines and select v2 per project](guide.md#managed-installation). Existing projects retain their engine and permissions. V1 remains available for rollback. No schema migration is necessary. The installer targets a trusted source checkout. Claude, other operating systems, arbitrary real-world workloads and HTTPS Git publication remain outside this validation.
+
+---
+
 # Lore v2 Alpha 2
 
 Package `2.0.0a2` adds [per-project engine selection](guide.md#enable-v2) for recall and Codex. The default remains v1. No memory migration is required. The installer now detects the managed Python directory outside CI.
@@ -51,7 +59,7 @@ uv sync --locked --no-editable --group native
 | Daemon, hook and Codex | Synthetic trials | Linux-specific IPC |
 | Git and MCP | Local Git remote and stdio | End-to-end validation pending |
 
-Before a stable release, confirm quality and cost on authorized real projects and use independent AI review plus automated label validation on fresh reserved data. General resistance to malicious instructions in notes and publication over HTTPS remain unverified. See the [implementation plan](plano-implementacao.md#v2-alpha) for the integration sequence.
+The Alpha 1 roadmap called for local project trials and independent label review. See the 2.0.0 results above for the actual scope. General resistance to malicious instructions in notes and publication over HTTPS remain unverified. See the [implementation plan](plano-implementacao.md#v2-alpha) for the integration sequence.
 
 ## Proposed second agent contract
 

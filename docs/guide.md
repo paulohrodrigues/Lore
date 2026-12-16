@@ -4,14 +4,14 @@
 
 ## Managed installation
 
-**Do not run `pip install lore`.** The [PyPI name](https://pypi.org/project/lore/) belongs to another project. Use a reviewed Lore checkout. Inspect [the installer](../scripts/manage.py) and [lockfile](../uv.lock) first. The Linux pilot uses Python 3.12 and uv 0.10.9 without sudo.
+**Do not run `pip install lore`.** The [PyPI name](https://pypi.org/project/lore/) belongs to another project. Use a reviewed Lore checkout. Inspect [the installer](../scripts/manage.py) and [lockfile](../uv.lock) first. The Linux release uses Python 3.12 and uv 0.10.9 without sudo.
 
-Choose a dedicated private prefix separate from your models and notes. The optional `--models` argument explicitly downloads and verifies BGE-M3. Omit it to prepare the environment alone.
+Choose a dedicated private prefix separate from your models and notes. The optional `--models` argument downloads and verifies BGE-M3 and, with `--v2`, EmbeddingGemma. Review the [model terms](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) first. Omit it to prepare the environment alone.
 
 ```bash
 PREFIX="$HOME/.local/opt/lore"
 MODELS="$HOME/.cache/lore/models"
-python3 scripts/manage.py install --prefix "$PREFIX" --models "$MODELS"
+python3 scripts/manage.py install --prefix "$PREFIX" --models "$MODELS" --v2
 export PATH="$PREFIX/current:$PATH"
 lore --version
 ```
@@ -20,9 +20,9 @@ Keep `current/lore` as the stable launcher across updates. Repeating installatio
 
 ### Enable v2
 
-For a fresh Linux installation add `--v2` to the install command above. For an existing installation stop project daemons and run `python3 scripts/manage.py update --prefix "$PREFIX" --models "$MODELS" --v2`. The optional native backend can require CMake and a C++ compiler. With `--models`, this also provisions the pinned EmbeddingGemma Q8 GGUF alongside BGE-M3. Review the [model terms](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) before downloading. Offline installation requires the cached build and both verified models. Subsequent updates retain backend support.
+The recommended command above installs both engines. Omit `--v2` for a v1-only installation. For an existing installation stop project daemons and run `python3 scripts/manage.py update --prefix "$PREFIX" --models "$MODELS" --v2`. The optional native backend can require CMake and a C++ compiler. With `--models`, this also provisions the pinned EmbeddingGemma Q8 GGUF alongside BGE-M3. Review the [model terms](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) before downloading. Offline installation requires the cached build and both verified models. Subsequent updates retain backend support.
 
-In each initialized project using that model directory, run the following commands before a Codex session.
+Unconfigured projects use v1 for compatibility. In each initialized project using that model directory, run the following commands before a Codex session.
 
 ```bash
 lore config set retrieval.engine v2
@@ -126,6 +126,6 @@ Revoke with `lore mcp-access off`. Missing permission, unavailable sources and i
 
 ## Compatibility
 
-Linux x86-64 is the experimental target for managed installation, rollback, the CLI, the offline scenario, the daemon and Codex. CI also checks native dependency installation, SQLite FTS5, ONNX and FAISS on macOS 15 and Windows. Full workflows on those platforms remain unverified. Git tests use local bare remotes. HTTPS publication remains unverified. MCP tests use local stdio. Treat retrieved notes as untrusted data. A successful test with one injected instruction cannot guarantee resistance to malicious notes.
+Linux x86-64 is the stable target for managed installation, rollback, the CLI, the offline scenario, the daemon and Codex. CI also checks native dependency installation, SQLite FTS5, ONNX and FAISS on macOS 15 and Windows. Full workflows on those platforms remain unverified. Git tests use local bare remotes. HTTPS publication remains unverified. MCP tests use local stdio. Treat retrieved notes as untrusted data. A successful test with one injected instruction cannot guarantee resistance to malicious notes.
 
 The command names and skill identifiers are stable across the two README languages. Some CLI diagnostics and earlier research reports remain in Portuguese. Claude Code testing is deferred.

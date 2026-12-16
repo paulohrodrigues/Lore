@@ -13,11 +13,10 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Current status
 
-- **Release** — [Lore v2 Alpha 2](notas-versao.md), package `2.0.0a2`. V1 remains the default. The CLI and Codex hook support [opt-in v2](guide.md#enable-v2).
-- **Current item** — C24 integrates the new runtime. C20 and C21 remain historical experiments.
-- **Next step** — Measure complete initial hook delivery, cost and paired Codex answers against v1 on the frozen deployment project. Claude remains deferred.
-- **Local validation** — 233 tests, isolated offline scenario, Ruff, Pyright, CLI and Linux installation passed.
-- **Known limits** — The optional native v2 backend was exercised on Linux. Fresh large-scale quality and latency remain unconfirmed.
+- **Release** — [Lore 2.0.0](notas-versao.md) for Linux x86-64 and Codex. [Install both engines](guide.md#managed-installation) and select v2 in each project. Unconfigured projects retain v1.
+- **Current item** — C25 covers the release decision. See the [evaluation and limitations](../benchmarks/deployment.md).
+- **Local validation** — 237 tests plus the isolated offline check, Ruff, Pyright, CLI and Linux installation passed.
+- **Next step** — Investigate long prose retrieval using new development data. Preserve the frozen trial. Claude remains deferred and no schema migration applies to Markdown v1.
 
 ## Índice
 
@@ -476,3 +475,11 @@ Independent AI review approved all 48 labels before retrieval. The [M03 recordin
 The [Alpha 2 integration](notas-versao.md) supports per-project rollback, verified model loading, early deduplication, multiple sections and code-free questions. Independent AI and architecture review rejected the first implementation after 128 distinct passages crowded out the second requested code. The regression failed on the prior runtime and passed after reserving qualifying candidates before global cuts. Review then approved integration after 34 focused checks and a separate FAISS reproduction.
 
 Local CI commands passed, including 233 tests and one offline check with only Unix sockets. A separate Linux installation exercised offline v2 install, update, rollback and removal with cached dependencies. Two synthetic Git application scenarios checked hook delivery, revocation and v1 fallback. Codex supplied all six rule parameters. These are development examples. Remote CI and the independent [deployment evaluation](retrieval-90.md) remain separate checks.
+
+### C25 — Stable Linux release with Codex
+
+[PR 47](https://github.com/paulohrodrigues/Lore/pull/47) and [PR 48](https://github.com/paulohrodrigues/Lore/pull/48) passed remote checks and main CI. The [deployment trial](../benchmarks/deployment.md) met the prospective release criteria. Independent AI review checked the labels before retrieval and reconstructed all 1,200 observations and 90 paired prompts after the trial. Alpha 2 delivered complete evidence on 192/200 initial positives. Codex returned 28/30 correct cited answers and abstained on all 15 negatives. Warm p95 exceeded the aspirational latency target.
+
+A subsequent local clone exposed a physical batch limit that prevented longer documents from being indexed. Independent review approved 2.0.0 after testing the correction with real weights and checking all 22 installed Python sources. Two of three documentation checks succeeded on cold and warm runs. The rollback instruction was missed. Both synthetic application checks reproduced the earlier context byte for byte. Managed offline install, update, rollback and removal passed, as did 237 local tests, one socket-restricted test and the remaining workflow commands. Remote release CI is tracked separately on the PR and tag.
+
+Scope is Linux x86-64 with explicit v2 selection and rollback to v1. The second agent check in S04 remains deferred by request. Migration testing is conditional on a future schema change. No private third-party repository was used.

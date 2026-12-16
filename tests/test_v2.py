@@ -170,3 +170,25 @@ def test_distinct_passages_cannot_displace_second_code(tmp_path: Path) -> None:
     rank = retrieve(records, provider, provider, "retry OPS-19 and OPS-21", now=AS_OF)
     assert "OPS-21 retry schedule is 8 seconds after failure." in rank.context
     assert "OPS-19 retry" in rank.context
+
+
+def test_embedding_batch_fits_physical_limit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from types import SimpleNamespace
+
+    def create(**options: object) -> object:
+        assert options["n_ubatch"] == options["n_batch"] == options["n_ctx"] == 2048
+        return object()
+
+    (tmp_path / engine.FOLDER).mkdir()
+    (tmp_path / engine.FOLDER / engine.WEIGHTS).touch()
+
+    def backend(_: str) -> SimpleNamespace:
+        return SimpleNamespace(Llama=create)
+
+    monkeypatch.setattr(
+        engine, "SHA256", engine.digest(tmp_path / engine.FOLDER / engine.WEIGHTS)
+    )
+    monkeypatch.setattr(engine, "import_module", backend)
+    assert engine.load(engine.Engine.V2, tmp_path).documents.dimension == 768
