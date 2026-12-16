@@ -8,6 +8,8 @@ Lore gives coding agents a local memory of project decisions. Keep decisions in 
 
 The [independent retrieval test](benchmarks/confirmation.md) found that an experimental policy delivered complete evidence on 77% of answerable questions, below the goal of more than 90%. Lore still uses v1. Check cited passages before relying on an answer.
 
+The [field service benchmark](benchmarks/field-peers.md) compares experimental Lore retrieval with five local tools on the same 300 synthetic questions. It also tests how repeated activity logs affect evidence delivery.
+
 ## Development
 
 With uv installed, run these commands from the Lore checkout.
