@@ -13,10 +13,10 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Current status
 
-- **Release** — [Lore 2.1.0](notas-versao.md) for Linux x86-64 and Codex. [Choose storage](../README.md#choose-storage-at-init) during initialization. Configure remote publication separately.
-- **Current item** — C27 adds [Memory Workspaces](guide.md#memory-workspaces) under the [reviewed plan](memory-workspaces.md).
-- **Local validation** — 251 tests, the isolated offline scenario, Ruff, Pyright, managed installation, upgrade, restore and rollback passed.
-- **Next step** — Track cold starts and long prose retrieval with fresh development cases. Preserve the earlier holdout. HTTPS publication and Claude remain unverified.
+- **Release** — [Lore 2.2.0](notas-versao.md) for Linux x86-64 and Codex. [Choose storage](../README.md#choose-storage-at-init) interactively or with explicit flags.
+- **Current item** — C28 adds [guided initialization](guide.md#guided-initialization) and a single-project remote shortcut. Multi-project destinations still use [workspace sync](guide.md#memory-workspaces).
+- **Local validation** — 268 tests, the isolated offline scenario, Ruff, Pyright, installer and isolated setup checks passed.
+- **Next step** — Track cold starts and long prose retrieval with fresh development cases. HTTPS connectivity and Claude remain unverified.
 
 ## Índice
 
@@ -498,3 +498,9 @@ All six Mermaid diagrams rendered locally in Chromium. Local checks covered 86 i
 - [x] W4. Bilingual documentation and release validation. Independent AI review approved all revisions. The reviewer exercised all three storage modes and a bare Git restore. The [small installed test](memory-workspaces.md#w3--installed-adapter-smoke-test) observed complete warm evidence on 4/4 with inherited decisions, up from 1/4 without them. Both arms missed the first cold request.
 
 Local workflow checks passed, including 251 tests, one isolated offline test and the managed Linux lifecycle. Downgrade to 2.0 preserved a private note and refused dedicated sync. Remote CI runs separately on the PR, main and tag. No live third-party repository was used. The release keeps project storage and dedicated binding choices explicit. It does not transfer a local project label or migrate existing sync history.
+
+### C28 — Guided setup and single-project remote binding
+
+The installed CLI accepted the same destination in direct and guided modes without network access, returned identical JSON and preserved the application repository. A second project skipped binding at init and kept its dedicated workspace destination when a conflicting single-project binding was attempted. Independent review flagged terminal echo and malformed hostnames. The revised wizard hides terminal input for the destination. Invalid hosts fail before initialization. Review approved the revised code after 36 focused checks including a real terminal, IPv6 and internationalized domains.
+
+Local CI passed 268 tests plus one isolated offline test, formatting, lint, typing and native installation. Separately tested setup with only Unix sockets and checked 94 local README links. The release does not test connectivity during init. Hosted PR, main and tag checks are separate from local validation.

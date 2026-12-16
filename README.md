@@ -1,6 +1,6 @@
-# Lore · 2.1.0
+# Lore · 2.2.0
 
-**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.1.0) · [MIT](LICENSE)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.2.0) · [MIT](LICENSE)
 
 Lore gives coding agents a memory for each project. Save a decision once, keep its source in Markdown and bring it into a later Codex session. You control which notes stay private, which can accompany a prompt and which go into Git.
 
@@ -13,7 +13,7 @@ Lore gives coding agents a memory for each project. Save a decision once, keep i
 **Stable on Linux x86-64, Python 3.12 and Codex.** For a first local test you only need Git, [uv](https://docs.astral.sh/uv/) and Python. Run these commands in Bash. If you already have the checkout, open its root and skip the first two commands.
 
 ```bash
-git clone --branch v2.1.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.2.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -57,7 +57,19 @@ Expect `v2` and a response containing RabbitMQ. Try the same query with `--share
 
 ## Choose storage at init
 
-In each **application repository**, run just one of these commands the first time. `init` chooses the local storage strategy. Configure a remote separately when you want to sync.
+Run `lore init --interactive` (or `lore init -i`) in the **application root** to choose where to save notes. Option **2** creates a dedicated repository. Terminal input is hidden for the remote. Enter a single-project destination or leave it blank to configure a workspace later. Plain `lore init` remains non-interactive and defaults to a separate branch on first use.
+
+For a **dedicated repository for one project**, replace the example URL and configure everything in one command.
+
+```bash
+lore init --storage git-external --project api --remote https://github.com/OWNER/api-memories.git
+```
+
+Using `--remote` alone implies `git-external`. Supply a credential-free HTTPS URL or an absolute local path without whitespace. Lore records the destination locally without creating the remote repository or testing connectivity. Run `lore sync --pull` to receive notes. Publication requires preview and approval.
+
+**For several projects in one remote**, omit `--remote` at init and follow the [workspace workflow](#one-repository-for-multiple-projects). Single-project bindings use the `lore/memory` branch and cannot be converted automatically.
+
+Choose one of the alternatives below.
 
 | Where should shared notes live? | First command | Optional next step |
 |---|---|---|
@@ -128,7 +140,7 @@ lore init --project lore-cobaia --json
 | First-run option | Storage |
 |---|---|
 | `--storage git-orphan` (default) | Creates a local `lore/memory` branch with only `.lore-memory` in its root commit and opens an external worktree |
-| `--storage git-external` | Creates a separate local Git repository without a remote |
+| `--storage git-external` | Creates a separate local Git repository with an optional Lore sync destination |
 | `--storage local` | Uses an unversioned directory, even outside Git projects |
 
 The optional `--project` is a label. Worktrees of the same repository share an association. The command prints the memories path. JSON also includes private and index directories outside the worktree. Linux defaults to `~/.local/share/lore/projects/<id>/`.

@@ -1,8 +1,10 @@
+import getpass
 import json
 import os
 import sqlite3
 import subprocess
 import sys
+import warnings
 from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from enum import StrEnum
@@ -110,22 +112,110 @@ def cli_errors(message: str) -> Generator[None]:
         raise typer.Exit(3) from exc
 
 
+def setup_prompt(message: str) -> str:
+    # Typer writes the final prompt character to stdout even with err=True.
+    typer.echo(f"{message}: ", err=True, nl=False)
+    return input()
+
+
+def prompt_remote() -> str:
+    message = (
+        "Single-project remote (HTTPS or absolute path, blank for workspaces or later)"
+    )
+    if not sys.stdin.isatty():
+        return setup_prompt(message)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        try:
+            return getpass.getpass(f"{message} [input hidden]: ", stream=sys.stderr)
+        except getpass.GetPassWarning:
+            raise typer.BadParameter(
+                "Cannot disable terminal echo. Use a secure terminal."
+            ) from None
+
+
+def choose_storage() -> Storage:
+    typer.echo(
+        "Where should Lore store shared memories?\n"
+        "  1. Project Git repository (separate branch)\n"
+        "  2. Dedicated Git repository\n"
+        "  3. Local directory without Git",
+        err=True,
+    )
+    choices = {"1": Storage.ORPHAN, "2": Storage.EXTERNAL, "3": Storage.LOCAL}
+    while True:
+        choice = setup_prompt("Storage [1-3]").strip()
+        if choice in choices:
+            return choices[choice]
+        typer.echo("Choose 1, 2 or 3.", err=True)
+
+
+def init_remote(value: str) -> str:
+    try:
+        return sharing.normalize_remote(value)
+    except (ValueError, OSError, RuntimeError):
+        raise typer.BadParameter(
+            "Use an absolute path or a credential-free HTTPS URL without whitespace.",
+            param_hint="--remote",
+        ) from None
+
+
 @app.command()
 def init(
     storage: Annotated[
-        Storage | None, typer.Option(help="Estratégia de armazenamento.")
+        Storage | None, typer.Option(help="Storage mode for this project.")
     ] = None,
-    project: Annotated[str | None, typer.Option(help="Nome local do projeto.")] = None,
+    project: Annotated[str | None, typer.Option(help="Local project label.")] = None,
+    remote: Annotated[
+        str | None,
+        typer.Option(
+            help="Bind a single-project Git destination. Implies git-external unless storage is specified."
+        ),
+    ] = None,
+    interactive: Annotated[
+        bool,
+        typer.Option("--interactive", "-i", help="Prompt for missing setup choices."),
+    ] = False,
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
-    """Inicializa a memória do projeto sem sincronizar com o remoto."""
-    with cli_errors("Falha ao acessar Git ou configuração local."):
+    """Initialize local memory without contacting the remote."""
+    if remote is not None:
+        if storage == Storage.LOCAL:
+            raise typer.BadParameter(
+                "Local storage does not support Git sync.", param_hint="--remote"
+            )
+        storage = storage or Storage.EXTERNAL
+        remote = init_remote(remote)
+    if interactive:
+        storage = storage or choose_storage()
+        if storage == Storage.EXTERNAL and remote is None:
+            while True:
+                value = prompt_remote()
+                if not value:
+                    break
+                try:
+                    remote = init_remote(value)
+                    break
+                except typer.BadParameter as exc:
+                    typer.echo(str(exc), err=True)
+        if project is None:
+            project = (
+                setup_prompt("Project name (blank for existing or default)").strip()
+                or None
+            )
+    with cli_errors("Could not initialize Lore. Check Git and local configuration."):
         result = initialize(storage, project)
-    typer.echo(
-        json.dumps(result)
-        if as_json
-        else f"Memórias ({result['storage']}): {result['memories']}"
-    )
+        if remote is not None:
+            sharing.bind(Records.open(project), remote)
+            result["remote"] = remote
+    if as_json:
+        typer.echo(json.dumps(result))
+    else:
+        typer.echo(f"Memórias ({result['storage']}): {result['memories']}")
+        if remote is not None:
+            typer.echo(
+                "Remote configured locally. Run 'lore sync --pull' to fetch shared notes."
+            )
 
 
 def handle_record(

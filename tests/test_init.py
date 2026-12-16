@@ -140,3 +140,174 @@ def test_reject_merged_history_on_reinit(repo: Path) -> None:
     before = git(repo, "rev-parse", "lore/memory")
     init(repo, error=5)
     assert git(repo, "rev-parse", "lore/memory") == before
+
+
+def test_init_remote_is_local_and_pinned(repo: Path, tmp_path: Path) -> None:
+    remote = tmp_path / "not-created.git"
+    data = init(repo, "--project", "api", "--remote", str(remote))
+    assert data["remote"] == str(remote)
+    assert data["storage"] == "git-external"
+    assert not remote.exists() and not git(repo, "branch")
+    assert init(repo, "--storage", "git-external", "--remote", str(remote)) == data
+    init(repo, "--remote", "https://example.org/other.git", error=5)
+    preview = json.loads(subprocess.check_output(["lore", "sync"], cwd=repo, text=True))
+    assert preview["remote"] == str(remote)
+    assert not remote.exists()
+    git(tmp_path, "init", "--bare", str(remote))
+    subprocess.run(["lore", "sync", "--pull"], cwd=repo, check=True)
+    assert not git(remote, "for-each-ref")
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--storage", "local", "--remote", "https://example.org/notes.git"],
+        ["--remote", "relative.git"],
+        ["--remote", ""],
+        ["--remote", "https://user:Confidential@example.org/a.git"],
+        ["--remote", "https://example.org/a?token=Confidential"],
+        ["--remote", "https://example.org:invalid/a"],
+        ["--remote", "https://%/a.git"],
+        ["--remote", "https://foo|bar/a"],
+        ["--remote", "https://[::1]junk/a.git"],
+    ],
+)
+def test_invalid_destination_before_init(
+    repo: Path, tmp_path: Path, args: list[str]
+) -> None:
+    result = subprocess.run(
+        ["lore", "init", *args], check=False, cwd=repo, text=True, capture_output=True
+    )
+    assert result.returncode == 2
+    assert "Confidential" not in result.stderr and not result.stdout
+    assert not (tmp_path / "data/lore/projects").exists()
+    assert not git(repo, "branch")
+
+
+@pytest.mark.parametrize(
+    ("answers", "mode"), [("1", "git-orphan"), ("2\n", "git-external"), ("3", "local")]
+)
+def test_guided_storage(repo: Path, answers: str, mode: str) -> None:
+    result = subprocess.run(
+        ["lore", "init", "--interactive", "--json"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+        input=answers + "\n\n",
+        timeout=15,
+    )
+    assert result.stdout.startswith("{")
+    data = json.loads(result.stdout)
+    assert data["project"] == "app" and data["storage"] == mode
+    assert "remote" not in data
+    assert "Storage [1-3]" in result.stderr
+    assert ("Single-project" in result.stderr) == (mode == "git-external")
+
+
+def test_guided_retry_and_abort(repo: Path, tmp_path: Path) -> None:
+    command = ["lore", "init", "-i", "--json"]
+    aborted = subprocess.run(
+        command,
+        check=False,
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        input="2\nhttps://example.org/notes.git\n",
+        timeout=15,
+    )
+    assert aborted.returncode != 0 and not aborted.stdout
+    assert not (tmp_path / "data/lore/projects").exists()
+    result = subprocess.run(
+        command,
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+        input="9\n2\ninvalid\nhttps://example.org/notes.git\napi\n",
+        timeout=15,
+    )
+    data = json.loads(result.stdout)
+    assert (
+        data["remote"] == "https://example.org/notes.git" and data["project"] == "api"
+    )
+    assert data["storage"] == "git-external"
+    assert "Choose 1" in result.stderr and "credential-free" in result.stderr
+
+
+def test_explicit_orphan_remote_and_guided_flags(repo: Path) -> None:
+    url = "https://example.org/single.git"
+    data = init(repo, "--storage", "git-orphan", "--project", "api", "--remote", url)
+    assert data["storage"] == "git-orphan" and data["remote"] == url
+    assert (
+        init(
+            repo,
+            "--interactive",
+            "--storage",
+            "git-orphan",
+            "--project",
+            "api",
+            "--remote",
+            url,
+        )
+        == data
+    )
+    assert git(repo, "remote") == "" and git(repo, "branch", "--show-current") == "main"
+
+
+def test_remote_ipv6(repo: Path) -> None:
+    remote = "https://[::1]:8443/notes.git"
+    assert init(repo, "--remote", remote)["remote"] == remote
+
+
+def test_terminal_remote_is_not_echoed(repo: Path) -> None:
+    import os
+    import pty
+    import select
+    import time
+
+    master, slave = pty.openpty()
+    try:
+        with subprocess.Popen(
+            [
+                "lore",
+                "init",
+                "-i",
+                "--storage",
+                "git-external",
+                "--project",
+                "api",
+                "--json",
+            ],
+            cwd=repo,
+            stdin=slave,
+            stderr=slave,
+            stdout=subprocess.PIPE,
+            start_new_session=True,
+        ) as process:
+            try:
+                output = b""
+                deadline = time.monotonic() + 15
+                for i, answer in enumerate(
+                    [
+                        b"https://user:Confidential@example.org/a.git",
+                        b"https://example.org/a.git",
+                    ],
+                    1,
+                ):
+                    while output.count(b"[input hidden]") < i:
+                        assert select.select(
+                            [master], [], [], max(0, deadline - time.monotonic())
+                        )[0]
+                        output += os.read(master, 4096)
+                    os.write(master, answer + b"\n")
+                stdout, _ = process.communicate(timeout=10)
+                assert process.returncode == 0
+                assert b"Confidential" not in output + stdout
+                assert json.loads(stdout)["remote"] == "https://example.org/a.git"
+            finally:
+                if process.poll() is None:
+                    process.kill()
+    finally:
+        os.close(master)
+        os.close(slave)
