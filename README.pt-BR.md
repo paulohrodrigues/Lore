@@ -1,4 +1,4 @@
-# Lore
+# Lore — v2 Alpha 1
 
 [English](README.md) · **Português (Brasil)** · [Guia operacional em inglês](docs/guide.md)
 
@@ -8,9 +8,11 @@ Lore é uma ferramenta experimental de memória local para agentes de programaç
 
 [Checklist de execução e check-ins](docs/checklist.md)
 
-[Notas da versão experimental](docs/notas-versao.md) · [Resultados de escala](benchmarks/escala.md)
+[Resultados de escala](benchmarks/escala.md)
 
-No [teste independente de recuperação](benchmarks/confirmation.md), uma política experimental entregou evidências completas em 77% das perguntas respondíveis, abaixo da meta de superar 90%. O Lore continua usando a v1. Confira os trechos citados antes de confiar na resposta.
+[Notas da versão](docs/notas-versao.md) · Tag Git `v2.0.0-alpha.1` · Versão do pacote Python `2.0.0a1`
+
+Esta versão fixa a [referência de busca experimental](benchmarks/field-service.md). A CLI instalada e o hook do Codex continuam usando a busca v1. O formato Markdown e as permissões permanecem iguais.
 
 A [comparação de busca](benchmarks/field-peers.md) avalia o Lore experimental e cinco ferramentas locais com as mesmas 300 perguntas sintéticas. O estudo também mede o efeito de registros de atividade repetidos na entrega das evidências.
 
