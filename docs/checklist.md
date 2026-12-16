@@ -454,3 +454,7 @@ English is the default for new commits, PRs and reviews. Independent review veri
 ### C19 — Evidence under the production byte budget
 
 [Production packer replay](../benchmarks/packed-evidence.md) delivered complete evidence on 186/200 supported profile requests at MMR weight 0.75. Source precision was 22.3%. Keep v1 and check the installed candidate on fresh data with genuine negatives. Independent review verified all ten rows, including partial passages, byte limits and provenance. Local checks passed with 202 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/43/checks).
+
+### C20 — Installed evidence and paired Codex answers
+
+[Field service trial](../benchmarks/field-service.md) recorded 1,200 installed hook requests on 10,000 distinct synthetic notes. Initial candidate coverage reached 197/200 with 81/100 valid abstentions and 17 unsupported returns. The paired Codex sample scored 27/30 supported answers with citations and 15/15 abstentions. Only one sampled negative received irrelevant context. Keep v1. Check attribute agreement on fresh development data before a new holdout. Independent review approved the experiment after verifying all recordings, source eligibility, prompt hashes, metrics and cost logs. Local checks passed with 209 tests, the isolated offline test, Ruff, Pyright, CLI and installation. [Remote checks](https://github.com/paulohrodrigues/Lore/pull/44/checks).

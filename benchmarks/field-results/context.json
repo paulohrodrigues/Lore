@@ -1,0 +1,272 @@
+{
+  "0": {
+    "answer": "[]",
+    "tokens": 1788,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ce960ddd75fa524133539ab9549e79f4a047ceffe12e60a8379b1dcc6abb4600"
+  },
+  "1": {
+    "answer": "[]",
+    "tokens": 1788,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e28033d4cc451310001ae16ebb8cadf7a60eff3975e1a6b2b373e3500ac8fadd"
+  },
+  "2": {
+    "answer": "[]",
+    "tokens": 1789,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "847831ea370d856d5c76a8e76b0880ef0454bae9293612e83de74b8859e28031"
+  },
+  "3": {
+    "answer": "[]",
+    "tokens": 1792,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9be55b7264348ea30866cf576c4107c1193608d0213b2ce9d7cbf3c3abf43b5e"
+  },
+  "4": {
+    "answer": "[]",
+    "tokens": 1789,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "5f40a5c38e5dab6d1891d58b6fff46aef0dd0a836fc9926cc6ba6ac2d7ee96ad"
+  },
+  "5": {
+    "answer": "[{\"value\":5,\"source\":\"3443a22b-18bf-50b3-97cf-87ef1557b6b1\"},{\"value\":62,\"source\":\"81d89a98-3f45-5ae0-aa66-7d9f2fcabb11\"}]",
+    "tokens": 2475,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c2006222685c53187e8a3d4919baac47a72a994f0a142c77ae063f74ba51caa4"
+  },
+  "6": {
+    "answer": "[{\"value\":37,\"source\":\"d9e799e8-d08a-5fb7-bd79-41d4b499ae31\"},{\"value\":85,\"source\":\"70a53e69-b77f-5c3c-9d49-24e19a486f7d\"}]",
+    "tokens": 2493,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8ecc3a8177371bf98ab9e3ecff9200d8189f0777d1d05b07b2a60d50e05d95ba"
+  },
+  "7": {
+    "answer": "[{\"value\":8,\"source\":\"f4b3af26-adb4-58df-972a-eb1e2cc9d2f6\"},{\"value\":78,\"source\":\"7d3e5a67-f58b-522f-bf8b-f10fff29d875\"}]",
+    "tokens": 2488,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a7e3f76ee826f56c9bc7efb973982466b26a3a6662a12e2e154427619f9e24fe"
+  },
+  "8": {
+    "answer": "[{\"value\":6,\"source\":\"511a1b19-72bd-5ea7-8ae7-b0ca2e1b81e1\"},{\"value\":60,\"source\":\"0480560e-9528-55bb-95f1-5ce4a798dc77\"}]",
+    "tokens": 2466,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "9830021924e6342dcf261595f5464eb5b00af644109671ecdc173437e0f0803c"
+  },
+  "9": {
+    "answer": "[{\"value\":11,\"source\":\"d59b2f93-b77b-5abc-bd82-73b759f39a45\"},{\"value\":56,\"source\":\"79db1c15-887f-593b-9a68-009e3506cbb6\"}]",
+    "tokens": 2480,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "52ca175ff73c4d782602451d006368e2900bd07d302e6e97c1b2935f222e5af8"
+  },
+  "10": {
+    "answer": "[{\"value\":26,\"source\":\"e8d1dedd-f393-526f-819d-0ae5ed7f60df\"},{\"value\":79,\"source\":\"4d12e5b2-830c-5a19-84ec-c353b15389d7\"}]",
+    "tokens": 2497,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e3d636810d611077ff8862a33aa79dc433b6fab0b09a5249dbfb73336c7963b8"
+  },
+  "11": {
+    "answer": "[{\"value\":27,\"source\":\"75f4cabd-7617-5524-a252-00931af5c250\"},{\"value\":50,\"source\":\"20ca8f84-71b1-5993-96cb-ca5e6344a8d4\"}]",
+    "tokens": 2469,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "28923c417f0afb15a3c7325a2ffcd6a8588010457ada1b65248cd64267e0d3f2"
+  },
+  "12": {
+    "answer": "[{\"value\":41,\"source\":\"61bbbc41-c157-506c-8d55-b076bd3791e7\"},{\"value\":82,\"source\":\"43e555d2-f2fc-53bb-bd6e-0118ba921329\"}]",
+    "tokens": 2444,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4e3296da624d0d5ed5d1161d292d11394ac8c44c7be12e481dde1306b7e728b3"
+  },
+  "13": {
+    "answer": "[{\"value\":4,\"source\":\"9610027a-8b18-583d-a6d0-5ff612ddd729\"},{\"value\":74,\"source\":\"1dda20c1-2d1c-5f70-804b-bf0234974bc2\"}]",
+    "tokens": 2489,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "195f9b8649a65c66e13a004b441e559b1ad7caf0b4483d30467ef6922ea3aa56"
+  },
+  "14": {
+    "answer": "[{\"value\":6,\"source\":\"e98fa010-24fd-55e8-bc2b-aec797bcfb8c\"},{\"value\":87,\"source\":\"90c21922-7cd9-5b14-b952-d21017aa7f80\"}]",
+    "tokens": 2464,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "8205b9d520b207155019ed1bb57b6f0df0daa2d9dcfde034b86607b6cd2046be"
+  },
+  "15": {
+    "answer": "[{\"value\":8,\"source\":\"13427abe-3f29-52dd-a5c9-6c7deb6a6afd\"},{\"value\":56,\"source\":\"0149940f-deed-5476-afb8-5acdc809abf6\"}]",
+    "tokens": 2463,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c780002cd024cfd4af7584f6ad4cb896a4f11e000a850a7bfda95c465c207f6d"
+  },
+  "16": {
+    "answer": "[{\"value\":56,\"source\":\"80b1bb3d-4df8-5b71-b152-b79b8d7b7add\"}]",
+    "tokens": 2447,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "888b572a81c40eec7e911ee872dd901ae15fbfa29c0336e7db20d8ef3c830fb4"
+  },
+  "17": {
+    "answer": "[]",
+    "tokens": 1785,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "7fb77ca6eca8e2e87df0f0bfa1f5260e55213b144991a34e984afa856f3d8949"
+  },
+  "18": {
+    "answer": "[{\"value\":36,\"source\":\"e1a5822e-7216-523a-bd7c-8be045b29be8\"},{\"value\":77,\"source\":\"59d7eb66-70f9-5792-9c5a-7c36c8af80a5\"}]",
+    "tokens": 2476,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "7156c4b4d2005dcc06e819bad8f645508f0eefbfb6d5ccf1bf7d6776b307625e"
+  },
+  "19": {
+    "answer": "[]",
+    "tokens": 2423,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "717368e0e5b3f42e44c2692903f84d26669fcda6354a43e872492e6173464658"
+  },
+  "20": {
+    "answer": "[]",
+    "tokens": 1788,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "59db656158662d781c2f8f6b78c0db49f30e802d2ef8fb15980c1b7308fd3537"
+  },
+  "21": {
+    "answer": "[{\"value\":48,\"source\":\"ae7ba2ba-c547-5f51-97df-552f5db99195\"}]",
+    "tokens": 2435,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "c46b9b2bd17ea92cd92f43186479c5b925697ec01db94c1e56010f08c5b40439"
+  },
+  "23": {
+    "answer": "[{\"value\":54,\"source\":\"a766ff6c-daec-541c-8072-115c32fef479\"}]",
+    "tokens": 2445,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "252cf47e680123bada3cb2edc15f287b188a486cccee810493be8e63b71134bf"
+  },
+  "24": {
+    "answer": "[]",
+    "tokens": 1788,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b6c92be2f5d5c777a29d3ceb1939469582d200a817b7b98f6c37e3c9b3323ef8"
+  },
+  "25": {
+    "answer": "[{\"value\":48,\"source\":\"d94019e4-cffa-5be6-82e4-52c40e52a5a0\"}]",
+    "tokens": 2445,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b0513617d6242ca83d61de48d744f45dc6dde08160f01e02556ebf21d29aa18d"
+  },
+  "26": {
+    "answer": "[{\"value\":86,\"source\":\"37171fe9-7bcf-59c5-b07d-cc92c3887859\"}]",
+    "tokens": 2454,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "7f51ea8b9526937d86015689236b6fc87cddea74764cf3ab665439e8265de62d"
+  },
+  "27": {
+    "answer": "[{\"value\":5,\"source\":\"2fb33f52-ad28-5354-9cc4-91b5696e1ed1\"},{\"value\":49,\"source\":\"445be22b-f258-5a89-90dc-118ebe9c8bfb\"}]",
+    "tokens": 2475,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a346278d9c30a11d926e7549f75ec1113c3d0431c3fe72c99f7c514655f2b3dc"
+  },
+  "28": {
+    "answer": "[{\"value\":18,\"source\":\"4fb36f72-bc07-57aa-a47e-b3a33695d350\"},{\"value\":56,\"source\":\"ee70445a-1d5d-55f8-a289-f4b80e8c174c\"}]",
+    "tokens": 2488,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "72ed2008bd5845400f638e899f2e20bedf80f35c7621ff5ff742365ae27e010d"
+  },
+  "30": {
+    "answer": "[{\"value\":50,\"source\":\"af7a75ae-6717-596e-892a-9102811aaab1\"}]",
+    "tokens": 2439,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4699f7eb974fdd73daaab98e6a4fca224bcb12ceec47753ade35e95898ae6d6b"
+  },
+  "31": {
+    "answer": "[{\"value\":59,\"source\":\"bc4b5800-75d1-5933-b3cf-23da5a97c243\"}]",
+    "tokens": 2448,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "34d73f50f4f219fda43a04d07d4217ca069e825467cf8b7a1c6d464d3b24693b"
+  },
+  "32": {
+    "answer": "[{\"value\":85,\"source\":\"f622429f-a9fe-5b64-b156-2628b4821c8f\"}]",
+    "tokens": 2460,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "6233c085fec7f32bc7a284fd4c428680ddf19b0fa042869dea1fa4bc794176ba"
+  },
+  "33": {
+    "answer": "[{\"value\":47,\"source\":\"e4626900-ee6c-5665-81f6-5f963c8fb30c\"}]",
+    "tokens": 2444,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "19909a4bb76d1460c376a52c2e236406ff1be9d6c6b827ea56a77f8cd31e7af0"
+  },
+  "35": {
+    "answer": "[]",
+    "tokens": 1790,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "165c1ab6e9357d785cf44bc5f46d3597d86745a43627638fe78a81065a674367"
+  },
+  "38": {
+    "answer": "[]",
+    "tokens": 1790,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f8206886c393727dce602edcfc02346a69b2b4e6d4e3dcadec5980a98091fd23"
+  },
+  "39": {
+    "answer": "[]",
+    "tokens": 1786,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "4c78e50c46ca3b95d3235b90e94472ae913a152679b418a45a1ece2c4a289618"
+  },
+  "40": {
+    "answer": "[{\"value\":57,\"source\":\"d0f80ed3-cab1-5f2c-8f6d-82fd7eec320e\"}]",
+    "tokens": 2442,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "cc8f33020d2fdee9ab8e8e7e386f57d572bfdd360481a935b29a95663d924637"
+  },
+  "41": {
+    "answer": "[]",
+    "tokens": 1789,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "e07909346ee11f4ad7216541d0a52658ed23e4a51c1457e4c946721a31920336"
+  },
+  "42": {
+    "answer": "[{\"value\":48,\"source\":\"b63aec57-8798-5c74-bd1b-a7a6b48eb2a5\"}]",
+    "tokens": 2444,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "87fb95cd4c1847740690f10d78ba859c3b25c6e5f13fd671566dc61b87cf30b5"
+  },
+  "43": {
+    "answer": "[]",
+    "tokens": 1791,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "157d616463fa5f0323bc9095389fff02caa574cd9aef0a0a099c8dcc466cdfa6"
+  },
+  "44": {
+    "answer": "[{\"value\":54,\"source\":\"6c589bc1-c32a-51e7-a53b-97e108342955\"}]",
+    "tokens": 2431,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "3b637934888f86e054232f18046260d200be6304dd813f146a34cead88343a4a"
+  },
+  "45": {
+    "answer": "[{\"value\":65,\"source\":\"a3e0a99d-c7ec-5efe-a3a5-e0df0ef27d9c\"}]",
+    "tokens": 2435,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "f1cd28ba3b01cbd5ecbcf48cfdfcce1b4791d85584cc99ded27dec56b09f7892"
+  },
+  "47": {
+    "answer": "[]",
+    "tokens": 1783,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "ddb161c0669aa4492153234a4a09ac6149f6e11a908e5d733b58fb70e68d5e3c"
+  },
+  "48": {
+    "answer": "[]",
+    "tokens": 1784,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "a1fe0182945bc54e7043c54f538531fbc70b7622874c2995687fb502e4808199"
+  },
+  "62": {
+    "answer": "[]",
+    "tokens": 1790,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "b15189ee585b0d064510f5524df05c9396ac728eb7cdb7125c4b1dde5853757d"
+  },
+  "102": {
+    "answer": "[]",
+    "tokens": 1789,
+    "model": "gpt-6.3-astra",
+    "prompt_hash": "3ad57451b579210ffa300fb8fb8339e60491ea2f03eba27de617a28817d20b9f"
+  }
+}

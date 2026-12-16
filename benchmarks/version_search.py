@@ -13,6 +13,7 @@ from typing import Any
 
 from benchmarks import delivery, gemma
 from benchmarks.quality_trial import DIGEST
+from benchmarks.rank_tools import fuse
 from benchmarks.version_tasks import NOTES, TASKS
 
 
@@ -119,16 +120,6 @@ def rank_dense(
         q: [ids[i] for i in np.argsort(-row, kind="stable")[:depth]]
         for q, row in zip(questions, scores, strict=True)
     }
-
-
-def fuse(
-    a: list[str], b: list[str], *, constant: int = 60, depth: int = 32
-) -> list[str]:
-    scores: dict[str, float] = {}
-    for ranking in (a, b):
-        for position, key in enumerate(ranking, 1):
-            scores[key] = scores.get(key, 0) + 1 / (constant + position)
-    return sorted(scores, key=lambda k: (-scores[k], k))[:depth]
 
 
 def validated(path: Path, stress: bool) -> dict[str, dict[str, list[str]]]:
