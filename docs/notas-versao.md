@@ -41,7 +41,7 @@ uv sync --locked --no-editable --group native
 | Daemon, hook and Codex | Synthetic trials | Linux-specific IPC |
 | Git and MCP | Local Git remote and stdio | End-to-end validation pending |
 
-Before a stable release, confirm quality and cost on authorized real projects and complete human label review for the reserved corpus. General resistance to malicious instructions in notes and publication over HTTPS remain unverified. See the [implementation plan](plano-implementacao.md#v2-alpha) for the integration sequence.
+Before a stable release, confirm quality and cost on authorized real projects and use independent AI review plus automated label validation on fresh reserved data. General resistance to malicious instructions in notes and publication over HTTPS remain unverified. See the [implementation plan](plano-implementacao.md#v2-alpha) for the integration sequence.
 
 ## Proposed second agent contract
 

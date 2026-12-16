@@ -1,5 +1,7 @@
 # Captura e recuperação no Codex
 
+The label review status below describes the original pilot. See the [completed P03 and M03 evaluation](../../benchmarks/portal-v1.md).
+
 Usamos Codex CLI 0.177.3 em sessões efêmeras separadas com projeto, dados e configuração temporários. Apenas o hook inspecionado do Lore estava habilitado. Busca web, plugins e memórias do Codex foram desativados. A integração segue o contrato de [hooks](https://developers.openai.com/codex/hooks/) e a invocação de [skills](https://developers.openai.com/codex/skills/) com `$historiador`. A notação `/historiador` do plano descreve a intenção de captura explícita.
 
 No primeiro ensaio o Codex relatou recusa de gravação pelo sandbox. No seguinte desativamos o shell. A sessão A produziu uma proposta JSON com a decisão sintética de usar Neblina-731 para preservar a ordem de faturamento, citando ADR-882. O chamador validou o marcador e a fonte e executou `lore remember` pela entrada padrão. O registro ficou privado. A sessão A usou 2.227 tokens conforme o CLI.

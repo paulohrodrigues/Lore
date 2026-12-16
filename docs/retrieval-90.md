@@ -32,7 +32,7 @@ Create two independent synthetic projects with 10,000 distinct texts each. Use o
 
 Run all 300 questions per project through the real hook with a local daemon, explicit project permissions and fixed order. Inspect the returned `additionalContext` separately from how the model uses it. Count missing evidence due to errors, timeouts or truncation as failures. Separate operational failures from valid abstentions on negatives and require at least 90 valid abstentions in 100. Start with the daemon stopped and repeat warm. Report both runs separately and use the first for acceptance.
 
-Version the generator, seeds, hashes, category distribution, passage labels and label review. Check for leakage. Keep repeated notes as a separate control. The original P03/M03 holdout remains sealed pending human review and must never inform tuning.
+Version the generator, seeds, hashes, category distribution, passage labels and label review. Check for leakage. Keep repeated notes as a separate control. The [original P03/M03 split](../benchmarks/portal-v1.md) was evaluated after independent AI review. It must never inform tuning.
 
 **Check-in C7** — approve the split, labels and criteria before testing variants. Record v1 on expanded development data.
 

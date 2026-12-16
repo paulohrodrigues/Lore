@@ -1,5 +1,7 @@
 # Recuperação local no conjunto de ajuste
 
+The label review status below describes this historical experiment. See the [completed P03 and M03 evaluation](portal-v1.md).
+
 ## Decisão provisória
 
 Levar MiniLM FP32 com FTS5 estrito e RRF para a próxima rodada. Acertou 16/18, com MRR@50 de 0,920 e nDCG@10 de 0,924. UINT8 igualou essas três medidas e economizou memória, mas a separação das negativas caiu ligeiramente. Manter ambos e BGE FP32 como referência de separação. As seis negativas são insuficientes para afirmar superioridade. Nenhuma mudança na CLI.
