@@ -254,7 +254,9 @@ def finish_setup(default: engine.Engine) -> None:
             if access not in {scope.value for scope in Scope}:
                 raise typer.BadParameter("Choose shared, all or off. Access unchanged.")
             codex.authorize(records, Scope(access).value, onboarding.models())
-            typer.echo("Review /hooks in Codex. Run lore install codex if needed.")
+            typer.echo(
+                "Review SessionStart and UserPromptSubmit in /hooks in Codex. Run lore install codex if needed."
+            )
 
 
 @app.command()
@@ -295,7 +297,7 @@ def setup() -> None:
         typer.echo("Preparing the model...")
         onboarding.configure(choice, integration)
         if integration:
-            typer.echo("Review /hooks in Codex.")
+            typer.echo("Review SessionStart and UserPromptSubmit in /hooks in Codex.")
         typer.echo("Ready. Run lore init in your project.")
 
 
@@ -685,6 +687,13 @@ def start(
         )
 
 
+@app.command("hook-status")
+def hook_status() -> None:
+    """Show the latest local startup and prompt outcomes without memory content."""
+    with indexed_project(None) as records:
+        typer.echo(json.dumps(codex.hook_status(records)))
+
+
 @app.command()
 def status() -> None:
     """Mostra o estado do daemon local."""
@@ -740,7 +749,7 @@ def install(
             home or Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
         )
         typer.echo(
-            "Revise o hook em /hooks no Codex e autorize cada projeto com lore agent-access."
+            "Review SessionStart and UserPromptSubmit in /hooks in Codex. Grant access per project with lore agent-access."
         )
 
 

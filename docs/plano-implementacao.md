@@ -172,3 +172,13 @@ Medir 1 mil, 10 mil, 100 mil e, se viável, 1 milhão de chunks. Avaliar ANN, pa
 6. Test installed CLI, hook and skill in temporary profiles. Review independently, update both READMEs and checklist, pass local workflow and hosted checks before merge and release.
 
 Hypothesis: conversational framing can push a valid title hit below the semantic floor. [Rewrite-Retrieve-Read](https://arxiv.org/abs/2305.14283) motivates alternative queries. [QMD](https://github.com/tobi/qmd) keeps the original query alongside expansions. [Stop filtering](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-stop-tokenfilter.html) can remove conversational terms but also lose meaning. Test a restricted deterministic rewrite without a second model call. These sources do not establish Lore accuracy.
+
+### C31 — Reliable first-turn delivery to Codex (2.5.0)
+
+1. Reproduce cold and warm prompt delivery on 2.4 in disposable projects. Record a controlled slow start. A missed prompt in an existing session does not establish a timeout.
+2. Install a trusted SessionStart handler that loads the authorized engine without a search and supplies a brief instruction about scoped recall for missing prior decisions. Never edit trust state. Migrate the exact former prompt entry without duplicating or removing other integrations.
+3. Give a cold prompt more time than a warm one. Allow one automatic retry of a transient transport failure within a single bounded prompt budget, with grant and workspace checks. Preserve the original query, evidence limit, fail-open hook behavior and model isolation. Avoid repeating successful empty searches.
+4. Expose local, bounded last-event diagnostics without saving prompts, evidence, filenames, IDs or exception messages. Distinguish no match, denial, timeout, failure and evidence emitted by Lore. Do not equate emission with model use.
+5. Test normal, delayed, failed, revoked, shared-only and unconfigured cases. Use installed hooks, a real Codex CLI with an isolated local test endpoint if supported, independent review, bilingual documentation, CI, PR, merge, tag and public upgrade verification. Keep personal settings and application files untouched.
+
+[Codex hooks](https://developers.openai.com/codex/hooks/) support startup instructions and prompt context. [ai-memory](https://github.com/akitaonrails/ai-memory/blob/main/docs/desktop/codex-desktop.md) also uses both events. [MemGPT](https://arxiv.org/abs/2310.08560) motivates explicit memory tools when context is insufficient. Test the hypothesis that shifting model load earlier improves cold delivery. Compare latency, memory, disk and misses. Account for added startup cost and test that warming cannot disclose notes.

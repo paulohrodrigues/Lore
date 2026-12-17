@@ -26,7 +26,7 @@ QUEUE = 8
 class Request(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
     version: int = Field(default=1, strict=True, ge=1, le=1)
-    action: Literal["status", "stop", "recall"]
+    action: Literal["status", "stop", "recall", "warmup"]
     query: str = Field(default="", max_length=2048)
     shared_only: bool = True
     membership: str | None = Field(default=None, pattern="^[0-9a-f]{64}$")
@@ -73,7 +73,12 @@ def call(records: Records, req: Request) -> dict[str, Any]:
         verify_peer(conn)
         conn.sendall(payload)
         conn.shutdown(socket.SHUT_WR)
-        result: dict[str, Any] = json.loads(receive(conn, req.deadline))
+        raw = receive(conn, req.deadline)
+        if not raw:
+            if monotonic() >= req.deadline:
+                raise TimeoutError
+            raise ValueError("Daemon closed the request without a result.")
+        result: dict[str, Any] = json.loads(raw)
         if result.get("version") != 1 or not result.get("ok"):
             raise ValueError("Serviço indisponível.")
         return result
@@ -148,14 +153,17 @@ def serve(records: Records, models: Path, idle: int) -> None:
                         continue
                     if req.deadline <= monotonic():
                         continue
-                    if req.action == "recall":
-                        if not req.query.strip():
+                    if req.action in ("recall", "warmup"):
+                        if req.action == "recall" and not req.query.strip():
                             raise ValueError
                         choice = engine.selected(records)
                         if provider is None or provider.engine != choice:
                             provider = engine.load(choice, models)
                         if req.deadline <= monotonic():
                             continue
+                    if req.action == "recall":
+                        if provider is None:
+                            raise ValueError
                         token = wait_seconds.set(
                             max(0, min(5, int(req.deadline - monotonic())))
                         )

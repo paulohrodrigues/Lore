@@ -23,7 +23,7 @@ def test_install(tmp_path: Path) -> None:
     assert hooks.read_bytes() == original
     first, second = json.loads(original)["hooks"][codex.EVENT]
     assert first == existing
-    assert second["hooks"][0]["timeout"] == 2
+    assert second["hooks"][0]["timeout"] == codex.HOOK_SECONDS
     skill = tmp_path / "skills" / "historiador" / "SKILL.md"
     skill.write_text("custom")
     with pytest.raises(Conflict):
