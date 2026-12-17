@@ -513,3 +513,12 @@ Local CI passed 268 tests plus one isolated offline test, formatting, lint, typi
 - [x] Local validation passed formatting, lint, strict typing, 278 tests, one additional installed offline scenario with IP sockets disabled, CLI help and the native installation workflow. Checked 115 internal documentation links. No live Codex account or fresh model download was required.
 
 Hosted PR, main and release tag CI remain separate gates. Verify the public installer against the tagged source before publishing the release. The managed workflow targets Linux x86-64 and leaves shell profile changes to the user.
+
+### C30 — Natural recall and Codex follow-up
+
+- [x] Reproduced the semantic cutoff with a local note. Validated all seven variants and both unrelated controls. Only synthetic notes and aggregate measurements are published.
+- [x] Added anonymous v2 explanations for direct project queries and a bounded title lookup after empty original selection. [The comparison](informal-recall.md) covers 405 synthetic queries, oracle keywords, QMD, latency, peak memory and index sizes. All 255 expected passages appeared in the top three with six negative returns out of 150, unchanged from 2.3. The templates were known during development.
+- [x] Exercised a warm isolated Codex hook, the installed skill, authorization changes, empty evidence and fallback to an alternate phrase. An independent skill trial found the right decision and identified missing pricing evidence. The skill now clarifies that two alternatives refer to the same question.
+- [x] Independent review rejected edge-letter deletion because Preact matched React. Restricted correction to internal omissions. Review approved with 39 focused checks including the regression. Local workflow passed formatting, lint, typing, 298 tests, a separate installed offline test with IP sockets disabled, CLI help and native installation. Verified 107 local documentation links and validated the skill package.
+
+Hosted PR, main and tag checks are separate gates. Verify the published installer and Codex skill in an isolated home. Follow up with unseen conversational prompts and multi-section notes. Hook success on a warm daemon does not guarantee cold-start delivery or automatic skill selection.

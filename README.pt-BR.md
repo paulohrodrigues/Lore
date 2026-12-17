@@ -1,6 +1,6 @@
-# Lore · 2.3.0
+# Lore · 2.4.0
 
-[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.3.0) · [MIT](LICENSE)
+[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.4.0) · [MIT](LICENSE)
 
 O Lore dá aos agentes de programação uma memória por projeto. Registre uma decisão em Markdown com a fonte e recupere essa informação em outra sessão do Codex. Você escolhe o que fica privado, o que pode acompanhar um prompt e o que vai para o Git.
 
@@ -13,7 +13,7 @@ O Lore dá aos agentes de programação uma memória por projeto. Registre uma d
 **1. Instale uma vez por usuário no Linux x86-64.** Você precisa de Git, curl, tar e sha256sum. A compilação da v2 pode exigir CMake e um compilador C++. Reserve alguns GB de disco. Confira o [instalador](install.sh) antes de executar. Se já usa uma versão anterior, siga o [guia de atualização](docs/guide.md#managed-installation).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.3.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.4.0/install.sh | sh
 ```
 
 O instalador prepara o Python e o uv sem sudo. Se o terminal não encontrar o comando, execute `export PATH="$HOME/.local/bin:$PATH"` e adicione a mesma linha ao seu `~/.bashrc`.
@@ -42,7 +42,7 @@ Confira a instalação com `lore doctor --installation`. Para atualizar, use `lo
 **A versão estável cobre Linux x86-64, Python 3.12 e Codex.** Para o primeiro teste local, basta ter Git, [uv](https://docs.astral.sh/uv/) e Python. Use Bash. Se já tiver o repositório, entre na pasta dele e pule o clone.
 
 ```bash
-git clone --branch v2.3.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.4.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -241,15 +241,26 @@ flowchart TB
     V --> R["Reservar evidência relevante por código"]
     M --> S["Selecionar trechos para a pergunta"]
     R --> S
+    S -->|Vazio e sem códigos| T["Tentar assunto em um único título"]
+    T --> P
     S --> P["Verificar revisões e respeitar o limite de bytes"]
 ```
 
 1. **Elegibilidade.** A [v2](src/lore/v2.py) exclui da seleção registros sem autorização ou fora de vigência. Antes de ordenar, agrupa seções com título e conteúdo idênticos. Sem código explícito, todas as seções elegíveis concorrem.
 2. **Duas formas de encontrar evidências.** O SQLite FTS5 busca qualquer termo da consulta. O [EmbeddingGemma Q8](src/lore/models.json) transforma perguntas e trechos em vetores localmente. O FAISS faz busca vetorial exata. Com códigos como `OPS-19`, o mecanismo também pode avaliar a pergunta sem o código para conferir se o trecho trata do assunto pedido.
 3. **Ordem e diversidade.** O Reciprocal Rank Fusion (RRF) combina até 128 candidatos de cada lista com constante 60. O Maximal Marginal Relevance (MMR) seleciona até 32, com peso de 75% para a posição e penalidade de 25% para a sobreposição de palavras. Antes dos cortes globais, a v2 reserva uma alternativa relevante por código solicitado.
-4. **Entrega.** O Lore confere a fonte e a revisão antes de montar o contexto com até dez trechos. A CLI aceita 2.000 bytes UTF-8 e o hook do Codex solicita 1.750, incluindo a estrutura das evidências. Trechos longos podem ser cortados. Confira `truncated` e abra o UUID original para verificar detalhes.
+4. **Perguntas informais.** Se a seleção ficar vazia e não houver códigos como `OPS-19`, o Lore tenta identificar o assunto em português ou inglês. Em “vc tem o contexto sobre questão do Atlas?”, procura “Atlas” nos títulos permitidos. Em “lembra do preço do Atlas?”, mantém “preço do Atlas”. A segunda tentativa exige uma única memória e não usa outra chamada ao modelo.
+5. **Entrega.** O Lore confere a fonte e a revisão antes de montar o contexto com até dez trechos. A CLI aceita 2.000 bytes UTF-8 e o hook do Codex solicita 1.750, incluindo a estrutura das evidências. Trechos longos podem ser cortados. Confira `truncated` e abra o UUID original para verificar detalhes.
 
 [Implementação e referências](docs/notas-versao.md) · [Testes de regressão da seleção](tests/test_v2.py)
+
+### Como investigar uma busca vazia
+
+```bash
+lore recall "vc lembra do Atlas?" --models "$HOME/.cache/lore/models" --explain --project-only --json
+```
+
+Na v2, `explanation` mostra as pontuações dos candidatos avaliados, o limiar e o motivo da seleção ou descarte. `title` indica uma recuperação pelo título. `empty` indica ausência de evidência e `truncated` indica o limite de bytes. Use `--shared-only` para excluir as memórias privadas. O diagnóstico é local e não aceita `--daemon`. O [experimento com perguntas informais](docs/informal-recall.md) descreve os resultados e limites.
 
 ## Decisões de arquitetura
 
@@ -294,6 +305,8 @@ Use `lore start --models "$MODELS" --idle 300` no projeto. A primeira consulta c
 Um processo por projeto atende pedidos em série por socket Unix abstrato com verificação do UID. Há até oito posições solicitadas na fila de escuta. A CLI aguarda até 30 segundos na consulta por padrão. Uma inferência já iniciada pode continuar após o prazo. A fila preserva consistência com a trava de registros usada pelas gravações locais. O daemon não aceita comandos de escrita de memórias. Encerre o processo antes de trocar o diretório de modelos.
 
 ## Codex em Linux
+
+**Atualizando da 2.3?** Execute `lore stop` em cada projeto ativo, depois `lore update` e `lore install codex` uma vez por perfil. Revise `/hooks` e abra uma nova sessão. O hook usa a busca atualizada automaticamente. Se ainda faltar contexto, peça ao Codex `$recall o que decidimos sobre o Atlas?`. A skill tenta até duas formulações da mesma pergunta, respeitando a autorização existente. A segunda só é usada se a primeira não trouxer evidências. A instalação não altera suas permissões.
 
 ```mermaid
 sequenceDiagram

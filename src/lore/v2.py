@@ -11,6 +11,7 @@ from typing import Any
 from lore.recall import Ranking, pack
 from lore.records import Records, read_bytes
 from lore.retrieval import CONTEXT, TOKEN_BUDGET
+from lore.rewrite import subject, title_hit
 from lore.snapshot import snapshot
 from lore.storage import Conflict
 from lore.vectors import Provider
@@ -93,6 +94,7 @@ def choose(
     queries: Provider,
     query: str,
     terms: list[str],
+    trace: dict[str, Any] | None = None,
 ) -> tuple[list[int], list[int], list[int]]:
     codes = set(CODE.findall(query.casefold()))
     scoped = CODE.sub(" ", query).strip()
@@ -111,6 +113,13 @@ def choose(
         else {}
     )
     candidates = {i: p for i, p in pool.items() if matches[i]} if codes else pool
+    if trace is not None:
+        trace.update(
+            eligible=len(pool),
+            scoped=len(candidates),
+            candidates=[],
+            rewrite="not_needed",
+        )
     if not candidates:
         return [], [], []
     scores, ranks = index.search(
@@ -152,14 +161,31 @@ def choose(
         ]
     ranked = rerank(lexical, dense, candidates)
     selected: list[int] = []
+    reasons: dict[int, str] = {}
+    floor = minimum if codes else max(0.50, peak - 0.14)
+
     for i in ranked:
         text = pool[i].text.casefold()
-        if codes:
-            if masked and similarity[i] < minimum:
-                continue
-        elif similarity[i] < max(0.50, peak - 0.14) and query.casefold() not in text:
+        if similarity[i] >= floor or (codes and not masked):
+            reasons[i] = "identifier" if codes and not masked else "semantic"
+        elif not codes and query.casefold() in text:
+            reasons[i] = "literal"
+        else:
+            reasons[i] = "below_threshold"
             continue
         selected.append(i)
+    if not selected and not codes:
+        topic = subject(query)
+        hit = title_hit(topic, ((i, p.uid, p.title) for i, p in candidates.items()))
+        if hit:
+            key, reason = hit
+            selected.append(key)
+            reasons[key] = reason
+        if trace is not None:
+            trace["rewrite"] = (
+                hit[1] if hit else ("no_unique_title" if topic else "not_applicable")
+            )
+
     if len(codes) > 1:
         # Reserve the first relevant passage per requested identifier.
         missing = codes.copy()
@@ -169,6 +195,22 @@ def choose(
                 missing.difference_update(matches[i])
                 first.append(i)
         selected = first + [i for i in selected if i not in first]
+    if trace is not None:
+        trace.update(
+            lexical=len(lexical),
+            dense=len(dense),
+            threshold=round(floor, 6) if masked or not codes else None,
+            score_query="without_codes" if masked else "original",
+            candidates=[
+                {
+                    "position": n,
+                    "score": round(similarity[i], 6),
+                    "lexical": i in lexical,
+                    "decision": reasons.get(i, "identifier_fallback"),
+                }
+                for n, i in enumerate(dict.fromkeys([*ranked, *selected]), 1)
+            ],
+        )
     return lexical, dense, selected
 
 
@@ -234,10 +276,13 @@ def retrieve(
     shared_only: bool = False,
     budget: int = TOKEN_BUDGET,
     now: datetime | None = None,
+    trace: dict[str, Any] | None = None,
 ) -> Ranking:
     terms = list(dict.fromkeys(re.findall(r"[^\W_]+", query)))[:64]
     if not 0 < budget <= TOKEN_BUDGET or len(query) > 2048:
         raise ValueError("Invalid retrieval request")
+    if trace is not None:
+        trace.update(outcome="empty", eligible=0, candidates=[])
     if not terms:
         return Ranking([], [], [], [], "", False)
     with (
@@ -248,8 +293,18 @@ def retrieve(
         pool = eligible(db, view.index.ntotal, instant, shared_only)
         if not pool:
             return Ranking([], [], [], [], "", False)
-        lex, dense, order = choose(pool, view.index, queries, query, terms)
+        lex, dense, order = choose(pool, view.index, queries, query, terms, trace)
         result = deliver(records, pool, order, shared_only, instant, budget)
+        if trace is not None:
+            trace.update(
+                outcome="truncated"
+                if result.truncated
+                else "delivered"
+                if result.delivered
+                else "empty",
+                delivered=len(result.delivered),
+                budget_bytes=budget,
+            )
         return replace(
             result,
             lexical=list(dict.fromkeys(pool[i].uid for i in lex)),
