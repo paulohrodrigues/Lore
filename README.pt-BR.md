@@ -1,6 +1,6 @@
-# Lore · 2.4.0
+# Lore · 2.5.0
 
-[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.4.0) · [MIT](LICENSE)
+[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.5.0) · [MIT](LICENSE)
 
 O Lore dá aos agentes de programação uma memória por projeto. Registre uma decisão em Markdown com a fonte e recupere essa informação em outra sessão do Codex. Você escolhe o que fica privado, o que pode acompanhar um prompt e o que vai para o Git.
 
@@ -13,7 +13,7 @@ O Lore dá aos agentes de programação uma memória por projeto. Registre uma d
 **1. Instale uma vez por usuário no Linux x86-64.** Você precisa de Git, curl, tar e sha256sum. A compilação da v2 pode exigir CMake e um compilador C++. Reserve alguns GB de disco. Confira o [instalador](install.sh) antes de executar. Se já usa uma versão anterior, siga o [guia de atualização](docs/guide.md#managed-installation).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.4.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.5.0/install.sh | sh
 ```
 
 O instalador prepara o Python e o uv sem sudo. Se o terminal não encontrar o comando, execute `export PATH="$HOME/.local/bin:$PATH"` e adicione a mesma linha ao seu `~/.bashrc`.
@@ -24,7 +24,7 @@ O instalador prepara o Python e o uv sem sudo. Se o terminal não encontrar o co
 lore setup
 ```
 
-Escolha v2 para usar [EmbeddingGemma](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) ou v1 para usar BGE-M3. Confira os termos e confirme o download do modelo escolhido. A instalação do hook do Codex é opcional. Revise-o em `/hooks`.
+Escolha v2 para usar [EmbeddingGemma](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) ou v1 para usar BGE-M3. Confira os termos e confirme o download do modelo escolhido. A integração com o Codex é opcional. Revise os dois eventos em `/hooks`.
 
 **3. Abra o terminal na raiz de cada projeto e execute o comando abaixo.**
 
@@ -42,7 +42,7 @@ Confira a instalação com `lore doctor --installation`. Para atualizar, use `lo
 **A versão estável cobre Linux x86-64, Python 3.12 e Codex.** Para o primeiro teste local, basta ter Git, [uv](https://docs.astral.sh/uv/) e Python. Use Bash. Se já tiver o repositório, entre na pasta dele e pule o clone.
 
 ```bash
-git clone --branch v2.4.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.5.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -306,13 +306,18 @@ Um processo por projeto atende pedidos em série por socket Unix abstrato com ve
 
 ## Codex em Linux
 
-**Atualizando da 2.3?** Execute `lore stop` em cada projeto ativo, depois `lore update` e `lore install codex` uma vez por perfil. Revise `/hooks` e abra uma nova sessão. O hook usa a busca atualizada automaticamente. Se ainda faltar contexto, peça ao Codex `$recall o que decidimos sobre o Atlas?`. A skill tenta até duas formulações da mesma pergunta, respeitando a autorização existente. A segunda só é usada se a primeira não trouxer evidências. A instalação não altera suas permissões.
+**Atualizando da 2.3 ou 2.4?** Execute `lore stop` em cada projeto ativo, depois `lore update` e `lore install codex` uma vez por perfil. Em `/hooks`, revise e autorize os dois eventos, `SessionStart` e `UserPromptSubmit`. Abra uma nova sessão. O hook usa a busca atualizada automaticamente. Se ainda faltar contexto, peça ao Codex `$recall o que decidimos sobre o Atlas?`. A skill tenta até duas formulações da mesma pergunta, respeitando a autorização existente. A segunda só é usada se a primeira não trouxer evidências. A instalação não altera suas permissões.
 
 ```mermaid
 sequenceDiagram
     participant C as Codex
     participant H as Hook
     participant D as Daemon local
+    C->>H: SessionStart
+    opt Projeto autorizado
+        H->>D: Carregar modelo sem consultar memórias
+        H-->>C: Orientação breve para recuperar decisões
+    end
     C->>H: UserPromptSubmit
     H->>H: Conferir projeto e autorização
     alt Acesso permitido
@@ -325,7 +330,7 @@ sequenceDiagram
     end
 ```
 
-Instale com `lore install codex` e revise o comando em `/hooks` antes de confiar nele. O instalador usa `CODEX_HOME` ou `~/.codex`. Para testar separadamente, use `--home` com um diretório temporário. A instalação não autoriza nenhum projeto.
+Instale com `lore install codex` e revise os dois comandos em `/hooks` antes de autorizá-los. O instalador usa `CODEX_HOME` ou `~/.codex`. Para testar separadamente, use `--home` com um diretório temporário. A instalação não autoriza nenhum projeto.
 
 No projeto inicializado, escolha uma permissão para o contexto que poderá sair da máquina com o prompt do Codex.
 
@@ -335,7 +340,9 @@ No projeto inicializado, escolha uma permissão para o contexto que poderá sair
 | `lore agent-access codex all --models "$MODELS"` | Inclui fontes privadas |
 | `lore agent-access codex off` | Revoga o acesso do hook |
 
-O hook envia a consulta ao daemon local. Na primeira chamada a carga do modelo pode ultrapassar o prazo. Para aquecer, execute `lore recall "fila de pedidos" --models "$MODELS" --daemon`. Em falha ou timeout o prompt prossegue sem contexto. A permissão controla o hook. Ela não restringe o acesso de ferramentas de shell executadas com os privilégios do usuário.
+O `SessionStart` prepara o modelo nos projetos autorizados. Isso pode aumentar o tempo de abertura e o uso de memória. A consulta continua funcionando se o serviço parar entre mensagens. O `UserPromptSubmit` tenta novamente uma vez em certas falhas de conexão. A conversa continua se o Lore falhar. Nenhum desses eventos grava decisões. A autorização do Lore não restringe ferramentas de shell.
+
+Execute `lore hook-status` no projeto para ver o último resultado de cada evento. `ready` indica que o modelo estava disponível. `emitted` indica que o Lore produziu contexto. A resposta do modelo ainda pode ignorá-lo. O diagnóstico local não salva a pergunta nem o texto recuperado. Veja os [testes da primeira mensagem e os limites](docs/codex-delivery.md).
 
 Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte. A skill usa `lore remember` no PATH para registrar uma memória privada. Quando o sandbox não permitir a gravação, revise a proposta JSON e forneça-a pela entrada padrão de `lore remember`. O [ensaio com sessões separadas](docs/decisoes/codex.md) registra os limites observados.
 
@@ -354,7 +361,7 @@ Substitua as variáveis pelo arquivo da proposta, destino ou ID da revisão. A s
 | Sintoma | O que conferir |
 |---|---|
 | Uma memória parece ter sumido | Confirme o projeto com `lore stats --json`. Procure um termo específico com `lore search RabbitMQ --history`, confira validade e visibilidade e reformule a pergunta. |
-| O Codex não recebe contexto | Confira `/hooks` no Codex e a autorização do projeto. Compare `lore recall` com e sem `--shared-only`. Aqueça o daemon. O prazo interno do hook é de 1,2 s. |
+| O Codex não recebe contexto | Execute `lore hook-status`. Confira os horários, a autorização dos dois eventos em `/hooks` e a permissão do projeto. Se houver timeout, tente `$recall` com o assunto específico. |
 | A preparação da v2 falha | Confira `lore config get retrieval.engine`, as dependências instaladas e a pasta dos modelos. O `lore doctor` diagnostica a busca textual. Use `lore prepare --models "$MODELS"` para o índice vetorial. |
 | O resultado termina no meio do trecho | Confira `truncated` e leia a memória com `lore show ID`. Se necessário, especifique melhor a pergunta. |
 | O índice textual está desatualizado ou danificado | Corrija arquivos Markdown inválidos e execute `lore rebuild --json`. Preserve o Markdown original. |

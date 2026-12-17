@@ -522,3 +522,12 @@ Hosted PR, main and release tag CI remain separate gates. Verify the public inst
 - [x] Independent review rejected edge-letter deletion because Preact matched React. Restricted correction to internal omissions. Review approved with 39 focused checks including the regression. Local workflow passed formatting, lint, typing, 298 tests, a separate installed offline test with IP sockets disabled, CLI help and native installation. Verified 107 local documentation links and validated the skill package.
 
 Hosted PR, main and tag checks are separate gates. Verify the published installer and Codex skill in an isolated home. Follow up with unseen conversational prompts and multi-section notes. Hook success on a warm daemon does not guarantee cold-start delivery or automatic skill selection.
+
+### C31 — Reliable first-turn delivery to Codex
+
+- [x] Measured 2.4 in an isolated project. One of three cold prompts and a delayed-start control missed the note. All warm controls succeeded. A timeout is plausible for the field report but was never confirmed.
+- [x] Added authorized startup, scoped guidance, adaptive prompt timing and bounded transport retry. Both events recheck access. Added project-local last-event diagnostics without prompts or evidence. Installation migrates the former handler and preserves other integrations.
+- [x] The [installed comparison](codex-delivery.md) passed direct, delayed and concurrent checks on 2.5. A loopback recorder captured the expected private note in 3/3 first requests from Codex CLI 0.178.0 with access to all notes. Shared-only and disabled access excluded it. No live model answer was evaluated.
+- [x] Independent review approved after 39 focused checks and a separate workspace revocation test. A grant change before retry now reports denied without counting a second attempt. Local workflow passed formatting, lint, strict typing, 305 tests, a separate offline test with IP sockets disabled, CLI help and native installation. Verified 122 local documentation links.
+
+Hosted PR, main and tag checks are separate release gates. Verify the public installation and upgrade path in temporary profiles. Users must review both events in Codex. Monitor startup cost for profiles with multiple active projects and distinguish local emission from model use.

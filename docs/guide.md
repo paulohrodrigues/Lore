@@ -175,6 +175,8 @@ Check the remote, branch and every line of the diff. Copy the latest review valu
 
 ### Retrieval and Codex
 
+For 2.5 upgrades, reinstall the Codex integration and review both events in `/hooks`. See [first-turn delivery](codex-delivery.md) for startup costs and `lore hook-status` diagnostics.
+
 Run `lore prepare --models "$MODELS"` again after joining or pulling. Prepare each project with the engine you intend to use. `lore recall` combines project, workspace and optionally global evidence. `--project-only` skips both inherited levels. Each inherited frame includes `scope` such as `workspace.store` or `global`. Project frames retain the original format. Inspect an inherited UUID with `lore workspace show workspace "$ID"` or substitute `global`.
 
 Earlier retrieved passages take precedence for matching IDs, normalized non-placeholder titles and overlapping `subject:` tags. To override the example policy, include `tags: ["subject:retries"]` in the project note. This rule compares retrieved passages only. It cannot detect all contradictions. The combined context still has at most ten passages and the same byte cap. If a broader store is unavailable, evidence can be limited to the project or the request can fail. Check `truncated` and retry with `--project-only` for diagnosis.
