@@ -1,6 +1,6 @@
-# Lore · 2.3.0
+# Lore · 2.4.0
 
-**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.3.0) · [MIT](LICENSE)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.4.0) · [MIT](LICENSE)
 
 Lore gives coding agents a memory for each project. Save a decision once, keep its source in Markdown and bring it into a later Codex session. You control which notes stay private, which can accompany a prompt and which go into Git.
 
@@ -13,7 +13,7 @@ Lore gives coding agents a memory for each project. Save a decision once, keep i
 **1. Install once per user on Linux x86-64.** You need Git, curl, tar and sha256sum. Building v2 may require CMake and a C++ compiler. Allow several GB of disk space. Review the [installer](install.sh) before running it. Upgrading an older installation? See the [upgrade guide](docs/guide.md#managed-installation).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.3.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.4.0/install.sh | sh
 ```
 
 The installer sets up Python and uv without sudo. If the command is missing, run `export PATH="$HOME/.local/bin:$PATH"` and add that line to your shell profile.
@@ -42,7 +42,7 @@ Check your installation with `lore doctor --installation`. Use `lore update` to 
 **Stable on Linux x86-64, Python 3.12 and Codex.** For a first local test you only need Git, [uv](https://docs.astral.sh/uv/) and Python. Run these commands in Bash. If you already have the checkout, open its root and skip the first two commands.
 
 ```bash
-git clone --branch v2.3.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.4.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -238,15 +238,26 @@ flowchart TB
     V --> R["Reserve qualifying evidence per code"]
     M --> S["Select passages for the question"]
     R --> S
+    S -->|Empty without codes| T["Try a unique title match"]
+    T --> P
     S --> P["Verify revisions and pack within budget"]
 ```
 
 1. **Eligibility.** [V2](src/lore/v2.py) excludes out-of-scope and inactive records from selection. It collapses identical title/body pairs before ranking. Without a code, the full eligible pool competes.
 2. **Two ways to find evidence.** SQLite FTS5 searches for any query term. [EmbeddingGemma Q8](src/lore/models.json) embeds passages and questions locally. FAISS performs exact vector search. For codes like `OPS-19`, the engine can also embed the question without the code to check whether the passage covers the requested topic.
 3. **Order and diversity.** Reciprocal rank fusion (RRF) combines the two rankings using up to 128 candidates per channel and a constant of 60. Maximal marginal relevance (MMR) selects up to 32, weighting rank at 75% and penalizing word overlap at 25%. A separate fallback protects qualifying evidence for each requested code before global cutoffs.
-4. **Delivery.** Lore checks the source and revision, then packs up to ten passages. The CLI allows 2,000 UTF-8 bytes and the Codex hook requests 1,750, including evidence framing. Long passages may be cut. Check `truncated` and open the original UUID when a detail matters.
+4. **Informal questions.** When selection is empty and the question has no codes such as `OPS-19`, Lore tries a focused Portuguese or English title lookup. “Do you remember Atlas?” becomes “Atlas”. “Context on Atlas pricing” keeps “Atlas pricing”. This second pass requires one matching note and uses no additional model call.
+5. **Delivery.** Lore checks the source and revision, then packs up to ten passages. The CLI allows 2,000 UTF-8 bytes and the Codex hook requests 1,750, including evidence framing. Long passages may be cut. Check `truncated` and open the original UUID when a detail matters.
 
 [Implementation notes and references](docs/notas-versao.md) · [Selection regression tests](tests/test_v2.py)
+
+### Investigating empty results
+
+```bash
+lore recall "do you remember Atlas?" --models "$HOME/.cache/lore/models" --explain --project-only --json
+```
+
+On v2, `explanation` reports evaluated candidate scores, the threshold and selection reasons. `title` indicates a title recovery. `empty` means no evidence and `truncated` signals a byte limit. Add `--shared-only` to exclude private notes. This local diagnostic does not support `--daemon`. See the [informal query experiment](docs/informal-recall.md) for results and limitations.
 
 ## Architecture decisions
 
@@ -291,6 +302,8 @@ Run `lore start --models "$MODELS" --idle 300` inside the project. The first que
 One process per project serves requests serially over an abstract Unix socket with UID checks and a requested listen backlog of eight. The default CLI query timeout is 30 seconds. Inference may continue after timeout. The queue uses the same record lock as local writes. The daemon accepts no memory writes. Stop it before switching model directories.
 
 ## Codex on Linux
+
+**Upgrading from 2.3?** Run `lore stop` in each active project, then `lore update` and `lore install codex` once per profile. Review `/hooks` and start a new session. The hook uses the updated search automatically. If evidence is missing, ask Codex `$recall what did we decide about Atlas?`. The skill can try two phrasings of the same question under the existing grant. It uses the second only when the first returns no evidence. Installation leaves permissions unchanged.
 
 ```mermaid
 sequenceDiagram

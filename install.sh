@@ -7,7 +7,7 @@ install_lore() {
     [ "$(uname -sm)" = "Linux x86_64" ] || fail "Linux x86-64 required."
     [ "$(id -u)" != 0 ] || fail "Run without sudo."
     case "$HOME" in /*) ;; *) fail "Set an absolute HOME." ;; esac
-    tag=v2.3.0
+    tag=v2.4.0
     action=install
     backend=--v2
     case "${1-}" in

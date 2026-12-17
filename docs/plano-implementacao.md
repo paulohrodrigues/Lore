@@ -161,3 +161,14 @@ Medir 1 mil, 10 mil, 100 mil e, se viável, 1 milhão de chunks. Avaliar ANN, pa
 2. Offer lore setup for explicit engine selection, verified model downloads after consent and optional Codex installation. Use the standard cache and private user defaults. Preserve existing scripts and non-interactive init. Guide bare terminal init after setup through storage, preparation and optional project authorization. Never grant access implicitly.
 3. Offer managed update from a stable release, installation diagnostics outside projects and confirmed removal. Preserve memories, models and unrelated integrations. Keep existing doctor and uninstall codex semantics.
 4. Test in temporary homes, including failure paths and repeated operations. Review independently, document both languages, verify PR, main and tag CI and smoke test the published entry point. No changes to the developer's profile.
+
+### C30 — Natural recall and Codex follow-up (2.4.0)
+
+1. Reproduce the case-sensitive rejection on 2.3.0. Keep real notes local. Freeze a synthetic Portuguese and English workload with informal requests, typos, nearby topics and unanswerable questions. Compare baseline, keyword-only and combined selection on identical inputs, including latency, memory and disk.
+2. Add opt-in project v2 diagnostics for CLI recall. Distinguish empty results, selection thresholds, budget, timeout and errors without logging prompts, paths or rejected text.
+3. Evaluate a second lexical query after an empty result. Preserve the original ranking, identifiers, intent-bearing words, eligibility, permissions, provenance and budgets. Prefer conservative title matches over relaxing the global semantic floor.
+4. Add a Codex recall skill for bounded alternate queries using the existing project grant. Never fall back to raw files. Keep hook operation independent of skill selection.
+5. Check all seven reported prompts locally, including lowercase and uppercase. Require no new false positives on the negative controls. Target over 90% complete evidence on the informal workload. Compare with established methods, explicitly separating historical competitor evidence from new results.
+6. Test installed CLI, hook and skill in temporary profiles. Review independently, update both READMEs and checklist, pass local workflow and hosted checks before merge and release.
+
+Hypothesis: conversational framing can push a valid title hit below the semantic floor. [Rewrite-Retrieve-Read](https://arxiv.org/abs/2305.14283) motivates alternative queries. [QMD](https://github.com/tobi/qmd) keeps the original query alongside expansions. [Stop filtering](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-stop-tokenfilter.html) can remove conversational terms but also lose meaning. Test a restricted deterministic rewrite without a second model call. These sources do not establish Lore accuracy.

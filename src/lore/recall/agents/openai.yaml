@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lore Recall"
+  short_description: "Recover decisions from authorized project memory"
+  default_prompt: "Use $recall to find the earlier project decision and its evidence."

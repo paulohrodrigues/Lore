@@ -96,7 +96,7 @@ def cli_errors(message: str) -> Generator[None]:
     except Conflict as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(5) from exc
-    except (subprocess.TimeoutExpired, Timeout) as exc:
+    except (subprocess.TimeoutExpired, Timeout, TimeoutError) as exc:
         typer.echo("Tempo de espera esgotado.", err=True)
         raise typer.Exit(4) from exc
     except sqlite3.Error as exc:
@@ -530,6 +530,21 @@ def build_index(records: Records, models: Path, choice: engine.Engine) -> None:
     )
 
 
+@app.command("codex-recall")
+def codex_recall(
+    query: str, alternative: Annotated[str | None, typer.Argument()] = None
+) -> None:
+    """Try up to two focused queries under this project's Codex grant."""
+    with cli_errors("Authorized lookup failed. Check the project and Codex grant."):
+        result = codex.authorized_recall(
+            [query] if alternative is None else [query, alternative],
+            monotonic() + wait_seconds.get(30),
+        )
+        if result is None:
+            raise Conflict("Codex access is unavailable or has changed.")
+        typer.echo(result or "No matching evidence.")
+
+
 @app.command("recall")
 def recall_command(
     query: str,
@@ -543,9 +558,19 @@ def recall_command(
     project: Annotated[str | None, typer.Option()] = None,
     shared_only: Annotated[bool, typer.Option("--shared-only")] = False,
     budget: Annotated[int, typer.Option("--budget", min=1, max=2000)] = 2000,
+    explain: Annotated[
+        bool,
+        typer.Option(
+            "--explain",
+            help="Explain local v2 project selection without rejected text.",
+        ),
+    ] = False,
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
     """Recupera contexto local com FTS5 e vetores, sem chamar um agente."""
+    trace: dict[str, Any] = {}
+    if explain and service:
+        raise typer.BadParameter("Use --explain without --daemon.")
     with indexed_project(project) as records:
         membership = None if project_only else ws.token(records)
         if service:
@@ -567,18 +592,37 @@ def recall_command(
             truncated = response["truncated"]
         else:
             choice = engine.selected(records)
+            if explain and (choice != engine.Engine.V2 or membership):
+                raise typer.BadParameter(
+                    "Explanations require v2 and --project-only for workspace members."
+                )
             if choice == engine.Engine.V1:
                 v1 = load_provider(models)
                 runtime = engine.Runtime(choice, v1, v1)
             else:
                 runtime = engine.load(choice, models)
-            result = runtime.scoped(
-                records,
-                query,
-                membership=membership,
-                budget=budget,
-                shared_only=shared_only,
-            )
+            if explain:
+                from lore.v2 import retrieve
+
+                result = retrieve(
+                    records,
+                    runtime.documents,
+                    runtime.queries,
+                    query,
+                    budget=budget,
+                    shared_only=shared_only,
+                    trace=trace,
+                )
+                if engine.selected(records) != choice:
+                    raise Conflict("Retrieval engine changed during search. Retry.")
+            else:
+                result = runtime.scoped(
+                    records,
+                    query,
+                    membership=membership,
+                    budget=budget,
+                    shared_only=shared_only,
+                )
             context = result.context
             ids = result.delivered
             truncated = result.truncated
@@ -593,11 +637,14 @@ def recall_command(
                         "context": context,
                         "ids": ids,
                         "truncated": truncated,
+                        **({"explanation": trace} if explain else {}),
                     },
                     ensure_ascii=False,
                 )
             )
         else:
+            if explain:
+                typer.echo(json.dumps(trace, indent=2), err=True)
             typer.echo(context, nl=False)
             if truncated:
                 typer.echo("Contexto limitado.", err=True)
