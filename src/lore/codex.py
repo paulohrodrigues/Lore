@@ -558,7 +558,7 @@ def recall_context(event: dict[str, Any], deadline: float) -> dict[str, Any]:
             checkpoints(records, "record", event.get("session_id"))
         except Exception:  # noqa: BLE001, S110 - checkpoint failures must not block recall.
             pass
-        if name == "Stop":
+        if name in CHECKPOINT_EVENTS:
             try:
                 auto_capture(records, "flush", event.get("session_id"))
             except Exception:  # noqa: BLE001 - keep notes queued on hook failure.

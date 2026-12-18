@@ -544,3 +544,11 @@ Hosted PR, main and tag checks are separate release gates. Verify the public ins
 - [x] Independent plan review approved C33–C44. Require current project access at staging and publication. Keep ambiguous notes pending.
 - [x] Three concurrent disposable Git projects used the same session key with Portuguese, English and Spanish choices. Installed CLI staging and synthetic Stop produced one searchable private record each, zero pending. Stop took 0.31–0.33 s, 36,860–37,292 KiB peak RSS and 400–422 bytes of Markdown per project.
 - Local focused tests cover default off, unavailable warmup, retries, validation, review and revocation. This measures the structured path, not live agent compliance. Require full local CI, independent code review and remote checks before merge. Next test compaction.
+
+- [x] C33 merged in 3e19200 after independent approval and eight hosted checks. Local workflow included 311 passed plus the network-isolated CLI, static checks and native install.
+
+## C34 — Preserve staged decisions before Codex context compaction
+
+Save staged decisions at PreCompact with the same authorization, lock and idempotence as Stop. An isolated non-Git test interrupted the second write, replayed the queue without Stop and raced concurrent hooks. All four decisions survived and a separate session remained pending. Unstaged decisions remain unknown. Test coverage uses synthetic lifecycle events. Next reconcile identified topics.
+
+Require local CI, independent approval and hosted checks on the delivered revision.

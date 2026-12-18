@@ -343,7 +343,7 @@ Run `lore hook-status` in the project for the latest result of each event. `read
 
 ### Optional automatic decisions (development build)
 
-With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. Stop saves the staged notes privately. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
+With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart, PreCompact and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. PreCompact saves pending notes before compaction and Stop retries at turn end, even without Git. Unstaged choices can still be lost. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
 
 ### Capture more than the last decision
 
