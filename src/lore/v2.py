@@ -7,6 +7,7 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from uuid import UUID
 
 from lore.recall import Ranking, pack
 from lore.records import Records, read_bytes
@@ -227,7 +228,11 @@ def deliver(
     paths: list[Path] = []
     context = ""
     truncated = False
-    for i in order:
+    # Preserve every direct hit before spending spare budget on provenance.
+    queue = order.copy()
+    linked: set[str] = set()
+    first: dict[str, int] = {}
+    for position, i in enumerate(queue):
         passage = pool[i]
         uid = passage.uid
         if uid not in hybrid:
@@ -261,6 +266,24 @@ def deliver(
         delivered.extend(item.delivered)
         if item.delivered:
             paths.append(path)
+            if position < len(order) and not item.truncated and len(linked) < 2:
+                for source in note.metadata.sources:
+                    try:
+                        ref = str(UUID(source))
+                    except ValueError:
+                        continue
+                    if not first:
+                        for number, candidate in pool.items():
+                            first.setdefault(candidate.uid, number)
+                    if (
+                        ref in first
+                        and ref not in linked
+                        and all(pool[n].uid != ref for n in order)
+                    ):
+                        queue.append(first[ref])
+                        linked.add(ref)
+                        if len(linked) == 2:
+                            break
         truncated |= item.truncated
         if item.truncated:
             break

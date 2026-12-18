@@ -343,6 +343,8 @@ Run `lore hook-status` in the project for the latest result of each event. `read
 
 ### Optional automatic decisions (development build)
 
+In the development build, v2 can append up to two directly referenced memories when a selected note lists local memory UUIDs in its sources. Direct hits retain priority under the same access and byte limits.
+
 Use `lore audit-session` with a JSON array on stdin. Supply title, source and text for each known decision. Optional state values are confirmed, open or skipped. Only unique exact current decisions count toward coverage. Review uncertain matches. The denominator excludes open and skipped topics and cannot include forgotten turns. Pending counts require the same Codex thread.
 
 Run `lore similar --models ~/.cache/lore/models` with a JSON batch in the same format as `remember` for up to five private candidates per note. Requires all access. Adjust `--minimum` (default 0.8). It compares the first 1,000 characters locally, rechecks revisions and writes nothing. Check for opposite meanings before treating candidates as duplicates.
