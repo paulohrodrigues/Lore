@@ -614,6 +614,7 @@ Review identified that failed workspace inheritance also marks the response trun
 
 ## C41 — Recover reviewed project decisions from bounded local Git history
 
-Preview up to 100 locally reachable commit subjects as untrusted drafts. Skip oversized commits, common secret patterns, URLs and email addresses. Require private access and explicit confirmation with rewritten decision text, verify the full hash against HEAD and reuse idempotent publication. Eleven session tests passed including orphan history, unsafe refs and revocation. Filtering cannot guarantee detection of all sensitive text. Next consolidate exact duplicates.
+Preview up to 50 locally reachable commit subjects as untrusted drafts. Skip oversized commits, common secret patterns, URLs and email addresses. Require private access and explicit confirmation with rewritten decision text, verify the full hash against HEAD and reuse idempotent publication. Eleven session tests passed including orphan history, unsafe refs and revocation. Filtering cannot guarantee detection of all sensitive text. Next consolidate exact duplicates.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+Review found the preview window exceeded the batch note limit. Align both at 50 and test the boundary.

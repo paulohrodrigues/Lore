@@ -349,6 +349,9 @@ def test_local_history(project: Records) -> None:
     commit("password=hidden")
     commit("Contact private@example.org")
     (draft,) = inspect_history(project, 3)
+    assert inspect_history(project, 50) == [draft]
+    with pytest.raises(ValueError):
+        inspect_history(project, 51)
     assert draft.source == f"git:{first}"
     assert not list(project.private.glob("*.md"))
 

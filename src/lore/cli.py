@@ -858,7 +858,7 @@ def uninstall(
 
 @app.command()
 def git_history(
-    limit: Annotated[int, typer.Option(min=1, max=100)] = 20,
+    limit: Annotated[int, typer.Option(min=1, max=50)] = 20,
     confirm: Annotated[bool, typer.Option("--confirm")] = False,
 ) -> None:
     """Preview local commit subjects or import reviewed JSON decisions from stdin."""

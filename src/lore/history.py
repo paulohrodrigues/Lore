@@ -11,7 +11,7 @@ SHA = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 
 
 def candidates(limit: int) -> list[Note]:
-    if not 1 <= limit <= 100:
+    if not 1 <= limit <= 50:
         raise ValueError
     root = Path.cwd()
     result: list[Note] = []
