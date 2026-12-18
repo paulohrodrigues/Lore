@@ -285,3 +285,44 @@ def test_multi_source_decision_counts_once(project: Records) -> None:
             json.dumps([NOTES[0], dict(NOTES[0], source="ADR-A"), NOTES[1]]).encode(),
         )
     assert audit(project, None, json.dumps(NOTES[:2]).encode())["coverage"] == 0.5
+
+
+def test_semantic_review_only(project: Records) -> None:
+    from lore.overlap import compare
+    from lore.vectors import Provider
+
+    prior = codex.remember(project, codex.Note.model_validate(NOTES[0]))
+    other = codex.remember(project, codex.Note.model_validate(NOTES[1]))
+
+    def encode(texts: list[str]) -> list[list[int]]:
+        return [[0, 1] if "Frete" in t else [1, 0] for t in texts]
+
+    provider = Provider("test", 2, encode)
+    payload = json.dumps(
+        [
+            dict(NOTES[0], text="Não criar no modal."),
+            dict(NOTES[0], text="Cadastro sem sair da compra."),
+        ]
+    ).encode()
+    rows = compare(project, payload, provider)
+    assert len(rows) == 2
+    for row in rows:
+        assert row == [
+            {
+                "id": str(prior.metadata.id),
+                "revision": prior.revision,
+                "score": 1.0,
+                "status": "review",
+            }
+        ]
+    project.forget(prior.metadata.id, "outdated", False)
+    assert compare(project, payload, provider) == [[], []]
+
+    def revoke(texts: list[str]) -> list[list[int]]:
+        codex.authorize(project, "off", None)
+        return encode(texts)
+
+    with pytest.raises(Conflict):
+        compare(project, payload, Provider("test", 2, revoke))
+    assert len(list(project.private.glob("*.md"))) == 2
+    assert other.metadata.current(other.metadata.created_at)

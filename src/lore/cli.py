@@ -730,6 +730,21 @@ def stop() -> None:
 
 
 @app.command()
+def similar(
+    models: Annotated[Path, typer.Option("--models")],
+    minimum: Annotated[float, typer.Option(min=0, max=1)] = 0.8,
+) -> None:
+    """Suggest private decision overlaps for a JSON note array without writing."""
+    from lore.overlap import compare
+
+    with indexed_project(None) as records:
+        codex.private_access(records)
+        data = sys.stdin.buffer.read(65537)
+        runtime = engine.load(engine.selected(records), models)
+        typer.echo(json.dumps(compare(records, data, runtime.documents, minimum)))
+
+
+@app.command()
 def audit_session() -> None:
     """Compare a JSON topic inventory on stdin with project decisions."""
     with indexed_project(None) as records:

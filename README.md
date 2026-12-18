@@ -345,6 +345,8 @@ Run `lore hook-status` in the project for the latest result of each event. `read
 
 Use `lore audit-session` with a JSON array on stdin. Supply title, source and text for each known decision. Optional state values are confirmed, open or skipped. Only unique exact current decisions count toward coverage. Review uncertain matches. The denominator excludes open and skipped topics and cannot include forgotten turns. Pending counts require the same Codex thread.
 
+Run `lore similar --models ~/.cache/lore/models` with a JSON batch in the same format as `remember` for up to five private candidates per note. Requires all access. Adjust `--minimum` (default 0.8). It compares the first 1,000 characters locally, rechecks revisions and writes nothing. Check for opposite meanings before treating candidates as duplicates.
+
 With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart, PreCompact and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. PreCompact saves pending notes before compaction and Stop retries at turn end, even without Git. Unstaged choices can still be lost. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
 
 ### Capture more than the last decision

@@ -563,3 +563,13 @@ At C34 a separate in-process pre-compaction trial took 0.287 s at 50 records, 2.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
 Independent review found duplicate counting for multi-source decisions. Reject repeated title/text pairs and index matches once by title and source. The regression requires one of two confirmed topics covered.
+
+- [x] C35 merged in 22cb5a3 after independent approval and eight hosted checks. Local workflow included 314 passed plus the network-isolated CLI, static checks and native install.
+
+## C36 — Find possible duplicate decisions with local embeddings
+
+Rank up to five active private decisions per proposed note using local document cosine. Recheck access and revisions before returning IDs. Never retire or suppress a decision on similarity.
+
+A disposable EmbeddingGemma trial matched three Portuguese paraphrases at 0.905, 0.809 and 0.825 versus zero literal body matches. The unrelated control peaked at 0.497. An opposite stock rule scored 0.968, demonstrating why results require review. Local model load took 1.65 s and comparison 0.65 s with 704,672 KiB peak RSS, 1,249 note bytes and no saved vectors. Small exploratory sample, no universal threshold. Next exercise long sessions.
+
+Require local CI, independent approval and hosted checks on the delivered revision.
