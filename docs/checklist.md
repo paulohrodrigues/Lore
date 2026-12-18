@@ -538,5 +538,5 @@ Hosted PR, main and tag checks are separate release gates. Verify the public ins
 - [x] Isolated three-topic trial created two records and recognized the third. Exact retry wrote none. A separate Codex trial excluded an unconfirmed proposal. See [measurements and limits](session-capture.md).
 - [x] Local formatting, lint, strict typing and skill validation passed.
 - [x] Local pre-review suite passed 309 tests plus one isolated offline CLI test and Linux managed installation. PR review caught a hypothesis being counted as a confirmed decision. Added a regression and required the decision claim kind.
-- [ ] Repeat local checks, independent review and remote CI on the corrected PR before merging.
-- [ ] Verify main, tagged installer and upgrade from 2.5 in disposable profiles. Observe longer sessions and paraphrase collisions before broadening automation.
+- [x] Corrected implementation at 6a73bf1 passed 310 local tests, one offline CLI test with IP sockets disabled, managed install and offline reinstall on Linux. Independent review approved after 16 focused tests. All eight remote push and PR checks passed on the corrected implementation ([PR 56](https://github.com/paulohrodrigues/Lore/pull/56)).
+- Release follow-up — verify main, tagged installer and upgrade from 2.5 in disposable profiles. Observe longer sessions and paraphrase collisions before broadening automation.
