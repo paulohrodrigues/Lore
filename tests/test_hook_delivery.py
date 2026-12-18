@@ -161,3 +161,41 @@ def test_warmup_revocation(project: Records, monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setattr(daemon, "call", warm)
     assert hook(codex.START) == {}
     assert codex.hook_status(project)[codex.START]["outcome"] == "denied"
+
+
+def test_redacted_diagnosis(project: Records, monkeypatch: pytest.MonkeyPatch) -> None:
+    assert codex.explain_delivery(project)["diagnosis"] == "no_prompt_report"
+    monkeypatch.setattr(daemon, "ensure", Mock(return_value={}))
+    for error, context, limited, reason in [
+        (None, "", False, "empty"),
+        (None, "SECRET", True, "budget"),
+        (None, "", True, "budget"),
+        (None, "SECRET", False, "emitted"),
+        (TimeoutError("SECRET"), "", False, "timeout"),
+        (ValueError("SECRET"), "", False, "error"),
+    ]:
+        monkeypatch.setattr(
+            daemon,
+            "call",
+            Mock(
+                side_effect=error,
+                return_value={
+                    "context": context,
+                    "truncated": limited,
+                    "ids": ["SECRET"],
+                },
+            ),
+        )
+        hook()
+        report = codex.explain_delivery(project)
+        assert report["diagnosis"] == reason and report["model_use"] == "unknown"
+        assert "SECRET" not in json.dumps(report)
+        assert report["last_prompt"]["stage"] == (
+            "delivery" if context else "retrieval"
+        )
+    codex.authorize(project, "off", None)
+    assert codex.explain_delivery(project) == {
+        "access": "off",
+        "diagnosis": "denied",
+        "model_use": "unknown",
+    }
