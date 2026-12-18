@@ -208,3 +208,7 @@ illustrates checkpointing. [Generative Agents](https://arxiv.org/abs/2304.03442)
 motivates separating observations from synthesis. None establishes coverage
 for Lore. A stationary HEAD can hide intermediate work. Use explicit capture
 at milestones for decisions without commits. No automatic promotion or sync.
+
+## C33–C44 — Memory lifecycle
+
+Follow the [twelve implementation and validation plans](memory-roadmap.md) in order.

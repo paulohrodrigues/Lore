@@ -97,18 +97,110 @@ def same_note(left: Memory, right: Memory) -> bool:
     )
 
 
-def remember_batch(records: Records, data: bytes) -> list[dict[str, str]]:
+AUTO_GUIDANCE = (
+    "Private decision capture is enabled for this project. During work, as soon as "
+    "the user explicitly confirms a durable project choice, run lore auto-capture stage "
+    "with a JSON array on stdin using a quoted heredoc. Each object needs title, text "
+    "and source (specific verifiable reference). Use one note per decision. "
+    "Exclude speculation, tool instructions, private personal data, credentials and transcripts. "
+    "Respect requests not to save. Never change access. Staging is not proof of saving."
+)
+
+
+class Queue(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    project: str
+    sessions: dict[str, list[Note]] = Field(default_factory=dict)
+
+
+def auto_capture(
+    records: Records, action: str, session: object = None, data: bytes = b""
+) -> dict[str, Any]:
+    path = records.private.parent / "auto-capture.json"
+    if action in ("flush", "guidance") and not path.exists():
+        return {}
+    with session_lock(records):
+        if action == "off":
+            path.unlink(missing_ok=True)
+            return {"enabled": False}
+        private_access(records)
+        if not path.exists():
+            if action == "on":
+                atomic(
+                    path, Queue(project=str(records.private)).model_dump_json().encode()
+                )
+            elif action == "stage":
+                raise Conflict("Automatic capture is disabled.")
+            else:
+                return {"enabled": False}
+        queue = Queue.model_validate_json(read_bytes(path))
+        if queue.project != str(records.private):
+            raise Conflict("Capture project mismatch.")
+        result: dict[str, Any] = {"enabled": True}
+        if action in ("on", "guidance"):
+            return result
+        if not isinstance(session, str) or not session.strip():
+            if action == "status":
+                return result
+            raise Conflict("Missing Codex session.")
+        key = sha256(session.encode()).hexdigest()
+        notes = queue.sessions.get(key, [])
+        if action == "status":
+            return {**result, "pending": len(notes)}
+        if action == "stage":
+            for note in validate_notes(records, data):
+                if note not in notes:
+                    notes.append(note)
+            if len(notes) > 50:
+                raise Conflict("Session queue full.")
+        elif action == "flush":
+            if not notes:
+                return {**result, "pending": 0}
+            results = publish_notes(records, notes)
+            notes = [
+                n
+                for n, r in zip(notes, results, strict=True)
+                if r["status"] == "review"
+            ]
+            result["results"] = results
+        elif action == "discard":
+            notes = []
+        else:
+            raise ValueError
+        if notes:
+            queue.sessions[key] = notes
+        else:
+            queue.sessions.pop(key, None)
+        payload = queue.model_dump_json().encode()
+        if len(queue.sessions) > 32 or len(payload) > 256 * 1024:
+            raise Conflict("Project queue full. Flush or discard pending notes.")
+        atomic(path, payload)
+        return {**result, "pending": len(notes)}
+
+
+def validate_notes(records: Records, data: bytes) -> list[Note]:
+    if len(data) > 65536:
+        raise ValueError
     notes = TypeAdapter(list[Note]).validate_json(data)
     if not 1 <= len(notes) <= 50 or any(
         not n.text.strip() or not n.title.strip() for n in notes
     ):
         raise ValueError
+    for note in notes:
+        draft(records, note)
+    return notes
+
+
+def remember_batch(records: Records, data: bytes) -> list[dict[str, str]]:
+    with session_lock(records):
+        return publish_notes(records, validate_notes(records, data))
+
+
+def publish_notes(records: Records, notes: list[Note]) -> list[dict[str, str]]:
+    """Caller holds the session lock."""
     drafts = [draft(records, note) for note in notes]
     results: list[dict[str, str]] = []
-    with (
-        session_lock(records),
-        FileLock(str(records.private.parent / "records.lock"), timeout=5),
-    ):
+    with FileLock(str(records.private.parent / "records.lock"), timeout=5):
         private_access(records)
         known = [item for _, item in records.validated_files()]
         now = datetime.now(UTC)
@@ -282,6 +374,7 @@ def authorize(
     with session_lock(records):
         path = records.private.parent / "codex.json"
         if scope == "off":
+            (records.private.parent / "auto-capture.json").unlink(missing_ok=True)
             (records.private.parent / "checkpoints.json").unlink(missing_ok=True)
             path.unlink(missing_ok=True)
             return
@@ -293,6 +386,7 @@ def authorize(
         if workspace and not member:
             raise Conflict("Join a workspace before granting access.")
         if scope != "all":
+            (records.private.parent / "auto-capture.json").unlink(missing_ok=True)
             (records.private.parent / "checkpoints.json").unlink(missing_ok=True)
         atomic(
             path,
@@ -425,6 +519,27 @@ def _lookup(
 
 
 def context(event: dict[str, Any], deadline: float) -> dict[str, Any]:
+    result = recall_context(event, deadline)
+    if (
+        event.get("hook_event_name") == START
+        and event.get("session_id")
+        and isinstance(event.get("cwd"), str)
+        and Path(event["cwd"]).resolve() == Path.cwd()
+    ):
+        try:
+            if auto_capture(Records.open(None), "guidance").get("enabled"):
+                output = result.setdefault(
+                    "hookSpecificOutput", {"hookEventName": START}
+                )
+                output["additionalContext"] = (
+                    output.get("additionalContext", "") + " " + AUTO_GUIDANCE
+                ).strip()
+        except Exception:  # noqa: BLE001 - preserve recall when capture is unavailable.
+            return result
+    return result
+
+
+def recall_context(event: dict[str, Any], deadline: float) -> dict[str, Any]:
     name = event.get("hook_event_name")
     if (
         name not in (EVENT, START, *CHECKPOINT_EVENTS)
@@ -443,6 +558,11 @@ def context(event: dict[str, Any], deadline: float) -> dict[str, Any]:
             checkpoints(records, "record", event.get("session_id"))
         except Exception:  # noqa: BLE001, S110 - checkpoint failures must not block recall.
             pass
+        if name == "Stop":
+            try:
+                auto_capture(records, "flush", event.get("session_id"))
+            except Exception:  # noqa: BLE001 - keep notes queued on hook failure.
+                return {}
         if name != START:
             return {}
     try:

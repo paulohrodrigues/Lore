@@ -729,6 +729,20 @@ def stop() -> None:
 
 
 @app.command()
+def auto_capture(action: str = typer.Argument("status")) -> None:
+    """Manage private Codex decisions (on, off, status, stage, flush, discard)."""
+    if action not in ("on", "off", "status", "stage", "flush", "discard"):
+        raise typer.BadParameter("Unknown capture action.")
+    with indexed_project(None) as records:
+        data = sys.stdin.buffer.read(65537) if action == "stage" else b""
+        typer.echo(
+            json.dumps(
+                codex.auto_capture(records, action, os.getenv("CODEX_THREAD_ID"), data)
+            )
+        )
+
+
+@app.command()
 def checkpoints(action: str = typer.Argument("status")) -> None:
     """Manage private Git checkpoints for Codex (on, off, status, list)."""
     if action not in ("on", "off", "status", "list"):

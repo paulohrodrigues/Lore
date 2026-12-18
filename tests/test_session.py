@@ -138,3 +138,43 @@ def test_hypothesis_cannot_confirm_decision(project: Records) -> None:
         {"status": "review"}
     ]
     assert len(list(project.private.glob("*.md"))) == 1
+
+
+def test_auto_capture(project: Records, monkeypatch: pytest.MonkeyPatch) -> None:
+    run = codex.auto_capture
+    batch = json.dumps(NOTES[:2]).encode()
+    event = {
+        "session_id": "abc",
+        "cwd": str(Path.cwd()),
+        "hook_event_name": "Stop",
+        "last_assistant_message": "raw transcript",
+    }
+    with pytest.raises(Conflict):
+        run(project, "stage", "abc", batch)
+    run(project, "on")
+
+    def unavailable(*args: object) -> None:
+        raise ConnectionError
+
+    monkeypatch.setattr(codex.daemon, "ensure", unavailable)
+    assert "auto-capture stage" in str(
+        codex.context(dict(event, hook_event_name="SessionStart"), monotonic() + 2)
+    )
+    for _ in range(2):
+        assert run(project, "stage", "abc", batch)["pending"] == 2
+    with pytest.raises(ValueError):
+        run(project, "stage", "abc", batch.replace(b"modal", b"password=redacted"))
+    assert run(project, "flush", "other")["pending"] == 0
+    assert not list(project.private.glob("*.md"))
+    for _ in range(2):
+        assert codex.context(event, monotonic() + 3) == {}
+    assert len(list(project.private.glob("*.md"))) == 2
+    assert run(project, "status", "abc")["pending"] == 0
+    run(project, "stage", "abc", batch.replace(b"modal", b"another"))
+    assert run(project, "flush", "abc")["pending"] == 1
+    path = project.private.parent / "auto-capture.json"
+    assert "raw transcript" not in path.read_text()
+    codex.authorize(project, "off", None)
+    assert not path.exists()
+    codex.authorize(project, "all", project.private)
+    assert not run(project, "status")["enabled"]
