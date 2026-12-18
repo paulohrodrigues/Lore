@@ -208,3 +208,53 @@ def test_resume_link(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     consolidate(records, resume=True)
     assert len(list(records.files())) == 2
     assert not list(records.private.glob("*.tmp"))
+
+
+def test_adopt_confirmed_change(tmp_path: Path) -> None:
+    from lore.codex import authorize
+
+    records = project(tmp_path)
+    authorize(records, "all", tmp_path)
+    first = note(records, "Use RabbitMQ", "ADR-A")
+    remember(records, Note(title="Other", text="Independent", source="ADR-C"))
+    later = note(records, "Use Kafka", "ADR-B")
+    (proposal,) = evolution.updates(records)
+    assert proposal.retire == (first.metadata.id,)
+    token = consolidate(records, proposal)["review"]
+    assert consolidate(records, proposal, approve=token)["status"] == "applied"
+    docs = {m.metadata.id: m for _, m in records.validated_files()}
+    assert docs[first.metadata.id].metadata.status == "superseded"
+    saved = docs[later.metadata.id]
+    assert saved.metadata.claim_kind == "decision" and saved.metadata.supersedes == (
+        first.metadata.id,
+    )
+    assert saved.body == later.body
+    assert evolution.updates(records) == []
+    reverse = remember(
+        records,
+        Note(title="New name", text="Use RabbitMQ", source=str(saved.metadata.id)),
+    )
+    (change,) = evolution.updates(records)
+    token = consolidate(records, change)["review"]
+    records.forget(reverse.metadata.id, "stale", False)
+    with pytest.raises(Conflict):
+        consolidate(records, change, approve=token)
+    authorize(records, "off", None)
+    with pytest.raises(Conflict):
+        evolution.updates(records)
+
+
+def test_choice_spacing(tmp_path: Path) -> None:
+    from lore.codex import authorize
+
+    records = project(tmp_path)
+    authorize(records, "all", tmp_path)
+    a = note(records, "RabbitMQ", "ADR-A")
+    b = note(records, "Kafka", "ADR-B")
+    for m in (a, b):
+        (records.private / f"{m.metadata.id}.md").write_bytes(
+            Memory(metadata=m.metadata, body=m.body.replace("\n\n", "\n")).render()
+        )
+    assert len(evolution.updates(records)) == 1
+    note(records, "Kafka", "ADR-C")
+    assert len(evolution.updates(records)) == 1

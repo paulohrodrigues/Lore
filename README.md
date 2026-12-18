@@ -349,6 +349,8 @@ Use `lore audit-session` with a JSON array on stdin. Supply title, source and te
 
 Run `lore similar --models ~/.cache/lore/models` with a JSON batch in the same format as `remember` for up to five private candidates per note. Requires all access. Adjust `--minimum` (default 0.8). It compares the first 1,000 characters locally, rechecks revisions and writes nothing. Check for opposite meanings before treating candidates as duplicates.
 
+Use `lore decision-updates` to list up to twelve proposed replacements among saved private decisions with the same title or a direct source link. Requires all access. Save one JSON object privately and preview it with `lore consolidate --proposal change.json`. Verify meaning and provenance before using `--approve` with the review token. The newer ID stays active and the old record remains auditable.
+
 With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart, PreCompact and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. PreCompact saves pending notes before compaction and Stop retries at turn end, even without Git. Unstaged choices can still be lost. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
 
 ### Capture more than the last decision

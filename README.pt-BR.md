@@ -352,6 +352,8 @@ Use `lore audit-session` com uma lista JSON pela entrada padrão. Informe title,
 
 Execute `lore similar --models ~/.cache/lore/models` com um lote JSON no formato de `remember` para receber até cinco candidatas privadas por nota. Exige acesso all. Ajuste `--minimum` (padrão 0,8). A comparação local usa os primeiros 1.000 caracteres, confere as revisões e não grava nada. Verifique se as decisões têm sentidos opostos antes de considerar duplicatas.
 
+Use `lore decision-updates` para listar até doze propostas de substituição entre decisões privadas salvas com título igual ou referência direta. Exige acesso all. Guarde um objeto JSON em local privado e confira com `lore consolidate --proposal change.json`. Verifique o sentido e as fontes antes de usar `--approve` com o código de revisão. O ID mais novo permanece ativo e o anterior fica no histórico.
+
 Com acesso `all` do Codex, execute `lore auto-capture on` no projeto, autorize SessionStart, PreCompact e Stop em `/hooks` e abra uma nova sessão. O Codex recebe instruções para preparar decisões confirmadas sem chamar o historiador. PreCompact salva as notas privadas antes da compactação e Stop tenta de novo ao fim do turno, mesmo sem Git. Decisões fora da fila ainda podem se perder. O modelo pode esquecer ou interpretar mal uma decisão. A conversa bruta fica de fora. Use `lore auto-capture status` na mesma sessão para conferir a quantidade pendente, `flush` para tentar novamente ou `discard` para descartar as pendências da sessão. Conflitos continuam pendentes. O projeto aceita até 32 filas, 50 notas por fila e 256 KiB no total. Desativar a captura ou reduzir o acesso apaga as pendências do projeto e preserva os registros salvos.
 
 ### Registrar várias decisões da conversa

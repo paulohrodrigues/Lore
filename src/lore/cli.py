@@ -851,6 +851,17 @@ def uninstall(
 
 
 @app.command()
+def decision_updates() -> None:
+    """Suggest revision-bound private replacements for review."""
+    with indexed_project(None) as records:
+        typer.echo(
+            json.dumps(
+                [plan.model_dump(mode="json") for plan in evolution.updates(records)]
+            )
+        )
+
+
+@app.command()
 def consolidate(
     proposal: Annotated[Path | None, typer.Option("--proposal")] = None,
     approve: Annotated[str | None, typer.Option("--approve")] = None,
