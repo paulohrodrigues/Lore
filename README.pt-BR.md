@@ -346,6 +346,8 @@ Execute `lore hook-status` no projeto para ver o último resultado de cada event
 
 ### Captura automática opcional (versão em desenvolvimento)
 
+Use `lore audit-session` com uma lista JSON pela entrada padrão. Informe title, source e text para cada decisão conhecida. O campo state aceita confirmed, open ou skipped. Só decisões vigentes com correspondência exata e única contam para a cobertura. O cálculo exclui assuntos em aberto e ignorados e não mede turnos esquecidos. Pendências exigem a mesma sessão do Codex.
+
 Com acesso `all` do Codex, execute `lore auto-capture on` no projeto, autorize SessionStart, PreCompact e Stop em `/hooks` e abra uma nova sessão. O Codex recebe instruções para preparar decisões confirmadas sem chamar o historiador. PreCompact salva as notas privadas antes da compactação e Stop tenta de novo ao fim do turno, mesmo sem Git. Decisões fora da fila ainda podem se perder. O modelo pode esquecer ou interpretar mal uma decisão. A conversa bruta fica de fora. Use `lore auto-capture status` na mesma sessão para conferir a quantidade pendente, `flush` para tentar novamente ou `discard` para descartar as pendências da sessão. Conflitos continuam pendentes. O projeto aceita até 32 filas, 50 notas por fila e 256 KiB no total. Desativar a captura ou reduzir o acesso apaga as pendências do projeto e preserva os registros salvos.
 
 ### Registrar várias decisões da conversa
