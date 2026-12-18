@@ -599,3 +599,4 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 Detect changed active private decisions with matching titles or a later explicit source link. Return the last twelve revision-bound proposals. Applying an approved adopt proposal preserves the newer ID and decision type and links the retired record. Eight focused tests passed including a reversal, unrelated note, stale preview and revocation. Requires separately saved decisions. Recency and matching titles cannot prove supersession. Next diagnose gaps.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+Review found that valid single-newline Markdown hid changes. Compare the entire trimmed body after the heading and test equivalent spacing.

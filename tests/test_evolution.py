@@ -242,3 +242,19 @@ def test_adopt_confirmed_change(tmp_path: Path) -> None:
     authorize(records, "off", None)
     with pytest.raises(Conflict):
         evolution.updates(records)
+
+
+def test_choice_spacing(tmp_path: Path) -> None:
+    from lore.codex import authorize
+
+    records = project(tmp_path)
+    authorize(records, "all", tmp_path)
+    a = note(records, "RabbitMQ", "ADR-A")
+    b = note(records, "Kafka", "ADR-B")
+    for m in (a, b):
+        (records.private / f"{m.metadata.id}.md").write_bytes(
+            Memory(metadata=m.metadata, body=m.body.replace("\n\n", "\n")).render()
+        )
+    assert len(evolution.updates(records)) == 1
+    note(records, "Kafka", "ADR-C")
+    assert len(evolution.updates(records)) == 1

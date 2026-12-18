@@ -151,8 +151,7 @@ def changes_choice(old: Memory, new: Memory) -> bool:
             for m in (a, b)
         )
         and a.valid_from < b.valid_from
-        and old.body.strip().partition("\n\n")[2]
-        != new.body.strip().partition("\n\n")[2]
+        and old.body.partition("\n")[2].strip() != new.body.partition("\n")[2].strip()
         and (
             old.body.partition("\n")[0].casefold()
             == new.body.partition("\n")[0].casefold()
