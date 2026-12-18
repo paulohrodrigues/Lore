@@ -213,3 +213,31 @@ def test_budget_cannot_invert_precedence(
         assert "2 times" not in output.context
         assert "7 times" in output.context or output.truncated
         assert len(output.context.encode()) <= budget
+
+
+def test_failed_scope_diagnostic(
+    records: Records, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from unittest.mock import Mock
+
+    runtime = engine.Runtime(engine.Engine.V1, model, model)
+    ws.join(records, "team", False)
+    member = ws.token(records)
+    assert member
+    codex.authorize(records, "all", records.private, workspace=True)
+    monkeypatch.setattr(ws, "store", Mock(side_effect=OSError("secret")))
+    result = runtime.scoped(
+        records, "retry", shared_only=False, budget=1750, membership=member
+    )
+    assert result.workspace_error and result.truncated and not result.context
+    monkeypatch.setattr(daemon, "ensure", Mock(return_value={}))
+    monkeypatch.setattr(
+        daemon,
+        "call",
+        Mock(return_value={"context": "", "truncated": True, "workspace_error": True}),
+    )
+    codex.context(
+        {"cwd": str(Path.cwd()), "prompt": "retry", "hook_event_name": codex.EVENT},
+        monotonic() + 2,
+    )
+    assert codex.explain_delivery(records)["diagnosis"] == "workspace_error"

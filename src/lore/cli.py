@@ -691,10 +691,16 @@ def start(
 
 
 @app.command("hook-status")
-def hook_status() -> None:
+def hook_status(explain: Annotated[bool, typer.Option("--explain")] = False) -> None:
     """Show the latest local startup and prompt outcomes without memory content."""
     with indexed_project(None) as records:
-        typer.echo(json.dumps(codex.hook_status(records)))
+        typer.echo(
+            json.dumps(
+                codex.explain_delivery(records)
+                if explain
+                else codex.hook_status(records)
+            )
+        )
 
 
 @app.command()

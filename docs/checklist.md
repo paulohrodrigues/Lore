@@ -600,3 +600,12 @@ Detect changed active private decisions with matching titles or a later explicit
 
 Require local CI, independent approval and hosted checks on the delivered revision.
 Review found that valid single-newline Markdown hid changes. Compare the entire trimmed body after the heading and test equivalent spacing.
+
+- [x] C39 merged in da34ccf after independent approval and eight hosted checks. Local workflow included 320 passed plus the network-isolated CLI, static checks and native install.
+
+## C40 — Explain Codex retrieval outcomes without logging evidence
+
+Explain the last local prompt outcome and processing stage. Distinguish empty results from budget truncation, failed lookup, timeout and denied access. Hide prior reports in explanation mode when access is off. Eight focused tests passed, including redaction and partial delivery. A report cannot prove model use or identify an omitted note. Next inspect authorized Git history.
+
+Require local CI, independent approval and hosted checks on the delivered revision.
+Review identified that failed workspace inheritance also marks the response truncated. Propagate the redacted failure flag and distinguish legacy partial responses from verified budget cuts.

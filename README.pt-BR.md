@@ -348,6 +348,8 @@ Execute `lore hook-status` no projeto para ver o último resultado de cada event
 
 Na versão em desenvolvimento, a v2 pode acrescentar até duas memórias citadas diretamente por UUID nas fontes de uma nota selecionada. Resultados diretos têm prioridade e os limites de acesso e tamanho continuam valendo.
 
+Execute `lore hook-status --explain` para conferir a etapa, o resultado, os limites e a sugestão de diagnóstico da última busca. Confira o horário, pois a permissão pode ter mudado. O relatório omite perguntas, IDs e mensagens de erro. A entrega não comprova que o modelo usou a memória.
+
 Use `lore audit-session` com uma lista JSON pela entrada padrão. Informe title, source e text para cada decisão conhecida. O campo state aceita confirmed, open ou skipped. Só decisões vigentes com correspondência exata e única contam para a cobertura. O cálculo exclui assuntos em aberto e ignorados e não mede turnos esquecidos. Pendências exigem a mesma sessão do Codex.
 
 Execute `lore similar --models ~/.cache/lore/models` com um lote JSON no formato de `remember` para receber até cinco candidatas privadas por nota. Exige acesso all. Ajuste `--minimum` (padrão 0,8). A comparação local usa os primeiros 1.000 caracteres, confere as revisões e não grava nada. Verifique se as decisões têm sentidos opostos antes de considerar duplicatas.
