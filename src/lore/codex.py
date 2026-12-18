@@ -125,6 +125,7 @@ def remember_batch(records: Records, data: bytes) -> list[dict[str, str]]:
                     len(matches) == 1
                     and same_note(prior, item)
                     and prior.metadata.type == "decisional"
+                    and prior.metadata.claim_kind == "decision"
                     and prior.metadata.current(now)
                 ):
                     results.append({"status": "existing", "id": str(prior.metadata.id)})

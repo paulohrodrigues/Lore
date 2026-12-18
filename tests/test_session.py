@@ -5,6 +5,7 @@ from time import monotonic
 import pytest
 
 from lore import codex
+from lore.memory import Memory
 from lore.records import Records
 from lore.storage import Conflict, Storage, git, initialize
 
@@ -124,3 +125,16 @@ def test_ambiguous_batch(project: Records) -> None:
     assert codex.remember_batch(project, json.dumps(alias).encode()) == [
         {"status": "review"}
     ]
+
+
+def test_hypothesis_cannot_confirm_decision(project: Records) -> None:
+    note = codex.Note.model_validate(NOTES[0])
+    draft = codex.draft(project, note)
+    meta = draft.metadata.model_copy(update={"claim_kind": "hypothesis"})
+    source = project.private.parent / "hypothesis.md"
+    source.write_bytes(Memory(metadata=meta, body=draft.body).render())
+    project.capture(source, False)
+    assert codex.remember_batch(project, json.dumps([NOTES[0]]).encode()) == [
+        {"status": "review"}
+    ]
+    assert len(list(project.private.glob("*.md"))) == 1

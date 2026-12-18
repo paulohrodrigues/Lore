@@ -537,5 +537,6 @@ Hosted PR, main and tag checks are separate release gates. Verify the public ins
 - [x] Independent plan review approved. Preserve explicit private capture and project grants.
 - [x] Isolated three-topic trial created two records and recognized the third. Exact retry wrote none. A separate Codex trial excluded an unconfirmed proposal. See [measurements and limits](session-capture.md).
 - [x] Local formatting, lint, strict typing and skill validation passed.
-- [ ] Verify full local suite, isolated offline CLI and managed installation. Require independent PR approval and green remote checks before merging.
+- [x] Local pre-review suite passed 309 tests plus one isolated offline CLI test and Linux managed installation. PR review caught a hypothesis being counted as a confirmed decision. Added a regression and required the decision claim kind.
+- [ ] Repeat local checks, independent review and remote CI on the corrected PR before merging.
 - [ ] Verify main, tagged installer and upgrade from 2.5 in disposable profiles. Observe longer sessions and paraphrase collisions before broadening automation.
