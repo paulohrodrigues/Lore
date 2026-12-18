@@ -19,6 +19,7 @@ from filelock import Timeout
 
 from lore import (
     codex,
+    coverage,
     daemon,
     diagnostics,
     engine,
@@ -726,6 +727,19 @@ def stop() -> None:
         except ConnectionRefusedError:
             pass
         typer.echo(json.dumps({"running": False}))
+
+
+@app.command()
+def audit_session() -> None:
+    """Compare a JSON topic inventory on stdin with project decisions."""
+    with indexed_project(None) as records:
+        typer.echo(
+            json.dumps(
+                coverage.audit(
+                    records, os.getenv("CODEX_THREAD_ID"), sys.stdin.buffer.read(65537)
+                )
+            )
+        )
 
 
 @app.command()

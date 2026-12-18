@@ -552,3 +552,14 @@ Hosted PR, main and tag checks are separate release gates. Verify the public ins
 Save staged decisions at PreCompact with the same authorization, lock and idempotence as Stop. An isolated non-Git test interrupted the second write, replayed the queue without Stop and raced concurrent hooks. All four decisions survived and a separate session remained pending. Unstaged decisions remain unknown. Test coverage uses synthetic lifecycle events. Next reconcile identified topics.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+
+- [x] C34 merged in 0817557 after independent approval and eight hosted checks. Local workflow included 312 passed plus the network-isolated CLI, static checks and native install.
+
+## C35 — Audit identified session topics against active decisions and pending notes
+
+Compare explicitly identified topics with active decisions and session-scoped staging. The five-topic fixture distinguishes exact, pending, missing, open and skipped, with one of three confirmed covered. Test duplicates, multiline decisions, revoked access, invalidation and empty denominator. No inferred hidden topics.
+
+At C34 a separate in-process pre-compaction trial took 0.287 s at 50 records, 2.834 s at 500 and 5.469 s at 1,000 (41,556 KiB peak RSS, 415,560 Markdown bytes). Track real hook deadlines and retry cost under C44. Next evaluate semantic overlap.
+
+Require local CI, independent approval and hosted checks on the delivered revision.
+Independent review found duplicate counting for multi-source decisions. Reject repeated title/text pairs and index matches once by title and source. The regression requires one of two confirmed topics covered.

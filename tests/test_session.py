@@ -234,3 +234,54 @@ def test_compaction_retry_without_git(
         ]
     assert codex.auto_capture(project, "status", "other")["pending"] == 1
     assert len(list(project.private.glob("*.md"))) == 4
+
+
+def test_session_coverage(project: Records) -> None:
+    from lore.coverage import audit
+
+    prior = codex.remember(project, codex.Note.model_validate(NOTES[0]))
+    codex.auto_capture(project, "on")
+    codex.auto_capture(project, "stage", "x", json.dumps(NOTES[1:2]).encode())
+    topics = json.dumps(
+        [
+            *NOTES,
+            {"title": "Proposal", "source": "plan", "state": "open"},
+            {"title": "Excluded", "source": "other", "state": "skipped"},
+        ]
+    ).encode()
+    report = audit(project, "x", topics)
+    assert report["coverage"] == 1 / 3
+    assert report["counts"] == dict.fromkeys(
+        ["existing", "pending", "missing", "open", "skipped"], 1
+    )
+    assert audit(project, "y", topics)["counts"]["missing"] == 2
+    assert audit(project, None, b"[]")["coverage"] is None
+    multiline = dict(
+        NOTES[2], title="Other", source="ADR-X", text="First line\nSecond line"
+    )
+    codex.remember(project, codex.Note.model_validate(multiline))
+    assert audit(project, "x", json.dumps([multiline]).encode())["coverage"] == 1
+    with pytest.raises(ValueError):
+        audit(project, "x", json.dumps(NOTES * 2).encode())
+    project.forget(prior.metadata.id, "obsolete", False)
+    assert audit(project, "x", topics)["counts"]["review"] == 1
+    codex.authorize(project, "shared", project.private)
+    with pytest.raises(Conflict):
+        audit(project, "x", topics)
+
+
+def test_multi_source_decision_counts_once(project: Records) -> None:
+    note = codex.draft(project, codex.Note.model_validate(NOTES[0]))
+    meta = note.metadata.model_copy(update={"sources": ("PR #11", "ADR-A")})
+    source = project.private.parent / "several.md"
+    source.write_bytes(Memory(metadata=meta, body=note.body).render())
+    project.capture(source, False)
+    from lore.coverage import audit
+
+    with pytest.raises(ValueError):
+        audit(
+            project,
+            None,
+            json.dumps([NOTES[0], dict(NOTES[0], source="ADR-A"), NOTES[1]]).encode(),
+        )
+    assert audit(project, None, json.dumps(NOTES[:2]).encode())["coverage"] == 0.5
