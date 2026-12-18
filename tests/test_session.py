@@ -326,3 +326,51 @@ def test_semantic_review_only(project: Records) -> None:
         compare(project, payload, Provider("test", 2, revoke))
     assert len(list(project.private.glob("*.md"))) == 2
     assert other.metadata.current(other.metadata.created_at)
+
+
+def test_local_history(project: Records) -> None:
+    from lore.history import import_history, inspect_history
+
+    def commit(title: str) -> str:
+        git(
+            Path.cwd(),
+            "-c",
+            "user.name=Tester",
+            "-c",
+            "user.email=test@example.org",
+            "commit",
+            "--allow-empty",
+            "-m",
+            title,
+        )
+        return git(Path.cwd(), "rev-parse", "HEAD")
+
+    first = commit("Modal for new inventory items")
+    commit("password=hidden")
+    commit("Contact private@example.org")
+    (draft,) = inspect_history(project, 3)
+    assert draft.source == f"git:{first}"
+    assert not list(project.private.glob("*.md"))
+
+    def payload(text: str, ref: str) -> bytes:
+        return json.dumps(
+            [{"title": draft.title, "text": text, "source": ref}]
+        ).encode()
+
+    with pytest.raises(Conflict):
+        import_history(project, 3, payload(draft.text, draft.source))
+    for ref in ["--help", "git:HEAD", "git:" + "a" * 40]:
+        with pytest.raises(Conflict):
+            import_history(project, 3, payload("Verified", ref))
+    data = payload("Create items inside the purchase form.", draft.source)
+    with pytest.raises(Conflict):
+        import_history(project, 1, data)
+    assert import_history(project, 3, data)[0]["status"] == "created"
+    assert import_history(project, 3, data)[0]["status"] == "existing"
+    git(Path.cwd(), "checkout", "--orphan", "other")
+    commit("Unrelated")
+    with pytest.raises(Conflict):
+        import_history(project, 3, data)
+    codex.authorize(project, "shared", project.private)
+    with pytest.raises(Conflict):
+        inspect_history(project, 3)

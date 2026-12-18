@@ -609,3 +609,11 @@ Explain the last local prompt outcome and processing stage. Distinguish empty re
 
 Require local CI, independent approval and hosted checks on the delivered revision.
 Review identified that failed workspace inheritance also marks the response truncated. Propagate the redacted failure flag and distinguish legacy partial responses from verified budget cuts.
+
+- [x] C40 merged in 9a740bb after independent approval and eight hosted checks. Local workflow included 322 passed plus the network-isolated CLI, static checks and native install.
+
+## C41 — Recover reviewed project decisions from bounded local Git history
+
+Preview up to 100 locally reachable commit subjects as untrusted drafts. Skip oversized commits, common secret patterns, URLs and email addresses. Require private access and explicit confirmation with rewritten decision text, verify the full hash against HEAD and reuse idempotent publication. Eleven session tests passed including orphan history, unsafe refs and revocation. Filtering cannot guarantee detection of all sensitive text. Next consolidate exact duplicates.
+
+Require local CI, independent approval and hosted checks on the delivered revision.

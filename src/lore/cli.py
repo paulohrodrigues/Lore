@@ -857,6 +857,27 @@ def uninstall(
 
 
 @app.command()
+def git_history(
+    limit: Annotated[int, typer.Option(min=1, max=100)] = 20,
+    confirm: Annotated[bool, typer.Option("--confirm")] = False,
+) -> None:
+    """Preview local commit subjects or import reviewed JSON decisions from stdin."""
+    from lore.history import import_history, inspect_history
+
+    with indexed_project(None) as records:
+        if confirm:
+            typer.echo(
+                json.dumps(import_history(records, limit, sys.stdin.buffer.read(65537)))
+            )
+        else:
+            typer.echo(
+                json.dumps(
+                    [note.model_dump() for note in inspect_history(records, limit)]
+                )
+            )
+
+
+@app.command()
 def decision_updates() -> None:
     """Suggest revision-bound private replacements for review."""
     with indexed_project(None) as records:
