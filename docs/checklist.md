@@ -591,3 +591,11 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 C38 tests the hypothesis that explicit source links improve complementary recall without displacing direct matches. An isolated v2 fixture delivered both expected records instead of one, rejected an unrelated code and preserved the direct answer under a tight budget. Test cyclic, retired and private sources. No extra inference. This small example does not establish aggregate gains. Next propose decision updates.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+
+- [x] C38 merged in f9f7f2b after independent approval and eight hosted checks. Local workflow included 318 passed plus the network-isolated CLI, static checks and native install.
+
+## C39 — Propose revision-checked replacements for changed private decisions
+
+Detect changed active private decisions with matching titles or a later explicit source link. Return the last twelve revision-bound proposals. Applying an approved adopt proposal preserves the newer ID and decision type and links the retired record. Eight focused tests passed including a reversal, unrelated note, stale preview and revocation. Requires separately saved decisions. Recency and matching titles cannot prove supersession. Next diagnose gaps.
+
+Require local CI, independent approval and hosted checks on the delivered revision.

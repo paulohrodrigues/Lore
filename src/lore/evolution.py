@@ -34,7 +34,7 @@ LIMIT = 12
 class Proposal(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     project: Text
-    operation: Literal["create", "merge", "replace", "dispute", "noop"]
+    operation: Literal["create", "merge", "replace", "dispute", "noop", "adopt"]
     base: dict[UUID, str] = Field(min_length=1, max_length=LIMIT)
     retire: tuple[UUID, ...] = ()
     title: Text | None = None
@@ -140,6 +140,76 @@ def groups(
         return batches
 
 
+def changes_choice(old: Memory, new: Memory) -> bool:
+    a, b = old.metadata, new.metadata
+    return (
+        all(
+            m.type == "decisional"
+            and m.claim_kind == "decision"
+            and m.visibility == "private"
+            and m.sources
+            for m in (a, b)
+        )
+        and a.valid_from < b.valid_from
+        and old.body.strip().partition("\n\n")[2]
+        != new.body.strip().partition("\n\n")[2]
+        and (
+            old.body.partition("\n")[0].casefold()
+            == new.body.partition("\n")[0].casefold()
+            or str(a.id) in b.sources
+        )
+    )
+
+
+def updates(records: Records) -> list[Proposal]:
+    from lore.codex import private_access, session_lock
+
+    with (
+        session_lock(records),
+        FileLock(str(records.private.parent / "records.lock"), timeout=5),
+    ):
+        private_access(records)
+        now = datetime.now(UTC)
+        docs = {
+            m.metadata.id: m
+            for _, m in records.validated_files()
+            if m.metadata.current(now)
+            and m.metadata.visibility == "private"
+            and m.metadata.type == "decisional"
+            and m.metadata.claim_kind == "decision"
+        }
+        latest: dict[str, Memory] = {}
+        proposals: list[Proposal] = []
+        for new in sorted(
+            docs.values(), key=lambda m: (m.metadata.valid_from, str(m.metadata.id))
+        ):
+            heading = new.body.partition("\n")[0].casefold()
+            candidates: dict[UUID, Memory] = {}
+            if heading in latest:
+                previous = latest[heading]
+                candidates[previous.metadata.id] = previous
+            for ref in new.metadata.sources:
+                try:
+                    key = UUID(ref)
+                except ValueError:
+                    continue
+                if key in docs:
+                    candidates[key] = docs[key]
+            latest[heading] = new
+            for old in candidates.values():
+                if changes_choice(old, new):
+                    proposals.append(
+                        Proposal(
+                            project=records.project,
+                            operation="adopt",
+                            base={m.metadata.id: m.revision for m in (old, new)},
+                            retire=(old.metadata.id,),
+                            reason="Review later decision against earlier evidence. Recency alone does not establish replacement.",
+                        )
+                    )
+        return proposals[-LIMIT:]
+
+
 def prepare(
     records: Records, proposal: Proposal, when: datetime
 ) -> tuple[str, dict[str, Any], dict[Path, Memory]]:
@@ -165,7 +235,7 @@ def prepare(
     if (
         not retire <= selected.keys()
         or len(retire) != len(proposal.retire)
-        or bool(retire) != (op in ("merge", "replace", "dispute"))
+        or bool(retire) != (op in ("merge", "replace", "dispute", "adopt"))
     ):
         raise ValueError("Conjunto de substituições inválido.")
     if (
@@ -200,6 +270,22 @@ def prepare(
         changes[docs[key][0]] = Memory(
             metadata=Metadata.model_validate(fields), body=original.body
         )
+    if op == "adopt":
+        if len(selected) != 2 or len(retire) != 1:
+            raise ValueError
+        prior = selected[next(iter(retire))]
+        newer = selected[next(iter(selected.keys() - retire))]
+        if not changes_choice(prior, newer):
+            raise Conflict("Decisions cannot be reconciled.")
+        meta_new = newer.metadata.model_copy(
+            update={
+                "updated_at": when,
+                "supersedes": tuple(
+                    dict.fromkeys((*newer.metadata.supersedes, prior.metadata.id))
+                ),
+            }
+        )
+        changes[docs[newer.metadata.id][0]] = Memory(metadata=meta_new, body=newer.body)
     if create:
         identifier = uuid5(NAMESPACE_URL, token)
         if identifier in docs:
