@@ -341,6 +341,10 @@ SessionStart loads the model in authorized projects. This can increase startup t
 
 Run `lore hook-status` in the project for the latest result of each event. `ready` means the model was available. `emitted` means Lore produced context. The model can still ignore it. Local diagnostics omit prompts and retrieved text. See [first-turn checks and limits](docs/codex-delivery.md).
 
+### Optional automatic decisions (development build)
+
+With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. Stop saves the staged notes privately. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
+
 ### Capture more than the last decision
 
 Invoke `$historiador` explicitly for all confirmed topics still visible in the session, or narrow it with `$historiador only save the freight decision`. Expect one private note per independent choice and a report of created and existing IDs, conflicts and omissions. A plan alone is skipped. Use it at milestones for decisions without commits.

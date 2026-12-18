@@ -344,6 +344,10 @@ O `SessionStart` prepara o modelo nos projetos autorizados. Isso pode aumentar o
 
 Execute `lore hook-status` no projeto para ver o último resultado de cada evento. `ready` indica que o modelo estava disponível. `emitted` indica que o Lore produziu contexto. A resposta do modelo ainda pode ignorá-lo. O diagnóstico local não salva a pergunta nem o texto recuperado. Veja os [testes da primeira mensagem e os limites](docs/codex-delivery.md).
 
+### Captura automática opcional (versão em desenvolvimento)
+
+Com acesso `all` do Codex, execute `lore auto-capture on` no projeto, autorize SessionStart e Stop em `/hooks` e abra uma nova sessão. O Codex recebe instruções para preparar decisões confirmadas sem chamar o historiador. Stop grava essas notas de forma privada. O modelo pode esquecer ou interpretar mal uma decisão. A conversa bruta fica de fora. Use `lore auto-capture status` na mesma sessão para conferir a quantidade pendente, `flush` para tentar novamente ou `discard` para descartar as pendências da sessão. Conflitos continuam pendentes. O projeto aceita até 32 filas, 50 notas por fila e 256 KiB no total. Desativar a captura ou reduzir o acesso apaga as pendências do projeto e preserva os registros salvos.
+
 ### Registrar várias decisões da conversa
 
 Invoque `$historiador` para cobrir todos os assuntos confirmados ainda disponíveis na sessão. Para limitar o escopo, use `$historiador salve só a decisão sobre o frete`. Cada escolha independente ganha uma memória privada. O relatório indica IDs criados e existentes, conflitos e omissões. Ideias em aberto ficam de fora. Para decisões sem commit, invoque a skill a cada etapa importante.

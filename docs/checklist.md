@@ -13,10 +13,8 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Current status
 
-- **Release** — [Lore 2.2.0](notas-versao.md) for Linux x86-64 and Codex. [Choose storage](../README.md#choose-storage-at-init) interactively or with explicit flags.
-- **Current item** — C28 adds [guided initialization](guide.md#guided-initialization) and a single-project remote shortcut. Multi-project destinations still use [workspace sync](guide.md#memory-workspaces).
-- **Local validation** — 268 tests, the isolated offline scenario, Ruff, Pyright, installer and isolated setup checks passed.
-- **Next step** — Track cold starts and long prose retrieval with fresh development cases. HTTPS connectivity and Claude remain unverified.
+- **Released baseline** — Lore 2.6.0 on Linux x86-64 with Codex. Main and tag CI passed. Fresh installation and upgrade from 2.5 succeeded in temporary profiles.
+- **Development** — [C33–C44 implementation plans](memory-roadmap.md). See each entry below for scope and validation. Hosted checks are tracked per PR.
 
 ## Índice
 
@@ -540,3 +538,9 @@ Hosted PR, main and tag checks are separate release gates. Verify the public ins
 - [x] Local pre-review suite passed 309 tests plus one isolated offline CLI test and Linux managed installation. PR review caught a hypothesis being counted as a confirmed decision. Added a regression and required the decision claim kind.
 - [x] Corrected implementation at 6a73bf1 passed 310 local tests, one offline CLI test with IP sockets disabled, managed install and offline reinstall on Linux. Independent review approved after 16 focused tests. All eight remote push and PR checks passed on the corrected implementation ([PR 56](https://github.com/paulohrodrigues/Lore/pull/56)).
 - Release follow-up — verify main, tagged installer and upgrade from 2.5 in disposable profiles. Observe longer sessions and paraphrase collisions before broadening automation.
+
+## C33 — Automatic capture
+
+- [x] Independent plan review approved C33–C44. Require current project access at staging and publication. Keep ambiguous notes pending.
+- [x] Three concurrent disposable Git projects used the same session key with Portuguese, English and Spanish choices. Installed CLI staging and synthetic Stop produced one searchable private record each, zero pending. Stop took 0.31–0.33 s, 36,860–37,292 KiB peak RSS and 400–422 bytes of Markdown per project.
+- Local focused tests cover default off, unavailable warmup, retries, validation, review and revocation. This measures the structured path, not live agent compliance. Require full local CI, independent code review and remote checks before merge. Next test compaction.
