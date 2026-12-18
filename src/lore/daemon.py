@@ -181,6 +181,7 @@ def serve(records: Records, models: Path, idle: int) -> None:
                             "context": output.context,
                             "ids": output.delivered,
                             "truncated": output.truncated,
+                            "workspace_error": output.workspace_error,
                         }
                     else:
                         result = {

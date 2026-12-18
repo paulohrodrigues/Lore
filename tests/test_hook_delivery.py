@@ -182,6 +182,7 @@ def test_redacted_diagnosis(project: Records, monkeypatch: pytest.MonkeyPatch) -
                 return_value={
                     "context": context,
                     "truncated": limited,
+                    "workspace_error": False,
                     "ids": ["SECRET"],
                 },
             ),

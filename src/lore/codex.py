@@ -414,6 +414,7 @@ class HookReport(BaseModel):
         "unknown", "input", "grant", "startup", "warmup", "retrieval", "delivery"
     ] = "unknown"
     truncated: bool | None = None
+    workspace_error: bool | None = None
 
 
 def hook_status(records: Records) -> dict[str, Any]:
@@ -452,7 +453,13 @@ def explain_delivery(records: Records) -> dict[str, Any]:
             if report["truncated"] and outcome in ("emitted", "empty")
             else outcome
         )
+        if report["workspace_error"]:
+            reason = "workspace_error"
+        elif reason == "budget" and report["workspace_error"] is None:
+            reason = "partial"
         advice = {
+            "workspace_error": "Check workspace availability. Inherited evidence was withheld.",
+            "partial": "Restart the daemon to distinguish workspace failure from budget limits.",
             "budget": "Try a focused query. Some selected evidence exceeded the hook limits.",
             "denied": "Check the project grant at the time of lookup.",
             "timeout": "Check daemon readiness and repeat a focused lookup.",
@@ -565,6 +572,7 @@ def _lookup(
                     raise TimeoutError
                 if report is not None:
                     report.truncated = response.get("truncated") is True
+                    report.workspace_error = response.get("workspace_error")
                 if response["context"]:
                     return str(response["context"])
             return ""

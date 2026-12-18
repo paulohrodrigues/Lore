@@ -608,3 +608,4 @@ Review found that valid single-newline Markdown hid changes. Compare the entire 
 Explain the last local prompt outcome and processing stage. Distinguish empty results from budget truncation, failed lookup, timeout and denied access. Hide prior reports in explanation mode when access is off. Eight focused tests passed, including redaction and partial delivery. A report cannot prove model use or identify an omitted note. Next inspect authorized Git history.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+Review identified that failed workspace inheritance also marks the response truncated. Propagate the redacted failure flag and distinguish legacy partial responses from verified budget cuts.

@@ -28,6 +28,7 @@ class Ranking:
     context: str
     truncated: bool
     paths: tuple[Path, ...] = ()
+    workspace_error: bool = False
 
 
 def recall(

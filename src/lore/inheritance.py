@@ -67,6 +67,7 @@ def retrieve(
     ids = project.delivered.copy()
     paths = list(project.paths)
     truncated = project.truncated
+    workspace_error = False
     seen: set[str] = set()
     checks: list[tuple[Records, Path, dict[str, Any], bool]] = []
     for path, item in frames(project):
@@ -99,6 +100,7 @@ def retrieve(
             truncated |= result.truncated
         except (Conflict, OSError, ValueError, sqlite3.Error, Timeout):
             # A missing nearer scope can hide an override. Discard inherited evidence.
+            workspace_error = True
             context = project.context
             ids = project.delivered
             paths = list(project.paths)
@@ -110,5 +112,10 @@ def retrieve(
     if ws.token(records) != token:
         raise Conflict("Workspace membership changed.")
     return replace(
-        project, context=context, delivered=ids, paths=tuple(paths), truncated=truncated
+        project,
+        context=context,
+        delivered=ids,
+        paths=tuple(paths),
+        truncated=truncated,
+        workspace_error=workspace_error,
     )
