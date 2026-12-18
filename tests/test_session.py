@@ -178,3 +178,59 @@ def test_auto_capture(project: Records, monkeypatch: pytest.MonkeyPatch) -> None
     assert not path.exists()
     codex.authorize(project, "all", project.private)
     assert not run(project, "status")["enabled"]
+
+
+def test_compaction_retry_without_git(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
+    root = tmp_path / "plain"
+    root.mkdir()
+    monkeypatch.chdir(root)
+    initialize(Storage.LOCAL, None)
+    project = Records.open(None)
+    codex.authorize(project, "all", root)
+    codex.checkpoints(project, "on")
+    codex.auto_capture(project, "on")
+    codex.auto_capture(project, "stage", "first", json.dumps(NOTES).encode())
+    codex.auto_capture(project, "stage", "other", json.dumps(NOTES[:1]).encode())
+
+    def send(name: str) -> dict[str, object]:
+        return codex.context(
+            {"session_id": "first", "cwd": str(root), "hook_event_name": name},
+            monotonic() + 5,
+        )
+
+    publish = codex.publish
+
+    def interrupt(path: Path, data: bytes) -> None:
+        if list(project.private.glob("*.md")):
+            raise OSError
+        publish(path, data)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(codex, "publish", interrupt)
+        assert send("PreCompact") == {}
+    assert len(list(project.private.glob("*.md"))) == 1
+    assert codex.auto_capture(project, "status", "first")["pending"] == 3
+    assert send("PreCompact") == {}
+    assert codex.auto_capture(project, "status", "first")["pending"] == 0
+    assert len(list(project.private.glob("*.md"))) == 3
+    codex.auto_capture(
+        project,
+        "stage",
+        "first",
+        json.dumps(
+            [dict(NOTES[0], title="Later", text="Later topic", source="ADR-42")]
+        ).encode(),
+    )
+    with ThreadPoolExecutor(2) as workers:
+        assert list(workers.map(send, ["Stop", "PreCompact", "PreCompact"])) == [
+            {},
+            {},
+            {},
+        ]
+    assert codex.auto_capture(project, "status", "other")["pending"] == 1
+    assert len(list(project.private.glob("*.md"))) == 4
