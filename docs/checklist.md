@@ -573,3 +573,13 @@ Rank up to five active private decisions per proposed note using local document 
 A disposable EmbeddingGemma trial matched three Portuguese paraphrases at 0.905, 0.809 and 0.825 versus zero literal body matches. The unrelated control peaked at 0.497. An opposite stock rule scored 0.968, demonstrating why results require review. Local model load took 1.65 s and comparison 0.65 s with 704,672 KiB peak RSS, 1,249 note bytes and no saved vectors. Small exploratory sample, no universal threshold. Next exercise long sessions.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+
+- [x] C36 merged in 0949ed0 after independent approval and eight hosted checks. Local workflow included 315 passed plus the network-isolated CLI, static checks and native install.
+
+## C37 — Exercise long Codex sessions across projects and repeated compactions
+
+Replay 240 synthetic turns across two projects and three reused session IDs. Duplicate staging and compaction, missing Stop events and 60 unresolved turns yielded exactly 180 expected private decisions after reopening. Test queue capacity without eviction. Focused run took 36.04 s at 51,340 KiB peak RSS. These tests supply structured decisions and do not evaluate model compliance.
+
+An additional installed hook trial against 1,000 records took 4.48 s for PreCompact. A four-second lock delay triggered the timeout, retained the one pending decision and allowed Stop to finish in 4.76 s with zero pending. Next evaluate linked evidence.
+
+Require local CI, independent approval and hosted checks on the delivered revision.
