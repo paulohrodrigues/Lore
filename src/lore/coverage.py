@@ -9,7 +9,7 @@ from filelock import FileLock
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from lore.codex import Queue, private_access, session_lock
-from lore.memory import Text
+from lore.memory import Memory, Text
 from lore.records import Records, read_bytes
 
 
@@ -25,6 +25,8 @@ def audit(records: Records, session: str | None, data: bytes) -> dict[str, Any]:
     if len(data) > 65536:
         raise ValueError
     topics = TypeAdapter(list[Topic]).validate_json(data)
+    if len({(t.title.casefold(), t.text) for t in topics}) != len(topics):
+        raise ValueError("Supply each decision once.")
     if len(topics) > 200 or len(
         {(t.title.casefold(), t.source) for t in topics}
     ) != len(topics):
@@ -44,7 +46,12 @@ def audit(records: Records, session: str | None, data: bytes) -> dict[str, Any]:
                 (n.title, n.source, n.text.strip())
                 for n in queue.sessions.get(sha256(session.encode()).hexdigest(), [])
             }
-        docs = [m for _, m in records.validated_files()]
+        by_title: dict[str, list[Memory]] = {}
+        by_source: dict[str, list[Memory]] = {}
+        for _, doc in records.validated_files():
+            by_title.setdefault(doc.body.partition("\n")[0].casefold(), []).append(doc)
+            for source in doc.metadata.sources:
+                by_source.setdefault(source, []).append(doc)
         now = datetime.now(UTC)
         outcomes: list[dict[str, str]] = []
         for t in topics:
@@ -52,16 +59,17 @@ def audit(records: Records, session: str | None, data: bytes) -> dict[str, Any]:
                 outcomes.append({"status": t.state})
                 continue
             title = "# " + t.title
-            matches = [
-                m
-                for m in docs
-                if m.body.partition("\n")[0].casefold() == title.casefold()
-                or t.source in m.metadata.sources
-            ]
+            matches = {
+                doc.metadata.id: doc
+                for doc in (
+                    *by_title.get(title.casefold(), []),
+                    *by_source.get(t.source, []),
+                )
+            }
             status = "missing"
             if matches:
                 status = "review"
-                m = matches[0]
+                m = next(iter(matches.values()))
                 if (
                     len(matches) == 1
                     and t.text

@@ -268,3 +268,20 @@ def test_session_coverage(project: Records) -> None:
     codex.authorize(project, "shared", project.private)
     with pytest.raises(Conflict):
         audit(project, "x", topics)
+
+
+def test_multi_source_decision_counts_once(project: Records) -> None:
+    note = codex.draft(project, codex.Note.model_validate(NOTES[0]))
+    meta = note.metadata.model_copy(update={"sources": ("PR #11", "ADR-A")})
+    source = project.private.parent / "several.md"
+    source.write_bytes(Memory(metadata=meta, body=note.body).render())
+    project.capture(source, False)
+    from lore.coverage import audit
+
+    with pytest.raises(ValueError):
+        audit(
+            project,
+            None,
+            json.dumps([NOTES[0], dict(NOTES[0], source="ADR-A"), NOTES[1]]).encode(),
+        )
+    assert audit(project, None, json.dumps(NOTES[:2]).encode())["coverage"] == 0.5

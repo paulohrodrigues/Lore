@@ -562,3 +562,4 @@ Compare explicitly identified topics with active decisions and session-scoped st
 At C34 a separate in-process pre-compaction trial took 0.287 s at 50 records, 2.834 s at 500 and 5.469 s at 1,000 (41,556 KiB peak RSS, 415,560 Markdown bytes). Track real hook deadlines and retry cost under C44. Next evaluate semantic overlap.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+Independent review found duplicate counting for multi-source decisions. Reject repeated title/text pairs and index matches once by title and source. The regression requires one of two confirmed topics covered.
