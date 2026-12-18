@@ -2,10 +2,12 @@
 
 import json
 import os
+import re
 import shlex
 import signal
 import sys
 from datetime import UTC, datetime
+from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from time import monotonic
@@ -13,16 +15,17 @@ from typing import Any, Literal, cast
 from uuid import uuid4
 
 from filelock import FileLock, Timeout
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from lore import daemon, engine
 from lore.memory import Memory, Metadata, Text
-from lore.records import Records, check_path, read_bytes
-from lore.storage import Conflict, directory
+from lore.records import Records, check_path, publish, read_bytes
+from lore.storage import Conflict, directory, git
 
 SKILLS = ("historiador", "consolidar", "recall")
 EVENT = "UserPromptSubmit"
 START = "SessionStart"
+CHECKPOINT_EVENTS = ("Stop", "PreCompact")
 HOOK_SECONDS = 7
 COLD_SECONDS = 5.0
 WARM_SECONDS = 1.8
@@ -70,6 +73,115 @@ def remember(records: Records, note: Note) -> Memory:
         return records.capture(source, False)
 
 
+def private_access(records: Records) -> None:
+    path = records.private.parent / "codex.json"
+    config: dict[str, Any] = json.loads(read_bytes(path)) if path.exists() else {}
+    if config.get("scope") != "all" or config.get("project") != str(records.private):
+        raise Conflict("Private session capture requires existing Codex all access.")
+
+
+def session_lock(records: Records) -> FileLock:
+    return FileLock(str(records.private.parent / "session.lock"), timeout=1)
+
+
+def overlaps(left: Memory, right: Memory) -> bool:
+    heading, _, body = left.body.strip().partition("\n\n")
+    other, _, text = right.body.strip().partition("\n\n")
+    return heading.casefold() == other.casefold() or (bool(body) and body == text)
+
+
+def same_note(left: Memory, right: Memory) -> bool:
+    return (
+        left.body.strip() == right.body.strip()
+        and left.metadata.sources == right.metadata.sources
+    )
+
+
+def remember_batch(records: Records, data: bytes) -> list[dict[str, str]]:
+    notes = TypeAdapter(list[Note]).validate_json(data)
+    if not 1 <= len(notes) <= 50 or any(
+        not n.text.strip() or not n.title.strip() for n in notes
+    ):
+        raise ValueError
+    drafts = [draft(records, note) for note in notes]
+    results: list[dict[str, str]] = []
+    with (
+        session_lock(records),
+        FileLock(str(records.private.parent / "records.lock"), timeout=5),
+    ):
+        private_access(records)
+        known = [item for _, item in records.validated_files()]
+        now = datetime.now(UTC)
+        for item in drafts:
+            if any(
+                overlaps(item, other) and not same_note(item, other) for other in drafts
+            ):
+                results.append({"status": "review"})
+                continue
+            matches = [prior for prior in known if overlaps(item, prior)]
+            if matches:
+                prior = matches[0]
+                if (
+                    len(matches) == 1
+                    and same_note(prior, item)
+                    and prior.metadata.type == "decisional"
+                    and prior.metadata.current(now)
+                ):
+                    results.append({"status": "existing", "id": str(prior.metadata.id)})
+                else:
+                    results.append({"status": "review"})
+                continue
+            if any(
+                item.metadata.sources[0] in prior.metadata.sources for prior in known
+            ):
+                results.append({"status": "review"})
+                continue
+            publish(records.private / f"{item.metadata.id}.md", item.render())
+            known.append(item)
+            results.append({"status": "created", "id": str(item.metadata.id)})
+    return results
+
+
+def checkpoints(
+    records: Records, action: str, session: object = None
+) -> dict[str, Any]:
+    path = records.private.parent / "checkpoints.json"
+    if action == "record" and not path.exists():
+        return {}
+    with session_lock(records):
+        if action == "off":
+            path.unlink(missing_ok=True)
+            return {"enabled": False}
+        private_access(records)
+        if action == "on" and not path.exists():
+            atomic(path, b"{}")
+        if action in ("on", "status") or not path.exists():
+            return {"enabled": path.exists()}
+        if not isinstance(session, str) or not session.strip():
+            raise Conflict("No Codex session ID available.")
+        key = sha256(session.encode()).hexdigest()
+        journal = TypeAdapter(dict[str, list[str]]).validate_json(read_bytes(path))
+        if any(
+            not re.fullmatch("[a-f0-9]{64}", k)
+            or any(not re.fullmatch("[a-f0-9]{40}|[a-f0-9]{64}", v) for v in values)
+            for k, values in journal.items()
+        ):
+            raise ValueError
+        heads = journal.pop(key, [])
+        if action == "list":
+            return {"enabled": True, "heads": heads}
+        if action != "record":
+            raise ValueError
+        head = git(Path.cwd(), "rev-parse", "--verify", "HEAD^{commit}")
+        if not re.fullmatch("[a-f0-9]{40}|[a-f0-9]{64}", head):
+            raise ValueError
+        if not heads or heads[-1] != head:
+            heads.append(head)
+        journal[key] = heads[-64:]
+        atomic(path, json.dumps(dict(list(journal.items())[-16:])).encode())
+        return {}
+
+
 def atomic(path: Path, data: bytes) -> None:
     check_path(path.absolute())
     with NamedTemporaryFile(dir=path.parent, delete=False) as out:
@@ -103,7 +215,7 @@ def install(home: Path, *, remove: bool = False) -> None:
             "hooks": [{"type": "command", "command": command, "timeout": HOOK_SECONDS}]
         }
         changed = False
-        for event in (EVENT, START):
+        for event in (EVENT, START, *CHECKPOINT_EVENTS):
             existing = groups.get(event, [])
             if not isinstance(existing, list):
                 raise TypeError("Invalid hook list.")
@@ -147,40 +259,51 @@ def install(home: Path, *, remove: bool = False) -> None:
             for name in ("SKILL.md", "agents/openai.yaml"):
                 desired = (Path(__file__).parent / skill / name).read_bytes()
                 path = target / name
-                if path.exists() and read_bytes(path) != desired:
-                    raise Conflict(f"Skill {skill} já existe com outro conteúdo.")
+                if path.exists():
+                    current = read_bytes(path)
+                    if current == desired:
+                        continue
+                    if (skill, name, sha256(current).hexdigest()) != (
+                        "historiador",
+                        "SKILL.md",
+                        "f7cd6c0725da96fa0994548e3fb11933864a9559c53abf018a36d345571c4218",
+                    ):
+                        raise Conflict(f"Skill {skill} já existe com outro conteúdo.")
                 planned[path] = desired
         for path, desired in planned.items():
-            if not path.exists():
-                atomic(path, desired)
+            atomic(path, desired)
         atomic(config, json.dumps(hooks, ensure_ascii=False, indent=2).encode())
 
 
 def authorize(
     records: Records, scope: SCOPE, models: Path | None, *, workspace: bool = False
 ) -> None:
-    path = records.private.parent / "codex.json"
-    if scope == "off":
-        path.unlink(missing_ok=True)
-        return
-    if models is None or not models.is_dir():
-        raise ValueError
-    from lore import workspaces as ws
+    with session_lock(records):
+        path = records.private.parent / "codex.json"
+        if scope == "off":
+            (records.private.parent / "checkpoints.json").unlink(missing_ok=True)
+            path.unlink(missing_ok=True)
+            return
+        if models is None or not models.is_dir():
+            raise ValueError
+        from lore import workspaces as ws
 
-    member = ws.token(records) if workspace else None
-    if workspace and not member:
-        raise Conflict("Join a workspace before granting access.")
-    atomic(
-        path,
-        json.dumps(
-            {
-                "scope": scope,
-                **({"membership": member} if member else {}),
-                "models": str(models.resolve()),
-                "project": str(records.private),
-            }
-        ).encode(),
-    )
+        member = ws.token(records) if workspace else None
+        if workspace and not member:
+            raise Conflict("Join a workspace before granting access.")
+        if scope != "all":
+            (records.private.parent / "checkpoints.json").unlink(missing_ok=True)
+        atomic(
+            path,
+            json.dumps(
+                {
+                    "scope": scope,
+                    **({"membership": member} if member else {}),
+                    "models": str(models.resolve()),
+                    "project": str(records.private),
+                }
+            ).encode(),
+        )
 
 
 class HookReport(BaseModel):
@@ -303,7 +426,7 @@ def _lookup(
 def context(event: dict[str, Any], deadline: float) -> dict[str, Any]:
     name = event.get("hook_event_name")
     if (
-        name not in (EVENT, START)
+        name not in (EVENT, START, *CHECKPOINT_EVENTS)
         or not isinstance(event.get("cwd"), str)
         or Path(event["cwd"]).resolve() != Path.cwd()
     ):
@@ -314,6 +437,13 @@ def context(event: dict[str, Any], deadline: float) -> dict[str, Any]:
     started = monotonic()
     report = HookReport()
     records = Records.open(None)
+    if name != EVENT:
+        try:
+            checkpoints(records, "record", event.get("session_id"))
+        except Exception:  # noqa: BLE001, S110 - checkpoint failures must not block recall.
+            pass
+        if name != START:
+            return {}
     try:
         if name == EVENT and len(prompt) > 2048:
             report.outcome = "too_long"

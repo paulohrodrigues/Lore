@@ -1,6 +1,6 @@
-# Lore · 2.5.0
+# Lore · 2.6.0
 
-[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.5.0) · [MIT](LICENSE)
+[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.6.0) · [MIT](LICENSE)
 
 O Lore dá aos agentes de programação uma memória por projeto. Registre uma decisão em Markdown com a fonte e recupere essa informação em outra sessão do Codex. Você escolhe o que fica privado, o que pode acompanhar um prompt e o que vai para o Git.
 
@@ -13,7 +13,7 @@ O Lore dá aos agentes de programação uma memória por projeto. Registre uma d
 **1. Instale uma vez por usuário no Linux x86-64.** Você precisa de Git, curl, tar e sha256sum. A compilação da v2 pode exigir CMake e um compilador C++. Reserve alguns GB de disco. Confira o [instalador](install.sh) antes de executar. Se já usa uma versão anterior, siga o [guia de atualização](docs/guide.md#managed-installation).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.5.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.6.0/install.sh | sh
 ```
 
 O instalador prepara o Python e o uv sem sudo. Se o terminal não encontrar o comando, execute `export PATH="$HOME/.local/bin:$PATH"` e adicione a mesma linha ao seu `~/.bashrc`.
@@ -24,7 +24,7 @@ O instalador prepara o Python e o uv sem sudo. Se o terminal não encontrar o co
 lore setup
 ```
 
-Escolha v2 para usar [EmbeddingGemma](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) ou v1 para usar BGE-M3. Confira os termos e confirme o download do modelo escolhido. A integração com o Codex é opcional. Revise os dois eventos em `/hooks`.
+Escolha v2 para usar [EmbeddingGemma](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF) ou v1 para usar BGE-M3. Confira os termos e confirme o download do modelo escolhido. A integração com o Codex é opcional. Revise os eventos em `/hooks`.
 
 **3. Abra o terminal na raiz de cada projeto e execute o comando abaixo.**
 
@@ -42,7 +42,7 @@ Confira a instalação com `lore doctor --installation`. Para atualizar, use `lo
 **A versão estável cobre Linux x86-64, Python 3.12 e Codex.** Para o primeiro teste local, basta ter Git, [uv](https://docs.astral.sh/uv/) e Python. Use Bash. Se já tiver o repositório, entre na pasta dele e pule o clone.
 
 ```bash
-git clone --branch v2.5.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.6.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -306,7 +306,7 @@ Um processo por projeto atende pedidos em série por socket Unix abstrato com ve
 
 ## Codex em Linux
 
-**Atualizando da 2.3 ou 2.4?** Execute `lore stop` em cada projeto ativo, depois `lore update` e `lore install codex` uma vez por perfil. Em `/hooks`, revise e autorize os dois eventos, `SessionStart` e `UserPromptSubmit`. Abra uma nova sessão. O hook usa a busca atualizada automaticamente. Se ainda faltar contexto, peça ao Codex `$recall o que decidimos sobre o Atlas?`. A skill tenta até duas formulações da mesma pergunta, respeitando a autorização existente. A segunda só é usada se a primeira não trouxer evidências. A instalação não altera suas permissões.
+**Atualizando das versões 2.3 a 2.5?** Execute `lore stop` em cada projeto ativo, depois `lore update` e `lore install codex` uma vez por perfil. Em `/hooks`, revise e autorize os dois eventos, `SessionStart` e `UserPromptSubmit`. Abra uma nova sessão. O hook usa a busca atualizada automaticamente. Se ainda faltar contexto, peça ao Codex `$recall o que decidimos sobre o Atlas?`. A skill tenta até duas formulações da mesma pergunta, respeitando a autorização existente. A segunda só é usada se a primeira não trouxer evidências. A instalação não altera suas permissões.
 
 ```mermaid
 sequenceDiagram
@@ -330,7 +330,7 @@ sequenceDiagram
     end
 ```
 
-Instale com `lore install codex` e revise os dois comandos em `/hooks` antes de autorizá-los. O instalador usa `CODEX_HOME` ou `~/.codex`. Para testar separadamente, use `--home` com um diretório temporário. A instalação não autoriza nenhum projeto.
+Instale com `lore install codex` e revise os comandos em `/hooks` antes de autorizá-los. O instalador usa `CODEX_HOME` ou `~/.codex`. Para testar separadamente, use `--home` com um diretório temporário. A instalação não autoriza nenhum projeto.
 
 No projeto inicializado, escolha uma permissão para o contexto que poderá sair da máquina com o prompt do Codex.
 
@@ -344,7 +344,13 @@ O `SessionStart` prepara o modelo nos projetos autorizados. Isso pode aumentar o
 
 Execute `lore hook-status` no projeto para ver o último resultado de cada evento. `ready` indica que o modelo estava disponível. `emitted` indica que o Lore produziu contexto. A resposta do modelo ainda pode ignorá-lo. O diagnóstico local não salva a pergunta nem o texto recuperado. Veja os [testes da primeira mensagem e os limites](docs/codex-delivery.md).
 
-Invoque `$historiador` explicitamente no Codex e indique a decisão e sua fonte. A skill usa `lore remember` no PATH para registrar uma memória privada. Quando o sandbox não permitir a gravação, revise a proposta JSON e forneça-a pela entrada padrão de `lore remember`. O [ensaio com sessões separadas](docs/decisoes/codex.md) registra os limites observados.
+### Registrar várias decisões da conversa
+
+Invoque `$historiador` para cobrir todos os assuntos confirmados ainda disponíveis na sessão. Para limitar o escopo, use `$historiador salve só a decisão sobre o frete`. Cada escolha independente ganha uma memória privada. O relatório indica IDs criados e existentes, conflitos e omissões. Ideias em aberto ficam de fora. Para decisões sem commit, invoque a skill a cada etapa importante.
+
+Com acesso `all` já concedido ao Codex, `lore remember` aceita uma lista JSON de 1 a 50 objetos pela entrada padrão (até 65.536 bytes). Cada objeto exige `title`, `text` e uma fonte verificada em `source`. O comando original com um objeto continua disponível. O lote é validado antes da gravação. Em caso de interrupção, repita a mesma entrada. Os resultados seguem a ordem de envio. Uma decisão vigente idêntica retorna `existing`. Ambiguidades no título, texto ou fonte reutilizada podem retornar `review` mesmo em caso de sucesso. Use referências distintas para decisões diferentes do mesmo PR. Revise alterações com `lore consolidate`. Paráfrases com outras fontes podem escapar da detecção.
+
+Os checkpoints opcionais do Git exigem a mesma permissão privada. Execute `lore checkpoints on` no projeto, autorize `Stop` e `PreCompact` no Codex junto com os dois hooks de busca e abra outra sessão. SessionStart, Stop e PreCompact registram o HEAD localmente. Use `lore checkpoints list` dentro do Codex com o `CODEX_THREAD_ID` correspondente. O limite é de 64 observações por sessão e 16 sessões por projeto. Perguntas e respostas ficam de fora. Eventos perdidos, trabalho sem commit e compactação podem deixar lacunas. Os checkpoints nunca publicam nem criam memórias. `lore checkpoints off` ou reduzir a permissão apaga o histórico de checkpoints. [Teste e limitações](docs/session-capture.md).
 
 ## Trabalho em equipe e MCP
 

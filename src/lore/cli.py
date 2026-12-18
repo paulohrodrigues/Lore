@@ -255,7 +255,7 @@ def finish_setup(default: engine.Engine) -> None:
                 raise typer.BadParameter("Choose shared, all or off. Access unchanged.")
             codex.authorize(records, Scope(access).value, onboarding.models())
             typer.echo(
-                "Review SessionStart and UserPromptSubmit in /hooks in Codex. Run lore install codex if needed."
+                "Review SessionStart, UserPromptSubmit, Stop and PreCompact in /hooks in Codex. Run lore install codex if needed."
             )
 
 
@@ -297,7 +297,9 @@ def setup() -> None:
         typer.echo("Preparing the model...")
         onboarding.configure(choice, integration)
         if integration:
-            typer.echo("Review SessionStart and UserPromptSubmit in /hooks in Codex.")
+            typer.echo(
+                "Review SessionStart, UserPromptSubmit, Stop and PreCompact in /hooks in Codex."
+            )
         typer.echo("Ready. Run lore init in your project.")
 
 
@@ -727,12 +729,26 @@ def stop() -> None:
 
 
 @app.command()
+def checkpoints(action: str = typer.Argument("status")) -> None:
+    """Manage private Git checkpoints for Codex (on, off, status, list)."""
+    if action not in ("on", "off", "status", "list"):
+        raise typer.BadParameter("Expected on, off, status or list.")
+    with indexed_project(None) as records:
+        typer.echo(
+            json.dumps(codex.checkpoints(records, action, os.getenv("CODEX_THREAD_ID")))
+        )
+
+
+@app.command()
 def remember() -> None:
-    """Registra uma decisão privada em JSON pela entrada padrão."""
+    """Capture a private decision or a batch of decisions from JSON stdin."""
     with indexed_project(None) as records:
         data = sys.stdin.buffer.read(65537)
         if len(data) > 65536:
             raise ValueError
+        if data.lstrip().startswith(b"["):
+            typer.echo(json.dumps(codex.remember_batch(records, data)))
+            return
         memory = codex.remember(records, codex.Note.model_validate_json(data))
         typer.echo(
             json.dumps({"id": str(memory.metadata.id), "revision": memory.revision})
@@ -749,7 +765,7 @@ def install(
             home or Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
         )
         typer.echo(
-            "Review SessionStart and UserPromptSubmit in /hooks in Codex. Grant access per project with lore agent-access."
+            "Review SessionStart, UserPromptSubmit, Stop and PreCompact in /hooks in Codex. Grant access per project with lore agent-access."
         )
 
 
