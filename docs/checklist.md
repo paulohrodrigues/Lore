@@ -583,3 +583,11 @@ Replay 240 synthetic turns across two projects and three reused session IDs. Dup
 An additional installed hook trial against 1,000 records took 4.48 s for PreCompact. A four-second lock delay triggered the timeout, retained the one pending decision and allowed Stop to finish in 4.76 s with zero pending. Next evaluate linked evidence.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+
+- [x] C37 merged in 9fd3d15 after independent approval and eight hosted checks. Local workflow included 317 passed plus the network-isolated CLI, static checks and native install.
+
+## C38 — Include directly referenced evidence within the v2 recall budget
+
+C38 tests the hypothesis that explicit source links improve complementary recall without displacing direct matches. An isolated v2 fixture delivered both expected records instead of one, rejected an unrelated code and preserved the direct answer under a tight budget. Test cyclic, retired and private sources. No extra inference. This small example does not establish aggregate gains. Next propose decision updates.
+
+Require local CI, independent approval and hosted checks on the delivered revision.

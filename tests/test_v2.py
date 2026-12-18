@@ -192,3 +192,44 @@ def test_embedding_batch_fits_physical_limit(
     )
     monkeypatch.setattr(engine, "import_module", backend)
     assert engine.load(engine.Engine.V2, tmp_path).documents.dimension == 768
+
+
+def test_related_sources_respect_scope_and_budget(tmp_path: Path) -> None:
+    records = setup(tmp_path, ["PAY-42 retry.", "Upload limit.", "Cache policy."])
+    docs = {m.body.splitlines()[-1]: (path, m) for path, m in records.validated_files()}
+    root, seed = docs["PAY-42 retry."]
+    target, linked = docs["Upload limit."]
+    _, third = docs["Cache policy."]
+    _, old = docs["PAY-42 retry retired"]
+    baseline = retrieve(records, MODEL, MODEL, "PAY-42", now=AS_OF)
+    assert baseline.delivered == [str(seed.metadata.id)]
+
+    def link(path: Path, source_ids: list[str]) -> None:
+        from lore.memory import Memory
+
+        record = records.from_file(path, path.read_bytes())
+        meta = record.metadata.model_copy(update={"sources": tuple(source_ids)})
+        path.write_bytes(Memory(metadata=meta, body=record.body).render())
+
+    link(root, [str(old.metadata.id), str(linked.metadata.id)])
+    link(target, [str(seed.metadata.id), str(third.metadata.id)])
+    rank = retrieve(records, MODEL, MODEL, "PAY-42", now=AS_OF)
+    assert rank.delivered == [str(seed.metadata.id), str(linked.metadata.id)]
+    assert "Upload limit" in rank.context and "Cache policy" not in rank.context
+    assert not retrieve(records, MODEL, MODEL, "ZZZ-999", now=AS_OF).context
+    limit = len(rank.context.splitlines(keepends=True)[0].encode())
+    tiny = retrieve(records, MODEL, MODEL, "PAY-42", now=AS_OF, budget=limit)
+    assert tiny.delivered == baseline.delivered and len(tiny.context.encode()) <= limit
+    from lore.memory import Memory
+
+    meta = seed.metadata.model_copy(
+        update={"visibility": "shared", "sources": (str(linked.metadata.id),)}
+    )
+    (records.shared / root.name).write_bytes(
+        Memory(metadata=meta, body=seed.body).render()
+    )
+    root.unlink()
+    public = retrieve(records, MODEL, MODEL, "PAY-42", shared_only=True, now=AS_OF)
+    assert (
+        public.delivered == baseline.delivered and "Upload limit" not in public.context
+    )

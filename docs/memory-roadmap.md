@@ -34,3 +34,11 @@ A synthetic pass does not establish real-world performance.
 - [Sentence-BERT](https://arxiv.org/abs/1908.10084) motivates cosine similarity. Similarity alone cannot establish equivalence, correctness or temporal order.
 - [LongMemEval](https://arxiv.org/abs/2410.10813) motivates multi-session, update and abstention tests. Our development cases are independent of its published scores.
 - [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) informs resource experiments. Lore runs its own local daemon.
+
+### C38 evidence
+
+[HippoRAG](https://arxiv.org/abs/2405.14831) and [Graphiti](https://github.com/getzep/graphiti)
+motivate graph traversal. Lore uses only explicit local source UUIDs. It appends
+up to two first eligible sections after direct hits, without recursion or extra
+embeddings. This avoids inferred edges and can miss evidence in later sections.
+The original scope, revision, validity and packing checks apply to every hit.
