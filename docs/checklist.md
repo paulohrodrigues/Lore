@@ -531,3 +531,12 @@ Hosted PR, main and tag checks are separate gates. Verify the published installe
 - [x] Independent review approved after 39 focused checks and a separate workspace revocation test. A grant change before retry now reports denied without counting a second attempt. Local workflow passed formatting, lint, strict typing, 305 tests, a separate offline test with IP sockets disabled, CLI help and native installation. Verified 122 local documentation links.
 
 Hosted PR, main and tag checks are separate release gates. Verify the public installation and upgrade path in temporary profiles. Users must review both events in Codex. Monitor startup cost for profiles with multiple active projects and distinguish local emission from model use.
+
+## C32 — Session decision capture
+
+- [x] Independent plan review approved. Preserve explicit private capture and project grants.
+- [x] Isolated three-topic trial created two records and recognized the third. Exact retry wrote none. A separate Codex trial excluded an unconfirmed proposal. See [measurements and limits](session-capture.md).
+- [x] Local formatting, lint, strict typing and skill validation passed.
+- [x] Local pre-review suite passed 309 tests plus one isolated offline CLI test and Linux managed installation. PR review caught a hypothesis being counted as a confirmed decision. Added a regression and required the decision claim kind.
+- [x] Corrected implementation at 6a73bf1 passed 310 local tests, one offline CLI test with IP sockets disabled, managed install and offline reinstall on Linux. Independent review approved after 16 focused tests. All eight remote push and PR checks passed on the corrected implementation ([PR 56](https://github.com/paulohrodrigues/Lore/pull/56)).
+- Release follow-up — verify main, tagged installer and upgrade from 2.5 in disposable profiles. Observe longer sessions and paraphrase collisions before broadening automation.

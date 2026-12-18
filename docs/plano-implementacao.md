@@ -182,3 +182,29 @@ Hypothesis: conversational framing can push a valid title hit below the semantic
 5. Test normal, delayed, failed, revoked, shared-only and unconfigured cases. Use installed hooks, a real Codex CLI with an isolated local test endpoint if supported, independent review, bilingual documentation, CI, PR, merge, tag and public upgrade verification. Keep personal settings and application files untouched.
 
 [Codex hooks](https://developers.openai.com/codex/hooks/) support startup instructions and prompt context. [ai-memory](https://github.com/akitaonrails/ai-memory/blob/main/docs/desktop/codex-desktop.md) also uses both events. [MemGPT](https://arxiv.org/abs/2310.08560) motivates explicit memory tools when context is insufficient. Test the hypothesis that shifting model load earlier improves cold delivery. Compare latency, memory, disk and misses. Account for added startup cost and test that warming cannot disclose notes.
+
+## C32 — Session decision capture (2.6.0)
+
+Hypothesis — inventorying confirmed topics before drafting separate private notes
+can recover earlier decisions missed by the single-note workflow. Coverage is
+limited to available evidence. A Git change alone cannot establish intent.
+
+1. Review this plan independently. Reproduce three unrelated changes with the
+   last already recorded. Keep real projects and installed profiles untouched.
+2. Teach explicit historiador capture to scope, verify and account for each
+   topic. Support validated, bounded, retryable JSON batches with per-note IDs,
+   existing matches and conflicts requiring review. Preserve single-object use.
+3. Offer opt-in project-local Git checkpoints for Codex session start, turn end
+   and pre-compaction. Require private access, isolate sessions, bound retention,
+   and keep prompts, transcripts and generated answers out of the journal.
+4. Test upgrades, revocation, retries, conflicting evidence, partial context,
+   and three-topic recovery. Measure local time, memory and disk. Update both
+   guides. Open a PR, obtain independent review and require green CI before
+   merge. Check main and release installation separately.
+
+[Codex hooks](https://developers.openai.com/codex/hooks/) define event boundaries.
+[ai-memory](https://github.com/akitaonrails/ai-memory/blob/main/docs/usage.md)
+illustrates checkpointing. [Generative Agents](https://arxiv.org/abs/2304.03442)
+motivates separating observations from synthesis. None establishes coverage
+for Lore. A stationary HEAD can hide intermediate work. Use explicit capture
+at milestones for decisions without commits. No automatic promotion or sync.
