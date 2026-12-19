@@ -626,3 +626,11 @@ Review found the preview window exceeded the batch note limit. Align both at 50 
 Suggest coalescing identical active private decisions with the same tags and expiry. Preserve the retained decision ID, combine sources, mark earlier records superseded and revalidate the preview. Keep semantic lookalikes advisory. Verify stale rejection, replay, contradictions and coverage through multiple generations. Next add a repeatable capture and retrieval benchmark.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+
+- [x] C42 merged in 07d61ce after independent approval and eight hosted checks. Local workflow included 325 passed plus the network-isolated CLI, static checks and native install.
+
+## C43 — Continuously measure private capture and v2 evidence delivery
+
+Run deterministic private staging, lifecycle hooks, reopening and v2 retrieval in every quality job. Report capture, conditional recall, complete answers, extras, misses, unanswerable cases and Linux resource use separately. The synthetic provider checks interfaces only. A real local EmbeddingGemma run missed queries 2 and 6. Keep this baseline and investigate before resource tuning.
+
+Require local CI, independent approval and hosted checks on the delivered revision.

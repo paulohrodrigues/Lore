@@ -65,3 +65,23 @@ Veja também a [comparação de modelos e estratégias de busca](comparacao.md) 
 [Códigos explícitos e identificadores incidentais](codigos.md).
 
 [Pedidos ambíguos, negações e códigos ausentes](ambiguidade.md).
+
+## Decision lifecycle
+
+Run `python -m benchmarks.lifecycle` from the checkout with native dependencies
+on Linux. CI uses a deterministic keyword provider. Run with
+`--models ~/.cache/lore/models` in a v2 environment to measure local EmbeddingGemma.
+Queries and documents are fixed multilingual development fixtures. Staging
+receives structured input. No model interprets the original conversation.
+Capture counts distinct saved decisions, recall counts required occurrences
+among saved decisions and joint success requires every expected ID per question.
+Separate controls measure abstention. Indices in the report start at zero.
+
+| Baseline | Capture | Required evidence | Complete questions | False positive negatives | Seconds | Peak KiB | Project bytes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Synthetic | 6/6 | 8/8 | 7/7 | 0/2 | 0.52 | 67,868 | 61,330 |
+| Gemma | 6/6 | 5/8 | 5/7 | 0/2 | 3.19 | 723,332 | 104,171 |
+
+The model missed the duplicate stock question and the combined item and
+freight query. One run per provider includes initialization and indexing.
+These samples cannot establish field quality or agent compliance.
