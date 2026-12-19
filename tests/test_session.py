@@ -377,3 +377,49 @@ def test_local_history(project: Records) -> None:
     codex.authorize(project, "shared", project.private)
     with pytest.raises(Conflict):
         inspect_history(project, 3)
+
+
+def test_pending_correction_after_adoption(project: Records) -> None:
+    from lore import evolution
+
+    run = codex.auto_capture
+    run(project, "on")
+    first = codex.remember(
+        project,
+        codex.Note(
+            title="Welcome coupon", text="Expire after seven days.", source="SHOP-32"
+        ),
+    )
+    edited = codex.Note(
+        title="Welcome coupon",
+        text="Expire after ten days.",
+        source="SHOP-32 amendment",
+    )
+    run(project, "stage", "trial", json.dumps([edited.model_dump()]).encode())
+    codex.context(
+        {"session_id": "trial", "hook_event_name": "Stop", "cwd": str(Path.cwd())},
+        monotonic() + 5,
+    )
+    assert run(project, "status", "trial")["pending"] == 1
+    assert run(project, "status", "fresh")["pending"] == 0
+    assert run(project, "flush", "trial")["results"] == [{"status": "review"}]
+    assert evolution.updates(project) == []
+    assert [m.metadata.id for _, m in project.validated_files()] == [first.metadata.id]
+    new = codex.remember(project, edited)
+    (change,) = evolution.updates(project)
+    assert change.retire == (first.metadata.id,)
+    preview = evolution.consolidate(project, change)
+    assert edited.text in preview["sources"][str(new.metadata.id)]
+    assert (
+        evolution.consolidate(project, change, approve=preview["review"])["status"]
+        == "applied"
+    )
+    result = run(project, "flush", "trial")
+    assert result["pending"] == 0
+    assert result["results"] == [{"status": "existing", "id": str(new.metadata.id)}]
+    assert {
+        m.metadata.id
+        for _, m in project.validated_files()
+        if m.metadata.status == "active"
+    } == {new.metadata.id}
+    assert not list(project.shared.glob("*.md"))
