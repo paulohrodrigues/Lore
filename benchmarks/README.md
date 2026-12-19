@@ -101,3 +101,10 @@ suite found all 255 positives and falsely returned evidence on 6 of 150
 negatives. Its median selection time was 88.27 and 56.85 ms respectively,
 peak RSS 741,988 and 742,080 KiB and index size 675,885 bytes in both runs.
 Concurrent workloads differed. No speedup or held-out quality claim follows.
+
+Independent review found a new false return for a cache security question
+against a cache expiry policy. Permission fallback now also requires the
+operation family to be present in the title. The updated Gemma run retained
+8/8 required occurrences and rejected all three negative probes, including
+the new model-only hard case (2.52 s, 723,872 KiB peak, 104,171 bytes).
+Operation vocabulary is intentionally limited and does not prove equivalence.

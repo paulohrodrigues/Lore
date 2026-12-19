@@ -63,6 +63,54 @@ def title_hit(
     return next(iter(hits.values())), "title" if exact else "title_typo"
 
 
+# Permission to act needs evidence for the operation as well as the topic.
+OPERATIONS = (
+    frozenset(
+        [
+            "cancel",
+            "cancelar",
+            "cancelamento",
+            "cancelacion",
+            "cancellation",
+            "remove",
+            "remover",
+            "remocao",
+            "delete",
+            "excluir",
+            "exclusao",
+            "anular",
+        ]
+    ),
+    frozenset(
+        [
+            "create",
+            "creation",
+            "criar",
+            "criacao",
+            "cadastrar",
+            "cadastro",
+            "register",
+            "registro",
+            "crear",
+        ]
+    ),
+    frozenset(
+        [
+            "update",
+            "change",
+            "edit",
+            "editar",
+            "edicao",
+            "atualizar",
+            "atualizacao",
+            "alterar",
+            "alteracao",
+            "modificar",
+        ]
+    ),
+)
+
+
 def supported_titles(
     query: str, titles: Iterable[tuple[int, str, str]], scores: dict[int, float]
 ) -> list[int]:
@@ -70,6 +118,7 @@ def supported_titles(
     tokens = words(query)
     if not tokens or re.search(r"[^\w\s?.,!]", query):
         return []
+    operations: list[frozenset[str]] = []
     pair = len(tokens) == 3 and tokens[1] in ("e", "and", "y")
     if pair:
         terms = tokens[::2]
@@ -80,7 +129,10 @@ def supported_titles(
         and 3 <= len(tokens) <= 10
         and not {"and", "e", "y"}.intersection(tokens)
     ):
-        terms = [t for t in tokens[1:] if len(t) >= 5]
+        operations = [group for group in OPERATIONS if group.intersection(tokens[1:])]
+        if len(operations) != 1:
+            return []
+        terms = [t for t in tokens[1:] if len(t) >= 5 and t not in operations[0]]
     else:
         return []
     rows = list(titles)
@@ -101,5 +153,8 @@ def supported_titles(
     if len(found) != 1:
         return []
     i = found[0]
+    heading = next(title for key, _, title in rows if key == i)
+    if not operations[0].intersection(words(heading)):
+        return []
     other = max((score for j, score in scores.items() if ids[j] != ids[i]), default=0)
     return [i] if scores[i] >= 0.46 and scores[i] - other >= 0.15 else []

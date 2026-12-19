@@ -262,3 +262,9 @@ def test_supported_title_limits() -> None:
     assert supported_titles(query, rows, {1: 0.2, 2: 0.1, 3: 0.48}) == [3]
     assert not supported_titles(query, rows, {1: 0.4, 2: 0.1, 3: 0.48})
     assert not supported_titles(query, rows, {1: 0.1, 2: 0.1, 3: 0.32})
+    assert not supported_titles(
+        "can I change cache security?", [(0, "a", "Cache policy")], {0: 0.49}
+    )
+    assert not supported_titles(
+        "posso remover estoque?", [(0, "a", "Consultar estoque")], {0: 0.49}
+    )

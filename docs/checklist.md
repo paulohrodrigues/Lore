@@ -640,3 +640,4 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 ### C43 follow-up
 
 Combine exact title and semantic evidence for short conjunctions and permission questions. Preserve direct hits. On the local development set, Gemma recovered 8/8 required occurrences versus 5/8 before, and both unanswerable controls remained empty. Informal suite unchanged at 255/255 positives and 6/150 false returns. See benchmarks/README.md for costs and limitations. No field-quality claim.
+Review caught a wrong-aspect cache hit. Require matching action and topic, and include the cache security control in the local model comparison. Updated Gemma result retained 8/8 and rejected 3/3 negatives.
