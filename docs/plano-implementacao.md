@@ -212,3 +212,44 @@ at milestones for decisions without commits. No automatic promotion or sync.
 ## C33–C44 — Memory lifecycle
 
 Follow the [twelve implementation and validation plans](memory-roadmap.md) in order.
+
+## C45–C49 — Natural questions and capture validation
+
+Baseline at 70d167d in a separate local Maré checkout: 20 active decisions,
+21/24 required occurrences, 19/22 complete questions, six extra sources and
+four correct abstentions. Focused manual probes recovered the three misses.
+Those probes are exploratory. Freeze original labels and score separately
+from additional controls. Work only in disposable Codex profiles.
+
+1. **C45 Query reformulation.** Test a bounded local focus query derived from
+   distinctive terms present together in eligible passages. Preserve the full
+   question and reject ambiguous or unsupported aspects. No extra model or
+   external calls. Compare with literal matching and unchanged v2.
+2. **C46 Complementary retrieval.** Reuse the eligible pool, combine original
+   and focused candidates, retain direct hits first and deduplicate additions
+   by record. Preserve ID scoping, revision, validity, privacy and byte limits.
+3. **C47 Tolerance.** Evaluate an independent lexical fallback for near misses
+   with corroboration. Keep the global semantic threshold. Test unrelated
+   aspects, conflicting identifiers, hidden terms and expired decisions.
+   Ship C45–47 as one atomic selector change only if original recall improves
+   without extra false returns on the fixed controls. Report misses explicitly.
+4. **C48 Scale.** Repeat the local Maré workload with hundreds of distractors
+   and a clean profile. Record denominators, complementary hits, false returns,
+   latency, peak RSS and index size. Keep the private repository local. Include
+   a reproducible public runner requiring no personal files or accounts.
+5. **C49 Agent behavior.** Run isolated Codex turns with unprompted capture,
+   a plan, explicit exclusion, correction and fresh-session questions. Measure
+   staged, saved and surfaced evidence separately. Distinguish injected events
+   from a live interactive trial. Preserve existing grants and private defaults.
+
+Review plans first. For each delivery run local CI and independent read-only
+review, then open the PR, review the exact head again and merge only on green
+hosted checks. Record evidence and outstanding limits in the checklist.
+
+[Rewrite-Retrieve-Read](https://arxiv.org/abs/2305.14283) motivates query
+adaptation. [RAG-Fusion](https://arxiv.org/abs/2402.03367) and
+[QMD](https://github.com/tobi/qmd) motivate combining searches and checking
+drift. [LongMemEval](https://arxiv.org/abs/2410.10813) motivates separating
+updates, abstention and session retrieval. These are design references.
+The experiments use local deterministic matching and existing embeddings.
+Field success above 90% cannot be inferred from a small development set.
