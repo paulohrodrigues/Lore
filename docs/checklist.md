@@ -634,3 +634,10 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 Run deterministic private staging, lifecycle hooks, reopening and v2 retrieval in every quality job. Report capture, conditional recall, complete answers, extras, misses, unanswerable cases and Linux resource use separately. The synthetic provider checks interfaces only. A real local EmbeddingGemma run missed queries 2 and 6. Keep this baseline and investigate before resource tuning.
 
 Require local CI, independent approval and hosted checks on the delivered revision.
+
+- [x] C43 merged in a91281e with independent approval and green hosted CI. Local checks passed 326 tests plus offline CLI, installation and the pipeline gate.
+
+### C43 follow-up
+
+Combine exact title and semantic evidence for short conjunctions and permission questions. Preserve direct hits. On the local development set, Gemma recovered 8/8 required occurrences versus 5/8 before, and both unanswerable controls remained empty. Informal suite unchanged at 255/255 positives and 6/150 false returns. See benchmarks/README.md for costs and limitations. No field-quality claim.
+Review caught a wrong-aspect cache hit. Require matching action and topic, and include the cache security control in the local model comparison. Updated Gemma result retained 8/8 and rejected 3/3 negatives.

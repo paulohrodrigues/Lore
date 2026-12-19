@@ -233,3 +233,38 @@ def test_related_sources_respect_scope_and_budget(tmp_path: Path) -> None:
     assert (
         public.delivered == baseline.delivered and "Upload limit" not in public.context
     )
+
+
+def test_supported_title_limits() -> None:
+    from lore.rewrite import supported_titles
+
+    rows = [
+        (1, "a", "Modal de insumo"),
+        (2, "b", "Rateio de frete"),
+        (3, "c", "Cancelar estoque"),
+    ]
+    scores = {1: 0.42, 2: 0.41, 3: 0.23}
+    assert supported_titles("insumo e frete", rows, scores) == [1, 2]
+    for query in (
+        "insumo e insumo",
+        "insumo e café",
+        "insumo e frete externo",
+        "posso atualizar estoque e café?",
+        "insumo e frete OPS-99",
+    ):
+        assert supported_titles(query, rows, scores) == []
+    assert not supported_titles(
+        "insumo e frete", [*rows, (4, "d", "Insumo")], {**scores, 4: 0.5}
+    )
+    assert not supported_titles("insumo e frete", rows[:1], {1: 0.48})
+    assert not supported_titles("insumo e frete", rows, {1: 0.42, 2: 0.2, 3: 0.1})
+    query = "posso remover estoque duplicado?"
+    assert supported_titles(query, rows, {1: 0.2, 2: 0.1, 3: 0.48}) == [3]
+    assert not supported_titles(query, rows, {1: 0.4, 2: 0.1, 3: 0.48})
+    assert not supported_titles(query, rows, {1: 0.1, 2: 0.1, 3: 0.32})
+    assert not supported_titles(
+        "can I change cache security?", [(0, "a", "Cache policy")], {0: 0.49}
+    )
+    assert not supported_titles(
+        "posso remover estoque?", [(0, "a", "Consultar estoque")], {0: 0.49}
+    )

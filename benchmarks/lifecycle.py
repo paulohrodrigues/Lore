@@ -138,6 +138,9 @@ def run(home: Path, models: Path | None) -> dict[str, Any]:
             runtime = engine.Runtime(engine.Engine.V2, p, p)
         queries = [q for _, _, q, _ in CASES] + ["insumo e frete", *NEGATIVES]
         expected = [{i} for i in range(len(CASES))] + [{0, 1}, set(), set()]
+        if models:
+            queries.append("can I change cache security?")
+            expected.append(set())
         outputs: list[set[int]] = []
         for q in queries:
             rank = runtime.search(r, q, shared_only=False, budget=1750)
