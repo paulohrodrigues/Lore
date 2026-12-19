@@ -618,3 +618,11 @@ Preview up to 50 locally reachable commit subjects as untrusted drafts. Skip ove
 
 Require local CI, independent approval and hosted checks on the delivered revision.
 Review found the preview window exceeded the batch note limit. Align both at 50 and test the boundary.
+
+- [x] C41 merged in 0691828 after independent approval and eight hosted checks. Local workflow included 323 passed plus the network-isolated CLI, static checks and native install.
+
+## C42 — Consolidate equivalent decisions while retaining sources and audit history
+
+Suggest coalescing identical active private decisions with the same tags and expiry. Preserve the retained decision ID, combine sources, mark earlier records superseded and revalidate the preview. Keep semantic lookalikes advisory. Verify stale rejection, replay, contradictions and coverage through multiple generations. Next add a repeatable capture and retrieval benchmark.
+
+Require local CI, independent approval and hosted checks on the delivered revision.

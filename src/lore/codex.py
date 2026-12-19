@@ -90,6 +90,29 @@ def overlaps(left: Memory, right: Memory) -> bool:
     return heading.casefold() == other.casefold() or (bool(body) and body == text)
 
 
+def effective_matches(matches: list[Memory], now: datetime) -> list[Memory]:
+    """Ignore only superseded records explicitly retired by a current match."""
+    retired = {
+        key for m in matches if m.metadata.current(now) for key in m.metadata.supersedes
+    }
+    ancestors = {
+        m.metadata.id: m.metadata.supersedes
+        for m in matches
+        if m.metadata.status == "superseded"
+    }
+    pending = list(retired)
+    while pending:
+        for parent in ancestors.get(pending.pop(), ()):
+            if parent not in retired:
+                retired.add(parent)
+                pending.append(parent)
+    return [
+        m
+        for m in matches
+        if m.metadata.status != "superseded" or m.metadata.id not in retired
+    ]
+
+
 def same_note(left: Memory, right: Memory) -> bool:
     return (
         left.body.strip() == right.body.strip()
@@ -210,12 +233,15 @@ def publish_notes(records: Records, notes: list[Note]) -> list[dict[str, str]]:
             ):
                 results.append({"status": "review"})
                 continue
-            matches = [prior for prior in known if overlaps(item, prior)]
+            matches = effective_matches(
+                [prior for prior in known if overlaps(item, prior)], now
+            )
             if matches:
                 prior = matches[0]
                 if (
                     len(matches) == 1
-                    and same_note(prior, item)
+                    and prior.body.strip() == item.body.strip()
+                    and item.metadata.sources[0] in prior.metadata.sources
                     and prior.metadata.type == "decisional"
                     and prior.metadata.claim_kind == "decision"
                     and prior.metadata.current(now)

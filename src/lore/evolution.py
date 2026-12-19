@@ -34,7 +34,9 @@ LIMIT = 12
 class Proposal(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     project: Text
-    operation: Literal["create", "merge", "replace", "dispute", "noop", "adopt"]
+    operation: Literal[
+        "create", "merge", "replace", "dispute", "noop", "adopt", "coalesce"
+    ]
     base: dict[UUID, str] = Field(min_length=1, max_length=LIMIT)
     retire: tuple[UUID, ...] = ()
     title: Text | None = None
@@ -209,6 +211,55 @@ def updates(records: Records) -> list[Proposal]:
         return proposals[-LIMIT:]
 
 
+def duplicate_key(m: Memory) -> tuple[str, tuple[str, ...], datetime | None] | None:
+    meta = m.metadata
+    if (
+        meta.visibility != "private"
+        or meta.type != "decisional"
+        or meta.claim_kind != "decision"
+        or not meta.sources
+    ):
+        return None
+    return m.body, meta.tags, meta.valid_until
+
+
+def duplicates(records: Records) -> list[Proposal]:
+    from lore.codex import private_access, session_lock
+
+    with (
+        session_lock(records),
+        FileLock(str(records.private.parent / "records.lock"), timeout=5),
+    ):
+        private_access(records)
+        now = datetime.now(UTC)
+        groups: dict[tuple[str, tuple[str, ...], datetime | None], list[Memory]] = {}
+        for _, doc in records.validated_files():
+            key = duplicate_key(doc)
+            if key is not None and doc.metadata.current(now):
+                groups.setdefault(key, []).append(doc)
+        results: list[Proposal] = []
+        for group in groups.values():
+            if len(group) < 2:
+                continue
+            batch = sorted(
+                group,
+                key=lambda m: (m.metadata.valid_from, str(m.metadata.id)),
+                reverse=True,
+            )[:LIMIT]
+            results.append(
+                Proposal(
+                    project=records.project,
+                    operation="coalesce",
+                    base={m.metadata.id: m.revision for m in batch},
+                    retire=tuple(m.metadata.id for m in batch[1:]),
+                    reason="Identical decision content, tags and expiry. Verify the sources and scope before consolidation.",
+                )
+            )
+            if len(results) == LIMIT:
+                break
+        return results
+
+
 def prepare(
     records: Records, proposal: Proposal, when: datetime
 ) -> tuple[str, dict[str, Any], dict[Path, Memory]]:
@@ -234,7 +285,7 @@ def prepare(
     if (
         not retire <= selected.keys()
         or len(retire) != len(proposal.retire)
-        or bool(retire) != (op in ("merge", "replace", "dispute", "adopt"))
+        or bool(retire) != (op in ("merge", "replace", "dispute", "adopt", "coalesce"))
     ):
         raise ValueError("Conjunto de substituições inválido.")
     if (
@@ -268,6 +319,32 @@ def prepare(
         )
         changes[docs[key][0]] = Memory(
             metadata=Metadata.model_validate(fields), body=original.body
+        )
+    if op == "coalesce":
+        keys = {duplicate_key(m) for m in selected.values()}
+        keep = selected.keys() - retire
+        if len(keys) != 1 or None in keys or len(keep) != 1 or not retire:
+            raise Conflict("Only identical private decisions can be consolidated.")
+        retained = selected[next(iter(keep))]
+        source_ids = tuple(sorted(retire, key=str))
+        sources = tuple(
+            dict.fromkeys(
+                source
+                for doc in (retained, *(selected[k] for k in source_ids))
+                for source in doc.metadata.sources
+            )
+        )
+        meta_keep = retained.metadata.model_copy(
+            update={
+                "updated_at": when,
+                "sources": sources,
+                "supersedes": tuple(
+                    dict.fromkeys((*retained.metadata.supersedes, *source_ids))
+                ),
+            }
+        )
+        changes[docs[retained.metadata.id][0]] = Memory(
+            metadata=meta_keep, body=retained.body
         )
     if op == "adopt":
         if len(selected) != 2 or len(retire) != 1:

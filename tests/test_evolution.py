@@ -258,3 +258,66 @@ def test_choice_spacing(tmp_path: Path) -> None:
     assert len(evolution.updates(records)) == 1
     note(records, "Kafka", "ADR-C")
     assert len(evolution.updates(records)) == 1
+
+
+def test_coalesce_private_decisions(tmp_path: Path) -> None:
+    from lore.codex import authorize
+
+    records = project(tmp_path)
+    authorize(records, "all", tmp_path)
+    a = note(records, "Queue enabled", "ADR-A")
+    b = note(records, "Queue enabled", "ADR-B")
+    opposite = note(records, "Queue disabled", "ADR-C")
+    (plan,) = evolution.duplicates(records)
+    assert plan.retire == (a.metadata.id,)
+    preview = consolidate(records, plan)
+    invalid = plan.model_copy(
+        update={
+            "base": {**plan.base, opposite.metadata.id: opposite.revision},
+            "retire": (*plan.retire, opposite.metadata.id),
+        }
+    )
+    with pytest.raises(Conflict):
+        consolidate(records, invalid)
+    for status in ("applied", "already-applied"):
+        assert consolidate(records, plan, approve=preview["review"])["status"] == status
+    by_id = {m.metadata.id: m for _, m in records.validated_files()}
+    active = by_id[b.metadata.id]
+    assert active.metadata.sources == ("ADR-B", "ADR-A")
+    assert active.metadata.claim_kind == "decision"
+    assert active.metadata.supersedes == (a.metadata.id,)
+    assert by_id[a.metadata.id].metadata.status == "superseded"
+    assert by_id[opposite.metadata.id].revision == opposite.revision
+    assert not evolution.duplicates(records)
+    # An unrelated active contradiction still requires review.
+    from lore.codex import remember_batch
+
+    data = b'[{"title":"Fila de pedidos","text":"Queue enabled","source":"ADR-A"}]'
+    assert remember_batch(records, data) == [{"status": "review"}]
+    c = note(records, "Queue enabled", "ADR-D")
+    (next_plan,) = evolution.duplicates(records)
+    token = consolidate(records, next_plan)["review"]
+    records.forget(c.metadata.id, "outdated", False)
+    with pytest.raises(Conflict):
+        consolidate(records, next_plan, approve=token)
+
+
+def test_merged_decision_is_still_covered(tmp_path: Path) -> None:
+    from lore.codex import authorize, remember_batch
+    from lore.coverage import audit
+
+    records = project(tmp_path)
+    authorize(records, "all", tmp_path)
+    note(records, "Queue enabled", "ADR-A")
+    newer = note(records, "Queue enabled", "ADR-B")
+    (plan,) = evolution.duplicates(records)
+    consolidate(records, plan, approve=consolidate(records, plan)["review"])
+    data = b'[{"title":"Fila de pedidos","text":"Queue enabled","source":"ADR-A"}]'
+    assert remember_batch(records, data) == [
+        {"status": "existing", "id": str(newer.metadata.id)}
+    ]
+    assert audit(records, None, data)["coverage"] == 1
+    note(records, "Queue enabled", "ADR-C")
+    (repeat,) = evolution.duplicates(records)
+    consolidate(records, repeat, approve=consolidate(records, repeat)["review"])
+    assert audit(records, None, data)["coverage"] == 1
