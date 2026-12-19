@@ -158,3 +158,94 @@ def supported_titles(
         return []
     other = max((score for j, score in scores.items() if ids[j] != ids[i]), default=0)
     return [i] if scores[i] >= 0.46 and scores[i] - other >= 0.15 else []
+
+
+# Keep unknown aspects as mandatory terms. Never insert raw query syntax into FTS.
+FRAME = frozenset(
+    [
+        "a",
+        "o",
+        "as",
+        "os",
+        "um",
+        "uma",
+        "de",
+        "do",
+        "da",
+        "dos",
+        "das",
+        "em",
+        "na",
+        "nas",
+        "nos",
+        "por",
+        "posso",
+        "podemos",
+        "can",
+        "could",
+        "i",
+        "we",
+        "the",
+        "an",
+        "in",
+        "on",
+        "of",
+        "does",
+    ]
+)
+ALIASES = (
+    ("editar", "editaram", "editam", "edicao", "edicoes"),
+    ("simultaneo", "simultanea", "simultaneos", "simultaneas", "simultaneamente"),
+)
+
+
+def focus_queries(query: str) -> list[str]:
+    """Build at most two conjunctive FTS expressions for short questions."""
+    query = re.sub(r"(?<=[^\W\d_])-(?=[^\W\d_])", " ", query)
+    tokens = words(query)
+    if (
+        not 2 <= len(tokens) <= 16
+        or re.search(r"[^\w\s?.,!]|_", query)
+        or not all(t.isalpha() for t in tokens)
+        or set(tokens).intersection(
+            ("nao", "sem", "nunca", "not", "never", "without", "or", "ou")
+        )
+    ):
+        return []
+    text = re.sub(r" e agora$", "", " ".join(tokens))
+    text = re.sub(
+        r"^(?:qual e a regra|quais sao as regras|what are the rules for|what is the rule for) ",
+        "",
+        text,
+    )
+    text = re.sub(r"\bao mesmo tempo\b", "simultaneamente", text)
+    parts = re.split(r"\b(?:e|and)\b", text)
+    if len(parts) > 2:
+        return []
+    expressions: list[str] = []
+    for part in parts:
+        terms = [
+            t
+            for t in part.split()
+            if t not in FRAME and not (t == "no" and tokens[0] == "posso")
+        ]
+        if len(terms) == 3 and terms[1] in ("diferencia", "distinguishes"):
+            del terms[1]
+        if (
+            len(terms) == 3
+            and terms[0] in ("colocar", "put")
+            and tokens[0] in ("posso", "can")
+        ):
+            del terms[0]
+        if (
+            not 2 <= len(set(terms)) <= 5
+            or min(map(len, terms)) < 3
+            or max(map(len, terms)) < 4
+        ):
+            return []
+        clauses: list[str] = []
+        for term in dict.fromkeys(terms):
+            variants = next((group for group in ALIASES if term in group), (term,))
+            clauses.append("(" + " OR ".join(f'"{v}"' for v in variants) + ")")
+        expressions.append(" AND ".join(clauses))
+    return expressions

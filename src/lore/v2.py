@@ -12,7 +12,7 @@ from uuid import UUID
 from lore.recall import Ranking, pack
 from lore.records import Records, read_bytes
 from lore.retrieval import CONTEXT, TOKEN_BUDGET
-from lore.rewrite import subject, supported_titles, title_hit
+from lore.rewrite import focus_queries, subject, supported_titles, title_hit
 from lore.snapshot import snapshot
 from lore.storage import Conflict
 from lore.vectors import Provider
@@ -89,6 +89,38 @@ def eligible(
     return pool
 
 
+def focused_matches(
+    db: sqlite3.Connection,
+    expressions: list[str],
+    pool: dict[int, Passage],
+    scores: dict[int, float],
+) -> list[int]:
+    """Require unique, corroborated evidence for each requested aspect."""
+    matches: dict[str, int] = {}
+    peak = max(scores.values())
+    for expression in expressions:
+        rows = [
+            i
+            for (i,) in db.execute(
+                "SELECT rowid FROM docs WHERE docs MATCH ? LIMIT 9", (expression,)
+            )
+        ]
+        if len(rows) > 8 or len({pool[i].uid for i in rows}) != 1:
+            return []
+        key = max(rows, key=scores.__getitem__)
+        score = scores[key]
+        if score < 0.40 or score < peak - 0.14:
+            # Relax only for a clear winner on a single question.
+            other = max(
+                (s for i, s in scores.items() if pool[i].uid != pool[key].uid),
+                default=0,
+            )
+            if len(expressions) != 1 or score < 0.32 or score - other < 0.15:
+                return []
+        matches[pool[key].uid] = key
+    return list(matches.values()) if len(matches) == len(expressions) else []
+
+
 def choose(
     pool: dict[int, Passage],
     index: Any,
@@ -160,40 +192,54 @@ def choose(
                 (expression, DEPTH),
             )
         ]
-    ranked = rerank(lexical, dense, candidates)
-    selected: list[int] = []
-    reasons: dict[int, str] = {}
-    floor = minimum if codes else max(0.50, peak - 0.14)
+        ranked = rerank(lexical, dense, candidates)
+        selected: list[int] = []
+        reasons: dict[int, str] = {}
+        floor = minimum if codes else max(0.50, peak - 0.14)
 
-    for i in ranked:
-        text = pool[i].text.casefold()
-        if similarity[i] >= floor or (codes and not masked):
-            reasons[i] = "identifier" if codes and not masked else "semantic"
-        elif not codes and query.casefold() in text:
-            reasons[i] = "literal"
-        else:
-            reasons[i] = "below_threshold"
-            continue
-        selected.append(i)
-    if not selected and not codes:
-        topic = subject(query)
-        hit = title_hit(topic, ((i, p.uid, p.title) for i, p in candidates.items()))
-        if hit:
-            key, reason = hit
-            selected.append(key)
-            reasons[key] = reason
-        if trace is not None:
-            trace["rewrite"] = (
-                hit[1] if hit else ("no_unique_title" if topic else "not_applicable")
-            )
-
-    if not codes:
-        for key in supported_titles(
-            query, ((i, p.uid, p.title) for i, p in pool.items()), similarity
-        ):
-            if key not in selected:
+        for i in ranked:
+            text = pool[i].text.casefold()
+            if similarity[i] >= floor or (codes and not masked):
+                reasons[i] = "identifier" if codes and not masked else "semantic"
+            elif not codes and query.casefold() in text:
+                reasons[i] = "literal"
+            else:
+                reasons[i] = "below_threshold"
+                continue
+            selected.append(i)
+        if not selected and not codes:
+            topic = subject(query)
+            hit = title_hit(topic, ((i, p.uid, p.title) for i, p in candidates.items()))
+            if hit:
+                key, reason = hit
                 selected.append(key)
-                reasons[key] = "supported_title"
+                reasons[key] = reason
+            if trace is not None:
+                trace["rewrite"] = (
+                    hit[1]
+                    if hit
+                    else ("no_unique_title" if topic else "not_applicable")
+                )
+
+        if not codes:
+            for key in supported_titles(
+                query, ((i, p.uid, p.title) for i, p in pool.items()), similarity
+            ):
+                if key not in selected:
+                    selected.append(key)
+                    reasons[key] = "supported_title"
+
+        if not codes:
+            expressions = focus_queries(query)
+            if expressions and (not selected or len(expressions) == 2):
+                extra = focused_matches(temp, expressions, candidates, similarity)
+                seen = {pool[i].uid for i in selected}
+                for i in extra:
+                    if pool[i].uid not in seen:
+                        selected.append(i)
+                        reasons[i] = "focused_terms"
+                        if trace is not None:
+                            trace["rewrite"] = "focused_terms"
     if len(codes) > 1:
         # Reserve the first relevant passage per requested identifier.
         missing = codes.copy()
