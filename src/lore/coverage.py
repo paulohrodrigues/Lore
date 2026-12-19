@@ -8,7 +8,7 @@ from typing import Any, Literal
 from filelock import FileLock
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
-from lore.codex import Queue, private_access, session_lock
+from lore.codex import Queue, effective_matches, private_access, session_lock
 from lore.memory import Memory, Text
 from lore.records import Records, read_bytes
 
@@ -66,12 +66,13 @@ def audit(records: Records, session: str | None, data: bytes) -> dict[str, Any]:
                     *by_source.get(t.source, []),
                 )
             }
+            active = effective_matches(list(matches.values()), now)
             status = "missing"
-            if matches:
+            if active:
                 status = "review"
-                m = next(iter(matches.values()))
+                m = active[0]
                 if (
-                    len(matches) == 1
+                    len(active) == 1
                     and t.text
                     and m.body.strip() == title + "\n\n" + t.text
                     and t.source in m.metadata.sources

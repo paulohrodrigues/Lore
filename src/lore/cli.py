@@ -878,6 +878,17 @@ def git_history(
 
 
 @app.command()
+def duplicate_decisions() -> None:
+    """List conservative consolidation proposals for identical private decisions."""
+    with indexed_project(None) as records:
+        typer.echo(
+            json.dumps(
+                [plan.model_dump(mode="json") for plan in evolution.duplicates(records)]
+            )
+        )
+
+
+@app.command()
 def decision_updates() -> None:
     """Suggest revision-bound private replacements for review."""
     with indexed_project(None) as records:
