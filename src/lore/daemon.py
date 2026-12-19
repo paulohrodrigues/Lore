@@ -16,11 +16,26 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from lore import engine
 from lore.recall import recall as recall  # noqa: PLC0414
-from lore.records import Records
+from lore.records import Records, read_bytes
 from lore.runtime import wait_seconds
 
 MAX_BYTES = 16384
 QUEUE = 8
+
+
+class Resources(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    idle: int = Field(default=300, ge=1, le=86400)
+    lazy: bool = False
+
+
+def resources(records: Records) -> Resources:
+    path = records.private.parent / "resources.json"
+    return (
+        Resources.model_validate_json(read_bytes(path))
+        if path.exists()
+        else Resources()
+    )
 
 
 class Request(BaseModel):
@@ -189,6 +204,7 @@ def serve(records: Records, models: Path, idle: int) -> None:
                             "loaded": provider is not None,
                             "loaded_engine": provider.engine if provider else None,
                             "running": True,
+                            "idle_seconds": idle,
                             "model_root": hashlib.sha256(
                                 os.fsencode(models)
                             ).hexdigest(),
@@ -200,7 +216,8 @@ def serve(records: Records, models: Path, idle: int) -> None:
                                 {"ok": True, "version": 1, **result}, ensure_ascii=False
                             ).encode()
                         )
-                    expires = monotonic() + idle
+                    if req.action in ("warmup", "recall"):
+                        expires = monotonic() + idle
                     if req.action == "stop":
                         return
                 except Exception:  # noqa: BLE001, S112

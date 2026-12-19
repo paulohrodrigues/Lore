@@ -117,7 +117,12 @@ def parse_header(header: str) -> Metadata:
                 raise ValueError("Lista inválida.")
         elif not isinstance(value, ScalarNode):
             raise TypeError("Valor inválido.")
-    data = yaml.safe_load(header)
+    # Reuse the exact graph checked above instead of parsing the header again.
+    loader = yaml.SafeLoader("")
+    try:
+        data = loader.construct_document(node)  # pyright: ignore[reportUnknownMemberType]
+    finally:
+        loader.dispose()
     if type(data.get("schema_version")) is not int:
         raise ValueError("Versão inválida.")
     return Metadata.model_validate(data)
