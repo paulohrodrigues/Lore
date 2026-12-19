@@ -251,6 +251,7 @@ def test_session_coverage(project: Records) -> None:
     ).encode()
     report = audit(project, "x", topics)
     assert report["coverage"] == 1 / 3
+    assert report["indices"] == {"pending": [1], "missing": [2], "review": []}
     assert report["counts"] == dict.fromkeys(
         ["existing", "pending", "missing", "open", "skipped"], 1
     )

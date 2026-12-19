@@ -103,9 +103,7 @@ def test_deadline_and_retry(
     assert len(requests) == 2 and requests[0] == requests[1]
     req = requests[0]
     assert req.query == "SECRET question" and req.shared_only and req.budget == 1750
-    assert req.deadline - start == pytest.approx(
-        codex.WARM_SECONDS if warm else codex.COLD_SECONDS, abs=0.3
-    )
+    assert req.deadline - start == pytest.approx(codex.COLD_SECONDS, abs=0.3)
     status = codex.hook_status(project)
     assert "SECRET" not in str(status)
     assert (

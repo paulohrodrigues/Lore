@@ -253,3 +253,44 @@ drift. [LongMemEval](https://arxiv.org/abs/2410.10813) motivates separating
 updates, abstention and session retrieval. These are design references.
 The experiments use local deterministic matching and existing embeddings.
 Field success above 90% cannot be inferred from a small development set.
+
+## C50–55 · Reliable decision updates and release
+
+The shop replay saved two rules but parked a confirmed correction for review.
+A later lookup returned the old rule and an updated index timed out at 1.8 s.
+Test the following in two deliveries, each with independent review before and
+after opening its PR, local workflow checks and green hosted CI before merge.
+
+1. **C50 Confirmed correction.** Let Codex apply an explicit user replacement
+   by exact private UUID and revision with the original heading, fresh source
+   and new decision text. Reuse the recoverable evolution journal. Preserve
+   old content, link the new decision and keep history searchable. Require
+   existing all access, enabled capture and explicit confirmation. Block stale
+   writes, secrets, unintended scope changes and unrelated or multiple matches.
+2. **C51 Conflict handling.** Keep ambiguous notes pending. Expose a scoped
+   review of the current session with exact target identifiers and revisions
+   where unambiguous. Never infer supersession from recency or similarity.
+   Exercise duplicates, changed evidence, competing updates and reversals.
+3. **C52 Refresh.** Avoid cutting a post-write lookup short just because the
+   model is warm. Retain a bounded end-to-end deadline and grant checks.
+   Verify fresh evidence without manual preparation and measure resource cost.
+4. **C53 Coverage.** Extend explicit session inventory checks to identify
+   omissions and conflicts and guide Codex through recovery. Never ingest
+   transcripts or treat open, excluded or pending decisions as saved.
+5. **C54 Acceptance.** Exercise repeated decisions, reversals, conflicts,
+   missing topics, unsupported questions and project isolation in disposable
+   profiles. Compare current and historical sources and test an isolated Codex
+   agent. Distinguish scripted events from interactive trust and model use.
+   Target over 90% required references and all confirmed replacements, with
+   zero incorrect retirements, lost history or cross-project evidence.
+6. **C55 Release.** Update English and Portuguese guides and the managed
+   installer, validate clean setup and upgrade from v2.6.0 in temporary homes.
+   Tag reviewed main, verify tag checks and publish 2.7.0. Keep personal
+   installations and local project data untouched.
+
+[Graphiti](https://github.com/getzep/graphiti) motivates retaining historical
+facts. [LongMemEval](https://arxiv.org/abs/2410.10813) motivates separate
+update and abstention evaluations. Lore tests an explicit revision check
+using its existing Markdown journal. It cannot infer intent from text or
+guarantee that an agent stages every decision. Test time and storage growth
+before extending the scope.

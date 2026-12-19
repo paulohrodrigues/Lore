@@ -789,12 +789,26 @@ def audit_session() -> None:
 
 
 @app.command()
-def auto_capture(action: str = typer.Argument("status")) -> None:
-    """Manage private Codex decisions (on, off, status, stage, flush, discard)."""
-    if action not in ("on", "off", "status", "stage", "flush", "discard"):
+def auto_capture(
+    action: str = typer.Argument("status"),
+    confirmed: bool = typer.Option(False, "--confirmed"),
+) -> None:
+    """Manage private Codex decisions (on, off, status, stage, review, correct, flush, discard)."""
+    if action not in (
+        "on",
+        "off",
+        "status",
+        "stage",
+        "review",
+        "correct",
+        "flush",
+        "discard",
+    ):
         raise typer.BadParameter("Unknown capture action.")
+    if confirmed != (action == "correct"):
+        raise typer.BadParameter("Use --confirmed only for an explicit correction.")
     with indexed_project(None) as records:
-        data = sys.stdin.buffer.read(65537) if action == "stage" else b""
+        data = sys.stdin.buffer.read(65537) if action in ("stage", "correct") else b""
         typer.echo(
             json.dumps(
                 codex.auto_capture(records, action, os.getenv("CODEX_THREAD_ID"), data)

@@ -35,7 +35,7 @@ class Proposal(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     project: Text
     operation: Literal[
-        "create", "merge", "replace", "dispute", "noop", "adopt", "coalesce"
+        "create", "merge", "replace", "dispute", "noop", "adopt", "coalesce", "correct"
     ]
     base: dict[UUID, str] = Field(min_length=1, max_length=LIMIT)
     retire: tuple[UUID, ...] = ()
@@ -281,11 +281,12 @@ def prepare(
     scope = next(iter(selected.values())).metadata.visibility
     op = proposal.operation
     retire = set(proposal.retire)
-    create = op in ("replace", "create", "merge")
+    create = op in ("replace", "create", "merge", "correct")
     if (
         not retire <= selected.keys()
         or len(retire) != len(proposal.retire)
-        or bool(retire) != (op in ("merge", "replace", "dispute", "adopt", "coalesce"))
+        or bool(retire)
+        != (op in ("merge", "replace", "dispute", "adopt", "coalesce", "correct"))
     ):
         raise ValueError("Conjunto de substituições inválido.")
     if (
@@ -366,19 +367,33 @@ def prepare(
         identifier = uuid5(NAMESPACE_URL, token)
         if identifier in docs:
             raise Conflict("Identidade já usada.")
+        if op == "correct":
+            from lore.corrections import candidate
+
+            assert proposal.title and proposal.text
+            prior = candidate(
+                [m for _, m in docs.values()],
+                proposal.title,
+                proposal.text,
+                proposal.reason,
+            )
+            if prior is None or retire != {prior.metadata.id} or len(selected) != 1:
+                raise Conflict("The confirmed decision changed or became ambiguous.")
         meta = Metadata(
             schema_version=1,
             id=identifier,
             project=records.project,
-            type="semantic",
+            type="decisional" if op == "correct" else "semantic",
             status="active",
-            claim_kind="fact",
+            claim_kind="decision" if op == "correct" else "fact",
             visibility=scope,
-            author="lore",
+            author="codex" if op == "correct" else "lore",
             created_at=when,
             updated_at=when,
             valid_from=when,
-            sources=tuple(sorted(map(str, selected))),
+            sources=(proposal.reason,)
+            if op == "correct"
+            else tuple(sorted(map(str, selected))),
             supersedes=tuple(sorted(retire, key=str)),
         )
         path = (
@@ -509,7 +524,10 @@ def consolidate(
     reject: bool = False,
     share: bool = False,
     resume: bool = False,
+    confirmed_correction: bool = False,
 ) -> dict[str, Any]:
+    if confirmed_correction != bool(proposal and proposal.operation == "correct"):
+        raise Conflict("Corrections require confirmed session capture.")
     root = records.private.parent
     with FileLock(str(root / "records.lock"), timeout=wait_seconds.get(5)):
         pending = root / "pending-evolution"
@@ -544,6 +562,8 @@ def consolidate(
             if when > now or (now - when).total_seconds() > 86400:
                 raise ValueError("Revisão expirada.")
             token, preview, changes = prepare(records, proposal, when)
+            if confirmed_correction:
+                approve = preview["review"]
             if not approve:
                 return preview
             if preview["review"] != approve or (preview["scope"] == "shared") != share:
@@ -584,5 +604,7 @@ def consolidate(
                 raise ValueError("Auditoria grande demais.")
             atomic(pending, encoded)
             result = resume_locked(records)
+            if confirmed_correction:
+                result["id"] = str(uuid5(NAMESPACE_URL, token))
     rebuild(records)
     return result

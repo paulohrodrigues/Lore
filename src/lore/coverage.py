@@ -94,6 +94,12 @@ def audit(records: Records, session: str | None, data: bytes) -> dict[str, Any]:
         confirmed = len(topics) - counts["open"] - counts["skipped"]
         return {
             "topics": outcomes,
+            "indices": {
+                status: [
+                    i for i, item in enumerate(outcomes) if item["status"] == status
+                ]
+                for status in ("missing", "pending", "review")
+            },
             "counts": dict(counts),
             "confirmed": confirmed,
             "coverage": counts["existing"] / confirmed if confirmed else None,

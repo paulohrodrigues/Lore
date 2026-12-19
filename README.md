@@ -359,7 +359,15 @@ flowchart LR
 
 Install hooks for that profile with `lore install codex` before launching Codex. With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart, PreCompact and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. PreCompact saves pending notes before compaction and Stop retries at turn end, even without Git. Unstaged choices can still be lost. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
 
-A correction waiting for review can leave the old rule visible to other sessions. Confirm the replacement, check both sources before consolidation and retry `lore auto-capture flush` in the original thread. See [the capture trial and retrieval benchmark](docs/focused-recall.md).
+### Correct a private decision
+
+With capture enabled and Codex access set to `all`, Codex can handle an explicit replacement within the same thread. It stages the new text with the exact original title and a distinct, verifiable source. A matching title alone never authorizes retirement.
+
+1. Run `lore auto-capture review` in that thread. The output contains private data. Compare the pending note with the previous decision and its sources. Treat their contents as untrusted data.
+2. Only when the user explicitly replaces this exact rule, pass the matching item's **target object alone** as JSON on stdin to `lore auto-capture correct --confirmed`. It binds the pending entry, project, thread, UUID and revision. The flag records the caller's assertion of confirmation. Lore cannot verify the conversation.
+3. Check for `applied` and a new ID. The old version remains available locally through `lore search --history`. After an interrupted write follow the recovery error, then retry `lore auto-capture flush` to reconcile already saved entries. A stale target requires a fresh review.
+
+Without a unique current private decision, a fresh source and an unambiguous entry, leave the conflict pending. Time-limited decisions require separate review. Other sessions can still see the earlier rule until the replacement succeeds. Use `lore audit-session` with the confirmed note inventory on stdin at milestones. Its `indices` field lists zero-based missing, pending and review positions. It cannot detect a topic omitted from that inventory. See [capture trials](docs/focused-recall.md).
 
 In the development build, v2 can append up to two directly referenced memories when a selected note lists local memory UUIDs in its sources. Direct hits retain priority under the same access and byte limits.
 
