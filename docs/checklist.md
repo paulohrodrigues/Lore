@@ -656,3 +656,10 @@ Keep measuring unscripted sessions, large-store timeouts, false returns and miss
 - [x] Independent tests covered scope, weak matches, duplicate titles, revisions, ambiguity and diagnostic redaction. An additional shop trial exposed a two-part question with a hyphenated word. After extending the rule introduction and token handling, both sources arrived and the reviewer approved again.
 - [x] The 405-query informal selector run retained 255/255 positives and six false returns on 150 controls. Median selection was 71.51 ms before and 73.51 ms after, with 741920 and 742020 KiB peak RSS and 675885 serialized index bytes each. Concurrent workloads limit timing comparisons. The separate local model lifecycle run covered 8/8 required references and abstained on 3/3 controls.
 - [x] Local Linux workflow passed with Ruff, Pyright, 340 tests, lifecycle gate, one offline test restricted to Unix sockets and two installer checks. Hosted CI and exact-head review remain separate merge gates.
+
+### C48–49 · Scale and Codex capture
+
+- [x] PR #71 passed independent review and all eight hosted checks before merge. The local scaled hook replay improved from 21/24 to 23/24 sources with the same six extras and no false returns on four controls. The accent question remains open in the larger store.
+- [x] Added a [public comparison and reproduction steps](focused-recall.md). With 240 generated passages added, the selector recovered 9/9 references compared with 6/9 previously. Both versions returned related evidence on two of six unsupported questions. Track unsupported actions and fresh paraphrases separately.
+- [x] In a disposable Codex trial, two confirmed rules were staged, saved and emitted. A conflicting correction remained pending until explicitly adopted. A post-update timeout required a prepared retry. Verify interactive hook trust, stale-index timing and downstream use separately.
+- [x] Independent validation and local Linux gates passed with 341 tests, the offline test under Unix socket restrictions, lifecycle replay, type and style checks, and installer checks. Require review of the published commit and hosted CI before merge.

@@ -359,6 +359,8 @@ flowchart LR
 
 Install hooks for that profile with `lore install codex` before launching Codex. With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart, PreCompact and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. PreCompact saves pending notes before compaction and Stop retries at turn end, even without Git. Unstaged choices can still be lost. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
 
+A correction waiting for review can leave the old rule visible to other sessions. Confirm the replacement, check both sources before consolidation and retry `lore auto-capture flush` in the original thread. See [the capture trial and retrieval benchmark](docs/focused-recall.md).
+
 In the development build, v2 can append up to two directly referenced memories when a selected note lists local memory UUIDs in its sources. Direct hits retain priority under the same access and byte limits.
 
 Run `lore resources` to view the project policy. For occasional use, `lore resources --lazy --idle 30` defers loading until the first query and releases the daemon after 30 inactive seconds. Run `lore stop` once to apply launch changes. Restore the defaults with `lore resources --warmup --idle 300`. Lazy loading shifts startup cost to your first query.
