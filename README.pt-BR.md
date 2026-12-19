@@ -1,6 +1,6 @@
-# Lore · 2.6.0
+# Lore · 2.7.0
 
-[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.6.0) · [MIT](LICENSE)
+[English](README.md) · **Português (Brasil)** · [Versão publicada](https://github.com/paulohrodrigues/Lore/releases/tag/v2.7.0) · [MIT](LICENSE)
 
 O Lore dá aos agentes de programação uma memória por projeto. Registre uma decisão em Markdown com a fonte e recupere essa informação em outra sessão do Codex. Você escolhe o que fica privado, o que pode acompanhar um prompt e o que vai para o Git.
 
@@ -13,7 +13,7 @@ O Lore dá aos agentes de programação uma memória por projeto. Registre uma d
 **1. Instale uma vez por usuário no Linux x86-64.** Você precisa de Git, curl, tar e sha256sum. A compilação da v2 pode exigir CMake e um compilador C++. Reserve alguns GB de disco. Confira o [instalador](install.sh) antes de executar. Se já usa uma versão anterior, siga o [guia de atualização](docs/guide.md#managed-installation).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.6.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.7.0/install.sh | sh
 ```
 
 O instalador prepara o Python e o uv sem sudo. Se o terminal não encontrar o comando, execute `export PATH="$HOME/.local/bin:$PATH"` e adicione a mesma linha ao seu `~/.bashrc`.
@@ -42,7 +42,7 @@ Confira a instalação com `lore doctor --installation`. Para atualizar, use `lo
 **A versão estável cobre Linux x86-64, Python 3.12 e Codex.** Para o primeiro teste local, basta ter Git, [uv](https://docs.astral.sh/uv/) e Python. Use Bash. Se já tiver o repositório, entre na pasta dele e pule o clone.
 
 ```bash
-git clone --branch v2.6.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.7.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -249,7 +249,7 @@ flowchart TB
 1. **Elegibilidade.** A [v2](src/lore/v2.py) exclui da seleção registros sem autorização ou fora de vigência. Antes de ordenar, agrupa seções com título e conteúdo idênticos. Sem código explícito, todas as seções elegíveis concorrem.
 2. **Duas formas de encontrar evidências.** O SQLite FTS5 busca qualquer termo da consulta. O [EmbeddingGemma Q8](src/lore/models.json) transforma perguntas e trechos em vetores localmente. O FAISS faz busca vetorial exata. Com códigos como `OPS-19`, o mecanismo também pode avaliar a pergunta sem o código para conferir se o trecho trata do assunto pedido.
 3. **Ordem e diversidade.** O Reciprocal Rank Fusion (RRF) combina até 128 candidatos de cada lista com constante 60. O Maximal Marginal Relevance (MMR) seleciona até 32, com peso de 75% para a posição e penalidade de 25% para a sobreposição de palavras. Antes dos cortes globais, a v2 reserva uma alternativa relevante por código solicitado.
-4. **Perguntas informais.** Se a seleção ficar vazia e não houver códigos como `OPS-19`, o Lore tenta identificar o assunto em português ou inglês. Em “vc tem o contexto sobre questão do Atlas?”, procura “Atlas” nos títulos permitidos. Em “lembra do preço do Atlas?”, mantém “preço do Atlas”. A segunda tentativa exige uma única memória e não usa outra chamada ao modelo. Em perguntas curtas sem código, a v2 também pode procurar vários termos juntos em um trecho autorizado com apoio da busca vetorial. Essa tentativa ocorre quando a seleção fica vazia ou a pergunta tem duas partes. Nesse segundo caso, cada parte precisa identificar um registro único e distinto. Os resultados diretos continuam em primeiro lugar. Procure `focused_terms` na explicação. Mesmo com essa correspondência, um detalhe da pergunta pode ficar de fora.
+4. **Perguntas informais.** Se a seleção ficar vazia e não houver códigos como `OPS-19`, o Lore tenta identificar o assunto em português ou inglês. Em “vc tem o contexto sobre questão do Atlas?”, procura “Atlas” nos títulos permitidos. Em “lembra do preço do Atlas?”, mantém “preço do Atlas”. A segunda tentativa exige uma única memória e não usa outra chamada ao modelo. Em perguntas curtas sem código, a v2 também pode procurar vários termos juntos em um trecho autorizado com apoio da busca vetorial. Essa tentativa ocorre quando a seleção fica vazia ou a pergunta tem duas partes. Nesse segundo caso, cada parte precisa identificar um registro único e distinto. Os resultados diretos continuam em primeiro lugar. Procure `focused_terms` na explicação. Mesmo com essa correspondência, um detalhe da pergunta pode ficar de fora. Nessa tentativa, um termo longo isolado em uma das partes precisa corresponder a um título único. Uma comparação com pontuação baixa pode entrar se liderar a busca e estiver explícita na frase.
 5. **Entrega.** O Lore confere a fonte e a revisão antes de montar o contexto com até dez trechos. A CLI aceita 2.000 bytes UTF-8 e o hook do Codex solicita 1.750, incluindo a estrutura das evidências. Trechos longos podem ser cortados. Confira `truncated` e abra o UUID original para verificar detalhes.
 
 [Implementação e referências](docs/notas-versao.md) · [Testes de regressão da seleção](tests/test_v2.py)
@@ -344,9 +344,9 @@ O `SessionStart` prepara o modelo nos projetos autorizados. Isso pode aumentar o
 
 Execute `lore hook-status` no projeto para ver o último resultado de cada evento. `ready` indica que o modelo estava disponível. `emitted` indica que o Lore produziu contexto. A resposta do modelo ainda pode ignorá-lo. O diagnóstico local não salva a pergunta nem o texto recuperado. Veja os [testes da primeira mensagem e os limites](docs/codex-delivery.md).
 
-### Captura automática opcional (versão em desenvolvimento)
+### Captura automática opcional
 
-Estes comandos estão na `main` após a versão 2.6.0. Para testar o código no Linux, execute `uv sync --locked --no-editable --group native --group v2` na raiz do Lore e coloque o caminho absoluto de `.venv/bin` no início do PATH do terminal e do Codex. Use um perfil separado do Codex para evitar hooks duplicados. Consulte os [planos](docs/memory-roadmap.md) e os [resultados dos testes](docs/checklist.md#acceptance-across-sessions).
+Estes comandos fazem parte do Lore 2.7.0. Para testar o código no Linux, execute `uv sync --locked --no-editable --group native --group v2` na raiz do Lore e coloque o caminho absoluto de `.venv/bin` no início do PATH do terminal e do Codex. Use um perfil separado do Codex para evitar hooks duplicados. Consulte os [planos](docs/memory-roadmap.md) e os [resultados dos testes](docs/checklist.md#acceptance-across-sessions).
 
 ```mermaid
 flowchart LR
@@ -357,6 +357,10 @@ flowchart LR
     D -->|Não| F[Sem gravação]
     E --> G[Registro privado ou ID existente]
     E --> H[Conflito pendente]
+    H --> J{Substituição exata confirmada?}
+    J -->|Sim| K[Manter histórico e ativar nova decisão]
+    K --> I
+    J -->|Não| L[Manter pendente]
     G --> I[Busca em outra sessão]
 ```
 
@@ -372,7 +376,7 @@ Com captura ativa e acesso `all`, o Codex pode aplicar uma substituição explí
 
 Sem uma decisão privada vigente e única, uma nova fonte e uma pendência inequívoca, mantenha o conflito pendente. Decisões com prazo de validade exigem revisão separada. Outras sessões ainda podem ver a regra anterior até a substituição. Nos marcos do trabalho, use `lore audit-session` com o inventário de notas confirmadas pela entrada padrão. O campo `indices` lista as posições de itens ausentes, pendentes ou em revisão a partir de zero. O comando não detecta assuntos omitidos do inventário. Veja [os testes de captura](docs/focused-recall.md).
 
-Na versão em desenvolvimento, a v2 pode acrescentar até duas memórias citadas diretamente por UUID nas fontes de uma nota selecionada. Resultados diretos têm prioridade e os limites de acesso e tamanho continuam valendo.
+A v2 pode acrescentar até duas memórias citadas diretamente por UUID nas fontes de uma nota selecionada. Resultados diretos têm prioridade e os limites de acesso e tamanho continuam valendo.
 
 Execute `lore resources` para ver a configuração do projeto. Para uso ocasional, `lore resources --lazy --idle 30` adia o carregamento até a primeira consulta e encerra o daemon após 30 segundos sem uso. Execute `lore stop` uma vez para aplicar mudanças na inicialização. Restaure os padrões com `lore resources --warmup --idle 300`. A primeira consulta fica mais lenta no modo sob demanda.
 

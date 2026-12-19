@@ -108,3 +108,48 @@ def test_focus_selection(tmp_path: Path) -> None:
     assert not search("posso exportar HTML no campo?")
     assert not search("o catálogo diferencia acentos antigos?")
     assert not search("o catalogo diferencia acentos?", shared=True)
+
+
+def test_scoped_aspects_and_comparison() -> None:
+    import sqlite3
+    from contextlib import closing
+
+    from lore.v2 import Passage, focused_matches
+
+    docs = [
+        ("Prazo de devolução", "O prazo é de trinta dias."),
+        ("Frete de retorno", "Frete de retorno de produto defeituoso."),
+        ("Pesquisa", "A pesquisa ignora acentos."),
+        ("Catálogo", "Catálogo completo. O filtro ignora acentos."),
+    ]
+    pool = {i: Passage(str(i), 0, "", b, h, "") for i, (h, b) in enumerate(docs)}
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE VIRTUAL TABLE docs USING fts5(title,body)")
+        db.executemany(
+            "INSERT INTO docs(rowid,title,body) VALUES(?,?,?)",
+            [(i, p.title, p.body) for i, p in pool.items()],
+        )
+        scores = {0: 0.49, 1: 0.58, 2: 0.30, 3: 0.25}
+
+        def find(query: str) -> list[int]:
+            return focused_matches(db, query, focus_queries(query), pool, scores)
+
+        query = (
+            "Como funcionam a devolução e o frete de retorno de um produto defeituoso?"
+        )
+        assert find(query) == [0, 1]
+        assert not find("devolução e retorno")
+        assert not find("devolução e frete internacional")
+        assert not find("devolução e frete sem retorno")
+        assert not find("devolução e frete OPS-42")
+        scores[0] = 0.44
+        assert not find(query)
+        scores[0] = 0.49
+        db.execute("UPDATE docs SET title='Outra devolução' WHERE rowid=3")
+        assert not find(query)
+        db.execute("UPDATE docs SET title='Catálogo' WHERE rowid=3")
+        scores.update({0: 0.21, 1: 0.20, 2: 0.34, 3: 0.29})
+        assert find("a pesquisa diferencia acentos?") == [2]
+        scores[3] = 0.36
+        assert not find("a pesquisa diferencia acentos?")
+        assert not find("o catálogo diferencia acentos?")
