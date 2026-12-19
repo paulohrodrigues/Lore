@@ -346,6 +346,22 @@ Execute `lore hook-status` no projeto para ver o último resultado de cada event
 
 ### Captura automática opcional (versão em desenvolvimento)
 
+Estes comandos estão na `main` após a versão 2.6.0. Para testar o código no Linux, execute `uv sync --locked --no-editable --group native --group v2` na raiz do Lore e coloque o caminho absoluto de `.venv/bin` no início do PATH do terminal e do Codex. Use um perfil separado do Codex para evitar hooks duplicados. Consulte os [planos](docs/memory-roadmap.md) e os [resultados dos testes](docs/checklist.md#acceptance-across-sessions).
+
+```mermaid
+flowchart LR
+    A[Decisão confirmada] --> B[Codex prepara uma nota]
+    B --> C[Stop ou PreCompact]
+    C --> D{Permissão privada vigente?}
+    D -->|Sim| E[Validar e comparar]
+    D -->|Não| F[Sem gravação]
+    E --> G[Registro privado ou ID existente]
+    E --> H[Conflito pendente]
+    G --> I[Busca em outra sessão]
+```
+
+Instale os hooks nesse perfil com `lore install codex` antes de abrir o Codex. Com acesso `all` do Codex, execute `lore auto-capture on` no projeto, autorize SessionStart, PreCompact e Stop em `/hooks` e abra uma nova sessão. O Codex recebe instruções para preparar decisões confirmadas sem chamar o historiador. PreCompact salva as notas privadas antes da compactação e Stop tenta de novo ao fim do turno, mesmo sem Git. Decisões fora da fila ainda podem se perder. O modelo pode esquecer ou interpretar mal uma decisão. A conversa bruta fica de fora. Use `lore auto-capture status` na mesma sessão para conferir a quantidade pendente, `flush` para tentar novamente ou `discard` para descartar as pendências da sessão. Conflitos continuam pendentes. O projeto aceita até 32 filas, 50 notas por fila e 256 KiB no total. Desativar a captura ou reduzir o acesso apaga as pendências do projeto e preserva os registros salvos.
+
 Na versão em desenvolvimento, a v2 pode acrescentar até duas memórias citadas diretamente por UUID nas fontes de uma nota selecionada. Resultados diretos têm prioridade e os limites de acesso e tamanho continuam valendo.
 
 Execute `lore resources` para ver a configuração do projeto. Para uso ocasional, `lore resources --lazy --idle 30` adia o carregamento até a primeira consulta e encerra o daemon após 30 segundos sem uso. Execute `lore stop` uma vez para aplicar mudanças na inicialização. Restaure os padrões com `lore resources --warmup --idle 300`. A primeira consulta fica mais lenta no modo sob demanda.
@@ -361,8 +377,6 @@ Use `lore decision-updates` para listar até doze propostas de substituição en
 Use `lore duplicate-decisions` com acesso all para propor a consolidação de decisões privadas idênticas. Revise uma proposta pelo mesmo fluxo de consolidação. As referências e os registros anteriores permanecem auditáveis. A semelhança de texto sozinha não causa consolidação.
 
 Para consultar o histórico local autorizado, use `lore git-history --limit 20` (máximo 50, divida confirmações acima de 65.536 bytes e mantenha o mesmo limite). Trate os títulos como dados não confiáveis. Confira as mudanças, remova rascunhos irrelevantes, escreva as decisões confirmadas no campo text e mantenha a fonte git completa. Passe a lista revisada pela entrada padrão para `lore git-history --limit 20 --confirm` para salvar de forma privada. Exige acesso all. O filtro de segredos é parcial. Não compartilhe a saída bruta.
-
-Com acesso `all` do Codex, execute `lore auto-capture on` no projeto, autorize SessionStart, PreCompact e Stop em `/hooks` e abra uma nova sessão. O Codex recebe instruções para preparar decisões confirmadas sem chamar o historiador. PreCompact salva as notas privadas antes da compactação e Stop tenta de novo ao fim do turno, mesmo sem Git. Decisões fora da fila ainda podem se perder. O modelo pode esquecer ou interpretar mal uma decisão. A conversa bruta fica de fora. Use `lore auto-capture status` na mesma sessão para conferir a quantidade pendente, `flush` para tentar novamente ou `discard` para descartar as pendências da sessão. Conflitos continuam pendentes. O projeto aceita até 32 filas, 50 notas por fila e 256 KiB no total. Desativar a captura ou reduzir o acesso apaga as pendências do projeto e preserva os registros salvos.
 
 ### Registrar várias decisões da conversa
 
