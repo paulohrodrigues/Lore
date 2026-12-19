@@ -85,3 +85,19 @@ Separate controls measure abstention. Indices in the report start at zero.
 The model missed the duplicate stock question and the combined item and
 freight query. One run per provider includes initialization and indexing.
 These samples cannot establish field quality or agent compliance.
+
+### C43 corrective experiment
+
+Combine existing exact title matching with local semantic scores. Two distinct,
+unique titles in a three-word conjunction require at least 0.40 each. A short
+permission question requires one unique topic at 0.46 with a 0.15 lead over
+other documents. These exploratory thresholds were selected on development
+examples. They can still select a wrong aspect of the right topic.
+
+On the same Gemma fixtures this recovered all 8 required occurrences across
+7 questions with both negative controls empty (4.19 s, 1,241,180 KiB peak
+RSS and 104,171 project bytes). Before and after, the separate informal
+suite found all 255 positives and falsely returned evidence on 6 of 150
+negatives. Its median selection time was 88.27 and 56.85 ms respectively,
+peak RSS 741,988 and 742,080 KiB and index size 675,885 bytes in both runs.
+Concurrent workloads differed. No speedup or held-out quality claim follows.

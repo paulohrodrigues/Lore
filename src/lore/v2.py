@@ -12,7 +12,7 @@ from uuid import UUID
 from lore.recall import Ranking, pack
 from lore.records import Records, read_bytes
 from lore.retrieval import CONTEXT, TOKEN_BUDGET
-from lore.rewrite import subject, title_hit
+from lore.rewrite import subject, supported_titles, title_hit
 from lore.snapshot import snapshot
 from lore.storage import Conflict
 from lore.vectors import Provider
@@ -187,6 +187,13 @@ def choose(
                 hit[1] if hit else ("no_unique_title" if topic else "not_applicable")
             )
 
+    if not codes:
+        for key in supported_titles(
+            query, ((i, p.uid, p.title) for i, p in pool.items()), similarity
+        ):
+            if key not in selected:
+                selected.append(key)
+                reasons[key] = "supported_title"
     if len(codes) > 1:
         # Reserve the first relevant passage per requested identifier.
         missing = codes.copy()
