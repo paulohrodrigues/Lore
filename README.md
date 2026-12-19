@@ -1,6 +1,6 @@
-# Lore · 2.6.0
+# Lore · 2.7.0
 
-**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.6.0) · [MIT](LICENSE)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Release](https://github.com/paulohrodrigues/Lore/releases/tag/v2.7.0) · [MIT](LICENSE)
 
 Lore gives coding agents a memory for each project. Save a decision once, keep its source in Markdown and bring it into a later Codex session. You control which notes stay private, which can accompany a prompt and which go into Git.
 
@@ -13,7 +13,7 @@ Lore gives coding agents a memory for each project. Save a decision once, keep i
 **1. Install once per user on Linux x86-64.** You need Git, curl, tar and sha256sum. Building v2 may require CMake and a C++ compiler. Allow several GB of disk space. Review the [installer](install.sh) before running it. Upgrading an older installation? See the [upgrade guide](docs/guide.md#managed-installation).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.6.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Lore/v2.7.0/install.sh | sh
 ```
 
 The installer sets up Python and uv without sudo. If the command is missing, run `export PATH="$HOME/.local/bin:$PATH"` and add that line to your shell profile.
@@ -42,7 +42,7 @@ Check your installation with `lore doctor --installation`. Use `lore update` to 
 **Stable on Linux x86-64, Python 3.12 and Codex.** For a first local test you only need Git, [uv](https://docs.astral.sh/uv/) and Python. Run these commands in Bash. If you already have the checkout, open its root and skip the first two commands.
 
 ```bash
-git clone --branch v2.6.0 https://github.com/paulohrodrigues/Lore.git
+git clone --branch v2.7.0 https://github.com/paulohrodrigues/Lore.git
 cd Lore
 export LORE_SRC="$PWD"
 uv sync --locked --python 3.12
@@ -246,7 +246,7 @@ flowchart TB
 1. **Eligibility.** [V2](src/lore/v2.py) excludes out-of-scope and inactive records from selection. It collapses identical title/body pairs before ranking. Without a code, the full eligible pool competes.
 2. **Two ways to find evidence.** SQLite FTS5 searches for any query term. [EmbeddingGemma Q8](src/lore/models.json) embeds passages and questions locally. FAISS performs exact vector search. For codes like `OPS-19`, the engine can also embed the question without the code to check whether the passage covers the requested topic.
 3. **Order and diversity.** Reciprocal rank fusion (RRF) combines the two rankings using up to 128 candidates per channel and a constant of 60. Maximal marginal relevance (MMR) selects up to 32, weighting rank at 75% and penalizing word overlap at 25%. A separate fallback protects qualifying evidence for each requested code before global cutoffs.
-4. **Informal questions.** When selection is empty and the question has no codes such as `OPS-19`, Lore tries a focused Portuguese or English title lookup. “Do you remember Atlas?” becomes “Atlas”. “Context on Atlas pricing” keeps “Atlas pricing”. This second pass requires one matching note and uses no additional model call. For a short question with no code, v2 can also require multiple terms together in one eligible passage with vector support. This fallback runs on empty selections or two-part questions. In the latter case each part must identify a distinct record uniquely. Direct matches stay first. Look for `focused_terms` in the explanation. A match can still miss a nuance of the question.
+4. **Informal questions.** When selection is empty and the question has no codes such as `OPS-19`, Lore tries a focused Portuguese or English title lookup. “Do you remember Atlas?” becomes “Atlas”. “Context on Atlas pricing” keeps “Atlas pricing”. This second pass requires one matching note and uses no additional model call. For a short question with no code, v2 can also require multiple terms together in one eligible passage with vector support. This fallback runs on empty selections or two-part questions. In the latter case each part must identify a distinct record uniquely. Direct matches stay first. Look for `focused_terms` in the explanation. A match can still miss a nuance of the question. A single long term in a two-part question must match a unique title in this fallback. A weak but leading comparison match can qualify when its sentence states the comparison explicitly.
 5. **Delivery.** Lore checks the source and revision, then packs up to ten passages. The CLI allows 2,000 UTF-8 bytes and the Codex hook requests 1,750, including evidence framing. Long passages may be cut. Check `truncated` and open the original UUID when a detail matters.
 
 [Implementation notes and references](docs/notas-versao.md) · [Selection regression tests](tests/test_v2.py)
@@ -341,9 +341,9 @@ SessionStart loads the model in authorized projects. This can increase startup t
 
 Run `lore hook-status` in the project for the latest result of each event. `ready` means the model was available. `emitted` means Lore produced context. The model can still ignore it. Local diagnostics omit prompts and retrieved text. See [first-turn checks and limits](docs/codex-delivery.md).
 
-### Optional automatic decisions (development build)
+### Optional automatic decisions
 
-These commands are on `main` after 2.6.0. To test a source checkout on Linux, run `uv sync --locked --no-editable --group native --group v2` from its root and prepend its absolute `.venv/bin` directory to PATH for both the shell and Codex. Use a separate Codex profile to avoid duplicate hooks. Review the [implementation plans](docs/memory-roadmap.md) and [validation results](docs/checklist.md#acceptance-across-sessions).
+These commands ship with Lore 2.7.0. To test a source checkout on Linux, run `uv sync --locked --no-editable --group native --group v2` from its root and prepend its absolute `.venv/bin` directory to PATH for both the shell and Codex. Use a separate Codex profile to avoid duplicate hooks. Review the [implementation plans](docs/memory-roadmap.md) and [validation results](docs/checklist.md#acceptance-across-sessions).
 
 ```mermaid
 flowchart LR
@@ -354,6 +354,10 @@ flowchart LR
     D -->|No| F[No publication]
     E --> G[Private record or existing ID]
     E --> H[Pending conflict]
+    H --> J{Exact replacement confirmed?}
+    J -->|Yes| K[Keep history and activate replacement]
+    K --> I
+    J -->|No| L[Keep pending]
     G --> I[Recall in a later session]
 ```
 
@@ -369,7 +373,7 @@ With capture enabled and Codex access set to `all`, Codex can handle an explicit
 
 Without a unique current private decision, a fresh source and an unambiguous entry, leave the conflict pending. Time-limited decisions require separate review. Other sessions can still see the earlier rule until the replacement succeeds. Use `lore audit-session` with the confirmed note inventory on stdin at milestones. Its `indices` field lists zero-based missing, pending and review positions. It cannot detect a topic omitted from that inventory. See [capture trials](docs/focused-recall.md).
 
-In the development build, v2 can append up to two directly referenced memories when a selected note lists local memory UUIDs in its sources. Direct hits retain priority under the same access and byte limits.
+V2 can append up to two directly referenced memories when a selected note lists local memory UUIDs in its sources. Direct hits retain priority under the same access and byte limits.
 
 Run `lore resources` to view the project policy. For occasional use, `lore resources --lazy --idle 30` defers loading until the first query and releases the daemon after 30 inactive seconds. Run `lore stop` once to apply launch changes. Restore the defaults with `lore resources --warmup --idle 300`. Lazy loading shifts startup cost to your first query.
 

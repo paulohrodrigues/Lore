@@ -452,7 +452,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/6c/50/e3eba8a25c3927659
 
 [[package]]
 name = "lore"
-version = "2.6.0"
+version = "2.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "filelock" },

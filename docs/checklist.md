@@ -13,8 +13,8 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 
 ## Current status
 
-- **Released baseline** — Lore 2.6.0 on Linux x86-64 with Codex. Main and tag CI passed. Fresh installation and upgrade from 2.5 succeeded in temporary profiles.
-- **Development** — [C33–C44](memory-roadmap.md) merged through PR 69. See the entries below for evidence and limits. The published 2.6.0 installer predates these features.
+- **Release target** — 2.7.0 for Linux x86-64 with Codex. The package, installer and both guides include C33–55. Use the [published releases](https://github.com/paulohrodrigues/Lore/releases) to confirm availability.
+- **Prior baseline** — 2.6.0. Its installer predates the session review and focused retrieval changes.
 
 ## Índice
 
@@ -671,3 +671,10 @@ Keep measuring unscripted sessions, large-store timeouts, false returns and miss
 - [x] Warm prompt retrieval retains the overall five-second deadline. Unchanged projects can also wait longer on a stalled daemon. Inventory indices expose gaps in a supplied list and cannot detect an unlisted decision.
 - [x] In an isolated shop, a Codex agent staged two decisions, skipped a tentative idea and an exclusion, and applied the explicit replacement without a command in the product request. Focused lookup returned the new rule. A combined follow-up still omitted one topic. C54 investigates that miss. These were injected hook events, not live interactive scheduling.
 - [x] Local Linux checks passed including Ruff, Pyright, 349 tests, one offline test restricted to Unix sockets, lifecycle and both installer checks. Exact commit review and hosted CI are separate gates.
+
+### C54–55 · Acceptance and packaging
+
+- [x] PR #73 passed independent review of the published commit and eight hosted checks before merge. A separate plan and implementation review approved the [acceptance follow-up](focused-recall.md#270-acceptance-follow-up). All 24 targeted tests passed independently.
+- [x] Recovered 12/12 confirmed replacements in a disposable board, including reversals. The revised hook recovered both current shop decisions and 24/24 scaled board references. The 405 informal prompts retained 255/255 positive hits with six false returns across 150 controls. The separate public selector fixture retained two false returns. No field success rate is implied.
+- [x] In temporary managed Linux homes, verified clean installation, upgrade from 2.6.0 with an unchanged UUID and revision, post-upgrade replacement, historical lookup, rollback and return to 2.7.0. Models already existed locally.
+- [x] Linux workflow passed with 350 tests plus one offline CLI test under Unix socket restrictions, Ruff, Pyright, lifecycle and installer checks. Hosted PR, merge and tag checks are separate publication gates. Verify the published installer and managed update in disposable homes.

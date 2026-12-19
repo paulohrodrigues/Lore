@@ -294,3 +294,23 @@ update and abstention evaluations. Lore tests an explicit revision check
 using its existing Markdown journal. It cannot infer intent from text or
 guarantee that an agent stages every decision. Test time and storage growth
 before extending the scope.
+
+### C54 follow-up from acceptance
+
+The shipping trial retrieved the current deadline alone, yet the combined
+question about returns and shipping yielded only shipping. The deadline
+scored 0.491 with the same model. The larger board also lost accent handling.
+Test two local refinements to the focused selector before packaging.
+
+- For two topics allow one single long term only as a unique title with
+  vector support, paired with a separately substantiated multi-term subject.
+  Retain negation, numbers, unsupported aspects, order and packing limits.
+- For the weak comparison question test explicit evidence for a comparison
+  in the same sentence as both terms. No blanket score decrease. Accept this
+  only if the 240-distractor replay improves with no extra false returns.
+- Cross-check the public 247-passage workload, informal controls, absent
+  topics, ambiguous titles and misleading co-occurrences. Test whether the
+  earlier export and printing false returns can be addressed without losing
+  required evidence. Avoid blanket exclusions based on a verb alone.
+  Keep the same scopes, budgets and embedding count. Carry forward the
+  references under C45–49. These rules are development hypotheses.

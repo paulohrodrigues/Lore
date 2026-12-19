@@ -214,7 +214,7 @@ def focus_queries(query: str) -> list[str]:
         return []
     text = re.sub(r" e agora$", "", " ".join(tokens))
     text = re.sub(
-        r"^(?:qual e a regra|quais sao as regras|what are the rules for|what is the rule for) ",
+        r"^(?:como funcionam|qual e a regra|quais sao as regras|what are the rules for|what is the rule for) ",
         "",
         text,
     )
@@ -229,6 +229,9 @@ def focus_queries(query: str) -> list[str]:
             for t in part.split()
             if t not in FRAME and not (t == "no" and tokens[0] == "posso")
         ]
+        if len(parts) == 2 and len(terms) == 1 and len(terms[0]) >= 6:
+            expressions.append(f'title : "{terms[0]}"')
+            continue
         if len(terms) == 3 and terms[1] in ("diferencia", "distinguishes"):
             del terms[1]
         if (
@@ -248,4 +251,25 @@ def focus_queries(query: str) -> list[str]:
             variants = next((group for group in ALIASES if term in group), (term,))
             clauses.append("(" + " OR ".join(f'"{v}"' for v in variants) + ")")
         expressions.append(" AND ".join(clauses))
+    if all(expr.startswith("title :") for expr in expressions):
+        return []
     return expressions
+
+
+def comparison_supported(query: str, body: str) -> bool:
+    """Check a direct comparison predicate between the requested terms."""
+    terms = [t for t in words(query) if t not in FRAME]
+    if len(terms) != 3 or terms[1] not in ("diferencia", "distinguishes"):
+        return False
+    first, _, last = terms
+    for sentence in re.split(r"[.?!;\n]", body):
+        tokens = words(sentence)
+        for i, term in enumerate(tokens[:-2]):
+            if (
+                term == first
+                and tokens[i + 1]
+                in ("ignora", "diferencia", "ignores", "distinguishes")
+                and tokens[i + 2] == last
+            ):
+                return True
+    return False

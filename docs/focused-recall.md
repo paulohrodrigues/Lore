@@ -48,3 +48,32 @@ An isolated Codex agent received the installed SessionStart instructions and a r
 A correction with the same title staged one note. Stop left it pending for review. A lookup still retrieved the old rule. The test recorded the confirmed replacement explicitly, checked both source texts, approved a private adoption and retried the original queue. The retry recognized the existing replacement and cleared the pending item. One subsequent prompt timed out. After index preparation and warm-up a fresh session emitted both current references and excluded the retired UUID.
 
 This trial injected events. It did not verify interactive hook trust, automatic scheduling, or whether a downstream answer used the evidence. See [the correction regression](../tests/test_session.py) and [the selector runner](../benchmarks/focus.py).
+
+## 2.7.0 acceptance follow-up
+
+A replay with 240 distractors changed only the accent-sensitivity miss.
+The new selector retrieved 24/24 required sources across 22/22 questions,
+with six extras and 0/4 false returns. Median hook plus diagnostic time was
+871.5 ms, peak RSS 770004 KiB. Vector and SQLite sizes were unchanged.
+The comparison exception requires a unique record, a leading score of at
+least 0.32 and a direct subject, predicate and object in the same sentence.
+For paired topics one long term can use a unique title at 0.46 or higher.
+The other topic still requires multiple terms. These are language-specific
+heuristics tuned on development misses.
+
+A shop agent staged two approved rules and applied an explicit change to
+the return window. A combined prompt originally retrieved only the shipping
+rule. The revised selector emitted both current IDs, excluding the retired
+one. A separate disposable board ran four rounds of changes across three
+decisions, including reversals. The first prompt after each write recovered
+the replacement in 12/12 attempts with no retired IDs and no manual index
+preparation. Median prompt time was 641.5 ms. The replay used 737600 KiB
+peak RSS and the temporary profile occupied 427371 bytes excluding models.
+The correction exercise used the initial implementation with clean source
+strings. The later whitespace fix has a separate regression.
+
+The 247-passage fixture retained 9/9 hits and both related false returns.
+A blind Codex reader correctly declined to infer export and printing support
+and answered the supported comparison. This three-question check does not
+guarantee abstention. Filtering based only on a missing verb risks hiding
+paraphrases and prohibitions, so we kept those passages available.
