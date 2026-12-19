@@ -14,7 +14,7 @@ Aplicar o [fluxo de validação e revisão independente](../AGENTS.md) em cada e
 ## Current status
 
 - **Released baseline** — Lore 2.6.0 on Linux x86-64 with Codex. Main and tag CI passed. Fresh installation and upgrade from 2.5 succeeded in temporary profiles.
-- **Development** — [C33–C44 implementation plans](memory-roadmap.md). See each entry below for scope and validation. Hosted checks are tracked per PR.
+- **Development** — [C33–C44](memory-roadmap.md) merged through PR 69. See the entries below for evidence and limits. The published 2.6.0 installer predates these features.
 
 ## Índice
 
@@ -551,7 +551,6 @@ Hosted PR, main and tag checks are separate release gates. Verify the public ins
 
 Save staged decisions at PreCompact with the same authorization, lock and idempotence as Stop. An isolated non-Git test interrupted the second write, replayed the queue without Stop and raced concurrent hooks. All four decisions survived and a separate session remained pending. Unstaged decisions remain unknown. Test coverage uses synthetic lifecycle events. Next reconcile identified topics.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 
 - [x] C34 merged in 0817557 after independent approval and eight hosted checks. Local workflow included 312 passed plus the network-isolated CLI, static checks and native install.
 
@@ -561,7 +560,6 @@ Compare explicitly identified topics with active decisions and session-scoped st
 
 At C34 a separate in-process pre-compaction trial took 0.287 s at 50 records, 2.834 s at 500 and 5.469 s at 1,000 (41,556 KiB peak RSS, 415,560 Markdown bytes). Track real hook deadlines and retry cost under C44. Next evaluate semantic overlap.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 Independent review found duplicate counting for multi-source decisions. Reject repeated title/text pairs and index matches once by title and source. The regression requires one of two confirmed topics covered.
 
 - [x] C35 merged in 22cb5a3 after independent approval and eight hosted checks. Local workflow included 314 passed plus the network-isolated CLI, static checks and native install.
@@ -572,7 +570,6 @@ Rank up to five active private decisions per proposed note using local document 
 
 A disposable EmbeddingGemma trial matched three Portuguese paraphrases at 0.905, 0.809 and 0.825 versus zero literal body matches. The unrelated control peaked at 0.497. An opposite stock rule scored 0.968, demonstrating why results require review. Local model load took 1.65 s and comparison 0.65 s with 704,672 KiB peak RSS, 1,249 note bytes and no saved vectors. Small exploratory sample, no universal threshold. Next exercise long sessions.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 
 - [x] C36 merged in 0949ed0 after independent approval and eight hosted checks. Local workflow included 315 passed plus the network-isolated CLI, static checks and native install.
 
@@ -582,7 +579,6 @@ Replay 240 synthetic turns across two projects and three reused session IDs. Dup
 
 An additional installed hook trial against 1,000 records took 4.48 s for PreCompact. A four-second lock delay triggered the timeout, retained the one pending decision and allowed Stop to finish in 4.76 s with zero pending. Next evaluate linked evidence.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 
 - [x] C37 merged in 9fd3d15 after independent approval and eight hosted checks. Local workflow included 317 passed plus the network-isolated CLI, static checks and native install.
 
@@ -590,7 +586,6 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 
 C38 tests the hypothesis that explicit source links improve complementary recall without displacing direct matches. An isolated v2 fixture delivered both expected records instead of one, rejected an unrelated code and preserved the direct answer under a tight budget. Test cyclic, retired and private sources. No extra inference. This small example does not establish aggregate gains. Next propose decision updates.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 
 - [x] C38 merged in f9f7f2b after independent approval and eight hosted checks. Local workflow included 318 passed plus the network-isolated CLI, static checks and native install.
 
@@ -598,7 +593,6 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 
 Detect changed active private decisions with matching titles or a later explicit source link. Return the last twelve revision-bound proposals. Applying an approved adopt proposal preserves the newer ID and decision type and links the retired record. Eight focused tests passed including a reversal, unrelated note, stale preview and revocation. Requires separately saved decisions. Recency and matching titles cannot prove supersession. Next diagnose gaps.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 Review found that valid single-newline Markdown hid changes. Compare the entire trimmed body after the heading and test equivalent spacing.
 
 - [x] C39 merged in da34ccf after independent approval and eight hosted checks. Local workflow included 320 passed plus the network-isolated CLI, static checks and native install.
@@ -607,7 +601,6 @@ Review found that valid single-newline Markdown hid changes. Compare the entire 
 
 Explain the last local prompt outcome and processing stage. Distinguish empty results from budget truncation, failed lookup, timeout and denied access. Hide prior reports in explanation mode when access is off. Eight focused tests passed, including redaction and partial delivery. A report cannot prove model use or identify an omitted note. Next inspect authorized Git history.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 Review identified that failed workspace inheritance also marks the response truncated. Propagate the redacted failure flag and distinguish legacy partial responses from verified budget cuts.
 
 - [x] C40 merged in 9a740bb after independent approval and eight hosted checks. Local workflow included 322 passed plus the network-isolated CLI, static checks and native install.
@@ -616,7 +609,6 @@ Review identified that failed workspace inheritance also marks the response trun
 
 Preview up to 50 locally reachable commit subjects as untrusted drafts. Skip oversized commits, common secret patterns, URLs and email addresses. Require private access and explicit confirmation with rewritten decision text, verify the full hash against HEAD and reuse idempotent publication. Eleven session tests passed including orphan history, unsafe refs and revocation. Filtering cannot guarantee detection of all sensitive text. Next consolidate exact duplicates.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 Review found the preview window exceeded the batch note limit. Align both at 50 and test the boundary.
 
 - [x] C41 merged in 0691828 after independent approval and eight hosted checks. Local workflow included 323 passed plus the network-isolated CLI, static checks and native install.
@@ -625,7 +617,6 @@ Review found the preview window exceeded the batch note limit. Align both at 50 
 
 Suggest coalescing identical active private decisions with the same tags and expiry. Preserve the retained decision ID, combine sources, mark earlier records superseded and revalidate the preview. Keep semantic lookalikes advisory. Verify stale rejection, replay, contradictions and coverage through multiple generations. Next add a repeatable capture and retrieval benchmark.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 
 - [x] C42 merged in 07d61ce after independent approval and eight hosted checks. Local workflow included 325 passed plus the network-isolated CLI, static checks and native install.
 
@@ -633,7 +624,6 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 
 Run deterministic private staging, lifecycle hooks, reopening and v2 retrieval in every quality job. Report capture, conditional recall, complete answers, extras, misses, unanswerable cases and Linux resource use separately. The synthetic provider checks interfaces only. A real local EmbeddingGemma run missed queries 2 and 6. Keep this baseline and investigate before resource tuning.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
 
 - [x] C43 merged in a91281e with independent approval and green hosted CI. Local checks passed 326 tests plus offline CLI, installation and the pipeline gate.
 
@@ -642,7 +632,7 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 Combine exact title and semantic evidence for short conjunctions and permission questions. Preserve direct hits. On the local development set, Gemma recovered 8/8 required occurrences versus 5/8 before, and both unanswerable controls remained empty. Informal suite unchanged at 255/255 positives and 6/150 false returns. See benchmarks/README.md for costs and limitations. No field-quality claim.
 Review caught a wrong-aspect cache hit. Require matching action and topic, and include the cache security control in the local model comparison. Updated Gemma result retained 8/8 and rejected 3/3 negatives.
 
-- [x] C43 merged in d0e8616 after independent approval and eight hosted checks. Local workflow included 327 passed plus the network-isolated CLI, static checks and native install.
+- [x] C43 retrieval correction merged in d0e8616 after independent approval and eight hosted checks. Local workflow included 327 passed plus the network-isolated CLI, static checks and native install.
 
 ## C44 — Control project model residency and reuse validated Markdown headers
 
@@ -650,4 +640,10 @@ Keep startup warmup and 300 s idle as defaults. Allow per-project lazy loading a
 
 A temporary Linux profile used EmbeddingGemma and the same saved decision with a three-second idle interval. Startup with warmup took 1.152 s and 693,744 KiB daemon RSS versus 0.004 s and no daemon in lazy mode. First prompt took 0.155 vs 1.764 s. Second took 0.098 vs 0.196 s. Both expired, reactivated and emitted the expected evidence on all attempts. Project files occupied 62,447 vs 62,448 bytes. Active model residency remained about 715,000 KiB. One exploratory run per setting. Measure more projects before changing defaults.
 
-Require local CI, independent approval and hosted checks on the delivered revision.
+- [x] C44 merged in 0117ab3 after independent approval and eight hosted checks. Local validation passed formatting, lint, strict typing, 328 tests, one isolated offline test, the pipeline benchmark, CLI help and Linux native installation and reinstall.
+
+## Acceptance across sessions
+
+A Codex agent in a disposable shop received the installed SessionStart instructions and a request for a team summary. It staged two explicitly confirmed decisions (cart retention and cancellation history) and omitted a speculative PDF export. The installed Stop handler drained the queue. With a different session identifier, the EmbeddingGemma prompt hook returned the correct source for both natural questions and no evidence for the PDF. The harness invoked lifecycle events explicitly. It did not exercise interactive hook trust, live compaction or the final answer of a second model.
+
+Keep measuring unscripted sessions, large-store timeouts, false returns and missed topics. The small development set and synthetic workloads do not establish 90% field success. Release packaging is separate from the merged development branch.

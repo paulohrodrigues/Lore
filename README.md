@@ -343,6 +343,22 @@ Run `lore hook-status` in the project for the latest result of each event. `read
 
 ### Optional automatic decisions (development build)
 
+These commands are on `main` after 2.6.0. To test a source checkout on Linux, run `uv sync --locked --no-editable --group native --group v2` from its root and prepend its absolute `.venv/bin` directory to PATH for both the shell and Codex. Use a separate Codex profile to avoid duplicate hooks. Review the [implementation plans](docs/memory-roadmap.md) and [validation results](docs/checklist.md#acceptance-across-sessions).
+
+```mermaid
+flowchart LR
+    A[Confirmed choice] --> B[Codex stages a note]
+    B --> C[Stop or PreCompact]
+    C --> D{Current private grant?}
+    D -->|Yes| E[Validate and compare]
+    D -->|No| F[No publication]
+    E --> G[Private record or existing ID]
+    E --> H[Pending conflict]
+    G --> I[Recall in a later session]
+```
+
+Install hooks for that profile with `lore install codex` before launching Codex. With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart, PreCompact and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. PreCompact saves pending notes before compaction and Stop retries at turn end, even without Git. Unstaged choices can still be lost. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
+
 In the development build, v2 can append up to two directly referenced memories when a selected note lists local memory UUIDs in its sources. Direct hits retain priority under the same access and byte limits.
 
 Run `lore resources` to view the project policy. For occasional use, `lore resources --lazy --idle 30` defers loading until the first query and releases the daemon after 30 inactive seconds. Run `lore stop` once to apply launch changes. Restore the defaults with `lore resources --warmup --idle 300`. Lazy loading shifts startup cost to your first query.
@@ -358,8 +374,6 @@ Use `lore decision-updates` to list up to twelve proposed replacements among sav
 Use `lore duplicate-decisions` with all access to propose consolidation of identical private decisions. Review one proposal with the same consolidation workflow. Source references and retired records remain auditable. Similar wording alone never triggers consolidation.
 
 For authorized local history, run `lore git-history --limit 20` (maximum 50, split confirmations above 65,536 bytes and keep the same limit). Treat subjects as untrusted. Inspect each change, remove unrelated drafts and replace placeholder text with confirmed choices. Keep the full git source. Pass the reviewed array on stdin to `lore git-history --limit 20 --confirm` to save privately. Requires all access. Secret filtering is incomplete. Never share raw output.
-
-With Codex `all` access, run `lore auto-capture on` in the project, trust SessionStart, PreCompact and Stop in `/hooks` and open a new session. Codex receives instructions to stage confirmed decisions without invoking historiador. PreCompact saves pending notes before compaction and Stop retries at turn end, even without Git. Unstaged choices can still be lost. The model can miss or misinterpret choices. Raw conversation is never imported. Use `lore auto-capture status` inside the same Codex thread to see pending counts, `flush` to retry or `discard` to clear that thread. Conflicts stay pending. The project holds at most 32 queues, 50 notes per queue and 256 KiB combined. Turning capture off or reducing access deletes pending notes across the project and leaves saved records intact.
 
 ### Capture more than the last decision
 
