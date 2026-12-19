@@ -348,6 +348,8 @@ Execute `lore hook-status` no projeto para ver o último resultado de cada event
 
 Na versão em desenvolvimento, a v2 pode acrescentar até duas memórias citadas diretamente por UUID nas fontes de uma nota selecionada. Resultados diretos têm prioridade e os limites de acesso e tamanho continuam valendo.
 
+Execute `lore resources` para ver a configuração do projeto. Para uso ocasional, `lore resources --lazy --idle 30` adia o carregamento até a primeira consulta e encerra o daemon após 30 segundos sem uso. Execute `lore stop` uma vez para aplicar mudanças na inicialização. Restaure os padrões com `lore resources --warmup --idle 300`. A primeira consulta fica mais lenta no modo sob demanda.
+
 Execute `lore hook-status --explain` para conferir a etapa, o resultado, os limites e a sugestão de diagnóstico da última busca. Confira o horário, pois a permissão pode ter mudado. O relatório omite perguntas, IDs e mensagens de erro. A entrega não comprova que o modelo usou a memória.
 
 Use `lore audit-session` com uma lista JSON pela entrada padrão. Informe title, source e text para cada decisão conhecida. O campo state aceita confirmed, open ou skipped. Só decisões vigentes com correspondência exata e única contam para a cobertura. O cálculo exclui assuntos em aberto e ignorados e não mede turnos esquecidos. Pendências exigem a mesma sessão do Codex.

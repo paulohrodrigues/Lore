@@ -580,7 +580,7 @@ def recall_command(
         membership = None if project_only else ws.token(records)
         if service:
             deadline = monotonic() + wait_seconds.get(30)
-            daemon.ensure(records, models, 300, deadline)
+            daemon.ensure(records, models, daemon.resources(records).idle, deadline)
             response = daemon.call(
                 records,
                 daemon.Request(
@@ -677,15 +677,40 @@ def benchmark_command(
 
 
 @app.command()
+def resources(
+    idle: Annotated[int | None, typer.Option("--idle", min=1, max=86400)] = None,
+    lazy: Annotated[bool | None, typer.Option("--lazy/--warmup")] = None,
+) -> None:
+    """Show or set project defaults for future local daemon launches."""
+    with indexed_project(None) as records, codex.session_lock(records):
+        current = daemon.resources(records)
+        if idle is not None or lazy is not None:
+            current = daemon.Resources(
+                idle=current.idle if idle is None else idle,
+                lazy=current.lazy if lazy is None else lazy,
+            )
+            codex.atomic(
+                records.private.parent / "resources.json",
+                current.model_dump_json().encode(),
+            )
+        typer.echo(current.model_dump_json())
+
+
+@app.command()
 def start(
     models: Annotated[Path, typer.Option("--models")],
-    idle: Annotated[int, typer.Option("--idle", min=1, max=86400)] = 300,
+    idle: Annotated[int | None, typer.Option("--idle", min=1, max=86400)] = None,
 ) -> None:
     """Inicia o daemon do projeto. O modelo carrega na primeira consulta."""
     with indexed_project(None) as records:
         typer.echo(
             json.dumps(
-                daemon.ensure(records, models, idle, monotonic() + wait_seconds.get(5))
+                daemon.ensure(
+                    records,
+                    models,
+                    idle or daemon.resources(records).idle,
+                    monotonic() + wait_seconds.get(5),
+                )
             )
         )
 

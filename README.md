@@ -345,6 +345,8 @@ Run `lore hook-status` in the project for the latest result of each event. `read
 
 In the development build, v2 can append up to two directly referenced memories when a selected note lists local memory UUIDs in its sources. Direct hits retain priority under the same access and byte limits.
 
+Run `lore resources` to view the project policy. For occasional use, `lore resources --lazy --idle 30` defers loading until the first query and releases the daemon after 30 inactive seconds. Run `lore stop` once to apply launch changes. Restore the defaults with `lore resources --warmup --idle 300`. Lazy loading shifts startup cost to your first query.
+
 Run `lore hook-status --explain` for the latest prompt stage, outcome, budget limits and suggested next check. Check its timestamp. A report may predate a grant change. It contains no prompt, memory IDs or exception text. Emission cannot establish model use.
 
 Use `lore audit-session` with a JSON array on stdin. Supply title, source and text for each known decision. Optional state values are confirmed, open or skipped. Only unique exact current decisions count toward coverage. Review uncertain matches. The denominator excludes open and skipped topics and cannot include forgotten turns. Pending counts require the same Codex thread.

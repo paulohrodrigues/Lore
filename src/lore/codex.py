@@ -431,7 +431,14 @@ class HookReport(BaseModel):
     model_config = ConfigDict(extra="forbid")
     at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     outcome: Literal[
-        "denied", "ready", "emitted", "empty", "timeout", "error", "too_long"
+        "denied",
+        "ready",
+        "deferred",
+        "emitted",
+        "empty",
+        "timeout",
+        "error",
+        "too_long",
     ] = "error"
     state: Literal["unknown", "cold", "warm"] = "unknown"
     elapsed_ms: int = 0
@@ -546,6 +553,11 @@ def _lookup(
             and (member is None or member == ws.token(records))
         )
 
+    policy = daemon.resources(records)
+    if not prompts and policy.lazy:
+        if report is not None:
+            report.outcome = "deferred"
+        return GUIDANCE if current() else None
     for attempt in range(2):
         if not current():
             return None
@@ -556,7 +568,7 @@ def _lookup(
         try:
             if report is not None:
                 report.stage = "startup"
-            status = daemon.ensure(records, models, 300, deadline)
+            status = daemon.ensure(records, models, policy.idle, deadline)
             if report is not None and attempt == 0:
                 warm = status.get("loaded_engine") == engine.selected(records).value
                 report.state = "warm" if warm else "cold"
@@ -669,7 +681,8 @@ def recall_context(event: dict[str, Any], deadline: float) -> dict[str, Any]:
             report.outcome = "empty"
             return {}
         if name == START:
-            report.outcome = "ready"
+            if report.outcome != "deferred":
+                report.outcome = "ready"
             text = result
         else:
             report.stage = "delivery"

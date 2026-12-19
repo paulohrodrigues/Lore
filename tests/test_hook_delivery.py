@@ -200,3 +200,36 @@ def test_redacted_diagnosis(project: Records, monkeypatch: pytest.MonkeyPatch) -
         "diagnosis": "denied",
         "model_use": "unknown",
     }
+
+
+def test_lazy_start_is_project_local(
+    project: Records, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from typer.testing import CliRunner
+
+    from lore.cli import app
+
+    runner = CliRunner()
+    assert json.loads(runner.invoke(app, ["resources"]).stdout) == {
+        "idle": 300,
+        "lazy": False,
+    }
+    assert runner.invoke(app, ["resources", "--idle", "0"]).exit_code != 0
+    assert runner.invoke(app, ["resources", "--idle", "15", "--lazy"]).exit_code == 0
+    ensure = Mock(return_value={})
+    monkeypatch.setattr(daemon, "ensure", ensure)
+    monkeypatch.setattr(daemon, "call", Mock(return_value={"context": "evidence"}))
+    assert "codex-recall" in str(hook(codex.START))
+    assert codex.hook_status(project)[codex.START]["outcome"] == "deferred"
+    ensure.assert_not_called()
+    assert "evidence" in str(hook())
+    assert ensure.call_args.args[2] == 15
+    assert json.loads(runner.invoke(app, ["resources", "--warmup"]).stdout) == {
+        "idle": 15,
+        "lazy": False,
+    }
+    other = Path.cwd().parent / "other"
+    other.mkdir()
+    monkeypatch.chdir(other)
+    initialize(Storage.LOCAL, None)
+    assert daemon.resources(Records.open(None)) == daemon.Resources()

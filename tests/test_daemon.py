@@ -70,7 +70,9 @@ def test_lifecycle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         call(records, request("stop"))
     sleep(0.1)
     assert ensure(records, tmp_path, 1, monotonic() + 8)["pid"] != first
-    sleep(1.4)
+    sleep(0.55)
+    assert call(records, request("status"))["idle_seconds"] == 1
+    sleep(0.85)
     with pytest.raises(ConnectionRefusedError):
         call(records, request("status"))
 

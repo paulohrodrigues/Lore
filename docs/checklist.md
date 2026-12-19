@@ -641,3 +641,13 @@ Require local CI, independent approval and hosted checks on the delivered revisi
 
 Combine exact title and semantic evidence for short conjunctions and permission questions. Preserve direct hits. On the local development set, Gemma recovered 8/8 required occurrences versus 5/8 before, and both unanswerable controls remained empty. Informal suite unchanged at 255/255 positives and 6/150 false returns. See benchmarks/README.md for costs and limitations. No field-quality claim.
 Review caught a wrong-aspect cache hit. Require matching action and topic, and include the cache security control in the local model comparison. Updated Gemma result retained 8/8 and rejected 3/3 negatives.
+
+- [x] C43 merged in d0e8616 after independent approval and eight hosted checks. Local workflow included 327 passed plus the network-isolated CLI, static checks and native install.
+
+## C44 — Control project model residency and reuse validated Markdown headers
+
+Keep startup warmup and 300 s idle as defaults. Allow per-project lazy loading and explicit idle timeout. Status checks no longer extend residency. Reuse the validated safe YAML node during construction to reduce scanning work without changing canonical serialization. One installed PreCompact check completed in 4.25 s at 1,002 prior records versus 4.48 s at 1,000 previously. This still leaves limited headroom on large projects.
+
+A temporary Linux profile used EmbeddingGemma and the same saved decision with a three-second idle interval. Startup with warmup took 1.152 s and 693,744 KiB daemon RSS versus 0.004 s and no daemon in lazy mode. First prompt took 0.155 vs 1.764 s. Second took 0.098 vs 0.196 s. Both expired, reactivated and emitted the expected evidence on all attempts. Project files occupied 62,447 vs 62,448 bytes. Active model residency remained about 715,000 KiB. One exploratory run per setting. Measure more projects before changing defaults.
+
+Require local CI, independent approval and hosted checks on the delivered revision.
